@@ -1,0 +1,530 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import AppIcon from '@/components/common/AppIcon.vue'
+import CategoryChips from '@/components/common/CategoryChips.vue'
+
+interface VisualModule {
+  id: string
+  title: string
+  description: string
+  icon: string
+  route: string
+  stats: string
+  tags: string[]
+  accent: 'primary' | 'secondary' | 'tertiary' | 'error'
+  /** 是否禁用（即将上线等状态，不可点击） */
+  disabled?: boolean
+}
+
+const modules: VisualModule[] = [
+  {
+    id: 'bigscreen',
+    title: '大屏可视化',
+    description: '企业级数据大屏、行业监控、3D 可视化与实时数据展示模板集合。',
+    icon: 'ms:desktop_windows',
+    route: '/data-visualization/bigscreen',
+    stats: '18+ 大屏模板',
+    tags: ['大屏', '指挥中心', '3D'],
+    accent: 'primary',
+  },
+  {
+    id: 'charts',
+    title: '图表库',
+    description: 'ECharts、AntV 等主流图表库示例集合。',
+    icon: 'ms:bar_chart',
+    route: '/data-visualization/charts/echarts',
+    stats: '数百个示例',
+    tags: ['ECharts', 'AntV'],
+    accent: 'secondary',
+  },
+  {
+    id: 'maps',
+    title: '地图可视化',
+    description: '基于 Mapbox、Leaflet、ECharts-Geo 的地理信息可视化模板。',
+    icon: 'ms:public',
+    route: '/data-visualization/charts/echarts',
+    stats: '即将上线',
+    tags: ['地图', '地理', 'GeoJSON'],
+    accent: 'tertiary',
+    disabled: true,
+  },
+  {
+    id: 'three-d',
+    title: '3D 与 WebGL',
+    description: 'Three.js、Babylon.js 的 3D 渲染与场景应用示例。',
+    icon: 'ms:view_in_ar',
+    route: '/data-visualization/charts/echarts',
+    stats: '即将上线',
+    tags: ['Three.js', 'WebGL', '3D'],
+    accent: 'error',
+    disabled: true,
+  },
+]
+
+const router = useRouter()
+
+function navigateTo(route: string, disabled?: boolean) {
+  if (disabled) return
+  router.push(route)
+}
+
+function handleCardKeydown(e: KeyboardEvent, route: string, disabled?: boolean) {
+  if (disabled) return
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault()
+    router.push(route)
+  }
+}
+
+/** CategoryChips 当前选中分类。 */
+const selectedCategory = ref<string>('all')
+
+/** chip 选项（按 accent 区分）。 */
+const categoryItems = computed(() => [
+  { value: 'all', label: '全部模块', accent: 'primary' as const, count: modules.length },
+  ...modules.map((m) => ({
+    value: m.id,
+    label: m.title,
+    accent: m.accent,
+    icon: m.icon,
+  })),
+])
+
+/** 过滤后的模块。 */
+const filteredModules = computed(() => {
+  if (selectedCategory.value === 'all') return modules
+  return modules.filter((m) => m.id === selectedCategory.value)
+})
+</script>
+
+<template>
+  <div class="dataviz-home">
+    <header class="dataviz-home__hero">
+      <div class="dataviz-home__hero-content">
+        <p class="dataviz-home__eyebrow">
+          <span class="eyebrow-dot" />
+          DATA VISUALIZATION
+        </p>
+        <h1 class="dataviz-home__title">数据 <span class="text-gradient-mixed">可视化</span></h1>
+        <p class="dataviz-home__desc">
+          汇聚大屏展示、图表库与交互式可视化方案，覆盖政务、工业、金融、生态等多行业场景。
+        </p>
+      </div>
+    </header>
+
+    <main class="dataviz-home__main">
+      <!-- 分类筛选 chips（Stitch 设计语言） -->
+      <div class="dataviz-home__chips">
+        <CategoryChips v-model="selectedCategory" :items="categoryItems" />
+      </div>
+
+      <div class="dataviz-home__grid">
+        <article
+          v-for="module in filteredModules"
+          :key="module.id"
+          :class="[
+            'dataviz-home__card',
+            `dataviz-home__card--${module.accent}`,
+            { 'dataviz-home__card--disabled': module.disabled },
+          ]"
+          :role="module.disabled ? undefined : 'button'"
+          :tabindex="module.disabled ? -1 : 0"
+          :aria-disabled="module.disabled || undefined"
+          @click="navigateTo(module.route, module.disabled)"
+          @keydown="handleCardKeydown($event, module.route, module.disabled)"
+        >
+          <!-- Stitch 风格的浮层彩色发光球 -->
+          <div class="dataviz-home__card-glow" aria-hidden="true" />
+          <span class="dataviz-home__card-bar" aria-hidden="true" />
+          <div class="dataviz-home__card-icon">
+            <AppIcon :icon="module.icon" :size="32" />
+          </div>
+          <div class="dataviz-home__card-body">
+            <div class="dataviz-home__card-meta">
+              <h2 class="dataviz-home__card-title">{{ module.title }}</h2>
+              <span class="dataviz-home__card-stats">{{ module.stats }}</span>
+            </div>
+            <p class="dataviz-home__card-desc">{{ module.description }}</p>
+            <div class="dataviz-home__card-tags">
+              <span v-for="tag in module.tags" :key="tag" class="dataviz-home__card-tag">
+                {{ tag }}
+              </span>
+            </div>
+            <div class="dataviz-home__card-action">
+              <span>{{ module.disabled ? '敬请期待' : '进入模块' }}</span>
+              <AppIcon v-if="!module.disabled" icon="ms:arrow_forward" :size="16" />
+              <AppIcon v-else icon="ms:schedule" :size="14" />
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</template>
+
+<style scoped>
+.dataviz-home {
+  min-height: calc(100vh - var(--header-height));
+  background: rgb(var(--color-background-rgb));
+  color: rgb(var(--color-text-rgb));
+}
+
+.dataviz-home__hero {
+  padding: 64px 32px 40px;
+  background:
+    radial-gradient(circle at top right, rgb(var(--color-primary-rgb) / 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, rgb(var(--color-surface-dim-rgb) / 0.4) 0%, transparent 100%);
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+}
+
+.dataviz-home__hero-content {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.dataviz-home__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin: 0 0 20px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(var(--color-primary-rgb));
+  background: rgb(var(--color-primary-rgb) / 0.12);
+  border: 1px solid rgb(var(--color-primary-rgb) / 0.25);
+  border-radius: 999px;
+}
+
+.dataviz-home__eyebrow .eyebrow-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.dataviz-home__title {
+  margin: 0 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: rgb(var(--color-text-rgb));
+}
+
+.dataviz-home__title :deep(.text-gradient-mixed) {
+  filter: drop-shadow(0 0 18px rgb(var(--color-primary-rgb) / 0.4));
+}
+
+.dataviz-home__desc {
+  margin: 0;
+  max-width: 640px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgb(var(--color-text-secondary-rgb) / 0.8);
+}
+
+.dataviz-home__main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 32px 80px;
+}
+
+.dataviz-home__chips {
+  margin-bottom: 32px;
+}
+
+.dataviz-home__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.dataviz-home__card {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  padding: 28px 24px 24px 28px;
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-surface-glass-rgb) / var(--color-surface-glass-alpha, 1));
+  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.dataviz-home__card-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--color-primary-rgb)),
+    rgb(var(--color-primary-rgb) / 0.25)
+  );
+  transition: width 0.25s ease;
+  z-index: 1;
+}
+
+/* ─── Stitch 风格浮层彩色发光球 ────────────────────────────────────────── */
+.dataviz-home__card-glow {
+  position: absolute;
+  top: -64px;
+  right: -64px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-primary-rgb) / 0.16) 0%,
+    rgb(var(--color-primary-rgb) / 0.04) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  transition:
+    background 0.4s ease,
+    transform 0.4s ease;
+}
+
+.dataviz-home__card--secondary .dataviz-home__card-glow {
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-secondary-rgb) / 0.16) 0%,
+    rgb(var(--color-secondary-rgb) / 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.dataviz-home__card--tertiary .dataviz-home__card-glow {
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-tertiary-rgb) / 0.18) 0%,
+    rgb(var(--color-tertiary-rgb) / 0.05) 40%,
+    transparent 70%
+  );
+}
+
+.dataviz-home__card--error .dataviz-home__card-glow {
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-error-rgb) / 0.16) 0%,
+    rgb(var(--color-error-rgb) / 0.04) 40%,
+    transparent 70%
+  );
+}
+
+.dataviz-home__card:hover .dataviz-home__card-glow {
+  transform: scale(1.15);
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-primary-rgb) / 0.28) 0%,
+    rgb(var(--color-primary-rgb) / 0.08) 40%,
+    transparent 70%
+  );
+}
+
+.dataviz-home__card--secondary:hover .dataviz-home__card-glow {
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-secondary-rgb) / 0.28) 0%,
+    rgb(var(--color-secondary-rgb) / 0.08) 40%,
+    transparent 70%
+  );
+}
+
+.dataviz-home__card--tertiary:hover .dataviz-home__card-glow {
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-tertiary-rgb) / 0.32) 0%,
+    rgb(var(--color-tertiary-rgb) / 0.1) 40%,
+    transparent 70%
+  );
+}
+
+.dataviz-home__card--error:hover .dataviz-home__card-glow {
+  background: radial-gradient(
+    circle,
+    rgb(var(--color-error-rgb) / 0.28) 0%,
+    rgb(var(--color-error-rgb) / 0.08) 40%,
+    transparent 70%
+  );
+}
+
+.dataviz-home__card--secondary .dataviz-home__card-bar {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--color-secondary-rgb)),
+    rgb(var(--color-secondary-rgb) / 0.25)
+  );
+}
+
+.dataviz-home__card--tertiary .dataviz-home__card-bar {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--color-tertiary-rgb)),
+    rgb(var(--color-tertiary-rgb) / 0.25)
+  );
+}
+
+.dataviz-home__card--error .dataviz-home__card-bar {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--color-error-rgb)),
+    rgb(var(--color-error-rgb) / 0.25)
+  );
+}
+
+.dataviz-home__card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(var(--color-primary-rgb) / 0.3);
+  background: rgb(var(--color-surface-glass-rgb) / 0.6);
+  box-shadow:
+    var(--shadow-card-hover),
+    0 0 0 1px rgb(var(--color-primary-rgb) / 0.08),
+    0 0 32px rgb(var(--color-primary-rgb) / 0.14);
+}
+
+.dataviz-home__card:hover .dataviz-home__card-bar {
+  width: 8px;
+}
+
+/* ─── Disabled state ───────────────────────────────────────────────────── */
+.dataviz-home__card--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.dataviz-home__card--disabled:hover {
+  transform: none;
+  border-color: rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  background: rgb(var(--color-surface-glass-rgb) / var(--color-surface-glass-alpha, 1));
+  box-shadow: none;
+}
+
+.dataviz-home__card--disabled:hover .dataviz-home__card-bar {
+  width: 4px;
+}
+
+.dataviz-home__card--disabled:hover .dataviz-home__card-glow {
+  transform: none;
+}
+
+.dataviz-home__card--disabled .dataviz-home__card-action {
+  color: rgb(var(--color-text-secondary-rgb) / 0.65);
+}
+
+.dataviz-home__card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: rgb(var(--color-primary-rgb) / 0.1);
+  color: rgb(var(--color-primary-rgb));
+}
+
+.dataviz-home__card--secondary .dataviz-home__card-icon {
+  background: rgb(var(--color-secondary-rgb) / 0.12);
+  color: rgb(var(--color-secondary-rgb));
+}
+
+.dataviz-home__card--tertiary .dataviz-home__card-icon {
+  background: rgb(var(--color-tertiary-rgb) / 0.12);
+  color: rgb(var(--color-tertiary-rgb));
+}
+
+.dataviz-home__card--error .dataviz-home__card-icon {
+  background: rgb(var(--color-error-rgb) / 0.12);
+  color: rgb(var(--color-error-rgb));
+}
+
+.dataviz-home__card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.dataviz-home__card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dataviz-home__card-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: rgb(var(--color-text-rgb));
+}
+
+.dataviz-home__card-stats {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(var(--color-surface-variant-rgb) / 0.5);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: rgb(var(--color-text-secondary-rgb) / 0.85);
+}
+
+.dataviz-home__card-desc {
+  margin: 0 0 14px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgb(var(--color-text-secondary-rgb) / 0.75);
+  flex: 1;
+}
+
+.dataviz-home__card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.dataviz-home__card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgb(var(--color-text-secondary-rgb));
+  background: rgb(var(--m3-outline-variant-rgb) / 0.25);
+  border-radius: 999px;
+}
+
+.dataviz-home__card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(var(--color-primary-rgb));
+  transition: gap 0.2s ease;
+}
+
+.dataviz-home__card:hover .dataviz-home__card-action {
+  gap: 12px;
+}
+</style>

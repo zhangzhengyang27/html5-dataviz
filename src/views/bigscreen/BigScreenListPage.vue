@@ -1,0 +1,331 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import AppIcon from '@/components/common/AppIcon.vue'
+import { bigscreenList, type BigScreenConfig } from '@/config/bigscreenData'
+import type { ListFilterState } from '@/types/refactor'
+import { useResourceFetch } from '@/composables/useResourceFetch'
+import { useListFilter } from '@/composables/useListFilter'
+import TreeSidebar from '@/components/layout/TreeSidebar.vue'
+import type { TreeNode } from '@/components/layout/TreeSidebar.vue'
+import PageHeader from '@/components/layout/PageHeader.vue'
+import SearchFilterBar from '@/components/layout/SearchFilterBar.vue'
+import EmptyState from '@/components/layout/EmptyState.vue'
+
+defineOptions({
+  name: 'BigScreenListPage',
+})
+
+interface BigScreenFilters extends ListFilterState {
+  search: string
+  category: string
+}
+
+const router = useRouter()
+
+const { filters, debouncedFilters } = useListFilter<BigScreenFilters>({
+  initial: {
+    search: '',
+    category: '',
+  },
+  debounce: 300,
+  syncUrl: false,
+})
+
+const {
+  data,
+  error: fetchError,
+  refresh: refreshItems,
+} = useResourceFetch<BigScreenConfig[]>(async () => bigscreenList, {
+  initial: bigscreenList,
+})
+
+// ─── 侧边栏分类（按数量降序排列） ───
+const sidebarItems = computed<TreeNode[]>(() => {
+  const list = data.value
+  if (!list) return []
+  const counts = new Map<string, number>()
+  list.forEach((item) => {
+    counts.set(item.category, (counts.get(item.category) ?? 0) + 1)
+  })
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, count]) => ({
+      id: name,
+      label: name,
+      icon: 'desktop-windows',
+      count,
+    }))
+})
+
+const sidebarAllCount = computed(() => data.value?.length ?? 0)
+
+const activeSidebarId = computed(() => filters.category || 'all')
+
+function handleSidebarSelect(id: string) {
+  filters.category = id === 'all' ? '' : id
+}
+
+// ─── 筛选后的列表 ───
+const filteredItems = computed<BigScreenConfig[]>(() => {
+  const list = data.value
+  if (!list) return []
+  const query = debouncedFilters.value.search.trim().toLowerCase()
+  return list.filter((item) => {
+    const matchCategory = !filters.category || item.category === filters.category
+    const matchSearch =
+      !query ||
+      item.title.toLowerCase().includes(query) ||
+      item.description.toLowerCase().includes(query) ||
+      item.category.toLowerCase().includes(query)
+    return matchCategory && matchSearch
+  })
+})
+
+const headerTitle = computed(() => filters.category || '全部大屏')
+
+const headerDescription = computed(() => `共 ${filteredItems.value.length} 个大屏可视化模板`)
+
+const errorMessage = computed(() => fetchError.value?.message ?? '加载大屏列表失败')
+
+function goToBigScreen(id: string) {
+  router.push({ name: 'BigScreenDetail', params: { id } })
+}
+
+// ─── 缩略图加载失败时 fallback 到图标 ───
+const failedThumbnails = ref(new Set<string>())
+
+function onThumbnailError(id: string) {
+  failedThumbnails.value.add(id)
+}
+
+function hasThumbnail(item: BigScreenConfig): boolean {
+  return !!item.thumbnail && !failedThumbnails.value.has(item.id)
+}
+
+// ─── 卡片键盘交互 ───
+function onCardKeydown(e: KeyboardEvent, id: string) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault()
+    goToBigScreen(id)
+  }
+}
+</script>
+
+<template>
+  <div class="bigscreen-shell">
+    <aside class="bigscreen-sidebar">
+      <TreeSidebar
+        :items="sidebarItems"
+        :active-id="activeSidebarId"
+        mode="flat"
+        :show-all="true"
+        all-id="all"
+        all-label="全部大屏"
+        all-icon="ms:apps"
+        :all-count="sidebarAllCount"
+        title="大屏分类"
+        title-icon="ms:apps"
+        @select="handleSidebarSelect"
+      />
+    </aside>
+
+    <main class="bigscreen-main">
+      <div class="bigscreen-page">
+        <PageHeader :title="headerTitle" :description="headerDescription" />
+
+        <SearchFilterBar v-model:search="filters.search" placeholder="搜索大屏名称或描述..." />
+
+        <!-- Error -->
+        <EmptyState
+          v-if="fetchError"
+          type="error"
+          :title="`加载失败：${errorMessage}`"
+          show-retry
+          @retry="refreshItems"
+        />
+
+        <!-- Empty -->
+        <EmptyState
+          v-else-if="filteredItems.length === 0"
+          type="empty"
+          title="未找到匹配的大屏模板"
+        />
+
+        <!-- Grid -->
+        <div v-else class="bigscreen-grid">
+          <article
+            v-for="item in filteredItems"
+            :key="item.id"
+            class="bigscreen-card"
+            tabindex="0"
+            role="link"
+            :aria-label="item.title"
+            @click="goToBigScreen(item.id)"
+            @keydown="onCardKeydown($event, item.id)"
+          >
+            <div class="bigscreen-card__preview">
+              <img
+                v-if="hasThumbnail(item)"
+                :src="item.thumbnail"
+                :alt="item.title"
+                class="bigscreen-card__cover-img"
+                loading="lazy"
+                @error="onThumbnailError(item.id)"
+              />
+              <AppIcon
+                v-else
+                icon="ms:desktop_windows"
+                :size="56"
+                class="bigscreen-card__cover-icon"
+              />
+              <span class="bigscreen-card__category">{{ item.category }}</span>
+            </div>
+            <div class="bigscreen-card__body">
+              <h3 class="bigscreen-card__title card-title-lg">{{ item.title }}</h3>
+              <p class="bigscreen-card__desc">{{ item.description }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+</template>
+
+<style scoped>
+.bigscreen-shell {
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+  background: rgb(var(--color-background-rgb));
+  color: rgb(var(--color-text-rgb));
+}
+
+.bigscreen-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 20px 0 24px;
+  border-right: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  background: rgb(var(--color-surface-rgb) / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow-y: auto;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+}
+
+.bigscreen-sidebar :deep(.tree-sidebar) {
+  display: flex !important;
+}
+
+.bigscreen-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bigscreen-page {
+  flex: 1;
+  padding: 28px 32px 48px;
+  background:
+    radial-gradient(circle at top right, rgb(var(--color-primary-rgb) / 0.04) 0%, transparent 40%),
+    linear-gradient(180deg, transparent 0%, rgb(var(--color-surface-dim-rgb) / 0.3) 100%);
+}
+
+.bigscreen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.bigscreen-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-surface-rgb) / 0.85);
+  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform var(--duration-smooth) var(--ease-spring),
+    box-shadow var(--duration-smooth) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.bigscreen-card:hover,
+.bigscreen-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgb(var(--color-primary-rgb) / 0.25);
+}
+
+.bigscreen-card:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-rgb) / 0.6);
+  outline-offset: 2px;
+}
+
+.bigscreen-card__preview {
+  position: relative;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top right, rgb(var(--color-primary-rgb) / 0.14), transparent 40%),
+    linear-gradient(
+      135deg,
+      rgb(var(--color-surface-bright-rgb) / 0.6) 0%,
+      rgb(var(--color-surface-rgb) / 0.9) 100%
+    );
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  overflow: hidden;
+}
+
+.bigscreen-card__cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bigscreen-card__cover-icon {
+  color: rgb(var(--color-primary-rgb));
+  opacity: 0.6;
+}
+
+.bigscreen-card__category {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(var(--color-surface-rgb) / 0.85);
+  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgb(var(--color-text-secondary-rgb) / 0.9);
+}
+
+.bigscreen-card__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.bigscreen-card__title {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.bigscreen-card__desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: rgb(var(--color-text-secondary-rgb) / 0.75);
+}
+</style>

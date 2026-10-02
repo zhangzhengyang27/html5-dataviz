@@ -1,0 +1,913 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, onActivated, onDeactivated } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { getChartExamples, getChartCategories } from '@/api/chart-examples'
+import type { ChartExample, CategoryStat } from '@/types/chart-examples'
+import type { ListFilterState } from '@/types/refactor'
+import { useResourceFetch } from '@/composables/useResourceFetch'
+import { useListFilter } from '@/composables/useListFilter'
+import { usePagination } from '@/composables/usePagination'
+import TreeSidebar from '@/components/layout/TreeSidebar.vue'
+import type { TreeNode } from '@/components/layout/TreeSidebar.vue'
+import AppIcon from '@/components/common/AppIcon.vue'
+import EmptyState from '@/components/layout/EmptyState.vue'
+import SkeletonGrid from '@/components/skeleton/SkeletonGrid.vue'
+import Pagination from '@/components/layout/Pagination.vue'
+
+interface LibraryMeta {
+  name: string
+  title: string
+  description: string
+}
+
+const LIBRARY_META: Record<string, LibraryMeta> = {
+  echarts: {
+    name: 'ECharts',
+    title: 'ECharts 图表库',
+    description: 'Apache ECharts 示例集合，涵盖折线、柱状、饼图、地图、关系图等常见图表类型。',
+  },
+  antv: {
+    name: 'AntV',
+    title: 'AntV 图表库',
+    description: 'AntV / G2Plot 示例集合，蚂蚁集团可视化解决方案，语义化语法、开箱即用。',
+  },
+}
+
+const DEFAULT_CATEGORY_ICON = 'apps'
+
+const CATEGORY_ICONS: Record<string, string> = {
+  折线图: 'show-chart',
+  柱状图: 'bar-chart',
+  饼图: 'pie-chart',
+  散点图: 'scatter-plot',
+  地图: 'public',
+  '3D 地图': 'pin-drop',
+  地球仪: 'public',
+  雷达图: 'radar',
+  K线图: 'candlestick-chart',
+  盒须图: 'inventory-2',
+  热力图: 'grid-3x3',
+  关系图: 'fork-right',
+  树图: 'account-tree',
+  矩形树图: 'apps',
+  旭日图: 'wb-sunny',
+  桑基图: 'swap-horiz',
+  漏斗图: 'filter-alt',
+  仪表盘: 'speed',
+  象形柱图: 'bar-chart',
+  主题河流图: 'water',
+  平行坐标: 'align-horizontal-left',
+  日历坐标: 'calendar-today',
+  数据集: 'storage',
+  自定义系列: 'draw',
+  动画: 'play-arrow',
+  交互: 'ads-click',
+  分析: 'search',
+  层级: 'layers',
+  标注: 'label',
+  文章: 'description',
+  '3D 柱状图': 'inventory-2',
+  '3D 曲面图': 'inventory-2',
+  '3D 散点图': 'adjust',
+  '3D 路径图': 'route',
+  '3D 折线图': 'show-chart',
+  '3D 地理坐标': 'public',
+  'GL 关系图': 'hub',
+  'GL 散点图': 'scatter-plot',
+  'GL 路径图': 'route',
+  粒子流图: 'auto-awesome',
+  图形组件: 'widgets',
+  和弦图: 'donut-large',
+  // ── AntV / G2Plot 分类图标（与 echarts 共用映射，超出部分在此补充） ──
+  案例: 'folder',
+  面积图: 'area-chart',
+  玫瑰图: 'local-florist',
+  gauge: 'speed',
+  venn: 'donut-large',
+  pattern: 'texture',
+  sunburst: 'wb-sunny',
+  'multi-view': 'grid-view',
+  'radial-bar': 'radar',
+  annotation: 'draw',
+  stock: 'candlestick-chart',
+  brush: 'brush',
+  facet: 'grid-on',
+  'word-cloud': 'cloud',
+  liquid: 'water-drop',
+  'column-line': 'stacked-bar-chart',
+  box: 'inventory-2',
+  basic: 'bar-chart',
+  通用: 'apps',
+  legend: 'legend-toggle',
+  sankey: 'swap-horiz',
+  'circle-packing': 'circle',
+  bullet: 'speed',
+  'tiny-area': 'timeline',
+  violin: 'graphic-eq',
+  association: 'hub',
+  'grouped-column-line': 'bar-chart',
+  'bidirectional-bar': 'swap-horiz',
+  'stacked-column-line': 'bar-chart',
+  'dual-line': 'show-chart',
+  waterfall: 'waterfall-chart',
+  histogram: 'bar-chart',
+  treemap: 'account-tree',
+  'custom-shape': 'draw',
+  'tiny-column': 'bar-chart',
+  'custom-pattern': 'texture',
+  chord: 'donut-large',
+  'tiny-line': 'show-chart',
+  'ring-progress': 'progress-activity',
+  progress: 'progress-activity',
+  'grouped-stacked-line': 'show-chart',
+  tooltip: 'info',
+  animation: 'play-arrow',
+  funnel: 'filter-alt',
+  radar: 'radar',
+  label: 'label',
+}
+
+function getCategoryIcon(name: string): string {
+  return CATEGORY_ICONS[name] ?? DEFAULT_CATEGORY_ICON
+}
+
+defineOptions({
+  name: 'ChartLibraryPage',
+})
+
+interface ChartLibraryFilters extends ListFilterState {
+  search: string
+  category: string
+}
+
+interface ChartExamplesResult {
+  examples: ChartExample[]
+  total: number
+  totalPages: number
+}
+
+// ─── Scroll position persistence for KeepAlive ───
+let savedScrollPosition = 0
+
+const route = useRoute()
+const router = useRouter()
+
+const library = computed<string>(() => {
+  const lib = route.params.library
+  return typeof lib === 'string' && lib ? lib : 'echarts'
+})
+
+const meta = computed<LibraryMeta>(() => {
+  return (
+    LIBRARY_META[library.value] ?? {
+      name: library.value,
+      title: `${library.value} 图表库`,
+      description: '',
+    }
+  )
+})
+
+// 图表库合法性校验：不在 LIBRARY_META 中的库（如已下线的 d3）直接显示未找到
+const isValidLibrary = computed(() => !!LIBRARY_META[library.value])
+
+function handleChartExampleClick(example: ChartExample) {
+  router.push({ name: 'ChartExampleDetail', params: { library: library.value, id: example.id } })
+}
+
+// ─── 分类元数据（侧边栏数据源，独立于示例加载） ───
+const chartCategories = ref<CategoryStat[]>([])
+
+async function loadCategories() {
+  if (!isValidLibrary.value) {
+    chartCategories.value = []
+    return
+  }
+  try {
+    const response = await getChartCategories(library.value)
+    chartCategories.value = response.data
+  } catch {
+    // 分类加载失败时保持当前状态
+    chartCategories.value = []
+  }
+}
+
+// ─── 列表筛选（search + category 防抖 + URL 同步由 useListFilter 管理） ───
+const { filters, debouncedFilters } = useListFilter<ChartLibraryFilters>({
+  initial: {
+    search: '',
+    category: '',
+  },
+  debounce: 300,
+  syncUrl: false,
+})
+
+const limit = 24
+
+// ─── 数据承载 ref（由 useResourceFetch onSuccess 写入） ───
+const examples = ref<ChartExample[]>([])
+const total = ref(0)
+
+// 跟踪缩略图加载失败的示例 id，用于响应式渲染占位符（替代直接 DOM 操作）
+const failedThumbnails = ref<Set<string>>(new Set())
+
+// ─── 分页（替代手写 page/total/totalPages ref） ───
+// resetOnTotalChange=false：原代码 total 来自 API 响应，total 变化时不重置 page
+const { page, totalPages, setPage } = usePagination({
+  total,
+  pageSize: limit,
+  resetOnTotalChange: false,
+})
+
+// ─── 资源加载（替代手写 loading/error ref + 简单竞态保护，由 useResourceFetch 提供 last-request-wins） ───
+const {
+  loading,
+  error: fetchError,
+  refresh: refreshExamples,
+} = useResourceFetch<ChartExamplesResult>(
+  async () => {
+    if (!isValidLibrary.value) {
+      return { examples: [], total: 0, totalPages: 0 }
+    }
+    const response = await getChartExamples({
+      library: library.value,
+      page: page.value,
+      limit,
+      category: filters.category || undefined,
+      search: debouncedFilters.value.search.trim() || undefined,
+    })
+    return {
+      examples: response.data,
+      total: response.pagination.total,
+      totalPages: response.pagination.totalPages,
+    }
+  },
+  {
+    immediate: false,
+    watch: [library, page, () => filters.category],
+    onSuccess: (data) => {
+      examples.value = data.examples
+      total.value = data.total
+    },
+    onError: () => {
+      examples.value = []
+      total.value = 0
+    },
+  }
+)
+
+// search 防抖变化时：显式重置 page（若非 1，则由 page 变化触发 useResourceFetch 重新加载；
+// 若已是 1，则需显式触发加载）。等价于原 watchDebounced 中 page.value = 1 的行为。
+watch(
+  () => debouncedFilters.value.search,
+  () => {
+    if (page.value !== 1) {
+      setPage(1)
+    } else {
+      void refreshExamples()
+    }
+  }
+)
+
+// category 变化时：useResourceFetch 的 watch 已自动触发加载；
+// 若 page 非 1，setPage(1) 会触发 page watch 再次加载（带新 category 与 page=1）。
+watch(
+  () => filters.category,
+  () => {
+    if (page.value !== 1) {
+      setPage(1)
+    }
+  }
+)
+
+// library 切换时：重置 search + category（等价于原 watch library 中 searchQuery.value='' + activeCategory.value=''），
+// 并重新加载分类元数据。
+watch(library, () => {
+  filters.search = ''
+  filters.category = ''
+  if (!isValidLibrary.value) return
+  void loadCategories()
+  // page 重置若触发 useResourceFetch watch 会自动加载；否则显式刷新
+  if (page.value !== 1) {
+    setPage(1)
+  } else {
+    void refreshExamples()
+  }
+})
+
+// ─── 侧边栏数据（TreeSidebar 适配） ───
+const sidebarItems = computed<TreeNode[]>(() =>
+  chartCategories.value.map((c) => ({
+    id: c.category,
+    label: c.category,
+    icon: getCategoryIcon(c.category),
+    count: c.count,
+  }))
+)
+
+const activeSidebarId = computed(() => filters.category)
+
+function handleSidebarSelect(id: string) {
+  // TreeSidebar 的 "全部" 按钮 emit id = allId（默认 'all'）
+  filters.category = id === 'all' ? '' : id
+}
+
+const sidebarAllCount = computed(() => chartCategories.value.reduce((sum, c) => sum + c.count, 0))
+
+const errorMessage = computed(() => fetchError.value?.message ?? '加载图表库失败')
+
+// ─── 缩略图 fallback（保留原响应式 Set 逻辑） ───
+function getThumbSrc(example: ChartExample): string {
+  if (example.thumbnail) return example.thumbnail
+  return `/chart-thumbs/${example.id}.png`
+}
+
+function handleThumbError(exampleId: string) {
+  if (failedThumbnails.value.has(exampleId)) return
+  // 通过创建新 Set 触发响应式更新
+  failedThumbnails.value = new Set(failedThumbnails.value).add(exampleId)
+}
+
+// ─── 分页事件处理（保留原 scrollTo 顶部行为） ───
+function handlePageChange(p: number) {
+  setPage(p)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+// ─── 生命周期：初始化加载 ───
+onMounted(() => {
+  if (!isValidLibrary.value) return
+  void loadCategories().then(() => {
+    void refreshExamples()
+  })
+})
+
+onActivated(() => {
+  if (savedScrollPosition > 0) {
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: savedScrollPosition, behavior: 'auto' })
+    })
+  }
+})
+
+onDeactivated(() => {
+  savedScrollPosition = window.scrollY
+})
+</script>
+
+<template>
+  <div class="chart-library-shell">
+    <!-- 图表库不存在（已下线，如 d3） -->
+    <div v-if="!isValidLibrary" class="chart-library-invalid">
+      <EmptyState type="not-found" title="未找到该图表库" description="该图表库已被移除" />
+    </div>
+
+    <template v-else>
+      <!-- Left Sidebar -->
+      <aside class="chart-library-sidebar">
+        <TreeSidebar
+          :items="sidebarItems"
+          :active-id="activeSidebarId"
+          mode="flat"
+          :show-all="true"
+          all-id="all"
+          all-label="全部"
+          :all-icon="`ms:${DEFAULT_CATEGORY_ICON}`"
+          :all-count="sidebarAllCount"
+          title="图表分类"
+          title-icon="ms:apps"
+          @select="handleSidebarSelect"
+        >
+          <template #footer>
+            <div class="chart-library-sidebar__hint">
+              <p>按图表类型筛选 {{ meta.name }} 示例。</p>
+            </div>
+          </template>
+        </TreeSidebar>
+      </aside>
+
+      <!-- Right Content -->
+      <main class="chart-library-main">
+        <div class="chart-library-page">
+          <!-- ─── GSAP 风格 Header（仅全部分类时显示） ─── -->
+          <header v-if="!filters.category" class="chart-library-header">
+            <div class="chart-library-header__brand">
+              <div class="chart-library-header__icon">
+                {{ meta.name.charAt(0).toUpperCase() }}
+              </div>
+              <div class="chart-library-header__title-wrap">
+                <h1 class="chart-library-header__title">{{ meta.name }} 图表库</h1>
+                <p class="chart-library-header__desc">{{ meta.description }}</p>
+              </div>
+            </div>
+
+            <div class="chart-library-header__actions">
+              <div class="chart-library-header__search">
+                <AppIcon icon="ms:search" :size="18" class="chart-library-header__search-icon" />
+                <input
+                  v-model="filters.search"
+                  type="text"
+                  class="chart-library-header__search-input"
+                  placeholder="搜索图表、标签..."
+                />
+                <button
+                  v-if="filters.search"
+                  class="chart-library-header__search-clear"
+                  aria-label="清空搜索"
+                  @click="filters.search = ''"
+                >
+                  <AppIcon icon="ms:close" :size="14" />
+                </button>
+              </div>
+
+              <div class="chart-library-header__stats">
+                <div class="chart-library-header__stat">
+                  <span class="chart-library-header__stat-value">{{ total }}</span>
+                  <span class="chart-library-header__stat-label">个示例</span>
+                </div>
+                <div class="chart-library-header__stat">
+                  <span class="chart-library-header__stat-value">{{ chartCategories.length }}</span>
+                  <span class="chart-library-header__stat-label">个分类</span>
+                </div>
+                <div class="chart-library-header__stat">
+                  <span class="chart-library-header__stat-value">{{ meta.name }}</span>
+                  <span class="chart-library-header__stat-label">图表库</span>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- ─── 子分类标题 ─── -->
+          <div v-if="filters.category" class="chart-library-sub-header">
+            <div class="chart-library-sub-header__icon">
+              <AppIcon :icon="`ms:${getCategoryIcon(filters.category)}`" :size="22" />
+            </div>
+            <h2 class="chart-library-sub-header__title">{{ filters.category }}</h2>
+            <span class="chart-library-sub-header__count">{{ total }} 个示例</span>
+          </div>
+
+          <!-- Loading skeleton -->
+          <SkeletonGrid v-if="loading && examples.length === 0" :count="10" />
+
+          <!-- Error -->
+          <EmptyState
+            v-else-if="fetchError"
+            type="error"
+            :title="`加载失败：${errorMessage}`"
+            show-retry
+            @retry="refreshExamples"
+          />
+
+          <!-- Empty -->
+          <EmptyState v-else-if="examples.length === 0" type="empty" title="未找到匹配的图表" />
+
+          <template v-else>
+            <div class="chart-grid">
+              <div v-for="example in examples" :key="example.id" class="chart-item">
+                <article class="chart-card" @click="handleChartExampleClick(example)">
+                  <div class="chart-card__preview">
+                    <div v-if="failedThumbnails.has(example.id)" class="chart-card__placeholder">
+                      📊
+                    </div>
+                    <img
+                      v-else
+                      :src="getThumbSrc(example)"
+                      :alt="example.title"
+                      class="chart-card__thumb"
+                      loading="lazy"
+                      @error="handleThumbError(example.id)"
+                    />
+                  </div>
+                </article>
+                <div class="chart-item__meta">
+                  <h3 class="chart-item__title card-title">{{ example.title }}</h3>
+                  <p v-if="example.titleEn" class="chart-item__subtitle">{{ example.titleEn }}</p>
+                  <p v-else-if="example.description" class="chart-item__subtitle">
+                    {{ example.description }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <Pagination
+              v-if="totalPages > 1"
+              :page="page"
+              :total-pages="totalPages"
+              :total="total"
+              :page-size="limit"
+              @update:page="handlePageChange"
+            />
+          </template>
+        </div>
+      </main>
+    </template>
+  </div>
+</template>
+
+<style scoped>
+.chart-library-shell {
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+  background: rgb(var(--color-background-rgb));
+  color: rgb(var(--color-text-rgb));
+}
+
+.chart-library-invalid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* ─── Left Sidebar ─── */
+.chart-library-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  padding: 20px 0 24px;
+  border-right: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  background: rgb(var(--color-surface-rgb) / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  overflow-y: auto;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-library-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chart-library-sidebar::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border-glass-rgb) / 0.5);
+  border-radius: 3px;
+}
+
+/* 覆盖 TreeSidebar 默认在 1023px 以下隐藏的行为，保留原页面在所有屏宽都显示侧边栏的设计 */
+.chart-library-sidebar :deep(.tree-sidebar) {
+  display: flex !important;
+}
+
+.chart-library-sidebar__hint {
+  margin-top: auto;
+  padding: 16px 20px 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgb(var(--color-text-secondary-rgb) / 0.5);
+}
+
+/* ─── Right Main ─── */
+.chart-library-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-library-page {
+  flex: 1;
+  padding: 28px var(--page-padding-x) 48px;
+  background:
+    radial-gradient(circle at top right, rgb(var(--color-primary-rgb) / 0.04) 0%, transparent 40%),
+    linear-gradient(180deg, transparent 0%, rgb(var(--color-surface-dim-rgb) / 0.3) 100%);
+}
+
+/* ─── GSAP 风格 Header ─── */
+.chart-library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.15);
+}
+
+.chart-library-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.chart-library-header__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgb(var(--color-primary-rgb)),
+    rgb(var(--color-secondary-rgb))
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  box-shadow: 0 4px 16px rgb(var(--color-primary-rgb) / 0.3);
+}
+
+.chart-library-header__title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chart-library-header__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--color-primary-rgb)),
+    rgb(var(--color-secondary-rgb))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.chart-library-header__desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgb(var(--color-text-secondary-rgb));
+  max-width: 420px;
+  line-height: 1.5;
+}
+
+.chart-library-header__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.chart-library-header__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+.chart-library-header__search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgb(var(--color-text-secondary-rgb));
+  pointer-events: none;
+}
+
+.chart-library-header__search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 42px 0 44px;
+  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
+  border-radius: var(--radius);
+  background: rgb(var(--color-surface-rgb));
+  color: rgb(var(--color-text-rgb));
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.chart-library-header__search-input:focus {
+  outline: none;
+  border-color: rgb(var(--color-primary-rgb));
+  box-shadow: 0 0 0 3px rgb(var(--color-primary-rgb) / 0.15);
+}
+
+.chart-library-header__search-input::placeholder {
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+.chart-library-header__search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(var(--color-text-secondary-rgb) / 0.15);
+  color: rgb(var(--color-text-rgb));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chart-library-header__search-clear:hover {
+  background: rgb(var(--color-primary-rgb) / 0.2);
+  color: rgb(var(--color-primary-rgb));
+}
+
+.chart-library-header__stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.chart-library-header__stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-library-header__stat-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: rgb(var(--color-primary-rgb));
+}
+
+.chart-library-header__stat-label {
+  font-size: 0.85rem;
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+/* ─── Sub-category Header ─── */
+.chart-library-sub-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.12);
+}
+
+.chart-library-sub-header__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgb(var(--color-primary-rgb)),
+    rgb(var(--color-secondary-rgb))
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgb(var(--color-primary-rgb) / 0.3);
+}
+
+.chart-library-sub-header__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: rgb(var(--color-text-rgb));
+}
+
+.chart-library-sub-header__count {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: rgb(var(--color-text-secondary-rgb));
+  margin-left: auto;
+}
+
+/* ─── Chart Grid ─── */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.chart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-surface-rgb));
+  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform var(--duration-smooth) var(--ease-spring),
+    box-shadow var(--duration-smooth) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.chart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgb(var(--color-primary-rgb) / 0.25);
+}
+
+.chart-card__preview {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgb(var(--color-surface-rgb));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-card__thumb {
+  width: 100%;
+  height: 100%;
+  /* antv 缩略图为超宽横幅（3.6:1~4.7:1），contain 会上下留大片空白，改用 cover 铺满裁剪 */
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.chart-card:hover .chart-card__thumb {
+  transform: scale(1.05);
+}
+
+.chart-card__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 2.5rem;
+  background: rgb(var(--color-surface-bright-rgb));
+  color: rgb(var(--color-text-secondary-rgb) / 0.5);
+}
+
+.chart-item__meta {
+  padding: 0 4px;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  .chart-library-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .chart-library-header__actions {
+    width: 100%;
+    align-items: stretch;
+    min-width: auto;
+  }
+
+  .chart-library-header__search {
+    max-width: none;
+  }
+
+  .chart-library-header__stats {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-library-header {
+    padding: 18px 0;
+  }
+
+  .chart-library-header__icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.25rem;
+  }
+
+  .chart-library-header__title {
+    font-size: 1.3rem;
+  }
+
+  .chart-library-header__stats {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+}
+
+.chart-item__title {
+  margin: 0 0 3px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chart-item__subtitle {
+  margin: 0;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: rgb(var(--color-text-secondary-rgb));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+</style>
