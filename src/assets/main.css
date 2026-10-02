@@ -1,0 +1,1401 @@
+@import 'tailwindcss';
+
+/* 排除 public/static-sites 目录：其中的 HTML 含 &quot; 实体类名，
+   Tailwind 误提取后生成的 url(&quot;...&quot;) 会导致 PostCSS 解析失败 */
+@source not '../../public/static-sites';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+ * Xiaoye UI / PrimeUI 补充状态变体
+ * ------------------------------------------------------------------
+ * 项目使用 unstyled + PT 模式，大量使用了 p-*: 前缀语法。
+ * tailwindcss-primeui 已经覆盖了大部分 p-*: 变体，
+ * 这里做一些补充注册。
+ * ------------------------------------------------------------------ */
+
+/* 补充变体 */
+@custom-variant p-highlight (&[data-p-highlight="true"], &[data-p~="highlight"]);
+@custom-variant p-expanded (&[data-p-expanded="true"], &[data-p~="expanded"]);
+@custom-variant p-complete (&[data-p-complete="true"], &[data-p~="complete"]);
+@custom-variant p-transition (&[data-p~="transition"]);
+@custom-variant not-p-active (&:not([data-p-active="true"]):not([data-p~="active"]));
+
+@theme inline {
+  --color-primary: rgb(var(--color-primary-rgb));
+  --color-primary-container: rgb(var(--color-primary-container-rgb));
+  --color-secondary: rgb(var(--color-secondary-rgb));
+  --color-secondary-container: rgb(var(--color-secondary-container-rgb));
+  --color-tertiary: rgb(var(--color-tertiary-rgb));
+  --color-tertiary-container: rgb(var(--color-tertiary-container-rgb));
+  --color-surface: rgb(var(--color-surface-rgb));
+  --color-surface-dim: rgb(var(--color-surface-dim-rgb));
+  --color-surface-bright: rgb(var(--color-surface-bright-rgb));
+  --color-surface-bright-2: rgb(var(--color-surface-bright-2-rgb));
+  --color-surface-variant: rgb(var(--color-surface-variant-rgb));
+  --color-surface-variant-high: rgb(var(--color-surface-variant-high-rgb));
+  --color-background: rgb(var(--color-background-rgb));
+  --color-surface-glass: rgb(var(--color-surface-glass-rgb) / var(--color-surface-glass-alpha, 1));
+  --color-border-glass: rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  --color-text: rgb(var(--color-text-rgb));
+  --color-text-secondary: rgb(var(--color-text-secondary-rgb));
+  --color-success: rgb(var(--color-success-rgb));
+  --color-error: rgb(var(--color-error-rgb));
+  --color-warning: rgb(var(--color-warning-rgb));
+  --color-accent-pink: rgb(var(--color-accent-pink-rgb));
+  --color-accent-rose: rgb(var(--color-accent-rose-rgb));
+  --color-accent-sky: rgb(var(--color-accent-sky-rgb));
+  --color-accent-cyan: rgb(var(--color-accent-cyan-rgb));
+  --color-accent-amber: rgb(var(--color-accent-amber-rgb));
+  --color-accent-orange: rgb(var(--color-accent-orange-rgb));
+  --color-accent-blue: rgb(var(--color-accent-blue-rgb));
+  --color-accent-green: rgb(var(--color-accent-green-rgb));
+  --color-accent-purple: rgb(var(--color-accent-purple-rgb));
+  --color-accent-indigo: rgb(var(--color-accent-indigo-rgb));
+  --color-shadow: rgb(var(--color-shadow-rgb));
+
+  --font-heading:
+    'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  /* Material 3 扩展令牌（v2 - Stitch 重设计）
+   * 使用方式：rgb(var(--m3-*-rgb))
+   * Tailwind 工具类：bg-m3-surface-container / border-m3-outline 等
+   */
+  --color-m3-surface-container-lowest: rgb(var(--m3-surface-container-lowest-rgb));
+  --color-m3-surface-container-low: rgb(var(--m3-surface-container-low-rgb));
+  --color-m3-surface-container: rgb(var(--m3-surface-container-rgb));
+  --color-m3-surface-container-high: rgb(var(--m3-surface-container-high-rgb));
+  --color-m3-surface-container-highest: rgb(var(--m3-surface-container-highest-rgb));
+  --color-m3-outline: rgb(var(--m3-outline-rgb));
+  --color-m3-outline-variant: rgb(var(--m3-outline-variant-rgb));
+
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 999px;
+
+  /* 排版阶梯令牌（AGENTS.md 6.9.2，禁止自定义偏移）
+   * Tailwind 工具类：text-headline-lg / text-body-md / text-label-caps 等
+   * 注意：TW 4.x 的 text-* 令牌不支持 --font-family 后缀，
+   * 标题/代码需另行叠加 font-heading / font-mono 工具类
+   */
+  --text-headline-lg: 3rem; /* 48px */
+  --text-headline-lg--line-height: 1.1;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-md: 2rem; /* 32px */
+  --text-headline-md--line-height: 1.2;
+  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-sm: 1.5rem; /* 24px */
+  --text-headline-sm--line-height: 1.3;
+  --text-headline-sm--font-weight: 600;
+  --text-body-lg: 1.125rem; /* 18px */
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 1rem; /* 16px */
+  --text-body-md--line-height: 1.5;
+  --text-body-md--font-weight: 400;
+  --text-body-sm: 0.875rem; /* 14px */
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
+  --text-label-caps: 0.6875rem; /* 11px */
+  --text-label-caps--line-height: 1;
+  --text-label-caps--font-weight: 600;
+  --text-label-caps--letter-spacing: 0.05em;
+  --text-code-sm: 0.75rem; /* 12px */
+  --text-code-sm--line-height: 1.6;
+  --text-code-sm--font-weight: 400;
+  --text-code-md: 0.875rem; /* 14px */
+  --text-code-md--line-height: 1.6;
+  --text-code-md--font-weight: 450;
+}
+
+@layer base {
+  /* :root 默认暗色（dark-first），与 .dark 一致；浅色值由 .light class 提供
+   * useTheme 会在应用初始化时立即挂载 .dark/.light class，
+   * :root 仅作为 JS 执行前的兜底，避免深浅混色
+   */
+  :root {
+    --color-primary-rgb: 192 193 255;
+    --color-primary-container-rgb: 128 131 255;
+    --color-secondary-rgb: 208 188 255;
+    --color-secondary-container-rgb: 87 27 193;
+    --color-tertiary-rgb: 255 183 131;
+    --color-tertiary-container-rgb: 217 119 33;
+    --color-surface-rgb: 19 19 24;
+    --color-surface-dim-rgb: 14 14 19;
+    --color-surface-bright-rgb: 27 27 32;
+    --color-surface-bright-2-rgb: 31 31 37;
+    --color-surface-variant-rgb: 42 41 47;
+    --color-surface-variant-high-rgb: 53 52 58;
+    --color-background-rgb: 10 10 15;
+    --color-surface-glass-rgb: 255 255 255;
+    --color-surface-glass-alpha: 0.03;
+    --color-border-glass-rgb: 255 255 255;
+    --color-border-glass-alpha: 0.1;
+    --color-text-rgb: 224 224 230;
+    --color-text-secondary-rgb: 180 180 190;
+    --color-success-rgb: 34 197 94;
+    --color-error-rgb: 239 68 68;
+    --color-warning-rgb: 245 158 11;
+    --color-accent-pink-rgb: 244 114 182;
+    --color-accent-rose-rgb: 219 39 119;
+    --color-accent-sky-rgb: 56 189 248;
+    --color-accent-cyan-rgb: 2 132 199;
+    --color-accent-amber-rgb: 251 191 36;
+    --color-accent-orange-rgb: 245 158 11;
+    --color-accent-blue-rgb: 37 99 235;
+    --color-accent-green-rgb: 22 163 74;
+    --color-accent-purple-rgb: 147 51 234;
+    --color-accent-indigo-rgb: 79 70 229;
+    --color-shadow-rgb: 0 0 0;
+
+    /* 代码块专用品牌色（macOS 三圆点 + 语言标识点）
+     * 统一在设计令牌中管理，避免组件硬编码十六进制色值
+     */
+    --color-codeblock-macos-red: #ff5f56;
+    --color-codeblock-macos-yellow: #ffbd2e;
+    --color-codeblock-macos-green: #27c93f;
+    --color-codeblock-lang-javascript: #f7df1e;
+    --color-codeblock-lang-typescript: #3178c6;
+    --color-codeblock-lang-python: #3776ab;
+    --color-codeblock-lang-java: #b07219;
+    --color-codeblock-lang-go: #00add8;
+    --color-codeblock-lang-html: #e34f26;
+    --color-codeblock-lang-css: #1572b6;
+    --color-codeblock-lang-vue: #4fc08d;
+    --color-codeblock-lang-json: #292929;
+    --color-codeblock-lang-markdown: #083fa1;
+    --color-codeblock-lang-sql: #336791;
+    --color-codeblock-lang-bash: #4eaa25;
+    --color-codeblock-lang-yaml: #cb171e;
+    --color-codeblock-lang-jsx: #61dafb;
+    --color-codeblock-lang-tsx: #3178c6;
+    --color-codeblock-lang-text: #6b7280;
+
+    /* Material 3 token — RGB 字面量
+     * :root 默认暗色（与 .dark 一致）；浅色值由 .light class 覆盖
+     */
+    --m3-surface-container-lowest-rgb: 17 17 22;
+    --m3-surface-container-low-rgb: 23 23 28;
+    --m3-surface-container-rgb: 27 27 32;
+    --m3-surface-container-high-rgb: 36 36 43;
+    --m3-surface-container-highest-rgb: 46 46 53;
+    --m3-outline-rgb: 110 110 122;
+    --m3-outline-variant-rgb: 56 56 64;
+
+    /* ===================================================================
+     * 设计令牌扩展（深浅色通用）
+     * =================================================================== */
+
+    /* 间距令牌（4px 增量） */
+    --space-1: 0.25rem; /* 4px */
+    --space-2: 0.5rem; /* 8px */
+    --space-3: 0.75rem; /* 12px */
+    --space-4: 1rem; /* 16px */
+    --space-5: 1.25rem; /* 20px */
+    --space-6: 1.5rem; /* 24px */
+    --space-7: 1.75rem; /* 28px */
+    --space-8: 2rem; /* 32px */
+    --space-10: 2.5rem; /* 40px */
+    --space-12: 3rem; /* 48px */
+    --space-16: 4rem; /* 64px */
+
+    /* 布局令牌（侧栏宽度 + 页面 padding，遵循 AGENTS.md 6.9.1 DevCanvas 视觉语言） */
+    --header-height: 4rem; /* AppHeader 固定高度 64px */
+    --sidebar-width: 220px; /* 侧栏统一宽度 */
+    --page-padding-x: 2.5rem; /* 桌面端页面左右 padding 40px */
+    --space-20: 5rem; /* 80px */
+    --space-24: 6rem; /* 96px */
+    --space-30: 7.5rem; /* 120px */
+
+    /* 阴影层级令牌（高端质感核心） */
+    --shadow-xs: 0 1px 2px rgb(var(--color-shadow-rgb) / 0.05);
+    --shadow-sm: 0 2px 8px rgb(var(--color-shadow-rgb) / 0.08);
+    --shadow-md: 0 4px 16px rgb(var(--color-shadow-rgb) / 0.1);
+    --shadow-lg: 0 8px 28px rgb(var(--color-shadow-rgb) / 0.14);
+    --shadow-xl: 0 16px 48px rgb(var(--color-shadow-rgb) / 0.2);
+    --shadow-2xl: 0 24px 64px rgb(var(--color-shadow-rgb) / 0.28);
+
+    /* 卡片语义阴影 */
+    --shadow-card: var(--shadow-sm);
+    --shadow-card-hover:
+      0 12px 32px rgb(var(--color-shadow-rgb) / 0.16),
+      0 0 0 1px rgb(var(--color-primary-rgb) / 0.12);
+
+    /* 动效时长令牌 */
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --duration-smooth: 250ms;
+    --duration-page: 300ms;
+
+    /* 缓动曲线令牌 */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* 高端出场曲线 */
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* 回弹 */
+
+    /* z-index 层级令牌 */
+    --z-base: 0;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-header: 1000; /* AppHeader 固定 */
+    --z-modal: 1100;
+    --z-toast: 1200;
+    --z-tooltip: 1300;
+
+    /* 渐变令牌 */
+    --gradient-primary: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-rgb)),
+      rgb(var(--color-primary-container-rgb))
+    );
+    --gradient-secondary: linear-gradient(
+      135deg,
+      rgb(var(--color-secondary-rgb)),
+      rgb(var(--color-secondary-container-rgb))
+    );
+    --gradient-mesh: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-rgb) / 0.08) 0%,
+      transparent 50%,
+      rgb(var(--color-secondary-rgb) / 0.06) 100%
+    );
+    --gradient-hero-glow: radial-gradient(
+      circle,
+      rgb(var(--color-primary-rgb) / 0.15) 0%,
+      rgb(var(--color-secondary-container-rgb) / 0.08) 40%,
+      transparent 70%
+    );
+
+    /* ═══════════════════════════════════════════════════════
+       扩展设计令牌（替代原 kb-* 命名，统一为标准 token 体系）
+       基于项目 --color-*-rgb 变量 + color-mix 实现主题自适应，
+       无需为 .dark/.light 分别维护两套值。
+       ═══════════════════════════════════════════════════════ */
+
+    /* 颜色变体扩展 */
+    --color-primary-hover: color-mix(in srgb, rgb(var(--color-primary-rgb)) 85%, white);
+    --color-primary-active: color-mix(in srgb, rgb(var(--color-primary-rgb)) 75%, white);
+    --color-primary-light: color-mix(in srgb, rgb(var(--color-primary-rgb)) 16%, transparent);
+    --color-primary-lighter: color-mix(in srgb, rgb(var(--color-primary-rgb)) 10%, transparent);
+    --color-primary-ultra-light: color-mix(in srgb, rgb(var(--color-primary-rgb)) 6%, transparent);
+
+    --color-success-hover: color-mix(in srgb, rgb(var(--color-success-rgb)) 85%, white);
+    --color-success-light: color-mix(in srgb, rgb(var(--color-success-rgb)) 16%, transparent);
+    --color-success-bg: color-mix(in srgb, rgb(var(--color-success-rgb)) 8%, transparent);
+
+    --color-warning-hover: color-mix(in srgb, rgb(var(--color-warning-rgb)) 85%, white);
+    --color-warning-light: color-mix(in srgb, rgb(var(--color-warning-rgb)) 16%, transparent);
+    --color-warning-bg: color-mix(in srgb, rgb(var(--color-warning-rgb)) 8%, transparent);
+
+    --color-error-hover: color-mix(in srgb, rgb(var(--color-error-rgb)) 85%, white);
+    --color-error-light: color-mix(in srgb, rgb(var(--color-error-rgb)) 16%, transparent);
+    --color-error-bg: color-mix(in srgb, rgb(var(--color-error-rgb)) 8%, transparent);
+
+    --color-info: rgb(var(--color-accent-sky-rgb));
+    --color-info-hover: color-mix(in srgb, rgb(var(--color-accent-sky-rgb)) 85%, white);
+    --color-info-light: color-mix(in srgb, rgb(var(--color-accent-sky-rgb)) 16%, transparent);
+    --color-info-bg: color-mix(in srgb, rgb(var(--color-accent-sky-rgb)) 8%, transparent);
+
+    /* 边框扩展 */
+    --color-border: rgb(var(--color-border-glass-rgb) / 0.16);
+    --color-border-soft: rgb(var(--color-border-glass-rgb) / 0.1);
+    --color-border-input: rgb(var(--color-border-glass-rgb) / 0.18);
+
+    /* 文字透明度变体 */
+    --color-text-strong: rgb(var(--color-text-rgb) / 0.92);
+    --color-text-soft: rgb(var(--color-text-secondary-rgb) / 0.8);
+    --color-text-tertiary: rgb(var(--color-text-secondary-rgb) / 0.6);
+    --color-text-quaternary: rgb(var(--color-text-secondary-rgb) / 0.4);
+
+    /* 阴影扩展 */
+    --shadow-panel: rgba(0, 0, 0, 0.1) 0px 2px 2px;
+    --shadow-card: rgb(var(--color-border-glass-rgb) / 0.08) 0px 0px 0px 1px;
+    --shadow-hover-token: rgb(var(--color-border-glass-rgb) / 0.14) 0px 0px 0px 1px;
+    --shadow-elevated: rgba(0, 0, 0, 0.12) 0px 0px 0px 1px;
+    --shadow-paper: rgba(0, 0, 0, 0.08) 0px 2px 2px;
+    --shadow-shell-outer: rgb(var(--color-border-glass-rgb) / 0.08) 0px 0px 0px 1px;
+
+    /* 圆角扩展（值与原 kb-* 相同，避免视觉变化） */
+    --radius-2xl: 22px;
+    --radius-3xl: 30px;
+    --radius-card-sm: 6px;
+    --radius-card-md: 8px;
+    --radius-card-lg: 12px;
+    --radius-card-xl: 18px;
+
+    /* 过渡扩展 */
+    --duration-slow: 280ms ease;
+    --duration-spring: 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-fast-alt: 120ms ease;
+    --duration-base-alt: 180ms ease;
+
+    /* z-index 扩展 */
+    --z-overlay: 300;
+
+    /* sidebar 扩展 */
+    --sidebar-width-knowledge: 300px;
+  }
+
+  .dark {
+    /* Dark Theme */
+    --color-primary-rgb: 192 193 255;
+    --color-primary-container-rgb: 128 131 255;
+    --color-secondary-rgb: 208 188 255;
+    --color-secondary-container-rgb: 87 27 193;
+    --color-tertiary-rgb: 255 183 131;
+    --color-tertiary-container-rgb: 217 119 33;
+    --color-surface-rgb: 19 19 24;
+    --color-surface-dim-rgb: 14 14 19;
+    --color-surface-bright-rgb: 27 27 32;
+    --color-surface-bright-2-rgb: 31 31 37;
+    --color-surface-variant-rgb: 42 41 47;
+    --color-surface-variant-high-rgb: 53 52 58;
+    --color-background-rgb: 10 10 15;
+    --color-surface-glass-rgb: 255 255 255;
+    --color-border-glass-rgb: 255 255 255;
+    --color-text-rgb: 224 224 230;
+    --color-text-secondary-rgb: 180 180 190;
+    --color-success-rgb: 34 197 94;
+    --color-error-rgb: 239 68 68;
+    --color-warning-rgb: 245 158 11;
+    --color-accent-pink-rgb: 244 114 182;
+    --color-accent-rose-rgb: 219 39 119;
+    --color-accent-sky-rgb: 56 189 248;
+    --color-accent-cyan-rgb: 2 132 199;
+    --color-accent-amber-rgb: 251 191 36;
+    --color-accent-orange-rgb: 245 158 11;
+    --color-accent-blue-rgb: 37 99 235;
+    --color-accent-green-rgb: 22 163 74;
+    --color-accent-purple-rgb: 147 51 234;
+    --color-accent-indigo-rgb: 79 70 229;
+    --color-shadow-rgb: 0 0 0;
+    --color-surface-glass-alpha: 0.03;
+    --color-border-glass-alpha: 0.1;
+
+    /* Material 3 dark 覆盖（与 :root 一致，仅做语义明确） */
+    --m3-surface-container-lowest-rgb: 17 17 22;
+    --m3-surface-container-low-rgb: 23 23 28;
+    --m3-surface-container-rgb: 27 27 32;
+    --m3-surface-container-high-rgb: 36 36 43;
+    --m3-surface-container-highest-rgb: 46 46 53;
+    --m3-outline-rgb: 110 110 122;
+    --m3-outline-variant-rgb: 56 56 64;
+  }
+
+  /* 浅色模式：与现有 useTheme composable 的 `.light` class 配套 */
+  .light {
+    --color-primary-rgb: 99 102 241;
+    --color-primary-container-rgb: 79 70 229;
+    --color-secondary-rgb: 168 85 247;
+    --color-secondary-container-rgb: 147 51 234;
+    --color-tertiary-rgb: 249 115 22;
+    --color-tertiary-container-rgb: 234 88 12;
+    --color-surface-rgb: 255 255 255;
+    --color-surface-dim-rgb: 248 248 252;
+    --color-surface-bright-rgb: 255 255 255;
+    --color-surface-bright-2-rgb: 252 252 255;
+    --color-surface-variant-rgb: 244 244 250;
+    --color-surface-variant-high-rgb: 235 235 242;
+    --color-background-rgb: 250 250 253;
+    --color-surface-glass-rgb: 255 255 255;
+    --color-border-glass-rgb: 15 23 42;
+    --color-text-rgb: 15 23 42;
+    --color-text-secondary-rgb: 71 85 105;
+    --color-success-rgb: 22 163 74;
+    --color-error-rgb: 220 38 38;
+    --color-warning-rgb: 217 119 6;
+    --color-accent-blue-rgb: 37 99 235;
+    --color-accent-green-rgb: 22 163 74;
+    --color-accent-purple-rgb: 147 51 234;
+    --color-accent-indigo-rgb: 79 70 229;
+    --color-accent-orange-rgb: 234 88 12;
+    --color-accent-pink-rgb: 219 39 119;
+    --color-accent-amber-rgb: 217 119 6;
+    --color-accent-sky-rgb: 2 132 199;
+    --color-accent-cyan-rgb: 8 145 178;
+    --color-accent-rose-rgb: 225 29 72;
+    --color-surface-glass-alpha: 0.7;
+    --color-border-glass-alpha: 0.08;
+
+    /* Material 3 light — 主色调染色的表面层 */
+    --m3-surface-container-lowest-rgb: 255 255 255;
+    --m3-surface-container-low-rgb: 247 247 250;
+    --m3-surface-container-rgb: 241 241 245;
+    --m3-surface-container-high-rgb: 232 232 238;
+    --m3-surface-container-highest-rgb: 216 216 223;
+    --m3-outline-rgb: 118 118 128;
+    --m3-outline-variant-rgb: 200 197 208;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: rgb(var(--color-background-rgb));
+    color: rgb(var(--color-text-rgb));
+    font-family: var(--font-body);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-primary-container-rgb) / 0.3);
+    color: rgb(var(--color-text-rgb));
+  }
+
+  /* Focus visibility for keyboard navigation */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-primary-rgb));
+    outline-offset: 2px;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--color-border-glass-rgb) / 0.2);
+  }
+}
+
+@layer components {
+  /* Stats / Section — shared page chrome */
+  .stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-7) var(--space-4);
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: var(--space-2);
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-rgb)),
+      rgb(var(--color-primary-container-rgb))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    color: rgb(var(--color-text-secondary-rgb));
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: rgb(var(--color-text-rgb));
+  }
+
+  /* 列表卡片标题两档（单一数据源，勿在页面内重复定义字号/字重/字体）
+   * 标准档：常规列表卡片；大档：大屏/3D 等精选卡片
+   */
+  .card-title {
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: rgb(var(--color-text-rgb));
+  }
+
+  .card-title-lg {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: rgb(var(--color-text-rgb));
+  }
+
+  /* Glassmorphism Base */
+  .glass {
+    background: rgb(var(--color-surface-glass-rgb) / var(--color-surface-glass-alpha, 1));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+    border-radius: var(--radius-lg);
+  }
+
+  /* M3 风格玻璃面板（Stitch 重设计推荐样式）
+   * 特点：使用 surface-container 主色调染色 + 更高饱和度模糊
+   */
+  .glass-panel {
+    background: rgb(var(--m3-surface-container-rgb) / 0.65);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.5);
+    border-radius: var(--radius-lg);
+  }
+
+  /* 悬停时增加主色光晕（Stitch 推荐交互效果）
+   *
+   * 默认行为：边框色过渡 + 微抬升
+   * hover：边框发光 + box-shadow 光环
+   * 智能优先级：如果父级设置了 `accent-*` class，使用 accent 色作为 glow 色；
+   *           否则回退到 primary。
+   */
+  .glow-hover {
+    --glow-color: var(--accent, rgb(var(--color-primary-rgb)));
+    transition:
+      transform var(--duration-base, 200ms) var(--ease-out, ease),
+      box-shadow var(--duration-base, 200ms) var(--ease-out, ease),
+      border-color var(--duration-base, 200ms) var(--ease-out, ease);
+  }
+
+  .glow-hover:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 1px var(--glow-color) / 0.2,
+      0 6px 24px -8px var(--glow-color) / 0.35,
+      0 0 60px -10px var(--glow-color) / 0.18;
+    border-color: var(--glow-color) / 0.45;
+  }
+
+  /* 强 glow 变体：用于 Hero CTA / 关键卡 */
+  .glow-hover-strong:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 1px var(--glow-color) / 0.35,
+      0 8px 32px -6px var(--glow-color) / 0.5,
+      0 0 80px -8px var(--glow-color) / 0.3;
+    border-color: var(--glow-color) / 0.6;
+  }
+
+  /* accent-* 类与 .glow-hover 联动（在不写内联 CSS 变量情况下）
+   * 实现：根据 .accent-* 提取颜色注入到 --glow-color
+   * 简化做法：直接通过 CSS 自定义属性传递
+   */
+  .accent-blue.glow-hover {
+    --glow-color: rgb(var(--color-accent-blue-rgb));
+  }
+  .accent-orange.glow-hover {
+    --glow-color: rgb(var(--color-accent-orange-rgb));
+  }
+  .accent-green.glow-hover {
+    --glow-color: rgb(var(--color-accent-green-rgb));
+  }
+  .accent-pink.glow-hover {
+    --glow-color: rgb(var(--color-accent-pink-rgb));
+  }
+  .accent-purple.glow-hover {
+    --glow-color: rgb(var(--color-accent-purple-rgb));
+  }
+  .accent-indigo.glow-hover {
+    --glow-color: rgb(var(--color-accent-indigo-rgb));
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow:
+      0 0 20px rgb(var(--color-primary-container-rgb) / 0.15),
+      0 0 60px rgb(var(--color-primary-container-rgb) / 0.05);
+  }
+
+  .glow-secondary {
+    box-shadow:
+      0 0 20px rgb(var(--color-secondary-container-rgb) / 0.2),
+      0 0 60px rgb(var(--color-secondary-container-rgb) / 0.08);
+  }
+
+  .glow-tertiary {
+    box-shadow:
+      0 0 20px rgb(var(--color-tertiary-container-rgb) / 0.15),
+      0 0 60px rgb(var(--color-tertiary-container-rgb) / 0.05);
+  }
+
+  /* ====== Enhanced Glassmorphism Effects ====== */
+
+  /* Glass with gradient overlay */
+  .glass-gradient {
+    position: relative;
+    background: rgb(var(--color-surface-glass-rgb) / var(--color-surface-glass-alpha, 1));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+    border-radius: var(--radius-lg);
+  }
+
+  .glass-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-rgb) / 0.06) 0%,
+      transparent 50%,
+      rgb(var(--color-secondary-rgb) / 0.04) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Glass with inner glow */
+  .glass-inner-glow {
+    background: rgb(var(--color-surface-glass-rgb) / var(--color-surface-glass-alpha, 1));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+    border-radius: var(--radius-lg);
+    box-shadow:
+      inset 0 1px 1px rgb(var(--color-surface-glass-rgb) / 0.5),
+      0 4px 24px rgb(var(--color-shadow-rgb) / 0.08);
+  }
+
+  /* Shimmer effect for loading states */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(var(--color-surface-glass-rgb) / 0.4) 50%,
+      transparent 100%
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Subtle animated gradient border */
+  .gradient-border {
+    position: relative;
+    background: rgb(var(--color-surface-rgb));
+    border-radius: var(--radius-lg);
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-rgb) / 0.5),
+      rgb(var(--color-secondary-rgb) / 0.3),
+      rgb(var(--color-primary-rgb) / 0.1)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* ====== Enhanced Card Styles ====== */
+  .card-elevated {
+    background: rgb(var(--color-surface-rgb));
+    border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+    border-radius: var(--radius-lg);
+    transition:
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .card-elevated:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 8px 30px rgb(var(--color-shadow-rgb) / 0.12),
+      0 0 0 1px rgb(var(--color-primary-rgb) / 0.1);
+    border-color: rgb(var(--color-primary-rgb) / 0.2);
+  }
+
+  /* ====== Button Enhancements ====== */
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--color-surface-glass-rgb) / 0.3),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .btn-shimmer:hover::before {
+    left: 100%;
+  }
+
+  /* ====== Floating Animation ====== */
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Float with subtle rotation */
+  .float-rotate {
+    animation: floatRotate 8s ease-in-out infinite;
+  }
+
+  @keyframes floatRotate {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-8px) rotate(1deg);
+    }
+    50% {
+      transform: translateY(-4px) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+  }
+
+  /* ====== Pulse Glow ====== */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%,
+    100% {
+      box-shadow:
+        0 0 15px rgb(var(--color-primary-rgb) / 0.2),
+        0 0 30px rgb(var(--color-primary-rgb) / 0.1);
+    }
+    50% {
+      box-shadow:
+        0 0 25px rgb(var(--color-primary-rgb) / 0.35),
+        0 0 50px rgb(var(--color-primary-rgb) / 0.15);
+    }
+  }
+
+  /* ====== Morphing Blob ====== */
+  .blob {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation: morph 8s ease-in-out infinite;
+  }
+
+  @keyframes morph {
+    0%,
+    100% {
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    }
+    25% {
+      border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+    }
+    50% {
+      border-radius: 50% 50% 33% 67% / 55% 22% 78% 45%;
+    }
+    75% {
+      border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+    }
+  }
+
+  /* ====== Stagger Animation Base ====== */
+  .stagger-item {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: staggerIn 0.5s ease forwards;
+  }
+
+  @keyframes staggerIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stagger delays */
+  .stagger-item:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+  .stagger-item:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .stagger-item:nth-child(3) {
+    animation-delay: 0.15s;
+  }
+  .stagger-item:nth-child(4) {
+    animation-delay: 0.2s;
+  }
+  .stagger-item:nth-child(5) {
+    animation-delay: 0.25s;
+  }
+  .stagger-item:nth-child(6) {
+    animation-delay: 0.3s;
+  }
+  .stagger-item:nth-child(7) {
+    animation-delay: 0.35s;
+  }
+  .stagger-item:nth-child(8) {
+    animation-delay: 0.4s;
+  }
+  .stagger-item:nth-child(9) {
+    animation-delay: 0.45s;
+  }
+  .stagger-item:nth-child(10) {
+    animation-delay: 0.5s;
+  }
+
+  /* ====== Hover Lift Effect ====== */
+  .hover-lift {
+    transition:
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.25s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 12px 40px rgb(var(--color-shadow-rgb) / 0.15),
+      0 0 0 1px rgb(var(--color-primary-rgb) / 0.08);
+  }
+
+  /* ====== Text Shimmer ====== */
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--color-text-rgb)) 0%,
+      rgb(var(--color-primary-rgb)) 40%,
+      rgb(var(--color-secondary-rgb)) 60%,
+      rgb(var(--color-text-rgb)) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: textShimmer 3s linear infinite;
+  }
+
+  @keyframes textShimmer {
+    0% {
+      background-position: 200% center;
+    }
+    100% {
+      background-position: -200% center;
+    }
+  }
+
+  /* ====== Interactive Scale ====== */
+  .scale-hover {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .scale-hover:hover {
+    transform: scale(1.02);
+  }
+
+  .scale-press:active {
+    transform: scale(0.97);
+  }
+
+  /* ====== Skew on Hover ====== */
+  .skew-hover {
+    transition: transform 0.3s ease;
+  }
+
+  .skew-hover:hover {
+    transform: skewX(-2deg);
+  }
+
+  /* Code Block Styling */
+  .code-block {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    background: rgb(var(--color-surface-dim-rgb));
+    border: 1px solid rgb(var(--color-border-glass-rgb) / 0.06);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .code-block pre {
+    margin: 0;
+    padding: 1.25rem;
+    overflow-x: auto;
+  }
+
+  .code-block code {
+    font-family: inherit;
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-rgb)),
+      rgb(var(--color-primary-container-rgb))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-secondary {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-secondary-rgb)),
+      rgb(var(--color-secondary-container-rgb))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-tertiary {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-tertiary-rgb)),
+      rgb(var(--color-tertiary-container-rgb))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Stitch 风格混合渐变（primary → secondary）
+   * 用于 Hero 标题后段，强化视觉冲击
+   */
+  .text-gradient-mixed {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-primary-rgb)),
+      rgb(var(--color-secondary-rgb))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Hero 浮动发光球（Stitch topic_hub_refined_hero_motion）
+   * 用绝对定位 + 模糊 + 动画，制造"发光圆球漂浮"的视觉冲击
+   */
+  .hero-shape {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(40px);
+    opacity: 0.5;
+    will-change: transform;
+    z-index: 0;
+  }
+
+  .hero-shape--primary {
+    background: radial-gradient(
+      circle,
+      rgb(var(--color-primary-rgb) / 0.6) 0%,
+      rgb(var(--color-primary-rgb) / 0.2) 50%,
+      transparent 70%
+    );
+  }
+
+  .hero-shape--secondary {
+    background: radial-gradient(
+      circle,
+      rgb(var(--color-secondary-rgb) / 0.6) 0%,
+      rgb(var(--color-secondary-rgb) / 0.2) 50%,
+      transparent 70%
+    );
+  }
+
+  .hero-shape--tertiary {
+    background: radial-gradient(
+      circle,
+      rgb(var(--color-tertiary-rgb) / 0.6) 0%,
+      rgb(var(--color-tertiary-rgb) / 0.2) 50%,
+      transparent 70%
+    );
+  }
+
+  @keyframes hero-shape-float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(40px, -30px, 0) scale(1.05);
+    }
+    66% {
+      transform: translate3d(-30px, 40px, 0) scale(0.95);
+    }
+  }
+
+  .hero-shape--float-1 {
+    animation: hero-shape-float 14s ease-in-out infinite;
+  }
+
+  .hero-shape--float-2 {
+    animation: hero-shape-float 18s ease-in-out infinite reverse;
+  }
+
+  .hero-shape--float-3 {
+    animation: hero-shape-float 22s ease-in-out infinite;
+  }
+
+  /* Eyebrow 圆点（Stitch 设计细节）
+   * 用于 eyebrow 文本前的彩色圆点标识版本/分类
+   */
+  .eyebrow-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ─── 分类色条（Stitch DESIGN.md 功能色规范） ────────────────────────────────
+   * 每个 accent 暴露 3 个值：
+   *   --accent /  主色（卡片左侧色条 / 图标）
+   *   --accent-soft / 10% 透明背景（chip / hover halo）
+   *   --accent-glow / 外发光（hover glow）
+   */
+  .accent-blue {
+    --accent: rgb(var(--color-accent-blue-rgb));
+    --accent-soft: rgb(var(--color-accent-blue-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-blue-rgb) / 0.4);
+  }
+
+  .accent-orange {
+    --accent: rgb(var(--color-accent-orange-rgb));
+    --accent-soft: rgb(var(--color-accent-orange-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-orange-rgb) / 0.4);
+  }
+
+  .accent-green {
+    --accent: rgb(var(--color-accent-green-rgb));
+    --accent-soft: rgb(var(--color-accent-green-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-green-rgb) / 0.4);
+  }
+
+  .accent-pink {
+    --accent: rgb(var(--color-accent-pink-rgb));
+    --accent-soft: rgb(var(--color-accent-pink-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-pink-rgb) / 0.4);
+  }
+
+  .accent-purple {
+    --accent: rgb(var(--color-accent-purple-rgb));
+    --accent-soft: rgb(var(--color-accent-purple-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-purple-rgb) / 0.4);
+  }
+
+  .accent-indigo {
+    --accent: rgb(var(--color-accent-indigo-rgb));
+    --accent-soft: rgb(var(--color-accent-indigo-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-indigo-rgb) / 0.4);
+  }
+
+  .accent-cyan {
+    --accent: rgb(var(--color-accent-cyan-rgb));
+    --accent-soft: rgb(var(--color-accent-cyan-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-cyan-rgb) / 0.4);
+  }
+
+  .accent-amber {
+    --accent: rgb(var(--color-accent-amber-rgb));
+    --accent-soft: rgb(var(--color-accent-amber-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-amber-rgb) / 0.4);
+  }
+
+  .accent-rose {
+    --accent: rgb(var(--color-accent-rose-rgb));
+    --accent-soft: rgb(var(--color-accent-rose-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-rose-rgb) / 0.4);
+  }
+
+  .accent-sky {
+    --accent: rgb(var(--color-accent-sky-rgb));
+    --accent-soft: rgb(var(--color-accent-sky-rgb) / 0.12);
+    --accent-glow: rgb(var(--color-accent-sky-rgb) / 0.4);
+  }
+
+  /* 卡片左侧渐变色条（1px 宽，垂直方向） */
+  .accent-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-soft));
+    border-radius: var(--radius-md, 0.75rem) 0 0 var(--radius-md, 0.75rem);
+  }
+
+  /* Hero 浮动代码片段（Stitch topic_hub_refined_hero_motion 细节）
+   * 用 monospace 字体 + 透明度 + 浮动动画，制造"代码片段漂浮在背景"的视觉感
+   */
+  .hero-code-snippet {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1;
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0.28;
+    z-index: 0;
+    white-space: nowrap;
+    user-select: none;
+    will-change: transform;
+  }
+
+  .hero-code-snippet--primary {
+    color: rgb(var(--color-primary-rgb));
+  }
+
+  .hero-code-snippet--secondary {
+    color: rgb(var(--color-secondary-rgb));
+  }
+
+  .hero-code-snippet--tertiary {
+    color: rgb(var(--color-tertiary-rgb));
+  }
+
+  @keyframes hero-snippet-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(8px, -6px, 0);
+    }
+  }
+
+  .hero-code-snippet--drift-1 {
+    animation: hero-snippet-drift 9s ease-in-out infinite;
+  }
+
+  .hero-code-snippet--drift-2 {
+    animation: hero-snippet-drift 12s ease-in-out infinite;
+    animation-delay: -3s;
+  }
+
+  .hero-code-snippet--drift-3 {
+    animation: hero-snippet-drift 11s ease-in-out infinite;
+    animation-delay: -6s;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* 浮动发光球停止动画（保留静态状态） */
+  .hero-shape {
+    animation: none !important;
+  }
+
+  /* Hero 代码片段停止漂移 */
+  .hero-code-snippet {
+    animation: none !important;
+  }
+
+  /* hover glow 静止化 */
+  .glow-hover,
+  .glow-hover-strong {
+    transition: none !important;
+  }
+
+  .glow-hover:hover,
+  .glow-hover-strong:hover {
+    transform: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/*  xiaoye-ui component variant styles (unstyled + PT)               */
+/*  The p-success/p-info/etc. prefixes in PT strings are raw         */
+/*  class names that Tailwind can't resolve as utilities.            */
+/*  Variant-specific styling is done via CSS selectors here.         */
+/* ---------------------------------------------------------------- */
+
+/* Toast / Message / InlineMessage severity variants */
+.p-toast-message-success,
+.p-message-success,
+.p-inlinemessage-success {
+  background: rgb(var(--color-success-rgb) / 0.1);
+  border-color: rgb(var(--color-success-rgb) / 0.2);
+  color: rgb(var(--color-success-rgb));
+}
+
+.p-toast-message-info,
+.p-message-info,
+.p-inlinemessage-info {
+  background: rgb(var(--color-accent-sky-rgb) / 0.1);
+  border-color: rgb(var(--color-accent-sky-rgb) / 0.2);
+  color: rgb(var(--color-accent-sky-rgb));
+}
+
+.p-toast-message-warn,
+.p-message-warn,
+.p-inlinemessage-warn {
+  background: rgb(var(--color-accent-amber-rgb) / 0.1);
+  border-color: rgb(var(--color-accent-amber-rgb) / 0.2);
+  color: rgb(var(--color-accent-amber-rgb));
+}
+
+.p-toast-message-error,
+.p-message-error,
+.p-inlinemessage-error {
+  background: rgb(var(--color-error-rgb) / 0.1);
+  border-color: rgb(var(--color-error-rgb) / 0.2);
+  color: rgb(var(--color-error-rgb));
+}
+
+.p-toast-message-secondary,
+.p-message-secondary,
+.p-inlinemessage-secondary {
+  background: rgb(var(--color-surface-variant-rgb));
+  border-color: rgb(var(--color-border-glass-rgb));
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+/* Badge severity variants */
+.p-badge-success {
+  background: rgb(var(--color-success-rgb));
+  color: #fff;
+}
+
+.p-badge-info {
+  background: rgb(var(--color-accent-sky-rgb));
+  color: #fff;
+}
+
+.p-badge-warn {
+  background: rgb(var(--color-accent-amber-rgb));
+  color: #fff;
+}
+
+.p-badge-danger {
+  background: rgb(var(--color-error-rgb));
+  color: #fff;
+}
+
+.p-badge-secondary {
+  background: rgb(var(--color-surface-variant-rgb));
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+/* Tag severity variants */
+.p-tag-success {
+  background: rgb(var(--color-success-rgb) / 0.12);
+  color: rgb(var(--color-success-rgb));
+}
+
+.p-tag-info {
+  background: rgb(var(--color-accent-sky-rgb) / 0.12);
+  color: rgb(var(--color-accent-sky-rgb));
+}
+
+.p-tag-warn {
+  background: rgb(var(--color-accent-amber-rgb) / 0.12);
+  color: rgb(var(--color-accent-amber-rgb));
+}
+
+.p-tag-danger {
+  background: rgb(var(--color-error-rgb) / 0.12);
+  color: rgb(var(--color-error-rgb));
+}
+
+.p-tag-secondary {
+  background: rgb(var(--color-surface-variant-rgb));
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+/* ------------------------------------------------------------------
+ * xiaoye-ui Message (Toast) 位置覆盖：右上角
+ * ------------------------------------------------------------------ */
+.xy-message {
+  text-align: right !important;
+  padding-right: 24px !important;
+}
+
+.xy-message .xy-message-notice {
+  text-align: right !important;
+}
