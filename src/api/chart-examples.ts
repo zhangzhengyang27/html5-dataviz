@@ -11,11 +11,11 @@ import d3Data from '@/data/charts/d3.json'
 import echartsData from '@/data/charts/echarts.json'
 
 const DATASETS: Record<string, ChartExample[]> = {
-  antv: antvData as ChartExample[],
-  apexcharts: apexData as ChartExample[],
-  chartjs: chartjsData as ChartExample[],
-  d3: d3Data as ChartExample[],
-  echarts: echartsData as ChartExample[],
+  antv: antvData as unknown as ChartExample[],
+  apexcharts: apexData as unknown as ChartExample[],
+  chartjs: chartjsData as unknown as ChartExample[],
+  d3: d3Data as unknown as ChartExample[],
+  echarts: echartsData as unknown as ChartExample[],
 }
 
 const DEFAULT_PAGE_SIZE = 20
