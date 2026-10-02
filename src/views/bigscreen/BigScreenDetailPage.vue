@@ -61,7 +61,7 @@ const currentScreenComponent = computed(() => {
 })
 
 function goBack() {
-  router.push('/data-visualization/bigscreen')
+  router.push({ name: 'BigScreenList' })
 }
 </script>
 
