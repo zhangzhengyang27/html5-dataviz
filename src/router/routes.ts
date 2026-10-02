@@ -8,29 +8,20 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'DataVizHome',
-    component: async () => {
-      await import('@/utils/echarts-setup')
-      return import('@/views/DataVisualizationHomePage.vue')
-    },
+    component: () => import('@/views/DataVisualizationHomePage.vue'),
     meta: { title: '数据可视化' },
   },
   // 大屏展示
   {
     path: '/bigscreen',
     name: 'BigScreenList',
-    component: async () => {
-      await import('@/utils/echarts-setup')
-      return import('@/views/bigscreen/BigScreenListPage.vue')
-    },
+    component: () => import('@/views/bigscreen/BigScreenListPage.vue'),
     meta: { title: '大屏可视化' },
   },
   {
     path: '/bigscreen/:id',
     name: 'BigScreenDetail',
-    component: async () => {
-      await import('@/utils/echarts-setup')
-      return import('@/views/bigscreen/BigScreenDetailPage.vue')
-    },
+    component: () => import('@/views/bigscreen/BigScreenDetailPage.vue'),
     meta: { title: '大屏详情', hideHeader: true },
     props: true,
   },
@@ -42,19 +33,13 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/charts/:library',
     name: 'ChartLibrary',
-    component: async () => {
-      await import('@/utils/echarts-setup')
-      return import('@/views/ChartLibraryPage.vue')
-    },
+    component: () => import('@/views/ChartLibraryPage.vue'),
     meta: { title: '图表库', keepAliveComponent: 'ChartLibraryPage' },
   },
   {
     path: '/charts/:library/:id',
     name: 'ChartExampleDetail',
-    component: async () => {
-      await import('@/utils/echarts-setup')
-      return import('@/views/ChartExampleDetailPage.vue')
-    },
+    component: () => import('@/views/ChartExampleDetailPage.vue'),
     meta: { title: '图表示例详情' },
     props: true,
   },

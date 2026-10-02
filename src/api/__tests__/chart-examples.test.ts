@@ -49,6 +49,21 @@ describe('静态图表访问层', () => {
     await expect(getChartExample('nonexistent-id-xyz')).rejects.toThrow()
   })
 
+  it('getChartExample 传入 library 时只在该库内查找', async () => {
+    const all = await getChartExamples({ library: 'echarts', page: 1, limit: 1 })
+    const hit = await getChartExample(all.data[0]!.id, 'echarts')
+    expect(hit.id).toBe(all.data[0]!.id)
+    expect(hit.library).toBe('echarts')
+  })
+
+  it('未知 library 返回空集（与原 filterLibrary 语义一致）', async () => {
+    const result = await getChartExamples({ library: 'no-such-lib', page: 1, limit: 20 })
+    expect(result.data).toHaveLength(0)
+    expect(result.pagination.total).toBe(0)
+    const cats = await getChartCategories('no-such-lib')
+    expect(cats.data).toHaveLength(0)
+  })
+
   it('getChartCategories 返回分类计数且与明细一致', async () => {
     const { data: cats } = await getChartCategories('chartjs')
     const total = cats.reduce((sum, c) => sum + c.count, 0)

@@ -30,7 +30,6 @@ vi.mock('@/components/chart-examples/ChartExampleRenderer.vue', () => ({
 vi.mock('@/components/examples/SourcePane.vue', () => ({
   default: { name: 'SourcePane', template: '<div class="source-stub" />' },
 }))
-vi.mock('@/utils/echarts-setup', () => ({}))
 
 import ChartExampleDetailPage from '../ChartExampleDetailPage.vue'
 

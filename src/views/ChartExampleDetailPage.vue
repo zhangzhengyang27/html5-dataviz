@@ -21,7 +21,6 @@ import type { ChartExample } from '@/types/chart-examples'
 import type { CodeExample, CodeTab } from '@/types'
 import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
 // 确保进入示例详情页时 echarts 已加载（<v-chart> 依赖全局 echarts 实例）
-import '@/utils/echarts-setup'
 
 // 本地图表示例（方案 B：直接落 .vue 文件，vite glob 导入，不经过后端）
 const localModules = import.meta.glob('@/chart-examples/**/*.vue')
@@ -158,7 +157,7 @@ async function loadExample(id: string) {
       return
     }
     if (await tryLoadLocal(id)) return
-    example.value = await getChartExample(id)
+    example.value = await getChartExample(id, library.value)
   } catch (e) {
     error.value = e instanceof Error ? e.message : '加载示例失败'
   } finally {

@@ -4,31 +4,46 @@ import type {
   FindChartExamplesQuery,
   PaginatedChartExampleListResult,
 } from '@/types/chart-examples'
-import antvData from '@/data/charts/antv.json'
-import apexData from '@/data/charts/apexcharts.json'
-import chartjsData from '@/data/charts/chartjs.json'
-import d3Data from '@/data/charts/d3.json'
-import echartsData from '@/data/charts/echarts.json'
 
-const DATASETS: Record<string, ChartExample[]> = {
-  antv: antvData as unknown as ChartExample[],
-  apexcharts: apexData as unknown as ChartExample[],
-  chartjs: chartjsData as unknown as ChartExample[],
-  d3: d3Data as unknown as ChartExample[],
-  echarts: echartsData as unknown as ChartExample[],
+/**
+ * 各库数据集按需加载：JSON 不再静态 import（曾把 ~20MB 打进 base chunk，
+ * 其中 apexcharts/chartjs/d3 被 UI 白名单挡住永不可达）。
+ * 首次访问某库时才拉取对应 chunk，并缓存 Promise。
+ */
+const DATASET_LOADERS: Record<string, () => Promise<ChartExample[]>> = {
+  antv: () => import('@/data/charts/antv.json').then((m) => m.default as ChartExample[]),
+  apexcharts: () =>
+    import('@/data/charts/apexcharts.json').then((m) => m.default as ChartExample[]),
+  chartjs: () => import('@/data/charts/chartjs.json').then((m) => m.default as ChartExample[]),
+  d3: () => import('@/data/charts/d3.json').then((m) => m.default as ChartExample[]),
+  echarts: () => import('@/data/charts/echarts.json').then((m) => m.default as ChartExample[]),
+}
+
+const datasetCache = new Map<string, Promise<ChartExample[]>>()
+
+function loadLibrary(library: string): Promise<ChartExample[]> {
+  const cached = datasetCache.get(library)
+  if (cached) return cached
+  const loader = DATASET_LOADERS[library]
+  // 与原 filterLibrary 语义一致：未知库返回空集
+  if (!loader) return Promise.resolve([])
+  // 失败时清出缓存，允许下次重试
+  const pending = loader().catch((error: unknown) => {
+    datasetCache.delete(library)
+    throw error
+  })
+  datasetCache.set(library, pending)
+  return pending
 }
 
 const DEFAULT_PAGE_SIZE = 20
 
-function filterLibrary(library: string): ChartExample[] {
-  return DATASETS[library] ?? []
-}
-
 export async function getChartExamples(
   query: FindChartExamplesQuery
 ): Promise<PaginatedChartExampleListResult> {
+  const library = await loadLibrary(query.library)
   const keyword = query.search?.trim().toLowerCase() ?? ''
-  const filtered = filterLibrary(query.library).filter((item) => {
+  const filtered = library.filter((item) => {
     if (query.category && item.category !== query.category) return false
     if (keyword) {
       const haystack =
@@ -49,9 +64,14 @@ export async function getChartExamples(
   }
 }
 
-export async function getChartExample(id: string): Promise<ChartExample> {
-  for (const list of Object.values(DATASETS)) {
-    const hit = list.find((item) => item.id === id)
+/**
+ * 按 id 查单条。传入 library 时只加载该库数据集（详情页已知库，避免全库扫描）；
+ * 省略时与原实现一致，按 antv → apexcharts → chartjs → d3 → echarts 顺序扫描。
+ */
+export async function getChartExample(id: string, library?: string): Promise<ChartExample> {
+  const libraries = library ? [library] : Object.keys(DATASET_LOADERS)
+  for (const lib of libraries) {
+    const hit = (await loadLibrary(lib)).find((item) => item.id === id)
     if (hit) return hit
   }
   throw new Error(`图表示例不存在: ${id}`)
@@ -59,7 +79,7 @@ export async function getChartExample(id: string): Promise<ChartExample> {
 
 export async function getChartCategories(library: string): Promise<{ data: CategoryStat[] }> {
   const counter = new Map<string, number>()
-  for (const item of filterLibrary(library)) {
+  for (const item of await loadLibrary(library)) {
     counter.set(item.category, (counter.get(item.category) ?? 0) + 1)
   }
   return {
