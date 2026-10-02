@@ -21,10 +21,15 @@
     "@echarts-x/custom-liquid-fill": "^1.0.2",
     "@echarts-x/custom-word-cloud": "^1.0.1",
     "@guolao/vue-monaco-editor": "^1.6.0",
+    "@types/dompurify": "^3.2.0",
+    "@vue/compiler-sfc": "^3.5.43",
     "@vueuse/core": "^14.3.0",
     "autofit.js": "^3.2.8",
+    "axios": "^1.20.0",
     "countup.js": "^2.10.1",
     "d3-geo": "^3.1.1",
+    "dayjs": "^1.11.23",
+    "dompurify": "^3.4.16",
     "echarts": "^6.1.0",
     "echarts-gl": "^2.1.0",
     "element-plus": "^2.14.0",
@@ -41,6 +46,7 @@
     "vue-router": "^4.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^22.0.0",
     "@types/three": "^0.184.1",

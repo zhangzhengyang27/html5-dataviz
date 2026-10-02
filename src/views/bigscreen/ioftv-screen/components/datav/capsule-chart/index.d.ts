@@ -1,5 +1,5 @@
 export interface DefaultConfigType {
-  colors: Array<String>
+  colors: Array<string>
   unit: string
-  showValue: Boolean
+  showValue: boolean
 }

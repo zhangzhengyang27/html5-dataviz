@@ -16,7 +16,8 @@ export default tseslint.config(
       'src/transform/**',
       // 本地化图表示例（由 server/scripts/gen-echarts-local.ts / gen-charts-local.ts 生成）
       'src/chart-examples/**',
-      'src/views/data-visualization/bigscreen/**',
+      // 遗留大屏实现（与主项目同口径豁免）
+      'src/views/bigscreen/**',
       '_downloads/**',
       '备份/**',
       'scripts/.backup/**',

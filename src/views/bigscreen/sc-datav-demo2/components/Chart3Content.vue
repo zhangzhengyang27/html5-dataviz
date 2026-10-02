@@ -97,7 +97,7 @@ onMounted(() => {
     const chart = chartRef.value?.chart as ECharts | undefined
     if (chart) {
       chart.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: tipIndex })
-      tipIndex = (tipIndex + 1) % data.length
+      tipIndex = (tipIndex + 1) % data.value.length
     }
   }, 3000)
 })

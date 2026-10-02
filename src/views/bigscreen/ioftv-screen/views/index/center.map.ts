@@ -15,8 +15,8 @@ interface EChartsParams {
   data?: Record<string, unknown>
 }
 export const optionHandle = (regionCode: string, list: object[], mapData: MapdataType[]) => {
-  let top = 45
-  let zoom = ['china'].includes(regionCode) ? 1.05 : 1
+  const top = 45
+  const zoom = ['china'].includes(regionCode) ? 1.05 : 1
   return {
     backgroundColor: 'rgba(0,0,0,0)',
     tooltip: {

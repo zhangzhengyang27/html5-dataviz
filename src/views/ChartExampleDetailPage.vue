@@ -20,7 +20,6 @@ import { toast } from '@/composables/useToast'
 import type { ChartExample } from '@/types/chart-examples'
 import type { CodeExample, CodeTab } from '@/types'
 import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
-import Breadcrumb, { BreadcrumbItem } from 'xiaoye-ui/breadcrumb'
 // 确保进入示例详情页时 echarts 已加载（<v-chart> 依赖全局 echarts 实例）
 import '@/utils/echarts-setup'
 
@@ -235,10 +234,6 @@ function goBack() {
   router.push({ name: 'ChartLibrary', params: { library: library.value } })
 }
 
-function goDataViz() {
-  router.push({ name: 'DataVisualization' })
-}
-
 watch(
   () => route.params.id,
   (id) => {
@@ -288,16 +283,16 @@ onBeforeUnmount(() => {
     <div v-else-if="example" class="detail-page">
       <!-- ── Header ─────────────────────────────────────────────── -->
       <header class="detail-header">
-        <Breadcrumb class="detail-breadcrumb">
-          <BreadcrumbItem href="/data-visualization" @click.prevent="goDataViz">
+        <el-breadcrumb class="detail-breadcrumb" separator="/">
+          <el-breadcrumb-item :to="{ path: '/' }">
             <AppIcon icon="ms:query_stats" :size="14" />
             数据可视化
-          </BreadcrumbItem>
-          <BreadcrumbItem href="/data-visualization/charts/echarts" @click.prevent="goBack">
+          </el-breadcrumb-item>
+          <el-breadcrumb-item :to="{ name: 'ChartLibrary', params: { library: 'echarts' } }">
             {{ library === 'echarts' ? 'ECharts 图表库' : '图表库' }}
-          </BreadcrumbItem>
-          <BreadcrumbItem>{{ example.title }}</BreadcrumbItem>
-        </Breadcrumb>
+          </el-breadcrumb-item>
+          <el-breadcrumb-item>{{ example.title }}</el-breadcrumb-item>
+        </el-breadcrumb>
 
         <div class="title-row">
           <AppButton variant="text" size="small" class="back-btn" @click="goBack">

@@ -189,7 +189,7 @@ const animation = (
     if (singleWaitTimeout.value) {
       clearTimeout(singleWaitTimeout.value)
     }
-    if (!!realSingleStopHeight.value) {
+    if (realSingleStopHeight.value) {
       if (Math.abs(yPos.value) % realSingleStopHeight.value < _step) {
         singleWaitTimeout.value = setTimeout(() => {
           move()
@@ -197,7 +197,7 @@ const animation = (
       } else {
         move()
       }
-    } else if (!!realSingleStopWidth.value) {
+    } else if (realSingleStopWidth.value) {
       if (Math.abs(xPos.value) % realSingleStopWidth.value < _step) {
         singleWaitTimeout.value = setTimeout(() => {
           move()
@@ -253,7 +253,7 @@ const stopMove = () => {
 const hoverStop = computed(() => props.hover && props.modelValue && isScroll.value)
 const throttleFunc = throttle((e: WheelEvent) => {
   cancle()
-  const singleHeight = !!realSingleStopHeight.value ? realSingleStopHeight.value : 15
+  const singleHeight = realSingleStopHeight.value ? realSingleStopHeight.value : 15
   if (e.deltaY < 0) {
     animation('down', singleHeight, true)
   }

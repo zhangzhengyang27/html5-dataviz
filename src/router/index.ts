@@ -86,7 +86,9 @@ router.beforeEach((to) => {
 
 router.onError((error, to) => {
   const message = String((error as { message?: string })?.message ?? '')
-  if (/Failed to fetch dynamically imported module|Importing a module script failed/.test(message)) {
+  if (
+    /Failed to fetch dynamically imported module|Importing a module script failed/.test(message)
+  ) {
     window.location.assign(to.fullPath)
   }
 })

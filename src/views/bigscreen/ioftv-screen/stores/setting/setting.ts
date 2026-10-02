@@ -40,12 +40,12 @@ export const useSettingStore = defineStore('setting', () => {
     localStorage.setItem('dawei-indexConfig', JSON.stringify(indexConfig.value))
   }
   const initSetting = () => {
-    let settingData: string | null = localStorage.getItem('dawei-settingData')
+    const settingData: string | null = localStorage.getItem('dawei-settingData')
     if (settingData) {
       const parsed: SettingData = JSON.parse(settingData)
       setIsScale(parsed.isScale)
     }
-    let settingIndexConfig: string | null = localStorage.getItem('dawei-indexConfig')
+    const settingIndexConfig: string | null = localStorage.getItem('dawei-indexConfig')
     if (settingIndexConfig) {
       const parsed: IndexConfig = JSON.parse(settingIndexConfig)
       setIndexConfig(parsed)

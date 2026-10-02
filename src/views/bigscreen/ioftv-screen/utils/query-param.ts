@@ -4,13 +4,13 @@
  * @return {*}
  */
 export function parameteUrl(url: string) {
-  var json: any = {}
+  const json: any = {}
   if (/\?/.test(url)) {
-    var urlString = url.substring(url.indexOf('?') + 1)
-    var urlArray = urlString.split('&')
-    for (var i = 0; i < urlArray.length; i++) {
-      var urlItem = urlArray[i]
-      var item = urlItem.split('=')
+    const urlString = url.substring(url.indexOf('?') + 1)
+    const urlArray = urlString.split('&')
+    for (let i = 0; i < urlArray.length; i++) {
+      const urlItem = urlArray[i]
+      const item = urlItem.split('=')
       // console.log(item);
       json[item[0]] = item[1]
     }

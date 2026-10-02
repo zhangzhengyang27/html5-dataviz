@@ -176,7 +176,7 @@ onMounted(() => {
     const chart = chartRef.value?.chart as ECharts | undefined
     if (chart) {
       chart.dispatchAction({ type: 'dataZoom', startValue: xLength, endValue: xLength + 8 })
-      xLength = (xLength + 1) % (rawData[0].length - 8)
+      xLength = (xLength + 1) % (rawData.value[0].length - 8)
     }
   }, 2000)
 })
