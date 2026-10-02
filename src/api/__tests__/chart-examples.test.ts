@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest'
+import { getChartCategories, getChartExample, getChartExamples } from '../chart-examples'
+
+describe('静态图表访问层', () => {
+  it('getChartExamples 按 library 过滤并分页', async () => {
+    const result = await getChartExamples({ library: 'd3', page: 1, limit: 20 })
+    expect(result.pagination.total).toBe(119)
+    expect(result.data).toHaveLength(20)
+    expect(result.data.every((item) => item.library === 'd3')).toBe(true)
+    expect(result.pagination.totalPages).toBe(6)
+  })
+
+  it('getChartExamples 支持翻页', async () => {
+    const page1 = await getChartExamples({ library: 'd3', page: 1, limit: 20 })
+    const page6 = await getChartExamples({ library: 'd3', page: 6, limit: 20 })
+    expect(page6.data).toHaveLength(119 - 20 * 5)
+    expect(page1.data[0]!.id).not.toBe(page6.data[0]!.id)
+  })
+
+  it('category 为精确匹配', async () => {
+    const all = await getChartExamples({ library: 'echarts', page: 1, limit: 1 })
+    const sample = all.data[0]!.category
+    const byCat = await getChartExamples({
+      library: 'echarts',
+      category: sample,
+      page: 1,
+      limit: 500,
+    })
+    expect(byCat.pagination.total).toBeGreaterThan(0)
+    expect(byCat.data.every((item) => item.category === sample)).toBe(true)
+  })
+
+  it('search 不区分大小写匹配 title 与 description', async () => {
+    const hit = await getChartExamples({ library: 'echarts', search: 'BAR', page: 1, limit: 500 })
+    expect(hit.pagination.total).toBeGreaterThan(0)
+    expect(
+      hit.data.every(
+        (item) =>
+          item.title.toLowerCase().includes('bar') ||
+          (item.description ?? '').toLowerCase().includes('bar')
+      )
+    ).toBe(true)
+  })
+
+  it('getChartExample 按 id 返回单条，不存在时抛错', async () => {
+    const all = await getChartExamples({ library: 'antv', page: 1, limit: 1 })
+    const one = await getChartExample(all.data[0]!.id)
+    expect(one.id).toBe(all.data[0]!.id)
+    await expect(getChartExample('nonexistent-id-xyz')).rejects.toThrow()
+  })
+
+  it('getChartCategories 返回分类计数且与明细一致', async () => {
+    const { data: cats } = await getChartCategories('chartjs')
+    const total = cats.reduce((sum, c) => sum + c.count, 0)
+    expect(total).toBe(80)
+    expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
+  })
+})
