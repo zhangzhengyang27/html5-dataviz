@@ -10,11 +10,11 @@ import AppButton from '@/components/common/AppButton.vue'
 const router = useRouter()
 
 function goHome() {
-  router.push({ name: 'TopicHub' })
+  router.push('/')
 }
 
 function goExamples() {
-  router.push({ name: 'ExamplesHub' })
+  router.push('/charts/echarts')
 }
 </script>
 

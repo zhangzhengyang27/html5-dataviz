@@ -31,7 +31,8 @@ export async function getChartExamples(
   const filtered = filterLibrary(query.library).filter((item) => {
     if (query.category && item.category !== query.category) return false
     if (keyword) {
-      const haystack = `${item.title} ${item.titleEn ?? ''} ${item.description ?? ''}`.toLowerCase()
+      const haystack =
+        `${item.title} ${item.titleEn ?? ''} ${item.description ?? ''} ${(item.tags ?? []).join(' ')}`.toLowerCase()
       if (!haystack.includes(keyword)) return false
     }
     return true

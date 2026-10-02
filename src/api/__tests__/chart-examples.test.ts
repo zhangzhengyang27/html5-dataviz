@@ -55,4 +55,27 @@ describe('静态图表访问层', () => {
     expect(total).toBe(80)
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
+
+  it('search 覆盖 tags（与原后端 ILIKE 语义一致）', async () => {
+    // 从数据中找一个仅出现在 tags、不被 title/titleEn/description 覆盖的关键词
+    const all = await getChartExamples({ library: 'echarts', page: 1, limit: 500 })
+    const tagOnly = all.data
+      .flatMap((item) => item.tags ?? [])
+      .find(
+        (tag) =>
+          !all.data.some((item) =>
+            `${item.title} ${item.titleEn ?? ''} ${item.description ?? ''}`
+              .toLowerCase()
+              .includes(tag.toLowerCase())
+          )
+      )
+    expect(tagOnly).toBeTruthy()
+    const hit = await getChartExamples({
+      library: 'echarts',
+      search: tagOnly as string,
+      page: 1,
+      limit: 500,
+    })
+    expect(hit.pagination.total).toBeGreaterThan(0)
+  })
 })
