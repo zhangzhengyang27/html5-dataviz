@@ -37,8 +37,9 @@ export async function getChartExamples(
     }
     return true
   })
-  const page = query.page ?? 1
-  const limit = query.limit ?? DEFAULT_PAGE_SIZE
+  // 与原后端语义一致：page 最小为 1，limit 上限 200
+  const page = Math.max(1, query.page ?? 1)
+  const limit = Math.min(200, Math.max(1, query.limit ?? DEFAULT_PAGE_SIZE))
   const total = filtered.length
   const totalPages = Math.max(1, Math.ceil(total / limit))
   const start = (page - 1) * limit

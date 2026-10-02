@@ -288,7 +288,7 @@ onBeforeUnmount(() => {
             <AppIcon icon="ms:query_stats" :size="14" />
             数据可视化
           </el-breadcrumb-item>
-          <el-breadcrumb-item :to="{ name: 'ChartLibrary', params: { library: 'echarts' } }">
+          <el-breadcrumb-item :to="{ name: 'ChartLibrary', params: { library: library } }">
             {{ library === 'echarts' ? 'ECharts 图表库' : '图表库' }}
           </el-breadcrumb-item>
           <el-breadcrumb-item>{{ example.title }}</el-breadcrumb-item>

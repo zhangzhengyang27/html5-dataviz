@@ -56,8 +56,19 @@ describe('静态图表访问层', () => {
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 
-  it('search 覆盖 tags（与原后端 ILIKE 语义一致）', async () => {
-    // 从数据中找一个仅出现在 tags、不被 title/titleEn/description 覆盖的关键词
+  it('page/limit 钳制与原后端一致（page≥1，limit≤200）', async () => {
+    const page1 = await getChartExamples({ library: 'echarts', page: 1, limit: 200 })
+    const page0 = await getChartExamples({ library: 'echarts', page: 0, limit: 200 })
+    expect(page0.pagination.page).toBe(1)
+    expect(page0.data[0]!.id).toBe(page1.data[0]!.id)
+
+    const clamped = await getChartExamples({ library: 'echarts', page: 1, limit: 500 })
+    expect(clamped.data).toHaveLength(200)
+    expect(clamped.pagination.limit).toBe(200)
+    expect(clamped.pagination.totalPages).toBe(2)
+  })
+
+  it('search 覆盖 tags（与原后端 ILIKE 语义一致）', async () => {    // 从数据中找一个仅出现在 tags、不被 title/titleEn/description 覆盖的关键词
     const all = await getChartExamples({ library: 'echarts', page: 1, limit: 500 })
     const tagOnly = all.data
       .flatMap((item) => item.tags ?? [])
