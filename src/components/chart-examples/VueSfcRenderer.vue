@@ -11,6 +11,25 @@ import {
 } from 'vue'
 import type { Component } from 'vue'
 import { compileSfcToComponent } from '@/utils/sfcRuntime'
+import { registerSfcComponent } from '@/utils/sfc-modules'
+
+// 沙箱示例同样依赖 <v-chart>（迁移约定见 chart-examples/CODE_TO_VCHART_GUIDE.md）。
+// 全局注册会让主包背 上 echarts，这里在首次编译前懒注册，echarts 仅随详情页加载链出现。
+let sandboxVChartReady: Promise<void> | null = null
+function ensureSandboxVChart(): Promise<void> {
+  if (!sandboxVChartReady) {
+    sandboxVChartReady = (async () => {
+      const [{ default: VChart }, fullEcharts] = await Promise.all([
+        import('vue-echarts'),
+        import('echarts'),
+      ])
+      registerSfcComponent('v-chart', VChart as unknown as Component)
+      registerSfcComponent('VChart', VChart as unknown as Component)
+      void fullEcharts
+    })()
+  }
+  return sandboxVChartReady
+}
 
 interface SfcSource {
   raw: string
@@ -102,6 +121,7 @@ async function compile() {
   error.value = null
 
   try {
+    await ensureSandboxVChart()
     const { component, styles } = await compileSfcToComponent(
       { raw: props.source.raw },
       {

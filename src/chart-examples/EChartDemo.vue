@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, nextTick, type Ref } from 'vue'
+import VChart from 'vue-echarts'
+import * as echarts from 'echarts'
 import { toast } from '@/composables/useToast'
-import type VChart from 'vue-echarts'
+import type VChartType from 'vue-echarts'
 
 export interface ChartContext {
   echarts: typeof import('echarts')
@@ -38,8 +40,12 @@ const props = defineProps<{
 
 const emit = defineEmits<{ error: [message: string] }>()
 
-// 复用全局注册的 <v-chart>（vue-echarts），autoresize 自带尺寸自适应
-type VChartInstance = InstanceType<typeof VChart>
+// 复用 <v-chart>（vue-echarts），autoresize 自带尺寸自适应。
+// 此前依赖"全局注册"，但全站从未注册过该组件，导致图表实例永远初始化不出来；
+// 现改为本组件局部引入。echarts 全量包在模块求值期完成全部图表/painter 注册，
+// 确保 <v-chart> 挂载 init 时 CanvasRenderer 必然就绪（否则 zrender 报
+// "Renderer 'undefined' is not imported"，此前靠 chunk 求值顺序侥幸通过）。
+type VChartInstance = InstanceType<typeof VChartType>
 const chartRef = ref<VChartInstance | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
@@ -58,7 +64,8 @@ function normalizeOption(): Record<string, unknown> | null {
 }
 
 async function getEcharts() {
-  return (await import('echarts')) as unknown as typeof import('echarts')
+  // 全量 echarts 已在模块顶部静态引入（副作用完成注册），此处仅统一取用入口
+  return echarts as unknown as typeof import('echarts')
 }
 
 type AnyFn = (...args: unknown[]) => unknown
@@ -127,6 +134,8 @@ async function run() {
   loading.value = true
   error.value = null
   try {
+    // 先确保全量 echarts（全部图表类型）注册进 core，再执行任何 setOption
+    await getEcharts()
     await nextTick()
     const instance = resolveInstance()
     if (!instance) throw new Error('图表实例未初始化')
