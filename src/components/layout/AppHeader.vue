@@ -1,34 +1,63 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { theme, useTheme } from '@/composables/useTheme'
+import { CHART_LIBRARIES } from '@/config/chartLibraries'
 
 const route = useRoute()
+const router = useRouter()
 const { toggleTheme } = useTheme()
-
-interface NavItem {
-  label: string
-  to: string
-  icon: string
-  /** 前缀匹配（子路由同亮）；无 prefix 时精确匹配 */
-  prefix?: string
-}
-
-const navs: NavItem[] = [
-  { label: '首页', to: '/', icon: 'ms:dashboard' },
-  { label: '图表库', to: '/charts/echarts', icon: 'ms:bar_chart', prefix: '/charts' },
-  { label: '大屏', to: '/bigscreen', icon: 'ms:monitor', prefix: '/bigscreen' },
-]
-
-const isActive = (item: NavItem) =>
-  item.prefix ? route.path.startsWith(item.prefix) : route.path === item.to
 
 const headerVisible = computed(() => !route.meta.hideHeader)
 
 /** 切换按钮图标：当前暗色显示"切到亮色"，反之亦然 */
 const themeIcon = computed(() => (theme.value === 'dark' ? 'ms:light_mode' : 'ms:dark_mode'))
 const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主题' : '切换到暗黑主题'))
+
+// ─── 图表库下拉 ─────────────────────────────────────────────────────────────
+const libMenuOpen = ref(false)
+
+/** 当前处于某图表库路由（含详情页）时，"图表库"导航项高亮 */
+const chartsActive = computed(() => route.path.startsWith('/charts'))
+
+const currentLibId = computed(() =>
+  chartsActive.value ? String(route.params.library ?? 'echarts') : ''
+)
+
+function isCurrentLib(id: string): boolean {
+  return chartsActive.value && currentLibId.value === id
+}
+
+function toggleLibMenu() {
+  libMenuOpen.value = !libMenuOpen.value
+}
+
+function goLibrary(id: string) {
+  libMenuOpen.value = false
+  if (currentLibId.value === id) return
+  router.push({ name: 'ChartLibrary', params: { library: id } })
+}
+
+function onDocClick(e: MouseEvent) {
+  if (libMenuOpen.value && !(e.target as HTMLElement).closest('.app-header__lib-dropdown')) {
+    libMenuOpen.value = false
+  }
+}
+
+function onRouteChange() {
+  libMenuOpen.value = false
+}
+
+onMounted(() => {
+  document.addEventListener('click', onDocClick)
+  // 路由变化（含切库/进详情）时收起下拉
+  void router.afterEach(onRouteChange)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocClick)
+})
 </script>
 
 <template>
@@ -41,14 +70,64 @@ const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主�
       <div class="app-header__right">
         <nav class="app-header__nav">
           <RouterLink
-            v-for="item in navs"
-            :key="item.to"
-            :to="item.to"
+            to="/"
             class="app-header__link"
-            :class="{ 'app-header__link--active': isActive(item) }"
+            :class="{ 'app-header__link--active': route.path === '/' }"
           >
-            <AppIcon :icon="item.icon" :size="16" />
-            {{ item.label }}
+            <AppIcon icon="ms:dashboard" :size="16" />
+            首页
+          </RouterLink>
+
+          <!-- 图表库：下拉切换已开放的图表库 -->
+          <div class="app-header__lib-dropdown">
+            <button
+              type="button"
+              class="app-header__link app-header__lib-trigger"
+              :class="{ 'app-header__link--active': chartsActive }"
+              aria-haspopup="menu"
+              :aria-expanded="libMenuOpen"
+              @click="toggleLibMenu"
+            >
+              <AppIcon icon="ms:bar_chart" :size="16" />
+              图表库
+              <AppIcon
+                icon="ms:expand_more"
+                :size="15"
+                class="app-header__lib-caret"
+                :class="{ 'app-header__lib-caret--open': libMenuOpen }"
+              />
+            </button>
+            <Transition name="lib-menu">
+              <div v-if="libMenuOpen" class="app-header__lib-menu" role="menu">
+                <button
+                  v-for="lib in CHART_LIBRARIES"
+                  :key="lib.id"
+                  type="button"
+                  role="menuitem"
+                  class="app-header__lib-item"
+                  :class="{ 'app-header__lib-item--current': isCurrentLib(lib.id) }"
+                  @click="goLibrary(lib.id)"
+                >
+                  <span class="app-header__lib-badge">{{ lib.name.charAt(0).toUpperCase() }}</span>
+                  <span class="app-header__lib-name">{{ lib.name }}</span>
+                  <AppIcon
+                    v-if="isCurrentLib(lib.id)"
+                    icon="ms:check"
+                    :size="16"
+                    class="app-header__lib-check"
+                  />
+                </button>
+              </div>
+            </Transition>
+          </div>
+
+          <RouterLink
+            to="/bigscreen"
+            class="app-header__link"
+            :class="{ 'app-header__link--active': route.path.startsWith('/bigscreen') }"
+          >
+            <AppIcon icon="ms:monitor" :size="16" />
+            大屏
           </RouterLink>
         </nav>
         <span class="app-header__divider" aria-hidden="true" />
@@ -129,31 +208,6 @@ const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主�
   background: rgb(var(--color-border-glass-rgb) / 0.25);
 }
 
-.app-header__theme-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  border: 1px solid rgb(var(--color-border-glass-rgb) / 0.15);
-  background: transparent;
-  color: rgb(var(--color-text-secondary-rgb));
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.app-header__theme-btn:hover {
-  color: rgb(var(--color-primary-rgb));
-  background: rgb(var(--color-primary-rgb) / 0.1);
-  border-color: rgb(var(--color-primary-rgb) / 0.3);
-  transform: rotate(15deg);
-}
-
 .app-header__link {
   display: inline-flex;
   align-items: center;
@@ -176,5 +230,116 @@ const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主�
 .app-header__link--active {
   color: rgb(var(--color-primary-rgb));
   background: rgb(var(--color-primary-rgb) / 0.1);
+}
+
+/* ── 图表库下拉 ─────────────────────────────────────────────────────────── */
+.app-header__lib-dropdown {
+  position: relative;
+}
+
+.app-header__lib-trigger {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  background: transparent;
+}
+
+.app-header__lib-caret {
+  transition: transform 0.2s ease;
+  margin-left: -2px;
+}
+
+.app-header__lib-caret--open {
+  transform: rotate(180deg);
+}
+
+.app-header__lib-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  background: rgb(var(--color-surface-rgb) / 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgb(var(--color-shadow-rgb) / 0.16);
+  z-index: 60;
+}
+
+.app-header__lib-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--radius-sm, 8px);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
+  text-align: left;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.app-header__lib-item:hover {
+  color: rgb(var(--color-text-rgb));
+  background: rgb(var(--color-border-glass-rgb) / 0.08);
+}
+
+.app-header__lib-item--current {
+  color: rgb(var(--color-primary-rgb));
+  background: rgb(var(--color-primary-rgb) / 0.1);
+}
+
+.app-header__lib-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgb(var(--color-primary-rgb));
+  background: rgb(var(--color-primary-rgb) / 0.12);
+}
+
+.app-header__lib-name {
+  flex: 1;
+}
+
+.app-header__lib-check {
+  color: rgb(var(--color-primary-rgb));
+}
+
+/* 下拉过渡（纯 CSS，rAF 冻结环境下功能不受影响） */
+.lib-menu-enter-active,
+.lib-menu-leave-active {
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.lib-menu-enter-from,
+.lib-menu-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-menu-enter-active,
+  .lib-menu-leave-active {
+    transition: none;
+  }
 }
 </style>

@@ -1,0 +1,25 @@
+/**
+ * 图表库注册表：导航下拉与图表库页共用的单一真源。
+ * 新增/下线图表库只改这里（页面与导航自动联动）。
+ */
+export interface ChartLibraryDef {
+  /** 路由参数 /charts/:library 的库 id */
+  id: string
+  /** 展示名 */
+  name: string
+  /** 库描述（图表库页头部使用） */
+  description: string
+}
+
+export const CHART_LIBRARIES: ChartLibraryDef[] = [
+  {
+    id: 'echarts',
+    name: 'ECharts',
+    description: 'Apache ECharts 示例集合，涵盖折线、柱状、饼图、地图、关系图等常见图表类型。',
+  },
+  {
+    id: 'antv',
+    name: 'AntV',
+    description: 'AntV / G2Plot 示例集合，蚂蚁集团可视化解决方案，语义化语法、开箱即用。',
+  },
+]
