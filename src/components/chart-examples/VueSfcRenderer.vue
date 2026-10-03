@@ -15,10 +15,13 @@ import { registerSfcComponent } from '@/utils/sfc-modules'
 
 // 沙箱示例同样依赖 <v-chart>（迁移约定见 docs/CODE_TO_VCHART_GUIDE.md）。
 // 全局注册会让主包背 上 echarts，这里在首次编译前懒注册，echarts 仅随详情页加载链出现。
+// 注意：<script setup> 顶层 let 编译进 setup()，此缓存是"每实例"而非模块级——
+// 失败必须清缓存（与 datasetCache/highlighter 的失败重试口径一致），
+// 否则同一实例 refresh 会永远命中被缓存的 rejected promise。
 let sandboxVChartReady: Promise<void> | null = null
 function ensureSandboxVChart(): Promise<void> {
   if (!sandboxVChartReady) {
-    sandboxVChartReady = (async () => {
+    const attempt = (async () => {
       const [{ default: VChart }, fullEcharts] = await Promise.all([
         import('vue-echarts'),
         import('echarts'),
@@ -27,6 +30,11 @@ function ensureSandboxVChart(): Promise<void> {
       registerSfcComponent('VChart', VChart as unknown as Component)
       void fullEcharts
     })()
+    const guarded = attempt.catch((err) => {
+      if (sandboxVChartReady === guarded) sandboxVChartReady = null
+      throw err
+    })
+    sandboxVChartReady = guarded
   }
   return sandboxVChartReady
 }
@@ -70,8 +78,12 @@ const effectiveComponentPath = computed<string | undefined>(() => {
 // 等待容器获得非零高度再编译，避免在父级尚未完成布局时子组件 onMounted 读到 0
 const MAX_LAYOUT_WAIT_FRAMES = 60
 
+// 编译代次：每次 compile() 自增。源码/示例切换会触发新一轮 compile，
+// 在飞的旧编译在各 await 续体处比对代次，过期则自弃（不回填组件、不报错、不动 loading），
+// 保证"最后请求胜出"——否则编译进行中切换示例会渲染出上一个示例的图表。
+let compileSeq = 0
+
 function compileWhenReady() {
-  if (loading.value) return
   if (!containerRef.value) {
     void compile()
     return
@@ -115,13 +127,15 @@ function injectStylesWithCleanup(styles: string[], scopeId: string): () => void 
 }
 
 async function compile() {
-  if (!hasSource.value || loading.value) return
+  if (!hasSource.value) return
+  const gen = ++compileSeq
   rendered.value = true
   loading.value = true
   error.value = null
 
   try {
     await ensureSandboxVChart()
+    if (gen !== compileSeq) return
     const { component, styles } = await compileSfcToComponent(
       { raw: props.source.raw },
       {
@@ -129,6 +143,7 @@ async function compile() {
         componentPath: effectiveComponentPath.value,
       }
     )
+    if (gen !== compileSeq) return
     if (!component) throw new Error('编译结果为空')
 
     const id = `sfc-${props.demoId}`
@@ -138,13 +153,21 @@ async function compile() {
     compiledComponent.value = component
 
     await nextTick()
+    if (gen !== compileSeq) {
+      // 已过期：撤掉本代注入的样式，组件由最新代次覆盖
+      newCleanup()
+      return
+    }
     cleanupStyles()
     styleCleanup.value = newCleanup
   } catch (e) {
+    if (gen !== compileSeq) return
     error.value = e instanceof Error ? e.message : '渲染失败'
     emit('error', error.value)
   } finally {
-    loading.value = false
+    if (gen === compileSeq) {
+      loading.value = false
+    }
   }
 }
 

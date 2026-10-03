@@ -61,11 +61,12 @@ async function loadScript(src: string): Promise<void> {
  * 不能用 `return (code)` 的表达式包装——需注入上下文按脚本执行；
  * 若脚本以 `option = {...}` 收尾则取其值回填，返回 Promise 的（自带异步 setOption）由脚本全权负责。
  */
-async function renderEchartsOption() {
+async function renderEchartsOption(gen: number) {
   const container = chartContainerRef.value
   if (!container) return
   // GL 示例必须在 init 前完成扩展注册（globe/lines3D/flowGL 等系列不在核心包里）
   if (props.example.requiresGl) await import('echarts-gl')
+  if (gen !== renderSeq) return
   const echarts = await import('echarts')
   // requiresMap 条目的地图注册责任在宿主（官方脚本自身不含 registerMap），
   // 预注册 china + world 两张常用图，条目用不到的注册会被 echarts 忽略
@@ -76,6 +77,7 @@ async function renderEchartsOption() {
     ] as const) {
       try {
         const geo = await fetchJson(file)
+        if (gen !== renderSeq) return
         echarts.registerMap(name, geo as never)
       } catch {
         // 单张地图注册失败不阻断渲染：条目可能只用另一张或自备地理数据
@@ -83,6 +85,11 @@ async function renderEchartsOption() {
     }
   }
   const chart = echarts.init(container)
+  if (gen !== renderSeq) {
+    // 已被更新一轮渲染顶替：销毁本实例，避免同容器重复 init 与实例泄漏
+    chart.dispose()
+    return
+  }
   chartInstance = chart
 
   // 官方脚本的异步取数链（fetch().then(...)）在求值返回后才执行，
@@ -90,7 +97,8 @@ async function renderEchartsOption() {
   if (activeRejectionHandler) window.removeEventListener('unhandledrejection', activeRejectionHandler)
   const onUnhandledRejection = (e: PromiseRejectionEvent) => {
     const msg = String((e.reason as Error)?.message ?? e.reason ?? '')
-    if (/echarts-data|Failed to fetch|加载资源失败|not exists/i.test(msg) && !error.value) {
+    // 仅渲染进行中认领：避免应用其他地方的 rejection 误伤当前示例的错误态
+    if (loading.value && /echarts-data|Failed to fetch|加载资源失败|not exists/i.test(msg) && !error.value) {
       error.value = `示例数据加载失败: ${msg}`
     }
   }
@@ -104,6 +112,10 @@ async function renderEchartsOption() {
   if (/ecSimpleTransform/.test(code)) await loadScript('/echarts-data/lib/ecSimpleTransform.js')
   if (/ecSimpleOptionPlayer/.test(code))
     await loadScript('/echarts-data/lib/ecSimpleOptionPlayer.min.js')
+  if (gen !== renderSeq) {
+    chart.dispose()
+    return
+  }
 
   let option: unknown
   if (props.example.optionCode) {
@@ -134,6 +146,10 @@ async function renderEchartsOption() {
       console
     )
   }
+  if (gen !== renderSeq) {
+    chart.dispose()
+    return
+  }
   if (option) {
     chart.setOption(option as Record<string, unknown>, true)
   }
@@ -151,21 +167,24 @@ async function renderEchartsOption() {
   }
 }
 
-async function renderAntvConfig() {
+async function renderAntvConfig(gen: number) {
   const container = chartContainerRef.value
   if (!container) return
   const g2plot = await import('@antv/g2plot')
+  if (gen !== renderSeq) return
   let payload: { plotClass?: string; options?: Record<string, unknown> } = {}
   if (props.example.optionCode) {
     payload = new Function(`"use strict"; return (${props.example.optionCode})`)()
   }
-  const PlotClass = (g2plot as Record<string, unknown>)[payload.plotClass || 'Line'] as
+  // 失败必须可见（统一错误面板），静默返回会让用户面对无解释的空白画布
+  if (!payload.plotClass) throw new Error('antv-config 条目缺少 plotClass 字段')
+  const PlotClass = (g2plot as Record<string, unknown>)[payload.plotClass] as
     | (new (el: HTMLElement, opts: Record<string, unknown>) => { render(): void; destroy(): void })
     | undefined
-  if (PlotClass && payload.options) {
-    antvPlotInstance = new PlotClass(container, payload.options)
-    ;(antvPlotInstance as { render(): void }).render()
-  }
+  if (!PlotClass) throw new Error(`未知的 G2Plot 类型: ${payload.plotClass}`)
+  if (!payload.options) throw new Error(`antv-config 条目 ${payload.plotClass} 缺少 options 配置`)
+  antvPlotInstance = new PlotClass(container, payload.options)
+  ;(antvPlotInstance as { render(): void }).render()
 }
 
 /* ─── Main render dispatcher ─── */
@@ -185,7 +204,13 @@ const usesSfc = computed(() => {
   return true
 })
 
+// 渲染代次：示例切换/刷新都会开新一轮渲染，在飞的旧渲染在各 await 续体处比对代次
+// 自弃（dispose 自己创建的实例、不写 error/loading），保证"最后请求胜出"——
+// 否则快速切换示例会实例泄漏、互相覆盖甚至把成功渲染顶成错误态。
+let renderSeq = 0
+
 async function renderExample() {
+  const gen = ++renderSeq
   loading.value = true
   error.value = null
 
@@ -200,10 +225,10 @@ async function renderExample() {
       switch (props.example.loaderKind) {
         case 'option':
         case 'api-async':
-          await renderEchartsOption()
+          await renderEchartsOption(gen)
           break
         case 'antv-config':
-          await renderAntvConfig()
+          await renderAntvConfig(gen)
           break
         default:
           throw new Error(`未知的 loaderKind: ${props.example.loaderKind}`)
@@ -212,12 +237,15 @@ async function renderExample() {
       throw new Error('该示例暂无渲染代码')
     }
   } catch (e) {
+    if (gen !== renderSeq) return
     const msg = e instanceof Error ? e.message : String(e)
     const stack = e instanceof Error ? e.stack : ''
     console.error('[ChartExampleRenderer] render error:', msg, stack)
     error.value = msg + (stack ? '\n' + stack : '')
   } finally {
-    loading.value = false
+    if (gen === renderSeq) {
+      loading.value = false
+    }
   }
 }
 

@@ -1,4 +1,4 @@
-import { computed, watch } from 'vue'
+import { computed, effectScope, watch, type EffectScope } from 'vue'
 import { useStorage, usePreferredColorScheme } from '@vueuse/core'
 
 export type Theme = 'dark' | 'light'
@@ -19,7 +19,7 @@ function applyTheme(value: Theme) {
   if (typeof document === 'undefined') return
   const root = document.documentElement
   // 同步切换 .dark/.light class（驱动项目自有 --color-*-rgb 变量）
-  // 与 data-theme 属性（xiaoye-ui useDarkMode 初始化读取的标记）
+  // 与 data-theme 属性（标记位，供调试工具/外部脚本识别当前主题）
   if (value === 'dark') {
     root.classList.add('dark')
     root.classList.remove('light')
@@ -31,17 +31,28 @@ function applyTheme(value: Theme) {
   }
 }
 
-// 主题 watch 注册标志：保证全局只注册一次，避免模块顶层副作用
-let themeWatchInitialized = false
+// 主题 watch 的生命周期必须独立于任何组件：useTheme 的调用方（AppHeader、CodeBlock）
+// 都会被路由卸载（如 /bigscreen/:id 隐藏头部），watch 若寄宿在组件作用域内会随卸载
+// 永久失效（themeWatchInitialized 标志又挡住重注册），导致主题切换全站失效。
+// 用模块级 effectScope 承载 watch：首次调用时创建，作用域不随组件卸载而停止。
+let themeScope: EffectScope | null = null
+
+function ensureThemeWatch(): void {
+  if (themeScope) return
+  // detached=true：useTheme 首次调用发生在组件 setup 期间，非 detached 的 scope 会
+  // 挂为组件作用域的子作用域，仍随组件卸载而停止——必须显式脱离。
+  const scope = effectScope(true)
+  scope.run(() => {
+    watch(theme, applyTheme, { immediate: true })
+  })
+  themeScope = scope
+}
 
 export type ThemeSetting = Theme | 'system'
 
 export function useTheme() {
   // 首次调用时注册主题 watch 并立即应用，避免模块 import 时的全局副作用（SSR 友好）
-  if (!themeWatchInitialized) {
-    themeWatchInitialized = true
-    watch(theme, applyTheme, { immediate: true })
-  }
+  ensureThemeWatch()
 
   function toggleTheme() {
     stored.value = theme.value === 'dark' ? 'light' : 'dark'
