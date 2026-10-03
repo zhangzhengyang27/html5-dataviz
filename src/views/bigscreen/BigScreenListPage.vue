@@ -29,7 +29,9 @@ const { filters, debouncedFilters } = useListFilter<BigScreenFilters>({
     category: '',
   },
   debounce: 300,
-  syncUrl: false,
+  // 筛选状态同步到 URL query（?q=&cat=），刷新/分享可恢复
+  syncUrl: true,
+  urlKeys: { search: 'q', category: 'cat' },
 })
 
 const {
