@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
 import CategoryChips from '@/components/common/CategoryChips.vue'
+import { bigscreenList } from '@/config/bigscreenData'
 
 interface VisualModule {
   id: string
@@ -24,7 +25,7 @@ const modules: VisualModule[] = [
     description: '企业级数据大屏、行业监控、3D 可视化与实时数据展示模板集合。',
     icon: 'ms:desktop_windows',
     route: '/bigscreen',
-    stats: '18+ 大屏模板',
+    stats: `${bigscreenList.length} 个大屏模板`,
     tags: ['大屏', '指挥中心', '3D'],
     accent: 'primary',
   },
