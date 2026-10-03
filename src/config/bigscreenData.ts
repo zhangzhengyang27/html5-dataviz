@@ -111,7 +111,7 @@ export const bigscreenList: BigScreenConfig[] = [
     title: '自然保护地管理平台',
     description: '自然保护地生态监测大屏，包含气象指标、土壤水文、设备监测等模块。',
     category: '生态',
-    thumbnail: '/bigscreen-thumbnails/nature-reserve.png',
+    thumbnail: '/bigscreen-thumbnails/nature-reserve.webp',
   },
   {
     id: 'sc-datav-demo0',

@@ -320,7 +320,7 @@ const errorMessage = computed(() => fetchError.value?.message ?? '加载图表�
 // ─── 缩略图 fallback（保留原响应式 Set 逻辑） ───
 function getThumbSrc(example: ChartExample): string {
   if (example.thumbnail) return example.thumbnail
-  return `/chart-thumbs/${example.id}.png`
+  return `/chart-thumbs/${example.id}.webp`
 }
 
 function handleThumbError(exampleId: string) {
