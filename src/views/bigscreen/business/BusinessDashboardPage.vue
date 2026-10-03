@@ -129,7 +129,6 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import axios from 'axios'
 import { useMapGeoJson } from '@/composables/useMapGeoJson'
 import Loading from '@/components/datav/DatavLoading.vue'
 import Container from '@/components/datav/DatavContainer.vue'
@@ -218,11 +217,12 @@ const { geoJson: mapData, load: loadMapData } = useMapGeoJson(
 const initRealTimeOrderData = async () => {
   try {
     // 尝试从本地数据文件加载
-    const response = await axios.get<{
+    const response = await fetch('/screen/data.json')
+    if (!response.ok) throw new Error(`/screen/data.json ${response.status}`)
+    const data = (await response.json()) as {
       orderUserTrendAxis?: string[]
       orderUserTrend?: number[]
-    }>('/screen/data.json')
-    const data = response.data
+    }
 
     if (data.orderUserTrendAxis && data.orderUserTrend) {
       // 使用实际数据
@@ -234,7 +234,9 @@ const initRealTimeOrderData = async () => {
       // 如果没有数据，生成模拟数据
       generateMockOrderData()
     }
-  } catch {
+  } catch (e) {
+    // 静态站无 /screen/data.json（原后端数据接缝），回退 mock；落日志便于诊断，不再静默吞错
+    console.warn('[business] 实时订单数据加载失败，回退模拟数据:', e)
     generateMockOrderData()
   }
 }

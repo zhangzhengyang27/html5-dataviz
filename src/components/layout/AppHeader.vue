@@ -49,14 +49,20 @@ function onRouteChange() {
   libMenuOpen.value = false
 }
 
+// afterEach 的注销函数必须保存并在卸载时调用：AppHeader 随 hideHeader 反复挂载/卸载，
+// 只注册不注销会让监听器随挂载次数无界累积
+let unregisterRouteHook: (() => void) | null = null
+
 onMounted(() => {
   document.addEventListener('click', onDocClick)
   // 路由变化（含切库/进详情）时收起下拉
-  void router.afterEach(onRouteChange)
+  unregisterRouteHook = router.afterEach(onRouteChange)
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', onDocClick)
+  unregisterRouteHook?.()
+  unregisterRouteHook = null
 })
 </script>
 
