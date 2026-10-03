@@ -21,7 +21,7 @@ interface ReportErrors {
   mapData: string | null
 }
 
-export const useReportStore = defineStore('xiaoye-report', {
+export const useReportStore = defineStore('report', {
   state: () => ({
     reportData: {} as Record<string, unknown>,
     wordCloudData: [] as unknown[],

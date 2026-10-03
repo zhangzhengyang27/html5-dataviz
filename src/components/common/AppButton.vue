@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
- * AppButton - 项目级按钮封装（基于 xy-button）
+ * AppButton - 项目级按钮封装（基于 Element Plus el-button）
  *
  * 内置 6.9 设计规范的三种视觉变体，页面无需重复写样式：
  *   - glass（默认）：玻璃拟态背景 + hover 主色光晕
  *   - primary：主色渐变 + 白色文字 + 阴影
  *   - text：极简文字按钮
  *
- * 透传 xy-button 的所有 props / events / slots（size, disabled, loading, danger, block 等）。
+ * 透传 el-button 的所有 props / events / slots（size, disabled, loading, native-type 等）。
  *
  * 用法：
  *   <AppButton @click="save">保存</AppButton>
@@ -15,6 +15,10 @@
  *   <AppButton variant="text" size="small">取消</AppButton>
  */
 import { computed } from 'vue'
+// 显式引入组件本体：vitest 的 SSR 转换中 unplugin-vue-components 的 resolver 不生效，
+// 依赖它会得到未注册标签；样式在 main.ts 全局引入（vitest 不加载 main.ts，且 node_modules
+// 里的 .css 链在 vitest 下无法 import）
+import { ElButton } from 'element-plus/es/components/button/index.mjs'
 
 interface Props {
   /** 视觉变体 */
@@ -31,16 +35,17 @@ const variantClass = computed(() => `app-btn--${props.variant}`)
 </script>
 
 <template>
-  <xy-button v-bind="$attrs" class="app-btn" :class="variantClass">
+  <el-button v-bind="$attrs" class="app-btn" :class="variantClass">
     <template v-for="(_, name) in $slots" #[name]="slotData">
       <slot :name="name" v-bind="slotData ?? {}" />
     </template>
-  </xy-button>
+  </el-button>
 </template>
 
 <style scoped>
-/* 基础重置 */
+/* 基础重置 + 中和 el-button 默认样式（固定高度、相邻按钮外边距） */
 .app-btn {
+  height: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -54,6 +59,17 @@ const variantClass = computed(() => `app-btn--${props.variant}`)
     border-color var(--duration-base) var(--ease-out),
     box-shadow var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
+}
+
+.app-btn + .app-btn {
+  margin-left: 0;
+}
+
+/* el-button 将默认插槽包进无类名 span，内联其内容以延续图标-文字间距 */
+.app-btn :deep(span) {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
 }
 
 /* Glass 变体（默认）：玻璃拟态操作按钮 */
@@ -76,7 +92,7 @@ const variantClass = computed(() => `app-btn--${props.variant}`)
   transform: scale(0.97);
 }
 
-/* Primary 变体：主色渐变 CTA */
+/* Primary 变体：主色渐变 CTA（padding 沿用 el-button 尺寸体系，随 size 缩放） */
 .app-btn--primary {
   background: linear-gradient(
     135deg,

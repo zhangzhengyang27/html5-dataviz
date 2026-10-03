@@ -88,7 +88,7 @@ describe('EChartDemo（294 个本地示例的执行契约）', () => {
     expect(wrapper.emitted('error')?.length).toBeGreaterThan(0)
 
     // 点击重试：setup 第二次成功，错误态消失
-    await wrapper.find('.echart-demo__state--error xy-button').trigger('click')
+    await wrapper.find('.echart-demo__state--error button').trigger('click')
     await vi.waitFor(() => {
       expect(wrapper.find('.echart-demo__state--error').exists()).toBe(false)
     })

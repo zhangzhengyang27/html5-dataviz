@@ -1388,14 +1388,3 @@
   color: rgb(var(--color-text-secondary-rgb));
 }
 
-/* ------------------------------------------------------------------
- * xiaoye-ui Message (Toast) 位置覆盖：右上角
- * ------------------------------------------------------------------ */
-.xy-message {
-  text-align: right !important;
-  padding-right: 24px !important;
-}
-
-.xy-message .xy-message-notice {
-  text-align: right !important;
-}

@@ -28,7 +28,7 @@ const emit = defineEmits<{
   clear: []
 }>()
 
-const inputRef = ref<HTMLInputElement | null>(null)
+const inputRef = ref<{ focus: () => void } | null>(null)
 
 function focus() {
   inputRef.value?.focus()
@@ -95,7 +95,7 @@ function handleClear() {
       </span>
       <AppInput
         ref="inputRef"
-        v-model:value="searchModel"
+        v-model="searchModel"
         type="search"
         id="search-filter-input"
         aria-label="搜索"
@@ -167,6 +167,11 @@ function handleClear() {
   width: 220px;
   padding-left: 34px;
   font-size: 0.84rem;
+}
+
+/* 文字紧贴根元素的 34px 左内边距（给搜索图标留位），右侧给清除按钮留 28px */
+.search-filter-bar__search-input :deep(.el-input__wrapper) {
+  padding: 0 28px 0 0;
 }
 
 .search-filter-bar__search-clear {
