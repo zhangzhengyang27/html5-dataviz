@@ -170,6 +170,12 @@ const meta = computed<LibraryMeta>(() => {
 // 图表库合法性校验：不在 LIBRARY_META 中的库（如已下线的 d3）直接显示未找到
 const isValidLibrary = computed(() => !!LIBRARY_META[library.value])
 
+/** 库切换：换路由即换库，library watch 会重置筛选并重新加载分类与列表 */
+function switchLibrary(libId: string) {
+  if (libId === library.value) return
+  router.push({ name: 'ChartLibrary', params: { library: libId } })
+}
+
 function handleChartExampleClick(example: ChartExample) {
   router.push({ name: 'ChartExampleDetail', params: { library: library.value, id: example.id } })
 }
@@ -397,7 +403,24 @@ onDeactivated(() => {
                 {{ meta.name.charAt(0).toUpperCase() }}
               </div>
               <div class="chart-library-header__title-wrap">
-                <h1 class="chart-library-header__title">{{ meta.name }} 图表库</h1>
+                <div class="chart-library-header__title-row">
+                  <h1 class="chart-library-header__title">{{ meta.name }} 图表库</h1>
+                  <!-- 库切换器：在已开放的图表库之间切换（切换即换路由，筛选自动重置） -->
+                  <div class="chart-library-header__lib-switch" role="tablist" aria-label="切换图表库">
+                    <button
+                      v-for="(m, libId) in LIBRARY_META"
+                      :key="libId"
+                      type="button"
+                      role="tab"
+                      class="lib-switch__tab"
+                      :class="{ 'lib-switch__tab--active': libId === library }"
+                      :aria-selected="libId === library"
+                      @click="switchLibrary(libId)"
+                    >
+                      {{ m.name }}
+                    </button>
+                  </div>
+                </div>
                 <p class="chart-library-header__desc">{{ meta.description }}</p>
               </div>
             </div>
@@ -616,6 +639,47 @@ onDeactivated(() => {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.chart-library-header__title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* 库切换器（ECharts ⇄ AntV）：与导航/按钮同族的胶囊分段控件 */
+.chart-library-header__lib-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
+  background: rgb(var(--color-surface-dim-rgb) / 0.6);
+}
+
+.lib-switch__tab {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: transparent;
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.lib-switch__tab:hover {
+  color: rgb(var(--color-text-rgb));
+}
+
+.lib-switch__tab--active {
+  color: rgb(var(--color-primary-rgb));
+  background: rgb(var(--color-primary-rgb) / 0.14);
 }
 
 .chart-library-header__title {
