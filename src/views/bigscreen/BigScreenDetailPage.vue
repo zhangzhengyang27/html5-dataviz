@@ -14,9 +14,9 @@ const router = useRouter()
 
 // 动态 import 返回的是模块命名空间（含 .default），与 vue 的异步组件约定一致
 const componentMap: Record<string, () => Promise<Component | { default: Component }>> = {
-  'business-dashboard': () => import('../business/BusinessDashboardPage.vue'),
-  'report-dashboard': () => import('../report/ReportDashboardPage.vue'),
-  dashboard: () => import('../dashboard/DashboardPage.vue'),
+  'business-dashboard': () => import('./business/BusinessDashboardPage.vue'),
+  'report-dashboard': () => import('./report/ReportDashboardPage.vue'),
+  dashboard: () => import('./dashboard/DashboardPage.vue'),
   'cool-data-center': () => import('./cool-data-center/CoolDataCenterPage.vue'),
   'smart-center-stats': () => import('./smart-center-stats/SmartCenterStatsPage.vue'),
   'pressure-vessel': () => import('./pressure-vessel/PressureVesselPage.vue'),

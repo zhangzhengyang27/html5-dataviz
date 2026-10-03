@@ -1,6 +1,6 @@
 import { reactive, ref, watch, type Ref } from 'vue'
 import { watchDebounced } from '@vueuse/core'
-import type { ListFilterState } from '@/types/refactor'
+import type { ListFilterState } from '@/types/ui'
 
 export interface UseListFilterOptions<T extends ListFilterState> {
   /** 初始筛选状态 */

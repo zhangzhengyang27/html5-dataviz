@@ -3,7 +3,7 @@ import { ref, computed, watch, onMounted, onActivated, onDeactivated } from 'vue
 import { useRoute, useRouter } from 'vue-router'
 import { getChartExamples, getChartCategories } from '@/api/chart-examples'
 import type { ChartExample, CategoryStat } from '@/types/chart-examples'
-import type { ListFilterState } from '@/types/refactor'
+import type { ListFilterState } from '@/types/ui'
 import { useResourceFetch } from '@/composables/useResourceFetch'
 import { useListFilter } from '@/composables/useListFilter'
 import { usePagination } from '@/composables/usePagination'
@@ -11,7 +11,7 @@ import TreeSidebar from '@/components/layout/TreeSidebar.vue'
 import type { TreeNode } from '@/components/layout/TreeSidebar.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
-import SkeletonGrid from '@/components/skeleton/SkeletonGrid.vue'
+import SkeletonGrid from '@/components/layout/SkeletonGrid.vue'
 import Pagination from '@/components/layout/Pagination.vue'
 
 interface LibraryMeta {

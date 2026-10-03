@@ -5,7 +5,7 @@ import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
 import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
-import NumberFlop from '../../dashboard/components/NumberFlop.vue'
+import NumberFlop from '../dashboard/components/NumberFlop.vue'
 
 defineOptions({ name: 'CoolDataCenterPage' })
 // 顶部指标数据

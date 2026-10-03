@@ -8,6 +8,8 @@ const PAGES = [
   { path: '/charts/antv', name: 'charts-antv' },
   { path: '/bigscreen', name: 'bigscreen-list' },
   { path: '/bigscreen/sales-analysis', name: 'bigscreen-sales' },
+  { path: '/bigscreen/business-dashboard', name: 'bigscreen-business' },
+  { path: '/bigscreen/dashboard', name: 'bigscreen-dashboard' },
   { path: '/charts/echarts/area-simple', name: 'chart-detail' },
 ]
 

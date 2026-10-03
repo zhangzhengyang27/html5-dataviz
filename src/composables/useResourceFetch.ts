@@ -1,5 +1,5 @@
 import { ref, shallowRef, watch, type Ref, type WatchSource } from 'vue'
-import type { ResourceFetchResult } from '@/types/refactor'
+import type { ResourceFetchResult } from '@/types/ui'
 
 export interface UseResourceFetchOptions<T> {
   /** 是否立即执行，默认 true */

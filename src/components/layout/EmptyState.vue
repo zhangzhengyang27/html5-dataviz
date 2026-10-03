@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
-import type { DetailEmptyStateType } from '@/types/refactor'
+import type { DetailEmptyStateType } from '@/types/ui'
 
 export interface EmptyStateProps {
   /** 自定义图标（覆盖默认 type 图标） */

@@ -10,30 +10,32 @@ export default tseslint.config(
       'dist',
       'node_modules',
       '*.d.ts',
-      'server/**',
       'public/**',
-      '.worktrees/**',
-      'src/transform/**',
       // 本地化图表示例（由 server/scripts/gen-echarts-local.ts / gen-charts-local.ts 生成）
       'src/chart-examples/**',
-      // 遗留大屏实现（与主项目同口径豁免）
-      'src/views/bigscreen/**',
-      '_downloads/**',
-      '备份/**',
-      'scripts/.backup/**',
-      // 图表示例原始数据源目录（apex/chartjs 的 JS 数据文件，非项目代码）
-      'scripts/.chart-src/**',
+      // 遗留大屏实现（迁移存量，逐步治理中）；显式列举——
+      // business/report/dashboard 三个业务大屏与根层页面/测试保持 lint 覆盖
+      'src/views/bigscreen/bank-data-viz/**',
+      'src/views/bigscreen/command-center/**',
+      'src/views/bigscreen/components/**',
+      'src/views/bigscreen/cool-data-center/**',
+      'src/views/bigscreen/data-analysis-template/**',
+      'src/views/bigscreen/echarts-vision/**',
+      'src/views/bigscreen/fire-monitor/**',
+      'src/views/bigscreen/ioftv-screen/**',
+      'src/views/bigscreen/logistics-center/**',
+      'src/views/bigscreen/mobile-sales-dashboard/**',
+      'src/views/bigscreen/nature-reserve/**',
+      'src/views/bigscreen/police-monitor/**',
+      'src/views/bigscreen/pressure-vessel/**',
+      'src/views/bigscreen/sales-analysis/**',
+      'src/views/bigscreen/sc-datav-demo0/**',
+      'src/views/bigscreen/sc-datav-demo1/**',
+      'src/views/bigscreen/sc-datav-demo2/**',
+      'src/views/bigscreen/sc-datav-demo3/**',
+      'src/views/bigscreen/smart-center-stats/**',
+      'src/views/bigscreen/tea-traceability/**',
     ],
-  },
-
-  // 全局 TS parser 配置：项目根与 server/ 各有一个 tsconfig.json，
-  // 必须显式指定 tsconfigRootDir，否则 parser 无法确定候选目录
-  {
-    languageOptions: {
-      parserOptions: {
-        tsconfigRootDir: import.meta.dirname,
-      },
-    },
   },
 
   // 全局基础规则
@@ -77,9 +79,9 @@ export default tseslint.config(
       'no-useless-assignment': 'off',
       'no-prototype-builtins': 'off',
       '@typescript-eslint/no-this-alias': 'off',
-      // 允许 @ts-nocheck：演示类目录（gsap/canvas/tailwind 等内联库或运行时）需要豁免严格类型检查
+      // 允许 @ts-nocheck：演示类目录需要豁免严格类型检查
       '@typescript-eslint/ban-ts-comment': 'off',
-      // 严格化：no-explicit-any 提升为 error；遗留大文件通过下方 scoped 块阶段性豁免
+      // 严格化：no-explicit-any 提升为 error
       '@typescript-eslint/no-explicit-any': 'error',
       'preserve-caught-error': 'off',
       '@typescript-eslint/no-unused-vars': [
@@ -90,7 +92,7 @@ export default tseslint.config(
   },
 
   // Node.js 脚本（scripts/ 目录）
-  // 注意：此规则块必须放在全局规则调整之后，否则 no-unused-vars 等豁免会被全局规则覆盖
+  // 注意：此规则块必须放在全局规则调整之后，否则豁免会被全局规则覆盖
   {
     files: ['scripts/**'],
     languageOptions: {
@@ -107,32 +109,6 @@ export default tseslint.config(
       '@typescript-eslint/no-require-imports': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
       'no-undef': 'off',
-    },
-  },
-
-  // Canvas 示例文件放宽规则
-  {
-    files: ['**/canvas-examples/**/*.{vue,ts}'],
-    rules: {
-      '@typescript-eslint/no-unused-vars': 'off',
-      'no-undef': 'off',
-    },
-  },
-
-  // 遗留大文件阶段性豁免 no-explicit-any（待后续批次迁移后移除）：
-  // - ElsaMagicEffect.vue：内联无类型 Proton 粒子库
-  {
-    files: ['src/views/canvas-examples/vanilla-canvas/ElsaMagicEffect.vue'],
-    rules: {
-      '@typescript-eslint/no-explicit-any': 'warn',
-    },
-  },
-
-  // Volt 主题包装组件 — 空接口用于声明 props 类型，无需新增成员
-  {
-    files: ['src/components/volt/**'],
-    rules: {
-      '@typescript-eslint/no-empty-object-type': 'off',
     },
   },
 
