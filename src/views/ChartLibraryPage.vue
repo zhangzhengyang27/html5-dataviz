@@ -390,8 +390,8 @@ onDeactivated(() => {
       <!-- Right Content -->
       <main class="chart-library-main">
         <div class="chart-library-page">
-          <!-- ─── GSAP 风格 Header（仅全部分类时显示） ─── -->
-          <header v-if="!filters.category" class="chart-library-header">
+          <!-- ─── GSAP 风格 Header（常显：选中分类后搜索仍可用，与大屏列表页行为一致） ─── -->
+          <header class="chart-library-header">
             <div class="chart-library-header__brand">
               <div class="chart-library-header__icon">
                 {{ meta.name.charAt(0).toUpperCase() }}
