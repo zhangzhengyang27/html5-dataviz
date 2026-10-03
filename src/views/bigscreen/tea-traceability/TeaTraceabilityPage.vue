@@ -6,6 +6,7 @@ import DatavPanel from '@/components/datav/DatavPanel.vue'
 import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
 import DatavDecorations from '@/components/datav/DatavDecorations.vue'
 import DatavCountTo from '@/components/datav/DatavCountTo.vue'
+import { useMapGeoJson } from '@/composables/useMapGeoJson'
 import TeaVarietyPanel from './components/TeaVarietyPanel.vue'
 import type { TraceData } from './composables/useTeaTraceData'
 
@@ -42,37 +43,9 @@ const navCategoryData: NavCategoryData[] = [
   { label: '茶文化', provinces: ['福建', '浙江', '云南', '四川', '安徽'], color: '#00CEC9' },
 ]
 
-let mapInstance: AMap.Map | null = null
-let currentMarkers: AMap.Marker[] = []
-
 function setActiveNav(idx: number) {
   bottomNavItems.value.forEach((item, j) => (item.active = j === idx))
   activeNavIndex.value = idx
-  updateMapMarkers()
-}
-
-function updateMapMarkers() {
-  if (!mapInstance) return
-
-  mapInstance.remove(currentMarkers)
-  currentMarkers = []
-
-  const category = navCategoryData[activeNavIndex.value]
-  const matchedProvinces = mapData.filter((p) => category.provinces.includes(p.name))
-
-  for (const province of matchedProvinces) {
-    const marker = new window.AMap!.Marker({
-      position: new window.AMap!.LngLat(province.cp[0], province.cp[1]),
-      content: `<div style="text-align:center;">
-        <div style="width:16px;height:16px;border-radius:50%;background:${category.color};margin:0 auto;box-shadow:0 0 12px ${category.color};"></div>
-        <span style="color:#fff;font-size:14px;text-shadow:0 0 4px rgba(0,0,0,0.8);">${province.name}</span>
-      </div>`,
-      offset: new window.AMap!.Pixel(-20, -20),
-    })
-    currentMarkers.push(marker)
-  }
-
-  mapInstance.add(currentMarkers)
 }
 
 // ==================== 产量溯源数据 ====================
@@ -286,8 +259,10 @@ const subjectDetail = [
   { value: 23990.81, unit: '千克' },
 ]
 
-// ==================== 高德地图 ====================
-const mapRef = ref<HTMLDivElement | null>(null)
+// ==================== 市场流向地图（ECharts 中国地图） ====================
+// 迁移初版用高德 AMap SDK，但本站为内网离线部署、禁止运行时外链，SDK 无处加载导致地图
+// 永久空白。改为与其它大屏一致的 ECharts 方案：本地 china.json + geo/scatter 系列。
+const { geoJson, load: loadChinaMap } = useMapGeoJson('tea-china', '/map-geojson/china.json')
 
 const mapData = [
   { name: '新疆', cp: [84.9023, 41.748] },
@@ -332,54 +307,88 @@ const pointData = [
   { name: '地点四', address: [123, 43], amount: 320 },
 ]
 
-function initMap() {
-  if (!mapRef.value || !window.AMap) return
-
-  const AMap = window.AMap
-  const roadNet = new AMap.TileLayer.RoadNet()
-  mapInstance = new AMap.Map(mapRef.value, {
-    zoom: 4,
-    expandZoomRange: true,
-    center: [103, 44],
-    viewMode: '3D',
-    zoomEnable: false,
-    resizeEnable: true,
-    features: ['bg', 'point', 'road'],
-    layers: [new AMap.TileLayer.Satellite(), roadNet],
-  })
-
-  const baseMarkers: AMap.Marker[] = []
-  for (let s = 0; s < mapData.length; s++) {
-    const marker = new AMap.Marker({
-      position: new AMap.LngLat(mapData[s].cp[0], mapData[s].cp[1]),
-      content: `<div class="tea-area"><span>${mapData[s].name}</span></div>`,
-      offset: new AMap.Pixel(-15, -20),
-    })
-    baseMarkers.push(marker)
+const chartOption = computed(() => {
+  if (!geoJson.value) return {}
+  const category = navCategoryData[activeNavIndex.value]
+  return {
+    tooltip: {
+      trigger: 'item',
+      backgroundColor: 'rgba(10,22,40,0.9)',
+      borderColor: 'rgba(75,126,254,0.4)',
+      textStyle: { color: '#d9ecff' },
+    },
+    geo: {
+      map: 'tea-china',
+      roam: false,
+      zoom: 1.2,
+      itemStyle: {
+        areaColor: 'rgba(0,60,120,0.35)',
+        borderColor: 'rgba(75,126,254,0.65)',
+        shadowColor: 'rgba(0,120,255,0.35)',
+        shadowBlur: 12,
+      },
+      emphasis: {
+        itemStyle: { areaColor: 'rgba(75,126,254,0.55)' },
+        label: { show: false },
+      },
+    },
+    series: [
+      {
+        name: '省份',
+        type: 'scatter',
+        coordinateSystem: 'geo',
+        symbolSize: 7,
+        itemStyle: { color: '#7fd6ff', shadowBlur: 6, shadowColor: 'rgba(0,238,255,0.9)' },
+        label: {
+          show: true,
+          position: 'right',
+          color: '#cfe6ff',
+          fontSize: 12,
+          formatter: (params: { name: string }) => params.name,
+        },
+        data: mapData.map((p) => ({ name: p.name, value: p.cp })),
+      },
+      {
+        name: '当前分类省份',
+        type: 'effectScatter',
+        coordinateSystem: 'geo',
+        rippleEffect: { period: 4, scale: 2.4, brushType: 'stroke' },
+        symbolSize: 15,
+        itemStyle: { color: category.color, shadowBlur: 16, shadowColor: category.color },
+        label: {
+          show: true,
+          position: 'top',
+          color: '#fff',
+          fontSize: 13,
+          formatter: (params: { name: string }) => params.name,
+        },
+        data: mapData
+          .filter((p) => category.provinces.includes(p.name))
+          .map((p) => ({ name: p.name, value: p.cp })),
+      },
+      {
+        name: '溯源流向',
+        type: 'effectScatter',
+        coordinateSystem: 'geo',
+        rippleEffect: { period: 3.5, scale: 2.8 },
+        symbolSize: (val: number[]) => Math.ceil(val[2] / 100) * 4 + 6,
+        itemStyle: { color: '#8233b8', shadowBlur: 10, shadowColor: '#ce86ff' },
+        tooltip: {
+          formatter: (params: { name: string; value: number[] }) =>
+            `${params.name}<br/>溯源量：${params.value[2]}`,
+        },
+        data: pointData.map((p) => ({
+          name: p.name,
+          value: [p.address[0], p.address[1], p.amount],
+        })),
+      },
+    ],
   }
-
-  for (let i = 0; i < pointData.length; i++) {
-    const pointSize = Math.ceil(pointData[i].amount / 100) * 0.125
-    const marker = new AMap.Marker({
-      position: new AMap.LngLat(pointData[i].address[0], pointData[i].address[1]),
-      content: `<div class="tea-point">
-          <i style="width:${pointSize}rem;height:${pointSize}rem;"></i>
-          <span>${pointData[i].amount}</span>
-        </div>`,
-      offset: new AMap.Pixel(-15, -20),
-    })
-    baseMarkers.push(marker)
-  }
-
-  mapInstance.add(baseMarkers)
-  updateMapMarkers()
-}
+})
 
 // ==================== 生命周期 ====================
 onMounted(() => {
-  setTimeout(() => {
-    initMap()
-  }, 100)
+  loadChinaMap()
 })
 </script>
 
@@ -550,7 +559,7 @@ onMounted(() => {
             >
               市场流向分析
             </h2>
-            <div ref="mapRef" class="w-full h-full" />
+            <v-chart class="w-full h-full" :option="chartOption" autoresize />
           </div>
 
           <!-- 底部导航 -->
@@ -669,42 +678,3 @@ onMounted(() => {
     </div>
   </BigScreenContainer>
 </template>
-
-<style scoped>
-:deep(.tea-area) span {
-  font-size: 17px;
-  color: #fff;
-  text-align: center;
-  white-space: nowrap;
-}
-
-:deep(.tea-point) {
-  position: relative;
-}
-
-:deep(.tea-point i) {
-  display: block;
-  background-color: #8233b8;
-  border-radius: 50%;
-  margin: 0 auto;
-}
-
-:deep(.tea-point span) {
-  position: absolute;
-  top: -25px;
-  left: 0;
-  display: none;
-  font-size: 17px;
-  color: yellow;
-  text-align: center;
-  white-space: nowrap;
-}
-
-:deep(.tea-point:hover span) {
-  display: block;
-  font-size: 42px;
-  font-family: Microsoft YaHei;
-  font-weight: bold;
-  color: #cecece;
-}
-</style>
