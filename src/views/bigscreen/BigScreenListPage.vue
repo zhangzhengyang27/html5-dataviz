@@ -134,9 +134,15 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
 
     <main class="bigscreen-main">
       <div class="bigscreen-page">
-        <PageHeader :title="headerTitle" :description="headerDescription" />
-
-        <SearchFilterBar v-model:search="filters.search" placeholder="搜索大屏名称或描述..." />
+        <PageHeader :title="headerTitle" :description="headerDescription">
+          <template #actions>
+            <SearchFilterBar
+              v-model:search="filters.search"
+              placeholder="搜索大屏名称或描述..."
+              class="bigscreen-page__search"
+            />
+          </template>
+        </PageHeader>
 
         <!-- Error -->
         <EmptyState
@@ -241,6 +247,15 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
+}
+
+/* 合并进页头右侧的搜索框：剥离 SearchFilterBar 的独立卡片外壳 */
+.bigscreen-page__search {
+  width: 260px;
+  margin-bottom: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .bigscreen-card {
