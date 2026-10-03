@@ -1,17 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { readdirSync } from 'node:fs'
 import antv from '../antv.json'
-import apexcharts from '../apexcharts.json'
-import chartjs from '../chartjs.json'
-import d3 from '../d3.json'
 import echarts from '../echarts.json'
 
 const FILES = [
   { library: 'antv', data: antv, expected: 351 },
   { library: 'echarts', data: echarts, expected: 348 },
-  { library: 'apexcharts', data: apexcharts, expected: 183 },
-  { library: 'd3', data: d3, expected: 119 },
-  { library: 'chartjs', data: chartjs, expected: 80 },
 ]
 
 const REQUIRED_KEYS = [
@@ -38,9 +32,6 @@ const REQUIRED_KEYS = [
 // 无本地 SFC 的兜底条目必须保留至少一个代码字段供渲染/展示
 const CODE_KEYS = ['componentCode', 'optionCode', 'initCode']
 
-// 有本地 SFC 的库（与 src/chart-examples/ 目录一致）
-const LOCAL_LIBS = new Set(['echarts', 'antv'])
-
 /** 扫描本地 SFC id 集合（与 scripts/slim-chart-json.mjs 的判定保持一致） */
 function localSfcIds(lib: string): Set<string> {
   const ids = new Set<string>()
@@ -54,13 +45,13 @@ function localSfcIds(lib: string): Set<string> {
   try {
     rec(`src/chart-examples/${lib}`)
   } catch {
-    // 无本地 SFC 目录的库（apexcharts/chartjs/d3）
+    // 本地 SFC 目录缺失时返回空集
   }
   return ids
 }
 
 const SFC_IDS: Record<string, Set<string>> = Object.fromEntries(
-  FILES.map(({ library }) => [library, LOCAL_LIBS.has(library) ? localSfcIds(library) : new Set<string>()])
+  FILES.map(({ library }) => [library, localSfcIds(library)])
 )
 
 describe('静态图表数据', () => {
@@ -68,8 +59,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 1081', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1081)
+  it('总数为 699（echarts 348 + antv 351）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(699)
   })
 
   it('每条记录包含全部元数据 key', () => {

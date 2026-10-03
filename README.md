@@ -46,7 +46,7 @@ pnpm test:smoke   # Playwright 冒烟（需先起 dev/preview，BASE_URL 指定�
 ## 关键约定
 
 - **图表渲染双链路**：本地 SFC 优先（`chart-examples/` 直接挂载，EChartDemo 内置 v-chart）；JSON 数据回退到 `ChartExampleRenderer`（optionCode 求值）或 SFC 运行时沙箱编译。
-- **库白名单**：UI 仅开放 echarts/antv；apexcharts/chartjs/d3 数据保留在仓库但不可达（JSON 懒加载，不占首屏）。
+- **库白名单**：仅 echarts/antv 两个库（页面头部可切换）；apexcharts/chartjs/d3 已于 2026-10 删除（渲染器从未实现、数据残缺，git 历史可找回）。
 - **运行时零外链**：monaco/GeoJSON/图片全部本地化（内网部署硬前提），smoke 会断言外链请求为 0。
 - **大屏缩放**：统一使用 `components/datav/DatavContainer`（1920×1080 基准 transform scale）。
 - **主题**：`useTheme` 提供暗/亮切换（头部按钮），RGB 变量令牌定义在 `assets/main.css`。

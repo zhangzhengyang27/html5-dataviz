@@ -6,17 +6,14 @@ import type {
 } from '@/types/chart-examples'
 
 /**
- * 各库数据集按需加载：JSON 不再静态 import（曾把 ~20MB 打进 base chunk，
- * 其中 apexcharts/chartjs/d3 被 UI 白名单挡住永不可达）。
+ * 各库数据集按需加载：JSON 不再静态 import（曾把 ~20MB 打进 base chunk）。
  * 首次访问某库时才拉取对应 chunk，并缓存 Promise。
+ * 库白名单为 echarts / antv；apexcharts、chartjs、d3 已于 2026-10 删除（渲染器从未实现，数据残缺）。
  */
 const DATASET_LOADERS: Record<string, () => Promise<ChartExample[]>> = {
   antv: () => import('@/data/charts/antv.json').then((m) => m.default as unknown as ChartExample[]),
-  apexcharts: () =>
-    import('@/data/charts/apexcharts.json').then((m) => m.default as unknown as ChartExample[]),
-  chartjs: () => import('@/data/charts/chartjs.json').then((m) => m.default as unknown as ChartExample[]),
-  d3: () => import('@/data/charts/d3.json').then((m) => m.default as unknown as ChartExample[]),
-  echarts: () => import('@/data/charts/echarts.json').then((m) => m.default as unknown as ChartExample[]),
+  echarts: () =>
+    import('@/data/charts/echarts.json').then((m) => m.default as unknown as ChartExample[]),
 }
 
 const datasetCache = new Map<string, Promise<ChartExample[]>>()
@@ -66,7 +63,7 @@ export async function getChartExamples(
 
 /**
  * 按 id 查单条。传入 library 时只加载该库数据集（详情页已知库，避免全库扫描）；
- * 省略时与原实现一致，按 antv → apexcharts → chartjs → d3 → echarts 顺序扫描。
+ * 省略时与原实现一致，按 antv → echarts 顺序扫描。
  */
 export async function getChartExample(id: string, library?: string): Promise<ChartExample> {
   const libraries = library ? [library] : Object.keys(DATASET_LOADERS)
