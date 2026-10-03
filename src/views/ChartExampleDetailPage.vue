@@ -5,6 +5,7 @@ import {
   watch,
   onMounted,
   onBeforeUnmount,
+  onErrorCaptured,
   defineAsyncComponent,
   shallowRef,
   type Component,
@@ -209,6 +210,15 @@ watch(
   },
   { immediate: true }
 )
+
+// 本地 SFC 直挂路径没有沙箱链的错误捕获：setup/render 抛错（如残缺示例的数据引用）
+// 会让整卡白屏。就地转为错误面板（详情页 EmptyState 分支对 error 有统一呈现）。
+onErrorCaptured((err) => {
+  if (!error.value) {
+    error.value = err instanceof Error ? err.message : String(err)
+  }
+  return false
+})
 
 onMounted(() => {
   document.addEventListener('fullscreenchange', syncFullscreenState)

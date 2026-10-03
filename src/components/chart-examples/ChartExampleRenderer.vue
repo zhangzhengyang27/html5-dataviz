@@ -174,7 +174,15 @@ async function renderAntvConfig(gen: number) {
   if (gen !== renderSeq) return
   let payload: { plotClass?: string; options?: Record<string, unknown> } = {}
   if (props.example.optionCode) {
-    payload = new Function(`"use strict"; return (${props.example.optionCode})`)()
+    // 官方 antv 脚本主流是函数体形态（`return { plotClass, options }`），按函数体执行；
+    // 少数条目是无 return 的裸对象字面量，按表达式求值。
+    // `return (code)` 的表达式包装对 return 语句必然语法错误，故必须二分。
+    const code = props.example.optionCode.trim()
+    const fn =
+      code.startsWith('return') || code.includes('\nreturn')
+        ? new Function('console', '"use strict";\n' + code)
+        : new Function('"use strict"; return (' + code + ')')
+    payload = (fn as (...args: unknown[]) => undefined)?.(console) ?? {}
   }
   // 失败必须可见（统一错误面板），静默返回会让用户面对无解释的空白画布
   if (!payload.plotClass) throw new Error('antv-config 条目缺少 plotClass 字段')
