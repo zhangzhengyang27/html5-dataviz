@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, nextTick, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onUnmounted } from 'vue'
 import type { ChartExample } from '@/types/chart-examples'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
@@ -40,24 +40,75 @@ function cleanupChart() {
   antvPlotInstance = null
 }
 
+/** 官方示例的取数语义：绝对路径直取，相对路径挂到本地 /echarts-data */
+async function fetchJson(path: string): Promise<unknown> {
+  const url = /^https?:\/\//.test(path) || path.startsWith('/') ? path : `/echarts-data/${path}`
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(`加载资源失败: ${url} (${r.status})`)
+  return r.json()
+}
+
+async function loadScript(src: string): Promise<void> {
+  const m = await import('@/chart-examples/loadScript')
+  await m.loadScript(src)
+}
+
+/**
+ * echarts option 求值（echarts-option / echarts-api-async 两类兜底条目）。
+ * 官方 optionCode 常是多语句脚本（var 声明、fetch().then()、直接 myChart.setOption 等），
+ * 不能用 `return (code)` 的表达式包装——需注入上下文按脚本执行；
+ * 若脚本以 `option = {...}` 收尾则取其值回填，返回 Promise 的（自带异步 setOption）由脚本全权负责。
+ */
 async function renderEchartsOption() {
   const container = chartContainerRef.value
   if (!container) return
+  // GL 示例必须在 init 前完成扩展注册（globe/lines3D/flowGL 等系列不在核心包里）
+  if (props.example.requiresGl) await import('echarts-gl')
   const echarts = await import('echarts')
   const chart = echarts.init(container)
   chartInstance = chart
 
   let option: unknown
   if (props.example.optionCode) {
-    option = new Function(`"use strict"; return (${props.example.optionCode})`)()
+    const fn = new Function(
+      'echarts',
+      'myChart',
+      'setOption',
+      'fetchJson',
+      'loadScript',
+      'registerMap',
+      'registerTransform',
+      'console',
+      '"use strict";\n' +
+        'var option;\n' +
+        props.example.optionCode +
+        '\n;return (typeof option !== "undefined" && option !== null && typeof option.then !== "function") ? option : undefined;'
+    ) as (...args: unknown[]) => unknown
+    option = await fn(
+      echarts,
+      chart,
+      (opt: unknown) => chart.setOption(opt as Record<string, unknown>),
+      fetchJson,
+      loadScript,
+      (name: string, geoJson: unknown) => echarts.registerMap(name, geoJson as never),
+      (t: unknown) => echarts.registerTransform(t as never),
+      console
+    )
   }
   if (option) {
     chart.setOption(option as Record<string, unknown>, true)
   }
 
   if (props.example.initCode) {
-    const initFn = new Function('chart', 'echarts', 'option', props.example.initCode)
-    initFn(chart, echarts, option)
+    const initFn = new Function(
+      'chart',
+      'echarts',
+      'option',
+      'myChart',
+      'fetchJson',
+      '"use strict";\n' + props.example.initCode
+    )
+    initFn(chart, echarts, option, chart, fetchJson)
   }
 }
 
@@ -80,23 +131,34 @@ async function renderAntvConfig() {
 
 /* ─── Main render dispatcher ─── */
 
+/**
+ * 类型优先路由：echarts/antv 三种已知类型一律走本职 optionCode 链路，
+ * 即使迁移遗留的双格式里还带了 componentCode（曾把 54 个兜底条目全部劫持进
+ * SFC 编译链，导致渲染空白 + "缺失 componentPath" 徽章）；
+ * SFC 编译仅服务于显式 component 类型（8 个 antv 条目）。
+ */
+const OPTION_KINDS = ['echarts-option', 'echarts-api-async', 'antv-config'] as const
+
+const usesSfc = computed(() => {
+  const e = props.example
+  if (!e.componentCode) return false
+  if ((OPTION_KINDS as readonly string[]).includes(e.loaderKind) && e.optionCode) return false
+  return true
+})
+
 async function renderExample() {
   loading.value = true
   error.value = null
 
   try {
-    const kind = props.example.loaderKind
-    const hasOption = !!props.example.optionCode
-    const hasComponent = !!props.example.componentCode
-
-    if (hasComponent) {
+    if (usesSfc.value) {
       // Vue SFC rendering is delegated to VueSfcRenderer
       return
     }
 
-    if (hasOption) {
+    if (props.example.optionCode) {
       cleanupChart()
-      switch (kind) {
+      switch (props.example.loaderKind) {
         case 'echarts-option':
         case 'echarts-api-async':
           await renderEchartsOption()
@@ -105,7 +167,7 @@ async function renderExample() {
           await renderAntvConfig()
           break
         default:
-          throw new Error(`未知的 loaderKind: ${kind}`)
+          throw new Error(`未知的 loaderKind: ${props.example.loaderKind}`)
       }
     } else {
       throw new Error('该示例暂无渲染代码')
@@ -183,9 +245,12 @@ onUnmounted(() => {
       <div v-if="loading" class="renderer-state">正在加载图表...</div>
       <div v-else-if="error" class="renderer-state renderer-state--error">{{ error }}</div>
       <VueSfcRenderer
-        v-else-if="example.componentCode"
+        v-else-if="usesSfc"
         ref="sfcRendererRef"
-        :source="{ raw: example.componentCode }"
+        :source="{
+          raw: example.componentCode!,
+          componentPath: `json/${example.library}/${example.id}.vue`,
+        }"
         :demo-id="example.id"
         @error="(msg) => (error = msg)"
       >

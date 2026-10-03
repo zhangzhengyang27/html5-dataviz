@@ -69,6 +69,28 @@ try {
   failures.push('源代码弹窗关闭失败（leave 动画未完成或事件绑定断裂）')
 }
 
+// JSON 兜底链路（GL + 运行时取数）：globe 示例必须有 canvas 且无渲染失败
+// （该条目覆盖"api-async 求值 + echarts-gl 预载 + fetch 数据文件"整条兜底通路）
+await page.goto(BASE + '/charts/echarts/gl-lines3d-airline-on-globe', {
+  waitUntil: 'networkidle',
+  timeout: 60000,
+})
+let globeCanvas = 0
+try {
+  await page.waitForFunction(() => document.querySelectorAll('canvas').length > 0, {
+    timeout: 20000,
+  })
+} catch {
+  // 超时后仍读取实际数量
+}
+globeCanvas = await page.locator('canvas').count()
+const globeFail = await page.getByText('渲染失败').count()
+const globeLoadFail = await page.getByText(/加载资源失败/).count()
+if (globeCanvas === 0) failures.push('GL globe 兜底示例未渲染出 canvas')
+if (globeFail > 0) failures.push('GL globe 兜底示例出现渲染失败文案')
+if (globeLoadFail > 0) failures.push('GL globe 兜底示例数据文件加载失败（缺失 /echarts-data 资产）')
+console.log(`GL globe canvas: ${globeCanvas}, 渲染失败: ${globeFail}, 资源缺失: ${globeLoadFail}`)
+
 if (externalRequests.length) {
   failures.push(`检测到运行时外链请求（内网部署会失败）:\n  ${externalRequests.slice(0, 5).join('\n  ')}`)
 }
