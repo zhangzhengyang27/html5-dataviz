@@ -25,7 +25,7 @@ async function initChart() {
 
   // 动态导入中国地图数据
   const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default)
+  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
 
   chartInstance = echarts.init(chartRef.value)
 
@@ -142,7 +142,7 @@ async function initChart() {
     )
   }
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     tooltip: {
       trigger: 'item',
     },

@@ -20,7 +20,7 @@ function initChart() {
   if (!chartRef.value) return
   chart = echarts.init(chartRef.value, 'dark')
 
-  const initOption: echarts.EChartsOption = {
+  const initOption: echarts.EChartsCoreOption = {
     backgroundColor: 'transparent',
     grid: {
       top: '15%',
@@ -95,7 +95,7 @@ function updateChart() {
   const sellerNames = showData.map((item) => item.name)
   const sellerValues = showData.map((item) => item.value)
 
-  const dataOption: echarts.EChartsOption = {
+  const dataOption: echarts.EChartsCoreOption = {
     yAxis: { data: sellerNames },
     series: [{ data: sellerValues }],
   }
@@ -116,7 +116,7 @@ function startInterval() {
 function screenAdapter() {
   if (!chart || !chartRef.value) return
   const titleFontSize = (chartRef.value.offsetWidth / 100) * 3.6
-  const adapterOption: echarts.EChartsOption = {
+  const adapterOption: echarts.EChartsCoreOption = {
     series: [
       {
         barWidth: titleFontSize,

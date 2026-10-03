@@ -54,7 +54,7 @@ onMounted(() => {
     if (!chartRef.value) return
     chartInstance = echarts.init(chartRef.value)
 
-    const option: echarts.EChartsOption = {
+    const option: echarts.EChartsCoreOption = {
       tooltip: {
         position: 'top',
         formatter: (params: unknown) => {

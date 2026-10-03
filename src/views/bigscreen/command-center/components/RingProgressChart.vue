@@ -12,8 +12,7 @@ const props = defineProps<{
 const chartRef = ref<HTMLElement>()
 let chart: echarts.ECharts | null = null
 
-function getOption(title: string, value: number, max: number, unit: string): echarts.EChartsOption {
-  const percent = max > 0 ? (value / max) * 100 : 0
+function getOption(title: string, value: number, max: number, unit: string): echarts.EChartsCoreOption {
   const displayValue = unit === '%' ? value : value
   const displayText = unit === '%' ? `${displayValue}%` : `${displayValue}${unit}`
   const remaining = unit === '%' ? 100 - value : max - value

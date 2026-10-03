@@ -105,7 +105,7 @@ onMounted(() => {
       data: dataMap[name],
     }))
 
-    const option: echarts.EChartsOption = {
+    const option: echarts.EChartsCoreOption = {
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },

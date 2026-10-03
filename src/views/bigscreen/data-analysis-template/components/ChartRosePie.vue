@@ -10,7 +10,7 @@ function initChart() {
 
   chartInstance = echarts.init(chartRef.value)
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     title: {
       text: '5132',
       subtext: '总体',

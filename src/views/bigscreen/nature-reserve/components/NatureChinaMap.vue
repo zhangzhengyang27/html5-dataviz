@@ -13,7 +13,7 @@ const props = defineProps<{
 
 const mapLoaded = ref(false)
 
-const chartOption = computed<echarts.EChartsOption>(() => {
+const chartOption = computed<echarts.EChartsCoreOption>(() => {
   if (!mapLoaded.value) return {}
 
   return {
@@ -105,7 +105,7 @@ const chartOption = computed<echarts.EChartsOption>(() => {
 
 onMounted(async () => {
   const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default)
+  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
   mapLoaded.value = true
 })
 </script>

@@ -4,7 +4,6 @@ import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
 import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
-import DatavDecorations from '@/components/datav/DatavDecorations.vue'
 import DatavCountTo from '@/components/datav/DatavCountTo.vue'
 import DatavScrollTable from '@/components/datav/DatavScrollTable.vue'
 import AlarmBarChart from './components/AlarmBarChart.vue'
@@ -72,7 +71,7 @@ const alarmTableConfig = ref({
   waitTime: 3000,
   headerHeight: 32,
   columnWidth: [120, 140, 160],
-  align: ['left', 'left', 'left'],
+  align: ['left', 'left', 'left'] as Array<'left' | 'center' | 'right'>,
 })
 
 // 红外报警数据

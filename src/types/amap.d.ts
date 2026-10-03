@@ -14,6 +14,7 @@ declare namespace AMap {
   class Map {
     constructor(container: HTMLElement | null, opts?: Record<string, unknown>)
     add(markers: Marker[]): void
+    remove(overlays: unknown[]): void
   }
 
   class DistrictSearch {

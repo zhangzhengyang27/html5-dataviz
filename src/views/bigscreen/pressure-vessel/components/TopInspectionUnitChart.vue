@@ -23,7 +23,7 @@ onMounted(() => {
     if (!chartRef.value) return
     chartInstance = echarts.init(chartRef.value)
 
-    const option: echarts.EChartsOption = {
+    const option: echarts.EChartsCoreOption = {
       color: ['#5490CB', '#CCCCCC'],
       tooltip: {
         trigger: 'item',

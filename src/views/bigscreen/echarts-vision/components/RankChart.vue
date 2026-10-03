@@ -20,7 +20,7 @@ function initChart() {
   if (!chartRef.value) return
   chart = echarts.init(chartRef.value, 'dark')
 
-  const initOption: echarts.EChartsOption = {
+  const initOption: echarts.EChartsCoreOption = {
     backgroundColor: 'transparent',
     grid: {
       top: '10%',
@@ -83,7 +83,7 @@ function updateChart() {
   const provinceArr = allData.value.map((item) => item.name)
   const valueArr = allData.value.map((item) => item.value)
 
-  const dataOption: echarts.EChartsOption = {
+  const dataOption: echarts.EChartsCoreOption = {
     xAxis: { data: provinceArr },
     dataZoom: {
       show: false,
@@ -116,7 +116,7 @@ function updateChart() {
 function screenAdapter() {
   if (!chart || !chartRef.value) return
   const titleFontSize = (chartRef.value.offsetWidth / 100) * 3.6
-  const adapterOption: echarts.EChartsOption = {
+  const adapterOption: echarts.EChartsCoreOption = {
     series: [
       {
         barWidth: titleFontSize,

@@ -63,7 +63,6 @@ interface Emits {
   (event: 'stop', _count: number): void
 }
 const emit = defineEmits<Emits>()
-const scrollRef = ref<HTMLElement | null>(null)
 const slotListRef = ref<HTMLDivElement | null>(null)
 const realBoxRef = ref<HTMLDivElement | null>(null)
 const reqFrame = ref<number | null>(null)

@@ -15,7 +15,7 @@ defineOptions({ name: 'NatureReservePage' })
 // 当前时间
 const currentTime = ref('')
 const currentDate = ref('')
-let timer: ReturnType<typeof setInterval> | null = null
+let timer: ReturnType<typeof setInterval> | undefined = undefined
 
 function updateTime() {
   const date = new Date()

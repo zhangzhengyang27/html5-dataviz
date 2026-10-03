@@ -155,7 +155,7 @@ function initChart() {
           },
         ]
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     grid: {
       top: '10%',
       containLabel: true,

@@ -79,7 +79,7 @@ function initChart() {
     },
   }))
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     tooltip: {
       trigger: 'item',
       confine: true,

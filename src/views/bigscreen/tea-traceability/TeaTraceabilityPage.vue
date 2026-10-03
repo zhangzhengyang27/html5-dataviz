@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'

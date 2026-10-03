@@ -30,7 +30,7 @@ function initChart() {
   if (!chartRef.value) return
   chart = echarts.init(chartRef.value, 'dark')
 
-  const initOption: echarts.EChartsOption = {
+  const initOption: echarts.EChartsCoreOption = {
     backgroundColor: 'transparent',
     legend: {
       top: '10%',
@@ -88,7 +88,7 @@ function updateChart() {
     children: item.children,
   }))
 
-  const dataOption: echarts.EChartsOption = {
+  const dataOption: echarts.EChartsCoreOption = {
     legend: { data: legendData },
     series: [{ data: seriesData }],
   }
@@ -98,7 +98,7 @@ function updateChart() {
 function screenAdapter() {
   if (!chart || !chartRef.value) return
   titleFontSize.value = (chartRef.value.offsetWidth / 100) * 3.6
-  const adapterOption: echarts.EChartsOption = {
+  const adapterOption: echarts.EChartsCoreOption = {
     legend: {
       itemWidth: titleFontSize.value,
       itemHeight: titleFontSize.value,

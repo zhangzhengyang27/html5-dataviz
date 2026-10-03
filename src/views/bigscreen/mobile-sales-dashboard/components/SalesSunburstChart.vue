@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { EChartsOption } from 'echarts'
+import type { EChartsCoreOption } from 'echarts'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
 import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
 
@@ -135,7 +135,7 @@ const baseSeries = {
   ],
 }
 
-const chartOptions = computed<EChartsOption>(() => ({
+const chartOptions = computed<EChartsCoreOption>(() => ({
   tooltip: {
     trigger: 'item',
     backgroundColor: 'rgba(19, 25, 47, 0.9)',

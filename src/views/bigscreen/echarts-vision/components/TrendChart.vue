@@ -30,7 +30,7 @@ function initChart() {
   if (!chartRef.value) return
   chart = echarts.init(chartRef.value, 'dark')
 
-  const initOption: echarts.EChartsOption = {
+  const initOption: echarts.EChartsCoreOption = {
     backgroundColor: 'transparent',
     grid: {
       left: '3%',
@@ -93,7 +93,7 @@ function updateChart() {
   const seriesArr = valueArr.map((item, index) => ({
     name: item.name,
     type: 'line' as const,
-    data: item.data.map((v) => parseFloat(v)),
+    data: item.data.map((v) => Number(v)),
     stack: choiceType.value,
     areaStyle: {
       color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -107,7 +107,7 @@ function updateChart() {
 
   const legendArr = valueArr.map((item) => item.name)
 
-  const dataOption: echarts.EChartsOption = {
+  const dataOption: echarts.EChartsCoreOption = {
     xAxis: { data: timeArr },
     legend: { data: legendArr },
     series: seriesArr,
@@ -118,7 +118,7 @@ function updateChart() {
 function screenAdapter() {
   if (!chart || !chartRef.value) return
   titleFontSize.value = (chartRef.value.offsetWidth / 100) * 3.6
-  const adapterOption: echarts.EChartsOption = {
+  const adapterOption: echarts.EChartsCoreOption = {
     legend: {
       itemWidth: titleFontSize.value,
       itemHeight: titleFontSize.value,
@@ -162,7 +162,7 @@ onUnmounted(() => {
           v-for="item in selectTypes"
           :key="item.key"
           class="px-4 py-2 text-sm text-[#b7e1ff] hover:bg-[rgba(37,125,255,0.2)] cursor-pointer transition-colors"
-          @click="handleSelect(item.key)"
+          @click="handleSelect(item.key as 'map' | 'seller' | 'commodity')"
         >
           {{ item.text }}
         </div>

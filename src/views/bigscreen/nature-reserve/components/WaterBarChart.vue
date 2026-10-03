@@ -7,7 +7,7 @@ const props = defineProps<{
   labels: string[]
 }>()
 
-const chartOption = computed<echarts.EChartsOption>(() => ({
+const chartOption = computed<echarts.EChartsCoreOption>(() => ({
   grid: {
     top: 20,
     left: 40,

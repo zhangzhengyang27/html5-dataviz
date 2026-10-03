@@ -11,7 +11,7 @@ onMounted(() => {
     if (!chartRef.value) return
     chartInstance = echarts.init(chartRef.value)
 
-    const option: echarts.EChartsOption = {
+    const option: echarts.EChartsCoreOption = {
       legend: {
         orient: 'horizontal',
         x: 'center',

@@ -15,7 +15,7 @@ function initChart() {
 
   chartInstance = echarts.init(chartRef.value)
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     title: {
       text: props.value + '%',
       x: 'center',

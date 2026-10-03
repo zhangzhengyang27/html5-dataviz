@@ -32,14 +32,14 @@
             <div class="h-[330px] pb-5">
               <TotalUser
                 :today-user="userData.userToday"
-                :growth-last-day="+userData.userGrowthLastDay || 0"
-                :growth-last-month="+userData.userGrowthLastMonth || 0"
+                :growth-last-day="Number(userData.userGrowthLastDay) || 0"
+                :growth-last-month="Number(userData.userGrowthLastMonth) || 0"
               />
             </div>
 
             <!-- 平均年龄统计 -->
             <div class="h-[340px] pb-5">
-              <AverageAge :data="ageData" :avg-age="+userData.averageAge || 0" />
+              <AverageAge :data="ageData" :avg-age="Number(userData.averageAge) || 0" />
             </div>
 
             <!-- 设备统计 -->

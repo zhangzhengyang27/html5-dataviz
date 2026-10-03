@@ -96,16 +96,15 @@ onMounted(async () => {
 
   // 注册世界地图
   const worldGeoJson = await import('@/assets/geo/world.json')
-  echarts.registerMap('world', worldGeoJson.default)
+  echarts.registerMap('world', worldGeoJson.default as unknown as Parameters<typeof echarts.registerMap>[1])
 
   chartInstance = echarts.init(chartRef.value)
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     baseOption: {
       animationDurationUpdate: 1000,
       animationEasingUpdate: 'quinticInOut',
       timeline: {
-        axisType: 'category',
         orient: 'vertical',
         autoPlay: true,
         inverse: true,
@@ -144,7 +143,8 @@ onMounted(async () => {
           },
         },
         data: timelineData.map((ele) => ele.time),
-      },
+        // 收敛到 v5 官方 timeline 类型：遗留键名（normal/emphasis 嵌套等）由运行时兼容
+      } as echarts.TimelineComponentOption,
       tooltip: {
         formatter: function (params: unknown) {
           const p = params as { data?: { value: (string | number)[] } }
@@ -224,7 +224,7 @@ onMounted(async () => {
         },
       ],
     },
-    options: [] as echarts.EChartsOption[],
+    options: [] as echarts.EChartsCoreOption[],
   }
 
   for (let i = 0; i < timelineData.length; i++) {
@@ -236,7 +236,7 @@ onMounted(async () => {
     })
     restValue = (data[0].value[0] as number) * (restPercent / (data[0].value[1] as number))
 
-    const opt: echarts.EChartsOption = {
+    const opt: echarts.EChartsCoreOption = {
       visualMap: [
         {
           dimension: 0,
@@ -284,7 +284,7 @@ onMounted(async () => {
         },
       ],
     }
-    ;(option.options as echarts.EChartsOption[]).push(opt)
+    ;(option.options as echarts.EChartsCoreOption[]).push(opt)
   }
 
   chartInstance.setOption(option)

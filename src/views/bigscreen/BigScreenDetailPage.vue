@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from 'vue'
+import { computed, defineAsyncComponent, type Component } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { bigscreenList } from '@/config/bigscreenData'
 import EmptyState from '@/components/layout/EmptyState.vue'
@@ -12,7 +12,8 @@ defineOptions({
 const route = useRoute()
 const router = useRouter()
 
-const componentMap: Record<string, () => Promise<typeof import('*.vue')>> = {
+// 动态 import 返回的是模块命名空间（含 .default），与 vue 的异步组件约定一致
+const componentMap: Record<string, () => Promise<Component | { default: Component }>> = {
   'business-dashboard': () => import('../business/BusinessDashboardPage.vue'),
   'report-dashboard': () => import('../report/ReportDashboardPage.vue'),
   dashboard: () => import('../dashboard/DashboardPage.vue'),

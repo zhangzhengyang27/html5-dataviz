@@ -11,12 +11,12 @@ import type {
  * 首次访问某库时才拉取对应 chunk，并缓存 Promise。
  */
 const DATASET_LOADERS: Record<string, () => Promise<ChartExample[]>> = {
-  antv: () => import('@/data/charts/antv.json').then((m) => m.default as ChartExample[]),
+  antv: () => import('@/data/charts/antv.json').then((m) => m.default as unknown as ChartExample[]),
   apexcharts: () =>
-    import('@/data/charts/apexcharts.json').then((m) => m.default as ChartExample[]),
-  chartjs: () => import('@/data/charts/chartjs.json').then((m) => m.default as ChartExample[]),
-  d3: () => import('@/data/charts/d3.json').then((m) => m.default as ChartExample[]),
-  echarts: () => import('@/data/charts/echarts.json').then((m) => m.default as ChartExample[]),
+    import('@/data/charts/apexcharts.json').then((m) => m.default as unknown as ChartExample[]),
+  chartjs: () => import('@/data/charts/chartjs.json').then((m) => m.default as unknown as ChartExample[]),
+  d3: () => import('@/data/charts/d3.json').then((m) => m.default as unknown as ChartExample[]),
+  echarts: () => import('@/data/charts/echarts.json').then((m) => m.default as unknown as ChartExample[]),
 }
 
 const datasetCache = new Map<string, Promise<ChartExample[]>>()

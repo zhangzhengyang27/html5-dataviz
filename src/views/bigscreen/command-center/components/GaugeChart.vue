@@ -12,7 +12,7 @@ let chart: echarts.ECharts | null = null
 
 const themeColor = ['#F35331', '#2499F8', '#3DF098', '#33B734']
 
-function getOption(name: string, value: number): echarts.EChartsOption {
+function getOption(name: string, value: number): echarts.EChartsCoreOption {
   return {
     title: { text: '' },
     tooltip: {

@@ -48,7 +48,7 @@ const initChart = () => {
 
   chartInstance = echarts.init(chartRef.value)
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     tooltip: {
       trigger: 'item',
     },
@@ -127,7 +127,7 @@ const handleResize = () => {
 onMounted(async () => {
   // 注册中国地图
   const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default)
+  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
 
   initChart()
   window.addEventListener('resize', handleResize)

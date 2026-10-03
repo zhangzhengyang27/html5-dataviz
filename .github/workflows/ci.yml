@@ -26,15 +26,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: 类型检查
+        run: pnpm typecheck
+
       - name: 单元测试
         run: pnpm test
 
       - name: 构建
         run: pnpm build
-
-      # 非阻塞：迁移而来的大屏/示例目录存在 ~150 个既有类型错误（中期还债项，
-      # 与 eslint 对 src/views/bigscreen/** 的 ignore 是同一批历史代码）。
-      # 类型债收敛到 0 后，移除 continue-on-error 让本步转为阻塞。
-      - name: 类型检查（非阻塞）
-        run: pnpm typecheck
-        continue-on-error: true

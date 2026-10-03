@@ -29,7 +29,7 @@ onMounted(() => {
   if (!chartRef.value) return
   chartInstance = echarts.init(chartRef.value)
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'line', lineStyle: { opacity: 0 } },

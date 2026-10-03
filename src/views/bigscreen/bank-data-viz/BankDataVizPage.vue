@@ -140,7 +140,7 @@ function useChart(elRef: () => HTMLDivElement | null, initFn: (chart: echarts.EC
 
   onMounted(async () => {
     const chinaGeoJson = await import('@/assets/geo/china.json')
-    echarts.registerMap('china', chinaGeoJson.default)
+    echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
 
     nextTick(() => {
       const el = elRef()

@@ -12,9 +12,8 @@ const hasError = ref(false)
 interface MapvglAPI {
   View: new (options: { map: unknown }) => { addLayer: (layer: unknown) => void }
   LineLayer: new (options: Record<string, unknown>) => { setData: (data: unknown[]) => void }
-  LinePointLayer: new (options: Record<string, unknown>) => {
-    setData: (data: unknown[]) => void
-  } & {
+  LinePointLayer: {
+    new (options: Record<string, unknown>): { setData: (data: unknown[]) => void }
     ANIMATION_TYPE_SMOOTH: string
     SHAPE_TYPE_CIRCLE: string
   }

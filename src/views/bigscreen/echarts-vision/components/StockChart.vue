@@ -36,7 +36,7 @@ function initChart() {
   if (!chartRef.value) return
   chart = echarts.init(chartRef.value, 'dark')
 
-  const initOption: echarts.EChartsOption = {
+  const initOption: echarts.EChartsCoreOption = {
     backgroundColor: 'transparent',
   }
   chart.setOption(initOption)
@@ -105,7 +105,7 @@ function updateChart() {
     radius: ['55%', '70%'],
   }))
 
-  const dataOption: echarts.EChartsOption = {
+  const dataOption: echarts.EChartsCoreOption = {
     series: seriesArr,
   }
   chart.setOption(dataOption)
@@ -122,7 +122,7 @@ function screenAdapter() {
     label: { fontSize: titleFontSize / 2 },
   }))
 
-  const adapterOption: echarts.EChartsOption = {
+  const adapterOption: echarts.EChartsCoreOption = {
     series: seriesArr,
   }
   chart.setOption(adapterOption)

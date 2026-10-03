@@ -75,12 +75,12 @@ onMounted(async () => {
 
   // 注册中国地图
   const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default)
+  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
 
   chartInstance = echarts.init(chartRef.value)
 
   // 使用中国地图简化版（因为没有完整的geoJson，使用散点图模拟）
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     tooltip: {
       trigger: 'item',
       formatter: (params: unknown) => {

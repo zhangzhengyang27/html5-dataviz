@@ -6,7 +6,7 @@ const props = defineProps<{
   value: number
 }>()
 
-const chartOption = computed<echarts.EChartsOption>(() => ({
+const chartOption = computed<echarts.EChartsCoreOption>(() => ({
   series: [
     {
       type: 'gauge',

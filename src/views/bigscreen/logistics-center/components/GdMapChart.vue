@@ -19,13 +19,13 @@ async function initChart() {
 
   // 动态导入中国地图数据
   const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('中国', chinaGeoJson.default)
+  echarts.registerMap('中国', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
 
   chartInstance = echarts.init(chartRef.value)
 
   const yMax = Math.max(...props.data.map((item) => item.value))
 
-  const option: echarts.EChartsOption = {
+  const option: echarts.EChartsCoreOption = {
     animation: true,
     tooltip: {
       show: true,

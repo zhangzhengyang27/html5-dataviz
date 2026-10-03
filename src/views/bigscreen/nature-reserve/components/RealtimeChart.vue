@@ -12,7 +12,7 @@ const props = defineProps<{
   seriesData: number[]
 }>()
 
-const chartOption = computed<echarts.EChartsOption>(() => ({
+const chartOption = computed<echarts.EChartsCoreOption>(() => ({
   grid: {
     top: 30,
     left: 40,

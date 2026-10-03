@@ -94,7 +94,7 @@ onMounted(() => {
       data: dataMap[name],
     }))
 
-    const option: echarts.EChartsOption = {
+    const option: echarts.EChartsCoreOption = {
       tooltip: {
         show: true,
         backgroundColor: '#fff',

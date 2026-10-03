@@ -67,7 +67,7 @@ export interface MapDataItem {
 
 export interface WaterLevelConfig {
   /** 水位值：单个值或多个水位值数组（历史数据传数组，兼容两者） */
-  data: number | number[]
+  data: number[]
   shape?: string
   waveNum?: number
   waveHeight?: number
