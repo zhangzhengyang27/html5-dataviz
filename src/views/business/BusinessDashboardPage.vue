@@ -207,7 +207,8 @@ const realTimeOrder = ref<{ date: string[]; data: number[] }>({
 const { geoJson: mapData, load: loadMapData } = useMapGeoJson(
   'china',
   '/echarts-data/data/asset/geo/china.json',
-  'https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json'
+  // 本地兜底（原为 geo.datav.aliyun.com 外链，内网/离线不可用）
+  '/map-geojson/china.json'
 )
 
 /**

@@ -16,9 +16,13 @@
  *   <MonacoCodeEditor v-model="code" language="vue" read-only :minimap="true" />
  */
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { VueMonacoEditor } from '@guolao/vue-monaco-editor'
+import { loader, VueMonacoEditor } from '@guolao/vue-monaco-editor'
 import { useTheme } from '@/composables/useTheme'
 import type * as monaco from 'monaco-editor'
+
+// monaco 资源本地化：默认从 jsdelivr CDN 运行时加载，内网/离线不可用。
+// vite 插件在启动/构建时把 node_modules/monaco-editor/min/vs 复制到 public/monaco/vs。
+loader.config({ paths: { vs: `${import.meta.env.BASE_URL}monaco/vs` } })
 
 /** Monaco 原生编辑器配置类型 */
 type MonacoOptions = monaco.editor.IStandaloneEditorConstructionOptions

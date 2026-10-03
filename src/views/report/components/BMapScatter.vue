@@ -40,7 +40,8 @@ const MAP_CENTER = [104.195397, 35.86166]
 const MAP_ZOOM = 1.2
 const TOP_CITY_COUNT = 6
 const SYMBOL_SIZE_DIVISOR = 15
-const MAP_URL = 'https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json'
+// 本地 GeoJSON（原为 geo.datav.aliyun.com 外链，内网/离线不可用），datav 同源 schema
+const MAP_URL = '/map-geojson/china.json'
 
 const convertData = (data, geo) => {
   if (!data?.length || !geo) return []
