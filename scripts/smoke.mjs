@@ -57,7 +57,7 @@ if (renderFailCount > 0) failures.push('图表详情页出现"渲染失败"文�
 console.log(`图表详情 canvas 数: ${detailCanvas}, 渲染失败文案: ${renderFailCount}`)
 
 // 源代码弹窗：打开 → 出现 → 关闭 → 移除（rAF 正常的独立 Chromium 下验证 Transition 全流程）
-await page.locator('.chart-panel__actions [title="查看源代码"]').click()
+await page.locator('.title-actions [title="查看源代码"]').click()
 await page.waitForSelector('.scm', { timeout: 5000 })
 await page.locator('.scm__close').click()
 try {

@@ -291,10 +291,16 @@ onBeforeUnmount(() => {
           </div>
 
           <div class="title-actions">
-            <AppButton title="下载源码" @click="handleDownload">
+            <AppButton class="panel-btn" title="查看源代码" @click="sourceModalOpen = true">
+              <AppIcon icon="ms:code" :size="16" />
+            </AppButton>
+            <AppButton class="panel-btn" title="刷新预览" @click="handlePreviewRefresh">
+              <AppIcon icon="ms:refresh" :size="16" />
+            </AppButton>
+            <AppButton class="panel-btn" title="下载源码" @click="handleDownload">
               <AppIcon icon="ms:download" :size="16" />
             </AppButton>
-            <AppButton title="全屏预览" @click="handleFullscreen">
+            <AppButton class="panel-btn" title="全屏预览" @click="handleFullscreen">
               <AppIcon :icon="isFullscreen ? 'ms:fullscreen_exit' : 'ms:fullscreen'" :size="16" />
             </AppButton>
           </div>
@@ -314,23 +320,6 @@ onBeforeUnmount(() => {
               <AppIcon icon="ms:monitoring" :size="14" />
               实时预览
             </span>
-            <div class="chart-panel__actions">
-              <AppButton class="panel-btn" title="刷新" @click="handlePreviewRefresh">
-                <AppIcon icon="ms:refresh" :size="15" />
-              </AppButton>
-              <AppButton class="panel-btn" title="查看源代码" @click="sourceModalOpen = true">
-                <AppIcon icon="ms:code" :size="15" />
-              </AppButton>
-              <AppButton class="panel-btn" title="下载源码" @click="handleDownload">
-                <AppIcon icon="ms:download" :size="15" />
-              </AppButton>
-              <AppButton class="panel-btn" title="全屏" @click="handleFullscreen">
-                <AppIcon
-                  :icon="isFullscreen ? 'ms:fullscreen_exit' : 'ms:fullscreen'"
-                  :size="15"
-                />
-              </AppButton>
-            </div>
           </div>
           <div class="chart-panel__stage">
             <component :is="localComp" v-if="localComp" :key="renderKey" />
@@ -528,12 +517,6 @@ onBeforeUnmount(() => {
   color: rgb(var(--color-primary-rgb));
 }
 
-.chart-panel__actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .panel-btn {
   display: inline-flex;
   align-items: center;
@@ -577,11 +560,7 @@ onBeforeUnmount(() => {
 /* ── 响应式 ──────────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .title-row {
-    grid-template-columns: auto 1fr;
-  }
-
-  .title-actions {
-    display: none;
+    grid-template-columns: auto 1fr auto;
   }
 
   .detail-title {
