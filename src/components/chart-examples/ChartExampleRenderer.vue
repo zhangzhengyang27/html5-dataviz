@@ -25,6 +25,8 @@ const sfcRendererRef = ref<InstanceType<typeof VueSfcRenderer> | null>(null)
 const chartContainerRef = ref<HTMLDivElement | null>(null)
 let chartInstance: unknown = null
 let antvPlotInstance: unknown = null
+// 桥接官方脚本异步取数失败的 window 监听（渲染新示例/卸载时移除旧监听）
+let activeRejectionHandler: ((e: PromiseRejectionEvent) => void) | null = null
 
 function cleanupChart() {
   if (chartInstance && typeof (chartInstance as { destroy?: () => void }).destroy === 'function') {
@@ -65,8 +67,43 @@ async function renderEchartsOption() {
   // GL 示例必须在 init 前完成扩展注册（globe/lines3D/flowGL 等系列不在核心包里）
   if (props.example.requiresGl) await import('echarts-gl')
   const echarts = await import('echarts')
+  // requiresMap 条目的地图注册责任在宿主（官方脚本自身不含 registerMap），
+  // 预注册 china + world 两张常用图，条目用不到的注册会被 echarts 忽略
+  if (props.example.requiresMap) {
+    for (const [name, file] of [
+      ['china', '/map-geojson/china.json'],
+      ['world', '/map-geojson/world.json'],
+    ] as const) {
+      try {
+        const geo = await fetchJson(file)
+        echarts.registerMap(name, geo as never)
+      } catch {
+        // 单张地图注册失败不阻断渲染：条目可能只用另一张或自备地理数据
+      }
+    }
+  }
   const chart = echarts.init(container)
   chartInstance = chart
+
+  // 官方脚本的异步取数链（fetch().then(...)）在求值返回后才执行，
+  // 其失败表现为未处理 rejection 而非同步异常——桥接到错误态可见
+  if (activeRejectionHandler) window.removeEventListener('unhandledrejection', activeRejectionHandler)
+  const onUnhandledRejection = (e: PromiseRejectionEvent) => {
+    const msg = String((e.reason as Error)?.message ?? e.reason ?? '')
+    if (/echarts-data|Failed to fetch|加载资源失败|not exists/i.test(msg) && !error.value) {
+      error.value = `示例数据加载失败: ${msg}`
+    }
+  }
+  window.addEventListener('unhandledrejection', onUnhandledRejection)
+  activeRejectionHandler = onUnhandledRejection
+
+  // ecStat / ecSimpleTransform / ecSimpleOptionPlayer 是裸全局依赖的官方扩展库，
+  // 官方脚本直接引用，需在求值前经 loadScript 挂到 window（loadScript 对同 src 幂等）
+  const code = props.example.optionCode ?? ''
+  if (/ecStat/.test(code)) await loadScript('/echarts-data/lib/ecStat.min.js')
+  if (/ecSimpleTransform/.test(code)) await loadScript('/echarts-data/lib/ecSimpleTransform.js')
+  if (/ecSimpleOptionPlayer/.test(code))
+    await loadScript('/echarts-data/lib/ecSimpleOptionPlayer.min.js')
 
   let option: unknown
   if (props.example.optionCode) {
@@ -78,6 +115,7 @@ async function renderEchartsOption() {
       'loadScript',
       'registerMap',
       'registerTransform',
+      'ROOT_PATH',
       'console',
       '"use strict";\n' +
         'var option;\n' +
@@ -92,6 +130,7 @@ async function renderEchartsOption() {
       loadScript,
       (name: string, geoJson: unknown) => echarts.registerMap(name, geoJson as never),
       (t: unknown) => echarts.registerTransform(t as never),
+      '/echarts-data',
       console
     )
   }
@@ -137,7 +176,7 @@ async function renderAntvConfig() {
  * SFC 编译链，导致渲染空白 + "缺失 componentPath" 徽章）；
  * SFC 编译仅服务于显式 component 类型（8 个 antv 条目）。
  */
-const OPTION_KINDS = ['echarts-option', 'echarts-api-async', 'antv-config'] as const
+const OPTION_KINDS = ['option', 'api-async', 'antv-config'] as const
 
 const usesSfc = computed(() => {
   const e = props.example
@@ -159,8 +198,8 @@ async function renderExample() {
     if (props.example.optionCode) {
       cleanupChart()
       switch (props.example.loaderKind) {
-        case 'echarts-option':
-        case 'echarts-api-async':
+        case 'option':
+        case 'api-async':
           await renderEchartsOption()
           break
         case 'antv-config':
@@ -222,6 +261,10 @@ watch(
 
 onUnmounted(() => {
   cleanupChart()
+  if (activeRejectionHandler) {
+    window.removeEventListener('unhandledrejection', activeRejectionHandler)
+    activeRejectionHandler = null
+  }
 })
 </script>
 
@@ -242,10 +285,11 @@ onUnmounted(() => {
     </div>
 
     <div class="renderer-stage">
-      <div v-if="loading" class="renderer-state">正在加载图表...</div>
-      <div v-else-if="error" class="renderer-state renderer-state--error">{{ error }}</div>
+      <!-- 容器常驻 DOM：renderExample 在 loading=true 时同步执行，
+           若容器走条件分支则 ref 恒为 null，echarts/antv 初始化会静默跳过 -->
+      <div v-show="!usesSfc" ref="chartContainerRef" class="chart-container" />
       <VueSfcRenderer
-        v-else-if="usesSfc"
+        v-if="usesSfc"
         ref="sfcRendererRef"
         :source="{
           raw: example.componentCode!,
@@ -261,9 +305,8 @@ onUnmounted(() => {
           <div class="renderer-state renderer-state--error">{{ sfcError }}</div>
         </template>
       </VueSfcRenderer>
-      <template v-else>
-        <div ref="chartContainerRef" class="chart-container" />
-      </template>
+      <div v-if="loading" class="renderer-state">正在加载图表...</div>
+      <div v-else-if="error" class="renderer-state renderer-state--error">{{ error }}</div>
     </div>
   </div>
 </template>
