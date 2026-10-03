@@ -196,7 +196,7 @@ const { filters, debouncedFilters } = useListFilter<ChartLibraryFilters>({
   urlKeys: { search: 'q', category: 'cat' },
 })
 
-const limit = 24
+const initialPageSize = 24
 
 // ─── 数据承载 ref（由 useResourceFetch onSuccess 写入） ───
 const examples = ref<ChartExample[]>([])
@@ -205,11 +205,18 @@ const total = ref(0)
 // 跟踪缩略图加载失败的示例 id，用于响应式渲染占位符（替代直接 DOM 操作）
 const failedThumbnails = ref<Set<string>>(new Set())
 
+// 页码从 URL 恢复（刷新/分享保留页码；越界页码由 total 变化时的 clamp 二次请求自愈）
+function readInitialPage(): number {
+  const n = Number(new URLSearchParams(window.location.search).get('page'))
+  return Number.isInteger(n) && n >= 1 ? n : 1
+}
+
 // ─── 分页（替代手写 page/total/totalPages ref） ───
 // resetOnTotalChange=false：原代码 total 来自 API 响应，total 变化时不重置 page
-const { page, totalPages, setPage } = usePagination({
+const { page, totalPages, pageSize, setPage, setPageSize } = usePagination({
   total,
-  pageSize: limit,
+  pageSize: initialPageSize,
+  initialPage: readInitialPage(),
   resetOnTotalChange: false,
 })
 
@@ -226,7 +233,7 @@ const {
     const response = await getChartExamples({
       library: library.value,
       page: page.value,
-      limit,
+      limit: pageSize.value,
       category: filters.category || undefined,
       search: debouncedFilters.value.search.trim() || undefined,
     })
@@ -327,6 +334,34 @@ function handlePageChange(p: number) {
   setPage(p)
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
+
+// 每页条数切换：setPageSize 回到第 1 页；页码未变（已在第 1 页）时
+// useResourceFetch 的 watch 不会触发，需显式刷新
+function handlePageSizeChange(n: number) {
+  setPageSize(n)
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+  if (page.value === 1) {
+    void refreshExamples()
+  }
+}
+
+// page 进 URL：与 useListFilter 的 replaceState 口径一致（第 1 页不落参数，保持 URL 干净）
+watch(page, (p) => {
+  const params = new URLSearchParams(window.location.search)
+  if (p <= 1) {
+    params.delete('page')
+  } else {
+    params.set('page', String(p))
+  }
+  const newSearch = params.toString()
+  if (newSearch !== window.location.search.replace(/^\?/, '')) {
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${newSearch ? `?${newSearch}` : ''}${window.location.hash}`
+    )
+  }
+})
 
 // ─── 生命周期：初始化加载 ───
 onMounted(() => {
@@ -488,8 +523,9 @@ onDeactivated(() => {
               :page="page"
               :total-pages="totalPages"
               :total="total"
-              :page-size="limit"
+              :page-size="pageSize"
               @update:page="handlePageChange"
+              @update:page-size="handlePageSizeChange"
             />
           </template>
         </div>

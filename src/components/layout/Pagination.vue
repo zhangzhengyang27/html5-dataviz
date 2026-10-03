@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+// 显式引入组件本体：vitest 的 SSR 转换中 unplugin-vue-components 的 resolver 不生效
+//（同 AppButton/AppInput 约定）；样式在 main.ts 全局引入
+import { ElPagination } from 'element-plus/es/components/pagination/index.mjs'
 
 export interface PaginationProps {
   page: number

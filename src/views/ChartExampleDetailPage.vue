@@ -212,10 +212,7 @@ watch(
 
 onMounted(() => {
   document.addEventListener('fullscreenchange', syncFullscreenState)
-  const id = route.params.id
-  if (typeof id === 'string' && id) {
-    loadExample(id)
-  }
+  // 首次加载由上方 watch(route.params.id, { immediate: true }) 负责，这里不重复触发
 })
 
 onBeforeUnmount(() => {
