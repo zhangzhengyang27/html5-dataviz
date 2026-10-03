@@ -1,17 +1,30 @@
 <script setup lang="ts">
+/**
+ * EChartDemo — echarts 本地示例的统一渲染容器（294 个 SFC 的执行契约）
+ *
+ * 职责（2026-10 重设计）：
+ *  1. 承载 <v-chart>（vue-echarts，manual-update + autoresize）；
+ *  2. 以三种受支持的模式执行示例逻辑：静态 option / onReady 异步钩子 / setup 业务钩子；
+ *  3. 为示例提供统一上下文 ctx（echarts、myChart 延迟代理、loadScript、fetchJson 等）；
+ *  4. 加载中 / 渲染失败（可重试）两种运行态的呈现。
+ *
+ * 契约稳定性：option/onReady/setup/scripts 的语义被 294 个生成 SFC 依赖，
+ * 只能收紧不能变更；曾有的 optionCode/code/gl 字符串执行路径已随迁移退役（零消费方）。
+ */
 import { ref, onMounted, onBeforeUnmount, nextTick, type Ref } from 'vue'
 import VChart from 'vue-echarts'
 import * as echarts from 'echarts'
-import { toast } from '@/composables/useToast'
+import AppIcon from '@/components/common/AppIcon.vue'
+import AppButton from '@/components/common/AppButton.vue'
 import type VChartType from 'vue-echarts'
 
 export interface ChartContext {
-  echarts: typeof import('echarts')
+  echarts: typeof echarts
   /** 底层 ECharts 实例的代理，支持 myChart.setOption / getOption / on / resize 等 */
   myChart: Record<string, unknown>
   setOption: (opt: Record<string, unknown>, opts?: unknown) => void
   registerTransform: (transform: unknown) => void
-  registerMap: (name: string, geoJson: unknown) => Promise<void>
+  registerMap: (name: string, geoJson: unknown) => void
   loadScript: (src: string) => Promise<void>
   fetchJson: (path: string) => Promise<unknown>
 }
@@ -20,64 +33,49 @@ export interface ChartContext {
 export type ChartSetup = (ctx: ChartContext) => void | Promise<void | (() => void)>
 
 const props = defineProps<{
-  /** 静态 option 对象 */
+  /** 静态 option 对象（支持 Ref 自动解包） */
   option?: Record<string, unknown> | Ref<Record<string, unknown>>
   /** 异步初始化钩子：返回最终 option */
-  onReady?: (
-    ctx: ChartContext
-  ) => Promise<Record<string, unknown> | void> | Record<string, unknown> | void
+  onReady?: (ctx: ChartContext) => Promise<Record<string, unknown> | void> | Record<string, unknown> | void
   /** 示例业务逻辑钩子：在实例就绪后调用，统一承接 onMounted 内的差异代码 */
   setup?: ChartSetup
-  /** 官方示例 optionCode（赋值式 option = {...}），在实例就绪后执行并 setOption */
-  optionCode?: string
-  /** 直接执行 echarts 官方示例脚本（含 setOption 调用），注入 ctx 全局 */
-  code?: string
-  /** 执行 code 前需要预加载的外部脚本（/echarts-data/lib/...） */
+  /** 执行前需要预加载的本地脚本（/echarts-data/lib/...） */
   scripts?: string[]
-  /** 是否需要 echarts-gl，自动预加载 GL 扩展 */
-  gl?: boolean
 }>()
 
 const emit = defineEmits<{ error: [message: string] }>()
 
-// 复用 <v-chart>（vue-echarts），autoresize 自带尺寸自适应。
-// 此前依赖"全局注册"，但全站从未注册过该组件，导致图表实例永远初始化不出来；
-// 现改为本组件局部引入。echarts 全量包在模块求值期完成全部图表/painter 注册，
-// 确保 <v-chart> 挂载 init 时 CanvasRenderer 必然就绪（否则 zrender 报
-// "Renderer 'undefined' is not imported"，此前靠 chunk 求值顺序侥幸通过）。
 type VChartInstance = InstanceType<typeof VChartType>
 const chartRef = ref<VChartInstance | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
-// setup 返回的清理函数（如清除 setInterval/setTimeout），组件卸载时统一调用
+// setup 返回的清理函数（如清除 setInterval/setTimeout），重试与卸载时统一调用
 let cleanupFn: (() => void) | null = null
-
-function normalizeOption(): Record<string, unknown> | null {
-  const o = props.option
-  if (!o) return null
-  if (typeof o === 'object' && 'value' in o) {
-    const maybeRef = o as Ref<Record<string, unknown>>
-    if (maybeRef.value !== undefined) return maybeRef.value
-    return o as Record<string, unknown>
-  }
-  return o as Record<string, unknown>
-}
-
-async function getEcharts() {
-  // 全量 echarts 已在模块顶部静态引入（副作用完成注册），此处仅统一取用入口
-  return echarts as unknown as typeof import('echarts')
-}
 
 type AnyFn = (...args: unknown[]) => unknown
 
 /** 解析 vue-echarts 暴露的底层实例（chartRef.value.chart 即为 ECharts 实例） */
 function resolveInstance(): VChartInstance['chart'] | null {
   const c = chartRef.value
-  if (!c) return null
-  return c.chart ?? null
+  return c?.chart ?? null
 }
 
-/** 延迟解析代理：保持与原 332 个示例的 chartInstance 访问语义一致 */
+/**
+ * 有界等待实例就绪：v-chart 挂载与 ECharts init 存在异步间隙，
+ * 单次 nextTick 探测曾是"图表实例未初始化"竞态的来源；改为轮询直至超时。
+ */
+async function waitForInstance(timeoutMs = 1500): Promise<VChartInstance['chart'] | null> {
+  const stepMs = 32
+  for (let waited = 0; waited < timeoutMs; waited += stepMs) {
+    await nextTick()
+    const instance = resolveInstance()
+    if (instance) return instance
+    await new Promise((resolve) => setTimeout(resolve, stepMs))
+  }
+  return resolveInstance()
+}
+
+/** 延迟解析代理：保持与原示例 myChart 的访问语义一致（实例就绪前调用返回 no-op） */
 function buildMyChartProxy(): Record<string, unknown> {
   return new Proxy(
     {},
@@ -89,7 +87,7 @@ function buildMyChartProxy(): Record<string, unknown> {
           return () => undefined
         }
         if (prop === 'setOption') {
-          // 与 buildContext.setOption 语义统一（走 vue-echarts 实例、默认 merge，不强制 notMerge）
+          // 走 vue-echarts 实例、默认 merge，不强制 notMerge
           return (opt: unknown, opts?: unknown) => {
             const c = chartRef.value
             if (c && typeof c.setOption === 'function') c.setOption(opt as never, opts as never)
@@ -107,143 +105,72 @@ function buildMyChartProxy(): Record<string, unknown> {
   )
 }
 
-async function buildContext(): Promise<ChartContext> {
-  const echarts = await getEcharts()
-  const { loadScript } = await import('./loadScript')
+function buildContext(): ChartContext {
   return {
     echarts,
     myChart: buildMyChartProxy(),
-    setOption: (opt: Record<string, unknown>, opts?: unknown) => {
+    setOption: (opt, opts?) => {
       const c = chartRef.value
       if (c && typeof c.setOption === 'function') c.setOption(opt, opts as never)
     },
-    registerTransform: (t: unknown) => echarts.registerTransform(t as never),
-    registerMap: async (name: string, geoJson: unknown) =>
-      echarts.registerMap(name, geoJson as never),
-    loadScript: (src: string) => loadScript(src),
+    registerTransform: (t) => echarts.registerTransform(t as never),
+    registerMap: (name, geoJson) => echarts.registerMap(name, geoJson as never),
+    loadScript: async (src: string) => {
+      const { loadScript } = await import('./loadScript')
+      await loadScript(src)
+    },
     fetchJson: async (path: string) => {
-      const ROOT_PATH = '/echarts-data'
-      const r = await fetch(ROOT_PATH + path)
+      const r = await fetch('/echarts-data' + path)
       if (!r.ok) throw new Error(`加载资源失败: ${path} (${r.status})`)
       return r.json()
     },
   }
 }
 
+function normalizeOption(): Record<string, unknown> | null {
+  const o = props.option
+  if (!o) return null
+  if (typeof o === 'object' && 'value' in o) {
+    const maybeRef = o as Ref<Record<string, unknown>>
+    return maybeRef.value ?? (o as Record<string, unknown>)
+  }
+  return o as Record<string, unknown>
+}
+
 async function run() {
+  // 重试场景：先清掉上一轮 setup 的定时器/事件，避免叠加
+  cleanupFn?.()
+  cleanupFn = null
   loading.value = true
   error.value = null
   try {
-    // 先确保全量 echarts（全部图表类型）注册进 core，再执行任何 setOption
-    await getEcharts()
-    await nextTick()
-    const instance = resolveInstance()
+    // 全量 echarts 已在模块顶部静态引入（painter 注册时序确定），
+    // 此处等待 v-chart 完成挂载与 init
+    const instance = await waitForInstance()
     if (!instance) throw new Error('图表实例未初始化')
 
-    const { loadScript } = await import('./loadScript')
-    // echarts-gl 由 ES Module 入口自带 side-effect 注入（import echarts from 'echarts' + registerPreprocessor），
-    // 不应走 loadScript 注入 UMD 版（/echarts-data/lib/echarts-gl.min.js 是 v6 AMD/UMD 包，
-    // 会因 loadScript 临时屏蔽 window.define 而执行失败）。这里仅保证模块加载即可。
-    if (props.gl) {
-      await import('echarts-gl')
-    }
     if (props.scripts?.length) {
+      const { loadScript } = await import('./loadScript')
       await Promise.all(props.scripts.map((s) => loadScript(s)))
     }
 
+    // 静态 option 模式：无钩子时直接 setOption
     const staticOpt = normalizeOption()
-    if (staticOpt && !props.onReady && !props.code && !props.optionCode && !props.setup) {
+    if (staticOpt && !props.onReady && !props.setup) {
       instance.setOption(staticOpt)
     }
 
-    if (props.optionCode) {
-      const ctx = await buildContext()
-      const factory = new Function(
-        'ctx',
-        'echarts',
-        'myChart',
-        'loadScript',
-        'setOption',
-        'fetchJson',
-        'registerTransform',
-        'registerMap',
-        'window',
-        'document',
-        'setInterval',
-        'setTimeout',
-        'console',
-        'Promise',
-        'var option;\n' +
-          props.optionCode +
-          '\n;return (typeof option !== "undefined") ? option : undefined;'
-      ) as (...args: unknown[]) => Record<string, unknown> | undefined
-      const result = factory(
-        ctx,
-        ctx.echarts,
-        ctx.myChart,
-        ctx.loadScript,
-        ctx.setOption,
-        ctx.fetchJson,
-        ctx.registerTransform,
-        ctx.registerMap,
-        window,
-        document,
-        setInterval,
-        setTimeout,
-        console,
-        Promise
-      )
-      if (result) instance.setOption(result)
-    } else if (props.code) {
-      const ctx = await buildContext()
-      const factory = new Function(
-        'ctx',
-        'echarts',
-        'myChart',
-        'loadScript',
-        'setOption',
-        'fetchJson',
-        'registerTransform',
-        'registerMap',
-        'window',
-        'document',
-        'setInterval',
-        'setTimeout',
-        'console',
-        'Promise',
-        'var option;\n' + props.code
-      ) as (...args: unknown[]) => void
-      factory(
-        ctx,
-        ctx.echarts,
-        ctx.myChart,
-        ctx.loadScript,
-        ctx.setOption,
-        ctx.fetchJson,
-        ctx.registerTransform,
-        ctx.registerMap,
-        window,
-        document,
-        setInterval,
-        setTimeout,
-        console,
-        Promise
-      )
-    } else if (props.onReady) {
-      const ctx = await buildContext()
-      const result = await props.onReady(ctx)
+    if (props.onReady) {
+      const result = await props.onReady(buildContext())
       if (result) instance.setOption(result)
     }
 
-    // setup 钩子：统一承接示例的差异化业务逻辑（构建 option / 绑定事件 / 定时更新等）
     if (props.setup) {
-      const ctx = await buildContext()
-      cleanupFn = (await props.setup(ctx)) ?? null
+      cleanupFn = (await props.setup(buildContext())) ?? null
     }
   } catch (e) {
     error.value = e instanceof Error ? e.message : '渲染失败'
     emit('error', error.value)
-    toast.error(error.value)
   } finally {
     loading.value = false
   }
@@ -251,31 +178,87 @@ async function run() {
 
 onMounted(run)
 onBeforeUnmount(() => {
-  // 清理 setup 内创建的定时器 / 事件等；图表实例交由 vue-echarts 卸载时自动 dispose
   cleanupFn?.()
+  cleanupFn = null
 })
 </script>
 
 <template>
-  <div class="relative h-full w-full min-h-90">
+  <div class="echart-demo">
     <v-chart
       ref="chartRef"
-      class="h-full w-full"
+      class="echart-demo__chart"
       :option="{ xAxis: {}, yAxis: {}, series: [] }"
       manual-update
       autoresize
     />
-    <div
-      v-if="loading"
-      class="absolute inset-0 flex items-center justify-center text-[13px] text-slate-500"
-    >
-      加载中…
+    <div v-if="loading" class="echart-demo__state">
+      <AppIcon icon="ms:autorenew" :size="26" class="echart-demo__spinner" />
+      <span>图表加载中…</span>
     </div>
-    <div
-      v-else-if="error"
-      class="absolute inset-0 flex items-center justify-center text-[13px] text-red-500"
-    >
-      渲染失败：{{ error }}
+    <div v-else-if="error" class="echart-demo__state echart-demo__state--error">
+      <AppIcon icon="ms:error" :size="26" />
+      <span class="echart-demo__error-msg">渲染失败：{{ error }}</span>
+      <AppButton size="small" @click="run()">
+        <AppIcon icon="ms:refresh" :size="14" />
+        重试
+      </AppButton>
     </div>
   </div>
 </template>
+
+<style scoped>
+.echart-demo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+}
+
+.echart-demo__chart {
+  width: 100%;
+  height: 100%;
+}
+
+.echart-demo__state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgb(var(--color-text-secondary-rgb));
+  background: rgb(var(--color-background-rgb) / 0.6);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+.echart-demo__state--error {
+  color: rgb(var(--color-error-rgb));
+}
+
+.echart-demo__spinner {
+  animation: echart-demo-spin 1.2s linear infinite;
+  opacity: 0.7;
+}
+
+.echart-demo__error-msg {
+  max-width: 80%;
+  text-align: center;
+  word-break: break-all;
+}
+
+@keyframes echart-demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echart-demo__spinner {
+    animation: none;
+  }
+}
+</style>
