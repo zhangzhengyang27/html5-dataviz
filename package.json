@@ -21,7 +21,6 @@
     "@antv/util": "^3.3.11",
     "@echarts-x/custom-liquid-fill": "^1.0.2",
     "@echarts-x/custom-word-cloud": "^1.0.1",
-    "@guolao/vue-monaco-editor": "^1.6.0",
     "@types/dompurify": "^3.2.0",
     "@vue/compiler-sfc": "^3.5.43",
     "@vueuse/core": "^14.3.0",

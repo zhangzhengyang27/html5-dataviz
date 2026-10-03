@@ -12,13 +12,11 @@ import {
 import { useRoute, useRouter } from 'vue-router'
 import { getChartExample } from '@/api/chart-examples'
 import ChartExampleRenderer from '@/components/chart-examples/ChartExampleRenderer.vue'
-import SourcePane from '@/components/examples/SourcePane.vue'
+import SourceCodeModal from '@/components/chart-examples/SourceCodeModal.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
-import { toast } from '@/composables/useToast'
 import type { ChartExample } from '@/types/chart-examples'
-import type { CodeExample, CodeTab } from '@/types'
 import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
 // 确保进入示例详情页时 echarts 已加载（<v-chart> 依赖全局 echarts 实例）
 
@@ -52,6 +50,9 @@ const renderKey = ref(0)
 // 全屏
 const chartPanelRef = ref<HTMLElement | null>(null)
 const isFullscreen = ref(false)
+
+// 源代码弹窗
+const sourceModalOpen = ref(false)
 
 // ── 难度元信息 ─────────────────────────────────────────────────────────────
 const DIFFICULTY_META: Record<string, { label: string; tone: string }> = {
@@ -123,25 +124,15 @@ const sourceLanguage = computed<string>(() => {
   return 'javascript'
 })
 
+/** 源码面板标题栏显示的文件名 */
+const sourceFilename = computed<string>(() => {
+  if (!example.value) return 'source'
+  return `${example.value.id}.${sourceLanguage.value === 'vue' ? 'vue' : 'js'}`
+})
+
 const notFoundHtml = computed<string>(
   () => `示例 <code>${route.params.id}</code> 不存在或已被移除。`
 )
-
-const dummyExample = computed<CodeExample>(() => ({
-  id: example.value?.id ?? '',
-  title: example.value?.title ?? '',
-  description: example.value?.description ?? '',
-  category: example.value?.category ?? '',
-  categorySlug: example.value?.category ?? '',
-  topicSlug: 'data-visualization',
-  tags: example.value?.tags ?? [],
-  language: 'mixed',
-  html: '',
-  css: '',
-  js: '',
-  sourceFile: '',
-  difficulty: 'intermediate',
-}))
 
 async function loadExample(id: string) {
   loading.value = true
@@ -203,30 +194,6 @@ async function handleFullscreen() {
 
 function syncFullscreenState() {
   isFullscreen.value = !!document.fullscreenElement
-}
-
-function handleCodeChange(_tab: CodeTab, code: string) {
-  if (localComp.value) {
-    // 本地渲染分支：仅更新源码面板显示
-    localSource.value = code
-    if (example.value?.componentCode !== undefined) {
-      example.value = { ...example.value, componentCode: code }
-    }
-    return
-  }
-  if (!example.value) return
-  if (example.value.componentCode !== undefined) {
-    example.value = { ...example.value, componentCode: code }
-  } else if (example.value.optionCode !== undefined) {
-    example.value = { ...example.value, optionCode: code }
-  } else if (example.value.initCode !== undefined) {
-    example.value = { ...example.value, initCode: code }
-  }
-}
-
-function handleSave() {
-  // 当前后端暂无 chart example 更新接口，保存仅作用于本地预览
-  toast.success('已应用修改')
 }
 
 function goBack() {
@@ -334,73 +301,66 @@ onBeforeUnmount(() => {
         </div>
       </header>
 
-      <!-- ── Main Split ─────────────────────────────────────────── -->
-      <section class="main-split">
-        <!-- 预览 -->
-        <div class="split-preview">
-          <div
-            ref="chartPanelRef"
-            class="chart-panel"
-            :class="{ 'chart-panel--fullscreen': isFullscreen }"
-          >
-            <div class="chart-panel__head">
-              <span class="chart-panel__label">
-                <AppIcon icon="ms:monitoring" :size="14" />
-                实时预览
-              </span>
-              <div class="chart-panel__actions">
-                <AppButton class="panel-btn" title="刷新" @click="handlePreviewRefresh">
-                  <AppIcon icon="ms:refresh" :size="15" />
-                </AppButton>
-                <AppButton class="panel-btn" title="下载源码" @click="handleDownload">
-                  <AppIcon icon="ms:download" :size="15" />
-                </AppButton>
-                <AppButton class="panel-btn" title="全屏" @click="handleFullscreen">
-                  <AppIcon
-                    :icon="isFullscreen ? 'ms:fullscreen_exit' : 'ms:fullscreen'"
-                    :size="15"
-                  />
-                </AppButton>
-              </div>
-            </div>
-            <div class="chart-panel__stage">
-              <component :is="localComp" v-if="localComp" :key="renderKey" />
-              <ChartExampleRenderer
-                v-else
-                ref="rendererRef"
-                :example="example"
-                :show-toolbar="false"
-              />
+      <!-- ── Main：单列布局，预览优先 ─────────────────────────────────── -->
+      <section class="detail-main">
+        <!-- 实时预览（核心内容，全宽） -->
+        <div
+          ref="chartPanelRef"
+          class="chart-panel"
+          :class="{ 'chart-panel--fullscreen': isFullscreen }"
+        >
+          <div class="chart-panel__head">
+            <span class="chart-panel__label">
+              <AppIcon icon="ms:monitoring" :size="14" />
+              实时预览
+            </span>
+            <div class="chart-panel__actions">
+              <AppButton class="panel-btn" title="刷新" @click="handlePreviewRefresh">
+                <AppIcon icon="ms:refresh" :size="15" />
+              </AppButton>
+              <AppButton class="panel-btn" title="查看源代码" @click="sourceModalOpen = true">
+                <AppIcon icon="ms:code" :size="15" />
+              </AppButton>
+              <AppButton class="panel-btn" title="下载源码" @click="handleDownload">
+                <AppIcon icon="ms:download" :size="15" />
+              </AppButton>
+              <AppButton class="panel-btn" title="全屏" @click="handleFullscreen">
+                <AppIcon
+                  :icon="isFullscreen ? 'ms:fullscreen_exit' : 'ms:fullscreen'"
+                  :size="15"
+                />
+              </AppButton>
             </div>
           </div>
-        </div>
-
-        <!-- 源码 -->
-        <div class="split-source">
-          <div class="source-pane-wrapper">
-            <SourcePane
-              :example="dummyExample"
-              :source-code="sourceCode"
-              :source-language="sourceLanguage"
-              custom-save
-              @code-change="handleCodeChange"
-              @save="handleSave"
+          <div class="chart-panel__stage">
+            <component :is="localComp" v-if="localComp" :key="renderKey" />
+            <ChartExampleRenderer
+              v-else
+              ref="rendererRef"
+              :example="example"
+              :show-toolbar="false"
             />
           </div>
         </div>
       </section>
     </div>
+
+    <!-- 源代码弹窗（只读） -->
+    <SourceCodeModal
+      v-model:open="sourceModalOpen"
+      :title="example?.title ?? ''"
+      :code="sourceCode"
+      :language="sourceLanguage"
+      :filename="sourceFilename"
+    />
   </div>
 </template>
 
 <style scoped>
 .detail-page {
-  max-width: 1600px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 20px 24px 50px;
-  display: flex;
-  flex-direction: column;
-  height: calc(100vh - var(--header-height));
   box-sizing: border-box;
 }
 
@@ -512,22 +472,11 @@ onBeforeUnmount(() => {
   gap: 8px;
 }
 
-/* ── Main Split ──────────────────────────────────────────────────────────── */
-.main-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: 1fr;
-  gap: 20px;
-  flex: 1;
-  min-height: 0;
-}
-
-.split-preview,
-.split-source {
-  min-width: 0;
-  min-height: 0;
+/* ── Main：单列，预览优先 ────────────────────────────────────────────────── */
+.detail-main {
   display: flex;
   flex-direction: column;
+  gap: 20px;
 }
 
 .split-preview {
@@ -538,8 +487,7 @@ onBeforeUnmount(() => {
 .chart-panel {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: 0;
+  height: clamp(420px, 62vh, 720px);
   border-radius: var(--radius-lg);
   border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.5);
   background: rgb(var(--m3-surface-container-rgb));
@@ -615,6 +563,8 @@ onBeforeUnmount(() => {
 
 /* ── 全屏态 ──────────────────────────────────────────────────────────────── */
 .chart-panel:fullscreen {
+  height: 100vh;
+  width: 100vw;
   border-radius: 0;
   border: none;
   background: rgb(var(--color-background-rgb));
@@ -624,32 +574,7 @@ onBeforeUnmount(() => {
   padding: 24px;
 }
 
-/* ── 源码区 ──────────────────────────────────────────────────────────────── */
-.source-pane-wrapper {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.source-pane-wrapper :deep(.source-pane-root) {
-  border-radius: var(--radius-lg);
-  border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.5);
-}
-
 /* ── 响应式 ──────────────────────────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .main-split {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(420px, 1fr) minmax(320px, 1fr);
-    overflow-y: auto;
-  }
-
-  .detail-page {
-    height: calc(100vh - var(--header-height));
-  }
-}
-
 @media (max-width: 640px) {
   .title-row {
     grid-template-columns: auto 1fr;
@@ -661,6 +586,10 @@ onBeforeUnmount(() => {
 
   .detail-title {
     white-space: normal;
+  }
+
+  .chart-panel {
+    height: clamp(320px, 55vh, 520px);
   }
 }
 </style>

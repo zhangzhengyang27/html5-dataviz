@@ -27,8 +27,8 @@ vi.mock('@/api/chart-examples', () => ({
 vi.mock('@/components/chart-examples/ChartExampleRenderer.vue', () => ({
   default: { name: 'ChartExampleRenderer', template: '<div class="renderer-stub" />' },
 }))
-vi.mock('@/components/examples/SourcePane.vue', () => ({
-  default: { name: 'SourcePane', template: '<div class="source-stub" />' },
+vi.mock('@/components/common/code/CodeBlock.vue', () => ({
+  default: { name: 'CodeBlock', template: '<div class="code-stub" />', props: ['code', 'language'] },
 }))
 
 import ChartExampleDetailPage from '../ChartExampleDetailPage.vue'

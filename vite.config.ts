@@ -4,28 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import { cpSync } from 'node:fs'
 import { resolve } from 'path'
 
-/**
- * monaco 资源本地化：把 node_modules 的 min/vs 复制到 public/monaco/vs，
- * 替代 @monaco-editor/loader 默认的 jsdelivr CDN 运行时加载（内网/离线不可用）。
- * public/ 在 dev 下直接伺服、build 下整体拷入 dist；目录已 gitignore。
- */
-function copyMonacoVs() {
-  return {
-    name: 'copy-monaco-vs',
-    configResolved() {
-      cpSync(resolve(__dirname, 'node_modules/monaco-editor/min/vs'), resolve(__dirname, 'public/monaco/vs'), {
-        recursive: true,
-        force: true,
-      })
-    },
-  }
-}
-
 export default defineConfig({
-  plugins: [vue(), tailwindcss(), copyMonacoVs(), AutoImport({ resolvers: [ElementPlusResolver()] }), Components({ resolvers: [ElementPlusResolver()] })],
+  plugins: [vue(), tailwindcss(), AutoImport({ resolvers: [ElementPlusResolver()] }), Components({ resolvers: [ElementPlusResolver()] })],
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),

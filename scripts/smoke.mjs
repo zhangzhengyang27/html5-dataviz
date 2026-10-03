@@ -39,12 +39,33 @@ const canvasCount = await page.locator('canvas').count()
 if (canvasCount === 0) failures.push('大屏详情页未渲染出任何 canvas')
 console.log(`大屏 canvas 数: ${canvasCount}`)
 
-// 图表详情页必须有 canvas（本地 SFC 渲染证据）
+// 图表详情页必须有 canvas（本地 SFC 渲染证据）且不允许出现渲染失败文案。
+// echarts-vendor 冷启动加载 + 实例初始化可能超过固定等待，用显式轮询而非 sleep。
 await page.goto(BASE + '/charts/echarts/area-simple', { waitUntil: 'networkidle', timeout: 60000 })
-await page.waitForTimeout(3000)
-const detailCanvas = await page.locator('canvas').count()
+let detailCanvas = 0
+try {
+  await page.waitForFunction(() => document.querySelectorAll('canvas').length > 0, {
+    timeout: 20000,
+  })
+} catch {
+  // 超时后仍读取实际数量，给出准确失败信息
+}
+detailCanvas = await page.locator('canvas').count()
 if (detailCanvas === 0) failures.push('图表详情页未渲染出 canvas')
-console.log(`图表详情 canvas 数: ${detailCanvas}`)
+const renderFailCount = await page.getByText('渲染失败').count()
+if (renderFailCount > 0) failures.push('图表详情页出现"渲染失败"文案（图表未成功初始化）')
+console.log(`图表详情 canvas 数: ${detailCanvas}, 渲染失败文案: ${renderFailCount}`)
+
+// 源代码弹窗：打开 → 出现 → 关闭 → 移除（rAF 正常的独立 Chromium 下验证 Transition 全流程）
+await page.locator('.chart-panel__actions [title="查看源代码"]').click()
+await page.waitForSelector('.scm', { timeout: 5000 })
+await page.locator('.scm__close').click()
+try {
+  await page.waitForSelector('.scm', { state: 'detached', timeout: 5000 })
+  console.log('源代码弹窗开合正常')
+} catch {
+  failures.push('源代码弹窗关闭失败（leave 动画未完成或事件绑定断裂）')
+}
 
 if (externalRequests.length) {
   failures.push(`检测到运行时外链请求（内网部署会失败）:\n  ${externalRequests.slice(0, 5).join('\n  ')}`)
