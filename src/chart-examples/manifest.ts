@@ -2025,13 +2025,13 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   },
   {
     id: 'antv-case-statistical-scenario-compare-funnel',
-    title: '${{',
+    title: 'case statistical-scenario compare-funnel',
     category: '案例',
     tags: ['antv', 'g2plot', '案例'],
   },
   {
     id: 'antv-case-statistical-scenario-conversion-funnel',
-    title: '${(rate * 100).toFixed(0)}%',
+    title: 'case statistical-scenario conversion-funnel',
     category: '案例',
     tags: ['antv', 'g2plot', '案例'],
   },
@@ -3171,7 +3171,7 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   },
   {
     id: 'antv-pie-basic-pie-custome-label',
-    title: '${data.type}',
+    title: 'pie basic pie-custome-label',
     category: '饼图',
     tags: ['antv', 'g2plot', '饼图'],
   },

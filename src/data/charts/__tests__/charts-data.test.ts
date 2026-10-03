@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readdirSync } from 'node:fs'
 import antv from '../antv.json'
 import echarts from '../echarts.json'
+import { echartsLocalManifest, antvLocalManifest } from '@/chart-examples/manifest'
 
 const FILES = [
   { library: 'antv', data: antv, expected: 351 },
@@ -93,6 +94,25 @@ describe('静态图表数据', () => {
         expect(ids.has(record.id)).toBe(false)
         ids.add(record.id)
       }
+    }
+  })
+
+  // 防回归：生成器抓取官方 demo 标题时曾把未求值的模板表达式写进元数据
+  //（如 title: "${{"），直接显示在列表/详情/面包屑。代码字段里的模板串是合法内容，不在此列。
+  it('元数据 title/description 不得含未求值的模板表达式', () => {
+    const META_KEYS = ['title', 'titleEn', 'description', 'category'] as const
+    for (const { library, data } of FILES) {
+      for (const record of data as Record<string, unknown>[] & { id: string }[]) {
+        for (const key of META_KEYS) {
+          const value = record[key]
+          if (typeof value === 'string') {
+            expect(value, `${library} ${record.id}.${key}`).not.toMatch(/\$\{/)
+          }
+        }
+      }
+    }
+    for (const meta of [...echartsLocalManifest, ...antvLocalManifest]) {
+      expect(meta.title, `manifest ${meta.id}`).not.toMatch(/\$\{/)
     }
   })
 })
