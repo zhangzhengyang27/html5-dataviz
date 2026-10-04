@@ -418,8 +418,8 @@ onDeactivated(() => {
       <!-- Right Content -->
       <main class="chart-library-main">
         <div class="chart-library-page">
-          <!-- ─── GSAP 风格 Header（常显：选中分类后搜索仍可用，与大屏列表页行为一致） ─── -->
-          <header class="chart-library-header">
+          <!-- ─── GSAP 风格 Header：仅"全部分类"展示（选中分类时由 sub-header 承接，避免每级菜单都重复大头部） ─── -->
+          <header v-if="!filters.category" class="chart-library-header">
             <div class="chart-library-header__brand">
               <div class="chart-library-header__icon">
                 {{ meta.name.charAt(0).toUpperCase() }}
@@ -473,6 +473,24 @@ onDeactivated(() => {
             </div>
             <h2 class="chart-library-sub-header__title">{{ filters.category }}</h2>
             <span class="chart-library-sub-header__count">{{ total }} 个示例</span>
+            <!-- 分类态的紧凑搜索（大头部只在"全部"展示，搜索能力在此承接） -->
+            <div class="chart-library-sub-header__search">
+              <AppIcon icon="ms:search" :size="15" class="chart-library-sub-header__search-icon" />
+              <input
+                v-model="filters.search"
+                type="text"
+                class="chart-library-sub-header__search-input"
+                :placeholder="`在 ${filters.category} 中搜索...`"
+              />
+              <button
+                v-if="filters.search"
+                class="chart-library-sub-header__search-clear"
+                aria-label="清空搜索"
+                @click="filters.search = ''"
+              >
+                <AppIcon icon="ms:close" :size="13" />
+              </button>
+            </div>
           </div>
 
           <!-- Loading skeleton -->
@@ -773,6 +791,55 @@ onDeactivated(() => {
   margin-bottom: 28px;
   padding-bottom: 18px;
   border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.12);
+}
+
+/* 分类态紧凑搜索：占据剩余空间靠右，规格小于"全部"态的大头部搜索 */
+.chart-library-sub-header__search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  width: 260px;
+}
+
+.chart-library-sub-header__search-icon {
+  position: absolute;
+  left: 12px;
+  color: rgb(var(--color-text-secondary-rgb));
+  pointer-events: none;
+}
+
+.chart-library-sub-header__search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 32px 0 34px;
+  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
+  border-radius: var(--radius);
+  background: rgb(var(--color-surface-rgb));
+  color: rgb(var(--color-text-rgb));
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.chart-library-sub-header__search-input:focus {
+  outline: none;
+  border-color: rgb(var(--color-primary-rgb) / 0.5);
+}
+
+.chart-library-sub-header__search-clear {
+  position: absolute;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(var(--color-text-rgb) / 0.08);
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
 }
 
 .chart-library-sub-header__icon {
