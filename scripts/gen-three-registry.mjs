@@ -149,6 +149,10 @@ for (const source of sources) {
   const reg = parseRegistry(source)
   const compRoot = join(curioRoot, 'src/examples/components')
   const pubRoot = join(curioRoot, 'public')
+  // 源级共享文件文本也参与资产扫描（如 granary 的 messageData.ts 里引用豆子图标）
+  const extraTexts = (EXTRA_FILES[source] ?? []).map((rel) =>
+    readFileSync(join(compRoot, source, rel), 'utf8')
+  )
 
   for (const [i, e] of reg.examples.entries()) {
     if (seenIds.has(e.id)) errors.push(`${source}: id 重复 ${e.id}`)
@@ -176,8 +180,8 @@ for (const source of sources) {
     }
     copiedComponents.push(targetRel)
 
-    // 2) 源码静态路径扫描 → 资产/缩略图裁剪拷贝
-    const srcText = readFileSync(join(compRoot, hit), 'utf8')
+    // 2) 源码静态路径扫描 → 资产/缩略图裁剪拷贝（含源级共享文件文本）
+    const srcText = readFileSync(join(compRoot, hit), 'utf8') + extraTexts.join('')
     for (const p of extractAssetPaths(srcText)) {
       const from = join(pubRoot, p)
       if (!existsSync(from)) continue // 非资产路径（路由等），忽略
