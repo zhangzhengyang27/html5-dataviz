@@ -22,4 +22,9 @@ export const CHART_LIBRARIES: ChartLibraryDef[] = [
     name: 'AntV',
     description: 'AntV / G2Plot 示例集合，蚂蚁集团可视化解决方案，语义化语法、开箱即用。',
   },
+  {
+    id: 'three',
+    name: 'Three.js',
+    description: 'Three.js 三维示例集合（迁移自 curio 示例库）：几何/材质/灯光/加载器/CSS2D 标注等场景化演示。',
+  },
 ]

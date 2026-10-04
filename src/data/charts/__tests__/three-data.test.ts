@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import three from '../three.json'
+import { threeLocalManifest } from '@/chart-examples/manifest'
+
+// three 库（迁移自 curio）三方一致性。失配的表现是详情页 404 / 列表破图，
+// 构建期零报错——与 bigscreen 双真源一致性测试同思路：
+// ① id↔SFC 守恒由 charts-data.test.ts 的通用逻辑覆盖（文件按 {id}.vue 落盘）；
+// ② 这里锁 manifest 对齐与封面文件存在性，防 gen-three-registry.mjs 与 manifest 手改漂移。
+describe('three 库数据一致性', () => {
+  it('three.json 与 manifest 的 id 集合完全一致', () => {
+    const jsonIds = three.map((e) => e.id).sort()
+    const manifestIds = threeLocalManifest.map((m) => m.id).sort()
+    expect(jsonIds).toEqual(manifestIds)
+  })
+
+  it('manifest 元信息与 three.json 一致（title/category/tags）', () => {
+    const byId = new Map(three.map((e) => [e.id, e]))
+    for (const m of threeLocalManifest) {
+      const e = byId.get(m.id)
+      expect(e, `manifest 多出条目 ${m.id}`).toBeDefined()
+      expect(e!.title).toBe(m.title)
+      expect(e!.category).toBe(m.category)
+      expect(e!.tags).toEqual(m.tags)
+    }
+  })
+
+  it('每个条目的 thumbnail 都指向 public/ 下真实存在的文件', () => {
+    const missing = three
+      .filter((e) => e.thumbnail)
+      .filter((e) => !existsSync(join(process.cwd(), 'public', e.thumbnail!)))
+    expect(missing.map((m) => `${m.id} → ${m.thumbnail}`)).toEqual([])
+  })
+
+  it('category 不得残留源内前缀（threeExamples/）', () => {
+    const bad = three.filter((e) => /^threeExamples\//.test(e.category))
+    expect(bad.map((b) => b.id)).toEqual([])
+  })
+})

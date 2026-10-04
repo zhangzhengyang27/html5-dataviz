@@ -8,12 +8,14 @@ import type {
 /**
  * 各库数据集按需加载：JSON 不再静态 import（曾把 ~20MB 打进 base chunk）。
  * 首次访问某库时才拉取对应 chunk，并缓存 Promise。
- * 库白名单为 echarts / antv；apexcharts、chartjs、d3 已于 2026-10 删除（渲染器从未实现，数据残缺）。
+ * 库白名单为 echarts / antv / three；apexcharts、chartjs、d3 已于 2026-10 删除（渲染器从未实现，数据残缺）。
+ * three（2026-10-04 迁入）：全量本地 SFC，数据仅作列表元信息，渲染走详情页本地方案 B。
  */
 const DATASET_LOADERS: Record<string, () => Promise<ChartExample[]>> = {
   antv: () => import('@/data/charts/antv.json').then((m) => m.default as unknown as ChartExample[]),
   echarts: () =>
     import('@/data/charts/echarts.json').then((m) => m.default as unknown as ChartExample[]),
+  three: () => import('@/data/charts/three.json').then((m) => m.default as unknown as ChartExample[]),
 }
 
 const datasetCache = new Map<string, Promise<ChartExample[]>>()
