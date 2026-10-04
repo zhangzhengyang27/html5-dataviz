@@ -84,10 +84,6 @@ const filteredItems = computed<BigScreenConfig[]>(() => {
   })
 })
 
-const headerTitle = computed(() => filters.category || '全部大屏')
-
-const headerDescription = computed(() => `共 ${filteredItems.value.length} 个大屏可视化模板`)
-
 const errorMessage = computed(() => fetchError.value?.message ?? '加载大屏列表失败')
 
 function goToBigScreen(id: string) {
@@ -134,7 +130,12 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
 
     <main class="bigscreen-main">
       <div class="bigscreen-page">
-        <PageHeader :title="headerTitle" :description="headerDescription">
+        <!-- 大头部仅"全部"展示；选中分类时由子标题条承接（避免每级菜单重复大头部） -->
+        <PageHeader
+          v-if="!filters.category"
+          title="全部大屏"
+          :description="`共 ${filteredItems.length} 个大屏可视化模板`"
+        >
           <template #actions>
             <SearchFilterBar
               v-model:search="filters.search"
@@ -143,6 +144,22 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
             />
           </template>
         </PageHeader>
+
+        <!-- 分类子标题条（承接搜索） -->
+        <div v-else class="bigscreen-sub-header">
+          <div class="bigscreen-sub-header__icon">
+            <AppIcon icon="ms:desktop_windows" :size="22" />
+          </div>
+          <h2 class="bigscreen-sub-header__title">{{ filters.category }}</h2>
+          <span class="bigscreen-sub-header__count">{{ filteredItems.length }} 个大屏</span>
+          <div class="bigscreen-sub-header__search">
+            <SearchFilterBar
+              v-model:search="filters.search"
+              placeholder="搜索大屏名称或描述..."
+              class="bigscreen-sub-header__search-inner"
+            />
+          </div>
+        </div>
 
         <!-- Error -->
         <EmptyState
@@ -247,6 +264,52 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 20px;
+}
+
+/* 分类子标题条：大头部仅"全部"展示，分类下承接标题与搜索 */
+.bigscreen-sub-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.12);
+}
+
+.bigscreen-sub-header__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-lg);
+  color: rgb(var(--color-primary-rgb));
+  background: rgb(var(--color-primary-rgb) / 0.12);
+}
+
+.bigscreen-sub-header__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgb(var(--color-text-rgb));
+}
+
+.bigscreen-sub-header__count {
+  font-size: 0.85rem;
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+.bigscreen-sub-header__search {
+  margin-left: auto;
+}
+
+.bigscreen-sub-header__search-inner {
+  width: 260px;
+  margin-bottom: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 /* 合并进页头右侧的搜索框：剥离 SearchFilterBar 的独立卡片外壳 */
