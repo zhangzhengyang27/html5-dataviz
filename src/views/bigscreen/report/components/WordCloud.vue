@@ -11,8 +11,12 @@
 -->
 <script setup>
 import { computed } from 'vue'
-import '@echarts-x/custom-word-cloud'
+import * as echarts from 'echarts'
+import CustomWordCloud from '@echarts-x/custom-word-cloud'
 import { useReportStore } from '@/stores/reportStore'
+
+// custom-word-cloud 的 ESM 入口需手动注册，否则 renderItem: 'wordCloud' 不存在
+echarts.use(CustomWordCloud)
 
 const reportStore = useReportStore()
 
@@ -81,6 +85,7 @@ const option = computed(() => ({
   series: [
     {
       type: 'custom',
+      coordinateSystem: 'none',
       renderItem: 'wordCloud',
       data: transformedWordCloudData.value,
       itemPayload: {

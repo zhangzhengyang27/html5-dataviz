@@ -11,8 +11,12 @@
 -->
 <script setup>
 import { computed } from 'vue'
-import '@echarts-x/custom-liquid-fill'
+import * as echarts from 'echarts'
+import LiquidFill from '@echarts-x/custom-liquid-fill'
 import { useReportStore } from '@/stores/reportStore'
+
+// custom-liquid-fill 的 ESM 入口需手动注册，否则 renderItem: 'liquidFill' 不存在
+echarts.use(LiquidFill)
 
 const reportStore = useReportStore()
 
@@ -80,6 +84,7 @@ const option = computed(() => {
     series: [
       {
         type: 'custom',
+        coordinateSystem: 'none',
         renderItem: 'liquidFill',
         data: [value],
         itemPayload: {
