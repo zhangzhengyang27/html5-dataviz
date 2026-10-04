@@ -36,50 +36,27 @@ const data = [
   { x: '六月', y: 18, type: '二类' },
 ]
 const payload = {
-  plotClass: 'G2',
+  plotClass: 'Mix',
   options: {
     tooltip: false,
+    syncViewPadding: true,
     views: [
       {
-        region: {
-          start: { x: 0, y: 0 },
-          end: { x: 0.5, y: 1 },
-        },
+        region: { start: { x: 0, y: 0 }, end: { x: 0.5, y: 1 } },
         padding: [10, 20, 40, 50],
         data: subData,
-        meta: {
-          price: { nice: true },
-        },
-        axes: {},
-        geometries: [
-          {
-            type: 'point',
-            xField: 'carat',
-            yField: 'price',
-            mapping: {},
-          },
-        ],
-        interactions: [{ type: 'other-visible' }],
+        xField: 'x',
+        yField: 'price',
+        point: { size: 4 },
       },
       {
-        region: {
-          start: { x: 0.5, y: 0 },
-          end: { x: 1, y: 1 },
-        },
+        region: { start: { x: 0.5, y: 0 }, end: { x: 1, y: 1 } },
         padding: [10, 20, 40, 50],
-        data: subData,
-        meta: {
-          x: { nice: true },
-        },
-        axes: { x: { min: 0, tickCount: 5 } },
-        geometries: [
-          {
-            type: 'point',
-            xField: 'depth',
-            yField: 'x',
-            mapping: { shape: 'circle' },
-          },
-        ],
+        data,
+        xField: 'x',
+        yField: 'y',
+        seriesField: 'type',
+        point: { size: 4 },
       },
     ],
   },

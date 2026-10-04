@@ -66,8 +66,9 @@ async function sweepOne(browser, { library, id, kind, gl }) {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })
     let painted = 0
     let errText = null
-    // 轮询等渲染证据（canvas 或 svg）或错误态出现；GL 示例纹理/WebGL 编译慢给足窗口
-    const budget = gl ? 60000 : 12000
+    // 轮询等渲染证据（canvas 或 svg）或错误态出现；GL 纹理/WebGL 编译与
+    // 沙箱编译（并发下首个编译条目要拉编译器 chunk）都偏慢，给足窗口
+    const budget = gl ? 60000 : 20000
     const step = 800
     for (let waited = 0; waited < budget; waited += step) {
       await page.waitForTimeout(step)

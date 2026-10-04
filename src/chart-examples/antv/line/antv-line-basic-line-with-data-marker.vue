@@ -33,25 +33,22 @@ const data = [
   { x: '六月', y: 18, type: '二类' },
 ]
 const payload = {
-  plotClass: 'G2',
+  plotClass: 'Line',
   options: {
     autoFit: true,
-    height: 500,
     data,
-    meta: {
-      cpu: {
-        time: { type: 'cat' },
-        max: 100,
-        min: 0,
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
+    point: {
+      size: 5,
+      shape: 'circle',
+      style: {
+        lineWidth: 1,
+        stroke: '#fff',
       },
     },
-    xField: 'time',
-    yField: 'cpu',
-    seriesField: 'date',
-    tooltip: { showMarkers: false },
-    point: {
-      shape: 'breath-point',
-    },
+    smooth: true,
   },
 }
 
