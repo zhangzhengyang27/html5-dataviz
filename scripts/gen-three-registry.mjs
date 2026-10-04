@@ -49,6 +49,7 @@ function argOf(name, fallback) {
 }
 const curioRoot = resolve(argOf('--curio', CURIO_DEFAULT))
 const dryRun = args.includes('--dry-run')
+const overwrite = args.includes('--overwrite')
 const sources = (argOf('--source', SOURCES_ALL.join(','))).split(',').map((s) => s.trim()).filter(Boolean)
 
 for (const s of sources) {
@@ -130,7 +131,6 @@ function sizeOf(abs) {
 const now = new Date().toISOString()
 const outJsonPath = join(REPO, 'src/data/charts/three.json')
 const existing = existsSync(outJsonPath) ? JSON.parse(readFileSync(outJsonPath, 'utf8')) : []
-const otherEntries = existing.filter((e) => !sources.includes(e.__source))
 
 // 跨库 id 唯一性校验的数据集
 const foreignIds = new Set()
@@ -173,12 +173,16 @@ for (const source of sources) {
       continue
     }
     const targetRel = join('src/chart-examples/three', source, catDir, `${e.id}.vue`)
-    if (!dryRun) {
-      const toAbs = join(REPO, targetRel)
-      mkdirSync(dirname(toAbs), { recursive: true })
-      copyFileSync(join(compRoot, hit), toAbs)
+    const targetAbs = join(REPO, targetRel)
+    // 默认不覆盖已落盘组件：增量迁移不会冲掉本地 TS 微修（见 three/README.md）；
+    // 需要重置到 curio 原版时显式传 --overwrite
+    if (!existsSync(targetAbs) || overwrite) {
+      if (!dryRun) {
+        mkdirSync(dirname(targetAbs), { recursive: true })
+        copyFileSync(join(compRoot, hit), targetAbs)
+      }
+      copiedComponents.push(targetRel)
     }
-    copiedComponents.push(targetRel)
 
     // 2) 源码静态路径扫描 → 资产/缩略图裁剪拷贝（含源级共享文件文本）
     const srcText = readFileSync(join(compRoot, hit), 'utf8') + extraTexts.join('')
@@ -228,6 +232,10 @@ for (const source of sources) {
   }
 }
 
+// 按 id 集合替换式合并：本次重新生成的 id 覆盖旧条目，其余保留
+// （兼容旧版 three.json 无 __source 字段的情况，比按 source 过滤更稳健）
+const newIds = new Set(newEntries.map((e) => e.id))
+const otherEntries = existing.filter((e) => !newIds.has(e.id))
 const all = [...otherEntries, ...newEntries]
 const dup = all.length - new Set(all.map((e) => e.id)).size
 if (dup) errors.push(`three.json 内部 id 重复 ${dup} 处`)
@@ -239,8 +247,8 @@ if (errors.length) {
 }
 
 if (!dryRun) {
-  const clean = all.map(({ __source, ...rest }) => rest)
-  writeFileSync(outJsonPath, JSON.stringify(clean, null, 2) + '\n')
+  // 保留 __source：下次按 source 合并时识别归属（幂等重跑的前提），也便于溯源
+  writeFileSync(outJsonPath, JSON.stringify(all, null, 2) + '\n')
 }
 
 const bytes = (list) => list.reduce((s, rel) => s + sizeOf(join(REPO, rel)), 0)

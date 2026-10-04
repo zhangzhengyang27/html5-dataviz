@@ -6,11 +6,13 @@ const PAGES = [
   { path: '/', name: 'home' },
   { path: '/charts/echarts', name: 'charts-echarts' },
   { path: '/charts/antv', name: 'charts-antv' },
+  { path: '/charts/three', name: 'charts-three' },
   { path: '/bigscreen', name: 'bigscreen-list' },
   { path: '/bigscreen/sales-analysis', name: 'bigscreen-sales' },
   { path: '/bigscreen/business-dashboard', name: 'bigscreen-business' },
   { path: '/bigscreen/dashboard', name: 'bigscreen-dashboard' },
   { path: '/charts/echarts/area-simple', name: 'chart-detail' },
+  { path: '/charts/three/machineRoom', name: 'chart-three-detail' },
 ]
 
 // 内网/离线部署硬前提：不允许任何运行时外链请求

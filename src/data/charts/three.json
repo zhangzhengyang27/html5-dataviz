@@ -21,8 +21,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/02-machineroom/machineRoom.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "dpr",
@@ -43,8 +44,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/03-basics/dpr.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "illustration",
@@ -65,8 +67,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/03-basics/illustration.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "renderStructure",
@@ -87,8 +90,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/03-basics/renderStructure.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "customGeo",
@@ -111,8 +115,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/04-geometry/customGeo.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "geo2D",
@@ -135,8 +140,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/04-geometry/geo2D.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "geo3D",
@@ -159,8 +165,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/04-geometry/geo3D.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "tank",
@@ -183,8 +190,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/05-scenegraph/tank.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "universe",
@@ -206,8 +214,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/05-scenegraph/universe.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "alpha",
@@ -229,8 +238,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/alpha.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "blendTest",
@@ -255,8 +265,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/blendTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "meshBasicMaterialTest",
@@ -281,8 +292,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/meshBasicMaterialTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "meshPhysicalMaterialTest",
@@ -305,8 +317,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/meshPhysicalMaterialTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "meshStandardMaterialTest",
@@ -328,8 +341,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/meshStandardMaterialTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "shaderMaterialTest",
@@ -353,8 +367,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/shaderMaterialTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "vertextColors",
@@ -375,8 +390,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/vertextColors.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "directionalLightShadowTest",
@@ -398,8 +414,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/directionalLightShadowTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "lensflareTest",
@@ -421,8 +438,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/lensflareTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "light",
@@ -444,8 +462,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/light.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "lightProbeTest",
@@ -469,8 +488,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/lightProbeTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "pointLightShadowTest",
@@ -492,8 +512,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/pointLightShadowTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "spotLightTest",
@@ -515,8 +536,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/spotLightTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "rotate01",
@@ -539,8 +561,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate01.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "rotate02",
@@ -563,8 +586,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate02.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "rotate03",
@@ -587,8 +611,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate03.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "rotate04",
@@ -611,8 +636,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate04.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "memory01",
@@ -634,8 +660,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/09-cleanup/memory01.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "memory02",
@@ -658,8 +685,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/09-cleanup/memory02.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "useEffectTest",
@@ -680,8 +708,9 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/09-cleanup/useEffectTest.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "threejs-lesson"
   },
   {
     "id": "granary-3d",
@@ -706,7 +735,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/granary-3d/scene/granary-3d.jpg",
-    "createdAt": "2026-10-04T09:29:51.196Z",
-    "updatedAt": "2026-10-04T09:29:51.196Z"
+    "createdAt": "2026-10-04T10:11:30.472Z",
+    "updatedAt": "2026-10-04T10:11:30.472Z",
+    "__source": "granary-3d"
   }
 ]
