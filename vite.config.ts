@@ -29,6 +29,11 @@ export default defineConfig({
       'https://cdn.jsdelivr.net/npm/@jgphilpott/polyslice@26.4.0/dist/index.browser.esm.js': resolve(__dirname, 'node_modules/@jgphilpott/polyslice/dist/index.browser.esm.js'),
     },
   },
+  // dev 依赖预构建目标升到 esnext：three 官方包（capabilities/WebGPU.js 等）含顶层
+  // await，默认 target 下 esbuild 预构建直接崩（build 侧本就有 build.target: esnext）
+  optimizeDeps: {
+    esbuildOptions: { target: 'esnext' },
+  },
   build: {
     target: 'esnext',
     rollupOptions: {
