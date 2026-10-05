@@ -9,6 +9,8 @@ export interface ChartLibraryDef {
   name: string
   /** 库描述（图表库页头部使用） */
   description: string
+  /** 导航栏形态：缺省=收进"图表库"下拉；'standalone'=顶级导航项（不进下拉） */
+  nav?: 'dropdown' | 'standalone'
 }
 
 export const CHART_LIBRARIES: ChartLibraryDef[] = [
@@ -25,6 +27,7 @@ export const CHART_LIBRARIES: ChartLibraryDef[] = [
   {
     id: 'three',
     name: 'Three.js',
+    nav: 'standalone',
     description: 'Three.js 三维示例集合（迁移自 curio 示例库）：几何/材质/灯光/加载器/CSS2D 标注等场景化演示。',
   },
 ]

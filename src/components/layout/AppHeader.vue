@@ -18,15 +18,25 @@ const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主�
 // ─── 图表库下拉 ─────────────────────────────────────────────────────────────
 const libMenuOpen = ref(false)
 
-/** 当前处于某图表库路由（含详情页）时，"图表库"导航项高亮 */
-const chartsActive = computed(() => route.path.startsWith('/charts'))
+/** 库按导航形态分组：下拉组收进"图表库"，standalone 组渲染为顶级导航项（如 Three.js） */
+const dropdownLibs = CHART_LIBRARIES.filter((l) => l.nav !== 'standalone')
+const standaloneLibs = CHART_LIBRARIES.filter((l) => l.nav === 'standalone')
 
 const currentLibId = computed(() =>
-  chartsActive.value ? String(route.params.library ?? 'echarts') : ''
+  route.path.startsWith('/charts') ? String(route.params.library ?? '') : ''
+)
+
+/** "图表库"高亮：处于 charts 路由且当前库属于下拉组（/charts/three 归 Three.js 顶级项） */
+const chartsActive = computed(
+  () => route.path.startsWith('/charts') && dropdownLibs.some((l) => l.id === currentLibId.value)
 )
 
 function isCurrentLib(id: string): boolean {
   return chartsActive.value && currentLibId.value === id
+}
+
+function isStandaloneActive(id: string): boolean {
+  return route.path.startsWith(`/charts/${id}`)
 }
 
 function toggleLibMenu() {
@@ -106,7 +116,7 @@ onBeforeUnmount(() => {
             <Transition name="lib-menu">
               <div v-if="libMenuOpen" class="app-header__lib-menu" role="menu">
                 <button
-                  v-for="lib in CHART_LIBRARIES"
+                  v-for="lib in dropdownLibs"
                   :key="lib.id"
                   type="button"
                   role="menuitem"
@@ -126,6 +136,18 @@ onBeforeUnmount(() => {
               </div>
             </Transition>
           </div>
+
+          <!-- 独立导航库（如 Three.js）：顶级入口，不进图表库下拉 -->
+          <RouterLink
+            v-for="lib in standaloneLibs"
+            :key="lib.id"
+            :to="`/charts/${lib.id}`"
+            class="app-header__link"
+            :class="{ 'app-header__link--active': isStandaloneActive(lib.id) }"
+          >
+            <AppIcon icon="ms:view_in_ar" :size="16" />
+            {{ lib.name }}
+          </RouterLink>
 
           <RouterLink
             to="/bigscreen"
