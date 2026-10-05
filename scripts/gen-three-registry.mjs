@@ -69,6 +69,12 @@ const EXCLUDE_IDS = new Set([
   'webgpu_tsl_editor',
   'webgpu_tsl_transpiler',
   'webgl_morphtargets_webcam',
+  // 依赖实验性 HTML-in-canvas 浏览器 API + three-html-render polyfill（polyfill 的
+  // texElementImage2D 包装器对 3 参调用直接 throw，polyfill 自身缺陷），无法稳定渲染
+  'webgl_materials_texture_html',
+  // 转换稿基于 0.185 及更早的 Volume/VolumeSlice API（loaders 内置），0.186 把 Volume
+  // 移至 misc/ 并重构，extractSlice 交互路径不兼容（slice.mesh 为 null），上游同样损坏
+  'webgl_loader_nrrd',
 ])
 
 // curio 的展示元数据覆盖层（tsx 一次性转换的 JSON）：精修文案 + hidden 调试页

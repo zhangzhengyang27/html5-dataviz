@@ -281,7 +281,8 @@ function onReady(ctx: any) {
   })
   transformControls.addEventListener('mouseUp', onDragend)
   transformControls.addEventListener('change', onDragChanging)
-  scene.add(transformControls)
+  // three r169+ TransformControls 不再是 Object3D，须 add 其 helper
+  scene.add(transformControls.getHelper ? transformControls.getHelper() : transformControls)
 
   mousedownHandler = onMousedown
   mousemoveHandler = onMousemove

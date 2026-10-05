@@ -44,6 +44,7 @@ function onReady(__stage: any) {
 
   // Inlined shaders (originally from script tags in the HTML)
   const computeShaderVelocity = `
+    uniform float delta; // 官方原版有此声明，转换稿丢失
     uniform float gravityConstant;
     uniform float density;
     const float width = 64.0;
@@ -388,6 +389,8 @@ function onReady(__stage: any) {
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     {
+    // 每帧喂 delta（官方原版 fillTextures 流程的一部分，转换稿丢失）
+    velocityVariable.material.uniforms['delta'].value = 0.016;
     gpuCompute.compute();
     				particleUniforms[ 'texturePosition' ].value = gpuCompute.getCurrentRenderTarget( positionVariable ).texture;
     				particleUniforms[ 'textureVelocity' ].value = gpuCompute.getCurrentRenderTarget( velocityVariable ).texture;

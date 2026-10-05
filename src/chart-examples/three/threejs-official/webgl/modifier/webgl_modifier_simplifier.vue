@@ -62,7 +62,7 @@ function onReady(__stage: any) {
   				camera.add( light );
   				scene.add( camera );
   
-  				new GLTFLoader().load( ASSET_HOST + 'models/gltf/LeePerrySmith/LeePerrySmith.glb', function ( gltf ) {
+  				new GLTFLoader().load( ASSET_HOST + 'models/gltf/LeePerrySmith/LeePerrySmith.glb', async function ( gltf ) {
   
   					const mesh = gltf.scene.children[ 0 ];
   					mesh.position.x = - 3;
@@ -75,7 +75,8 @@ function onReady(__stage: any) {
   					simplified.material = simplified.material.clone();
   					simplified.material.flatShading = true;
   					const count = Math.floor( simplified.geometry.attributes.position.count * 0.875 ); // number of vertices to remove
-  					simplified.geometry = modifier.modify( simplified.geometry, count );
+  					// three r180+ SimplifyModifier.modify 为 async，同步赋值会把 Promise 塞进 geometry
+  					simplified.geometry = await modifier.modify( simplified.geometry, count );
   
   					simplified.position.x = 3;
   					simplified.rotation.y = - Math.PI / 2;

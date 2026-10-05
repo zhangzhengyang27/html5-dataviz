@@ -122,35 +122,28 @@ function onReady(__stage: any) {
   				// Instance matrices will be updated every frame.
   				stemMesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
   				blossomMesh.instanceMatrix.setUsage( THREE.DynamicDrawUsage );
-  
+
+  				scene.add( stemMesh );
+  				scene.add( blossomMesh );
+
   				resample();
-  
-  				
+
   			} );
-  
-  			
-  
-  
-  				
-  
-  
-  
+
+  			// 转换稿把 scene.add(stemMesh/blossomMesh) 留在了 load 回调之外（同步期两值
+  			// 尚为 undefined，THREE.Object3D.add 报错且花朵不显示）——add 移入回调，
+  			// 无依赖的 background/灯光/surface/GUI 留在同步段。
+
   				//
-  
-  				
+
   				scene.background = new THREE.Color( api.backgroundColor );
-  
+
   				const pointLight = new THREE.PointLight( 0xAA8899, 2.5, 0, 0 );
   				pointLight.position.set( 50, - 25, 75 );
   				scene.add( pointLight );
-  
+
   				scene.add( new THREE.AmbientLight( 0xffffff, 3 ) );
-  
-  				//
-  
-  				scene.add( stemMesh );
-  				scene.add( blossomMesh );
-  
+
   				scene.add( surface );
   
   				//

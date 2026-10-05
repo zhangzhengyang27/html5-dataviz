@@ -206,10 +206,10 @@ async function onReady(__stage: any) {
   			}
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
-    stats.begin();
-    				composer.render();
+    stats?.begin(); // stats 在异步 loader 回调里才赋值，渲染循环首帧可能早于它
+    				if (composer) composer.render(); // composer 在异步 loader 回调里才赋值
     				//renderer.render( scene, camera );
-    				stats.end();
+    				stats?.end();
   })
   
   		

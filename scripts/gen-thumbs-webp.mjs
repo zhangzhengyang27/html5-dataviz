@@ -14,7 +14,7 @@ import sharp from 'sharp'
 
 const TARGET_WIDTH = 640
 const QUALITY = 78
-const DIRS = ['public/chart-thumbs', 'public/echarts-thumbs', 'public/bigscreen-thumbnails']
+const DIRS = ['public/chart-thumbs', 'public/echarts-thumbs', 'public/bigscreen-thumbnails', 'public/example-thumbs']
 const prune = process.argv.includes('--prune')
 
 const KB = 1024

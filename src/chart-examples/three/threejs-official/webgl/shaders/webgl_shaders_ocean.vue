@@ -234,7 +234,7 @@ function onReady(__stage: any) {
     				water.material.uniforms[ 'time' ].value += delta;
     				sky.material.uniforms[ 'time' ].value = time;
     }
-    				stats.update();
+    				stats?.update();
   })
   
   			function render() {

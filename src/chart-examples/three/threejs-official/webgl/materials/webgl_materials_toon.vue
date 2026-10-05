@@ -178,24 +178,24 @@ function onReady(__stage: any) {
   			//
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
-    stats.begin();
+    stats?.begin(); // stats 在异步 loader 回调里才赋值，渲染循环首帧可能早于它
     {
     const timer = Date.now() * 0.00025;
-    				particleLight.position.x = Math.sin( timer * 7 ) * 300;
-    				particleLight.position.y = Math.cos( timer * 5 ) * 400;
-    				particleLight.position.z = Math.cos( timer * 3 ) * 300;
-    				effect.render( scene, camera );
+    				if (particleLight) particleLight.position.x = Math.sin( timer * 7 ) * 300;
+    				if (particleLight) particleLight.position.y = Math.cos( timer * 5 ) * 400;
+    				if (particleLight) particleLight.position.z = Math.cos( timer * 3 ) * 300;
+    				if (effect) effect.render( scene, camera );
     }
-    				stats.end();
+    				stats?.end();
   })
   
   			function render() {
   
   				const timer = Date.now() * 0.00025;
   
-  				particleLight.position.x = Math.sin( timer * 7 ) * 300;
-  				particleLight.position.y = Math.cos( timer * 5 ) * 400;
-  				particleLight.position.z = Math.cos( timer * 3 ) * 300;
+  				if (particleLight) particleLight.position.x = Math.sin( timer * 7 ) * 300;
+  				if (particleLight) particleLight.position.y = Math.cos( timer * 5 ) * 400;
+  				if (particleLight) particleLight.position.z = Math.cos( timer * 3 ) * 300;
   
   				effect.render( scene, camera );
   

@@ -182,7 +182,8 @@ function onReady(__stage: any) {
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     const timer = Date.now() * 0.00025;
-    				particleLight.position.x = Math.sin( timer * 7 ) * 300;
+    			if (!particleLight) return; // particleLight 在 async loader 回调里才赋值，防首帧竞态
+    			particleLight.position.x = Math.sin( timer * 7 ) * 300;
     				particleLight.position.y = Math.cos( timer * 5 ) * 400;
     				particleLight.position.z = Math.cos( timer * 3 ) * 300;
     				renderPipeline.render();

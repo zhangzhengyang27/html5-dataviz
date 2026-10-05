@@ -3969,13 +3969,6 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"ASSET_HOST":"/threejs-official/"},
   },
   {
-    id: 'webgl_loader_nrrd',
-    title: '加载器：模型加载',
-    category: '加载器',
-    tags: ['Three.js', '加载器', '轨迹球控制', 'GUI调试面板'],
-    globals: {"ASSET_HOST":"/threejs-official/"},
-  },
-  {
     id: 'webgl_loader_obj',
     title: '加载器：模型加载',
     category: '加载器',
@@ -4330,13 +4323,6 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     title: '材质：纹理',
     category: '材质',
     tags: ['Three.js', '材质', '纹理加载', '雾化'],
-    globals: {"ASSET_HOST":"/threejs-official/"},
-  },
-  {
-    id: 'webgl_materials_texture_html',
-    title: '材质：纹理',
-    category: '材质',
-    tags: ['Three.js', '材质', '环境反射(PBR)'],
     globals: {"ASSET_HOST":"/threejs-official/"},
   },
   {

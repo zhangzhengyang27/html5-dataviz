@@ -61,6 +61,9 @@ function onReady(__stage: any) {
   				dae.updateMatrix();
   
   				kinematics = collada!.kinematics;
+
+  				// 转换稿把 add 留在回调外：同步期 dae 为 undefined 且模型永不显示
+  				scene.add( dae );
   
   				
   			} );
@@ -77,10 +80,6 @@ function onReady(__stage: any) {
   
   				const grid = new THREE.GridHelper( 20, 20, 0xc1c1c1, 0x8d8d8d );
   				scene.add( grid );
-  
-  				// Add the COLLADA
-  
-  				scene.add( dae );
   
   				// Lights
   

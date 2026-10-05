@@ -212,16 +212,16 @@ function onReady(__stage: any) {
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     {
     const time = Date.now() * 0.001;
-    				uniforms.amplitude.value = 1.0 + Math.sin( time * 0.5 );
+    				if (uniforms) uniforms.amplitude.value = 1.0 + Math.sin( time * 0.5 );
     }
-    				stats.update();
+    				stats?.update();
   })
   
   			function render() {
   
   				const time = Date.now() * 0.001;
   
-  				uniforms.amplitude.value = 1.0 + Math.sin( time * 0.5 );
+  				if (uniforms) uniforms.amplitude.value = 1.0 + Math.sin( time * 0.5 );
   
   				controls.update();
   

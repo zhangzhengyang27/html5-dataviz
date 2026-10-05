@@ -126,7 +126,9 @@ function onReady(ctx: any) {
   let startTime = Date.now(); // 开始时间
   const circle = 1500; // 周期
   let progress = 0; // 进度
-  requestAnimationFrame(ctx.addUpdateCallback(() => {
+  // 原稿误把 addUpdateCallback 的返回值传给 requestAnimationFrame（非函数，崩溃）——
+  // addUpdateCallback 本身已由壳的渲染循环驱动，无需再包 rAF
+  ctx.addUpdateCallback(() => {
     progress = (Date.now() - startTime) / circle; // 计算进度
         if (progress > 1) progress = 1;
         let startX = -width / 2;
@@ -153,7 +155,7 @@ function onReady(ctx: any) {
         });
         plane.geometry.dispose();
         plane.geometry = bufferGeometry.clone();
-  }));
+  });
   
   // 循环
   _intervalId = setInterval(() => {

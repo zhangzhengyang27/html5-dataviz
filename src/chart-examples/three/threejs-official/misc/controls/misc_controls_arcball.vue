@@ -40,7 +40,9 @@ function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  // 本示例声明 :enable-controls="false"（壳不建默认 OrbitControls），自建 ArcballControls——
+  // 原转换稿直接用壳的 controls（此处为 null）导致 addEventListener 崩
+  const controls = new ArcballControls(camera, renderer.domElement, scene)
   
 
   
@@ -280,5 +282,6 @@ function onReady(__stage: any) {
 
 onUnmounted(() => {
   gui?.destroy()
+  controls?.dispose()
 })
 </script>

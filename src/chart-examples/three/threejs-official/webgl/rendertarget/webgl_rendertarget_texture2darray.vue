@@ -34,7 +34,7 @@ const props = defineProps({
 const infoHtml = "<a href=\"https://threejs.org\" target=\"_blank\" rel=\"noopener\">\n\t\t\t\tthree.js\n\t\t\t</a>\n\t\t\t- 2D Texture array framebuffer color attachment\n\t\t\t<br />\n\n\t\t\t<p>\n\t\t\t\tThis example shows how to render to an array of 2D texture.</br>\n\t\t\t\tWebGL2 allows to render to specific \"layers\" in 3D texture and array of textures.\n\t\t\t</p>\n\n\t\t\tScanned head data by\n\t\t\t<a href=\"https://www.codeproject.com/Articles/352270/Getting-started-with-Volume-Rendering\" target=\"_blank\" rel=\"noopener\">Divine Augustine</a><br />\n\t\t\tlicensed under\n\t\t\t<a href=\"https://www.codeproject.com/info/cpol10.aspx\" target=\"_blank\" rel=\"noopener\">CPOL</a>"
 
 const vertexPostprocess = /* glsl */`
-  in vec3 position;
+  // position/uv 由 three GLSL3 前缀注入，手写 in 声明会 redefinition
   void main() {
     gl_Position = vec4( position, 1.0 );
   }
@@ -112,7 +112,8 @@ function onReady(__stage: any) {
   					uIntensity: { value: 1.0 }
   				},
   				vertexShader: vertexPostprocess,
-  				fragmentShader: fragmentPostprocess
+  				fragmentShader: fragmentPostprocess,
+  				glslVersion: THREE.GLSL3 // shader 用 out/in/texture() GLSL3 语法，0.186 不再隐式兼容
   			} );
   
   			let depthStep = 0.4;
@@ -175,7 +176,8 @@ function onReady(__stage: any) {
   								size: { value: new THREE.Vector2( planeWidth, planeHeight ) }
   							},
   							vertexShader: planeVertexShader,
-  							fragmentShader: planeFragmentShader
+  							fragmentShader: planeFragmentShader,
+  							glslVersion: THREE.GLSL3
   						} );
   
   						const geometry = new THREE.PlaneGeometry( planeWidth, planeHeight );
@@ -194,6 +196,7 @@ function onReady(__stage: any) {
   			
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
+    if (!mesh) return;
     let value = mesh.material.uniforms[ 'depth' ].value;
     				value += depthStep;
     				if ( value > 109.0 || value < 0.0 ) {

@@ -8,7 +8,7 @@ import { echartsLocalManifest, antvLocalManifest, threeLocalManifest } from '@/c
 const FILES = [
   { library: 'antv', data: antv, expected: 351 },
   { library: 'echarts', data: echarts, expected: 348 },
-  { library: 'three', data: three, expected: 991 },
+  { library: 'three', data: three, expected: 989 },
 ]
 
 const REQUIRED_KEYS = [
@@ -62,8 +62,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 1690（echarts 348 + antv 351 + three 991）', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1690)
+  it('总数为 1688（echarts 348 + antv 351 + three 989）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1688)
   })
 
   it('每条记录包含全部元数据 key', () => {

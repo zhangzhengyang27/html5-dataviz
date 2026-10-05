@@ -33,7 +33,8 @@ async function onReady(ctx: any) {
   
   ctx.addUpdateCallback(() => {
     // uniforms.iTime.value += 0.01
-        mesh.rotation.y += 0.01;
+    // mesh 在 async generate_texture() 完成后才赋值，渲染循环首帧可能早于它
+        mesh?.rotation && (mesh.rotation.y += 0.01);
   })
   const generate_texture = async () => {
       const { default: init, fbm } = await import(noiseModuleUrl)

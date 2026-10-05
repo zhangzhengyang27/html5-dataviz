@@ -207,6 +207,7 @@ async function onReady(__stage: any) {
   			}
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
+    		if (!objects.normal || !objects.logzbuf) return; // objects 在 async initView 完成后才赋值，防首帧竞态
     // Put some limits on zooming
     				const minzoom = labeldata[ 0 ].size * labeldata[ 0 ].scale * 1;
     				const maxzoom = labeldata[ labeldata.length - 1 ].size * labeldata[ labeldata.length - 1 ].scale * 100;
