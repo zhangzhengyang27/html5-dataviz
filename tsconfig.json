@@ -12,9 +12,18 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "skipLibCheck": true,
     "noEmit": true,
-    "paths": { "@/*": ["./src/*"], "@ioftv/*": ["./src/views/bigscreen/ioftv-screen/*"] },
+    "paths": {
+      "@/*": ["./src/*"],
+      "@ioftv/*": ["./src/views/bigscreen/ioftv-screen/*"],
+      "@three-examples/*": ["./src/chart-examples/three/*"]
+    },
     "types": ["vite/client", "element-plus/global"]
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue", "env.d.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src/chart-examples/three"
+  ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

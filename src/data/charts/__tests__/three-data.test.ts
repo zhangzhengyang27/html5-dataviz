@@ -27,9 +27,11 @@ describe('three 库数据一致性', () => {
   })
 
   it('每个条目的 thumbnail 都指向 public/ 下真实存在的文件', () => {
+    // curio 有 17 个缩略图字段是 URL 编码的中文文件名：磁盘/运行时都用解码名（服务器自动解码请求路径），
+    // 唯 fs 不解码——这里按解码名检查
     const missing = three
       .filter((e) => e.thumbnail)
-      .filter((e) => !existsSync(join(process.cwd(), 'public', e.thumbnail!)))
+      .filter((e) => !existsSync(join(process.cwd(), 'public', decodeURIComponent(e.thumbnail!))))
     expect(missing.map((m) => `${m.id} → ${m.thumbnail}`)).toEqual([])
   })
 

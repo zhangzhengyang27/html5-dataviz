@@ -12,6 +12,21 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, 'src'),
       '@ioftv': resolve(__dirname, 'src/views/bigscreen/ioftv-screen'),
+      // three 示例库（迁移自 curio）的壳组件/共享件引用别名，深度无关
+      '@three-examples': resolve(__dirname, 'src/chart-examples/three'),
+      // npm three@0.186 已移除 ecsy；3 个 webxr 手势示例仍需，用 curio 快照续命
+      'three/examples/jsm/libs/ecsy.module.js': resolve(__dirname, 'src/chart-examples/three/vendor/ecsy.module.js'),
+      // three 官方 TTFLoader/demuxer_mp4 裸写 jsdelivr CDN import（会被 rollup 提升进
+      // ExampleScene 共享 chunk，导致几乎所有示例页面发外链）——alias 到 npm 包外链清零
+      'https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm': resolve(__dirname, 'node_modules/opentype.js/dist/opentype.module.js'),
+      'https://cdn.jsdelivr.net/npm/mp4box@2.3.0/+esm': resolve(__dirname, 'node_modules/mp4box/dist/mp4box.all.mjs'),
+      // AmmoPhysics 运行时 import CDN 的 ammo.wasm（alias 拦不住运行时字符串）——
+      // 本地化副本改 AMMO_PATH，wasm 资产在 public/vendor-ammo/
+      'three/examples/jsm/physics/AmmoPhysics.js': resolve(__dirname, 'src/chart-examples/three/vendor/AmmoPhysics.js'),
+      // 组件源码级 CDN 静态 import → npm 包（外链清零）
+      'https://cdn.jsdelivr.net/npm/lottie-web@5.13.0/+esm': resolve(__dirname, 'node_modules/lottie-web/build/player/lottie.js'),
+      'https://cdn.jsdelivr.net/npm/@gsimone/three-raycaster-helper@0.1.0/dist/gsimone-three-raycaster-helper.esm.js': resolve(__dirname, 'node_modules/@gsimone/three-raycaster-helper/dist/gsimone-three-raycaster-helper.esm.js'),
+      'https://cdn.jsdelivr.net/npm/@jgphilpott/polyslice@26.4.0/dist/index.browser.esm.js': resolve(__dirname, 'node_modules/@jgphilpott/polyslice/dist/index.browser.esm.js'),
     },
   },
   build: {

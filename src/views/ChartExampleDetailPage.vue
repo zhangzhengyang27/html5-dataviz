@@ -109,6 +109,8 @@ async function tryLoadLocal(id: string): Promise<boolean> {
     tags: meta?.tags ?? [],
     loaderKind: 'local',
     componentCode: localSource.value,
+    // three 库：资产根路径注入（ASSET_HOST/FILE_HOST/HOST），组件经 props.example.globals 拼接
+    globals: meta?.globals,
   } as ChartExample
   return true
 }
@@ -329,7 +331,8 @@ onBeforeUnmount(() => {
             </span>
           </div>
           <div class="chart-panel__stage">
-            <component :is="localComp" v-if="localComp" :key="renderKey" />
+            <!-- :example：three 库示例经 props.example.globals 拼资产根路径（echarts/antv 组件不声明该 prop，透传无副作用） -->
+            <component :is="localComp" v-if="localComp" :key="renderKey" :example="example" />
             <ChartExampleRenderer
               v-else
               ref="rendererRef"

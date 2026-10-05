@@ -17,6 +17,8 @@ export interface ChartExample {
   initCode?: string
   componentCode?: string
   thumbnail?: string | null
+  /** three 库专用：资产根路径注入（ASSET_HOST/FILE_HOST/HOST），挂载时透传给示例组件 */
+  globals?: Record<string, string>
   createdAt: string
   updatedAt: string
 }

@@ -18,10 +18,40 @@ three/
 - 示例组件按 `{id}.vue` 命名落盘（对齐 echarts/antv 既有约定），目录层级镜像 curio，
   因此组件内 `../../ExampleScene.vue`、`../messageData` 等相对导入**原样生效**。
 - 文件与 curio 上游保持一致（拷贝不注入改动），便于对照上游修复单个示例。
-  已知偏差：本项目 tsconfig 的 `noUnusedLocals/noUnusedParameters` 比 curio 严格，
-  试点 30 条中 5 个文件做了 6 处微修（未用变量/参数改名或补 `: any`——
-  granary-3d.vue、machineRoom.vue、tank.vue、universe.vue、shaderMaterialTest.vue、memory02.vue）；
-  批量迁移若同类报错增多，再考虑迁移脚本自动改写或在 tsconfig 层面收敛。
+  已知偏差（均为最小必要修改）：
+  - tsconfig `noUnusedLocals/noUnusedParameters` 比 curio 严格：试点 30 条中 5 个文件
+    做了 6 处微修（granary-3d.vue、machineRoom.vue、tank.vue、universe.vue、
+    shaderMaterialTest.vue、memory02.vue）。批量迁移后同类问题经 tsconfig exclude 收敛
+    （见下"类型检查"节）。
+  - 外链清零（内网部署硬前提）：`webgl_loader_3dm.vue` 改 1 行（rhino3dm 库路径 →
+    /vendor-rhino3dm/，npm 包 wasm 拷至该处）；three-cesium `loadTiles.vue` 改 2 行
+    （draco/basis 解码器路径 → /vendor-draco/、/vendor-basis/）。
+  - 下架条目 6 条（EXCLUDE_IDS in scripts/gen-three-registry.mjs）：textParticle、
+    personFirstMove（暗用 Cesium）、test（curio 标记调试页）、webgpu_tsl_editor、
+    webgpu_tsl_transpiler（monaco 重依赖）、webgl_morphtargets_webcam（mediapipe wasm）。
+
+## 类型检查
+
+`src/chart-examples/three` 已加入 tsconfig exclude：991 个示例按 curio 的
+"three 类型不可见"现实写作（curio 的 vendored three 无类型声明，代码大量依赖 any 逃逸），
+接入 npm three 的严格 @types 后会产生 2500+ 误报，且逐条修会破坏与上游的一致性。
+壳层 stage/*.ts 在目录内同样豁免；站点自有代码保持 strict 不变。
+
+## 详情页挂载契约
+
+示例组件可声明 `props.example`，详情页挂载时传入合成 ChartExample（含 `globals`——
+curio registry 的资产根路径注入，如 `ASSET_HOST: '/threejs-official/'`、
+`FILE_HOST: '/external-examples/3d-file-server/'`）。**注意**：`example.globals` 链路
+曾断裂（详情页不传 example → 组件拼出 `undefinedfiles/...` URL），修复于 2026-10-05；
+改动挂载点时必须保留 `:example="example"`。
+
+## vite alias（外链清零相关）
+
+npm three 官方源码裸写 CDN URL，本站逐一处理：
+- `TTFLoader.js`/`demuxer_mp4.js` 的 jsdelivr import → alias 到 npm opentype.js / mp4box
+  （**这两个 CDN import 会被 rollup 提升进 ExampleScene 共享 chunk**，导致所有示例页发外链）
+- `AmmoPhysics.js` 的运行时 import → vendor 副本改 AMMO_PATH（public/vendor-ammo/）
+- `ecsy.module.js`（npm three@0.186 已移除）→ curio 快照（three/vendor/）
 - 壳组件经相对路径被示例引用；`ExampleScene.vue` 本身不是示例条目，
   出现在 charts-data 的 SFC id 集合里属预期（无同名 JSON 条目即可）。
 
