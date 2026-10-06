@@ -359,7 +359,7 @@
   {
     "id": "vertextColors",
     "library": "three",
-    "title": "顶点颜色",
+    "title": "顶点着色入门",
     "titleEn": null,
     "description": "材质专题",
     "category": "材质",
@@ -404,7 +404,7 @@
   {
     "id": "lensflareTest",
     "library": "three",
-    "title": "镜头光晕",
+    "title": "镜头光晕示例",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的灯光示例。运用了 纹理加载 技术。",
     "category": "灯光",
@@ -450,7 +450,7 @@
   {
     "id": "lightProbeTest",
     "library": "three",
-    "title": "光照探针",
+    "title": "光照探针示例",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的灯光示例。运用了 纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "灯光",
@@ -712,7 +712,7 @@
   {
     "id": "1-Animation",
     "library": "three",
-    "title": "动画",
+    "title": "Three.js 动画入门",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示动画。运用了 GLTF模型加载、Draco压缩、GUI调试面板、立方体/全景环境、实时阴影 等 技术。",
     "category": "动画",
@@ -894,7 +894,7 @@
   {
     "id": "8-AnimationCrossFade",
     "library": "three",
-    "title": "动画",
+    "title": "动画交叉淡化",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示动画。运用了 GLTF模型加载、Draco压缩、GUI调试面板、立方体/全景环境、实时阴影 等 技术。",
     "category": "动画",
@@ -944,7 +944,7 @@
   {
     "id": "10-SkeletalAnimation",
     "library": "three",
-    "title": "骨骼动画",
+    "title": "骨骼动画入门",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示骨骼动画。运用了 骨骼蒙皮动画、GLTF模型加载、GUI调试面板、实时阴影 技术。",
     "category": "动画",
@@ -996,7 +996,7 @@
   {
     "id": "12-ParticleSystem",
     "library": "three",
-    "title": "粒子",
+    "title": "粒子系统实战",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示粒子。运用了 粒子/点云、GUI调试面板、混合模式 技术。",
     "category": "动画",
@@ -1044,7 +1044,7 @@
   {
     "id": "1-Home",
     "library": "three",
-    "title": "主页",
+    "title": "课程主页",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示主页。运用了 线条/线框、线框模式 技术。",
     "category": "基础",
@@ -1240,7 +1240,7 @@
   {
     "id": "9-TweenAnimation",
     "library": "three",
-    "title": "动画",
+    "title": "Tween 缓动动画",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示动画。运用了 GUI调试面板 技术。",
     "category": "基础",
@@ -1360,7 +1360,7 @@
   {
     "id": "14-WireframeGeometry",
     "library": "three",
-    "title": "几何体",
+    "title": "线框几何体",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示几何体。运用了 GLTF模型加载、线条/线框、Draco压缩、GUI调试面板、线框模式 技术。",
     "category": "基础",
@@ -1386,7 +1386,7 @@
   {
     "id": "15-OrbitControlsLimit",
     "library": "three",
-    "title": "轨道",
+    "title": "轨道控制器限制",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示轨道。运用了 轨道控制、GLTF模型加载、Draco压缩、GUI调试面板、立方体/全景环境 等 技术。",
     "category": "基础",
@@ -1412,7 +1412,7 @@
   {
     "id": "16-GeometryOverview",
     "library": "three",
-    "title": "几何体",
+    "title": "几何体总览",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示几何体。运用了 射线拾取交互、GUI调试面板、线框模式 技术。",
     "category": "基础",
@@ -1531,7 +1531,7 @@
   {
     "id": "21-SpriteLabel",
     "library": "three",
-    "title": "标签",
+    "title": "精灵文字标签",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示标签。运用了 GUI调试面板 技术。",
     "category": "基础",
@@ -1554,7 +1554,7 @@
   {
     "id": "22-ClippingPlanes",
     "library": "three",
-    "title": "裁剪",
+    "title": "裁剪面",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示裁剪。运用了 GUI调试面板 技术。",
     "category": "基础",
@@ -1602,7 +1602,7 @@
   {
     "id": "24-Helpers",
     "library": "three",
-    "title": "辅助对象",
+    "title": "辅助对象一览",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示辅助对象。运用了 GUI调试面板 技术。",
     "category": "基础",
@@ -1625,7 +1625,7 @@
   {
     "id": "1-OrbitControlsAdvanced",
     "library": "three",
-    "title": "轨道",
+    "title": "轨道控制器进阶",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示轨道。运用了 轨道控制、GUI调试面板 技术。",
     "category": "控制器",
@@ -1700,7 +1700,7 @@
   {
     "id": "4-TransformControls",
     "library": "three",
-    "title": "变换",
+    "title": "变换控制器",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示变换。运用了 轨道控制、变换控制(Gizmo)、射线拾取交互、GUI调试面板、实时阴影 技术。",
     "category": "控制器",
@@ -1752,7 +1752,7 @@
   {
     "id": "1-HomeSceneEditor",
     "library": "three",
-    "title": "主页",
+    "title": "主页场景编辑器",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示主页。运用了 轨道控制、变换控制(Gizmo)、GLTF模型加载、Draco压缩、GUI调试面板 等 技术。",
     "category": "实战",
@@ -1881,7 +1881,7 @@
   {
     "id": "1-GsapAnimation",
     "library": "three",
-    "title": "动画",
+    "title": "GSAP 动画",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -1903,7 +1903,7 @@
   {
     "id": "2-LightAndShadow",
     "library": "three",
-    "title": "光照阴影",
+    "title": "光照与阴影基础",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -1927,7 +1927,7 @@
   {
     "id": "3-DirectionalLightShadowDetail",
     "library": "three",
-    "title": "光照阴影",
+    "title": "平行光阴影详解",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -1953,7 +1953,7 @@
   {
     "id": "4-SpotLight",
     "library": "three",
-    "title": "光照",
+    "title": "聚光灯入门",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -1977,7 +1977,7 @@
   {
     "id": "5-PointLight",
     "library": "three",
-    "title": "光照",
+    "title": "点光源",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -2001,7 +2001,7 @@
   {
     "id": "6-CSMCascadedShadow",
     "library": "three",
-    "title": "阴影",
+    "title": "CSM 级联阴影",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -2027,7 +2027,7 @@
   {
     "id": "7-HemisphereLight",
     "library": "three",
-    "title": "光照",
+    "title": "半球光",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -2050,7 +2050,7 @@
   {
     "id": "8-RectAreaLight",
     "library": "three",
-    "title": "光照",
+    "title": "矩形面光源",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -2074,7 +2074,7 @@
   {
     "id": "9-LightIntensity",
     "library": "three",
-    "title": "光照",
+    "title": "光照强度",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -2098,7 +2098,7 @@
   {
     "id": "10-MultiLightScene",
     "library": "three",
-    "title": "光照",
+    "title": "多光源场景",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -2146,7 +2146,7 @@
   {
     "id": "12-ShadowOptimization",
     "library": "three",
-    "title": "阴影",
+    "title": "阴影优化",
     "titleEn": null,
     "description": "光照专题",
     "category": "光照",
@@ -2299,7 +2299,7 @@
   {
     "id": "6-ParticleGalaxy",
     "library": "three",
-    "title": "粒子星系",
+    "title": "粒子星系：完整场景",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示粒子星系。运用了 粒子/点云、实例化(Instancing)、纹理加载、GUI调试面板、实时阴影 等 技术。",
     "category": "材质",
@@ -2350,7 +2350,7 @@
   {
     "id": "8-EnvReflectionRefraction",
     "library": "three",
-    "title": "折射",
+    "title": "环境反射与折射",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示折射。运用了 GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "材质",
@@ -2447,7 +2447,7 @@
   {
     "id": "12-ShaderMaterialAdvanced",
     "library": "three",
-    "title": "着色器",
+    "title": "ShaderMaterial 进阶",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示着色器。运用了 自定义GLSL着色器、GUI调试面板 技术。",
     "category": "材质",
@@ -2471,7 +2471,7 @@
   {
     "id": "1-InstancedMesh",
     "library": "three",
-    "title": "实例化网格",
+    "title": "实例化网格入门",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示实例化网格。运用了 实例化(Instancing)、GUI调试面板 技术。",
     "category": "性能",
@@ -2495,7 +2495,7 @@
   {
     "id": "2-MergedGeometry",
     "library": "three",
-    "title": "几何体",
+    "title": "合并几何体",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示几何体。运用了 实例化(Instancing)、GUI调试面板 技术。",
     "category": "性能",
@@ -2519,7 +2519,7 @@
   {
     "id": "3-LODSystem",
     "library": "three",
-    "title": "细节层次",
+    "title": "LOD 细节层次系统",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示细节层次。运用了 GUI调试面板 技术。",
     "category": "性能",
@@ -2566,7 +2566,7 @@
   {
     "id": "5-PerformanceMonitor",
     "library": "three",
-    "title": "性能",
+    "title": "性能监控",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示性能。运用了 实例化(Instancing)、GUI调试面板 技术。",
     "category": "性能",
@@ -2848,7 +2848,7 @@
   {
     "id": "7-CinematicPostProcessing",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：电影级调色链",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示后处理。运用了 后处理管线、辉光(Bloom)、输出合成、WebGPU后处理、GUI调试面板 等 技术。",
     "category": "后处理",
@@ -2898,7 +2898,7 @@
   {
     "id": "2-TextureFlipAlpha",
     "library": "three",
-    "title": "纹理",
+    "title": "纹理翻转与透明",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示纹理。运用了 纹理加载、GUI调试面板 技术。",
     "category": "纹理",
@@ -3040,7 +3040,7 @@
   {
     "id": "8-TextureCompression",
     "library": "three",
-    "title": "纹理",
+    "title": "纹理压缩",
     "titleEn": null,
     "description": "这是一个基于 Three.js 的示例，演示纹理。运用了 GUI调试面板 技术。",
     "category": "纹理",
@@ -3063,7 +3063,7 @@
   {
     "id": "1-BasicTriangle",
     "library": "three",
-    "title": "基础",
+    "title": "原生 WebGL：基础三角形",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3109,7 +3109,7 @@
   {
     "id": "3-ShaderExternal",
     "library": "three",
-    "title": "着色器",
+    "title": "外置着色器文件",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3132,7 +3132,7 @@
   {
     "id": "4-RawShaderMaterial",
     "library": "three",
-    "title": "着色器",
+    "title": "RawShaderMaterial 裸着色器",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3156,7 +3156,7 @@
   {
     "id": "5-DeepShader",
     "library": "three",
-    "title": "着色器",
+    "title": "深入着色器",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3181,7 +3181,7 @@
   {
     "id": "6-ShaderGallery",
     "library": "three",
-    "title": "着色器",
+    "title": "着色器画廊",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3205,7 +3205,7 @@
   {
     "id": "7-FlyingLights",
     "library": "three",
-    "title": "光照",
+    "title": "飞舞灯光",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3256,7 +3256,7 @@
   {
     "id": "9-Water",
     "library": "three",
-    "title": "水面",
+    "title": "水面着色",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3278,7 +3278,7 @@
   {
     "id": "10-ParticleGalaxy",
     "library": "three",
-    "title": "粒子星系",
+    "title": "粒子星系：原生 WebGL",
     "titleEn": null,
     "description": "WebGL 专题",
     "category": "原生 WebGL",
@@ -3596,7 +3596,7 @@
   {
     "id": "z2586300277",
     "library": "three",
-    "title": "优雅永不过时",
+    "title": "优雅永不过时：路径动画",
     "titleEn": "Elegant Always",
     "description": "应用级案例专题",
     "category": "application",
@@ -4139,7 +4139,7 @@
   {
     "id": "lineMeasure",
     "library": "three",
-    "title": "测量",
+    "title": "测量：距离标注",
     "titleEn": "Line Measure",
     "description": "应用级案例专题",
     "category": "application",
@@ -4701,7 +4701,7 @@
   {
     "id": "radarScan",
     "library": "three",
-    "title": "雷达扫描",
+    "title": "雷达扫描（标记版）",
     "titleEn": "Radar Scan",
     "description": "应用级案例专题",
     "category": "application",
@@ -4899,7 +4899,7 @@
   {
     "id": "modelHeatmap",
     "library": "three",
-    "title": "模型热力图",
+    "title": "模型热力图（GLTF 机房）",
     "titleEn": "Model Heatmap",
     "description": "应用级案例专题",
     "category": "application",
@@ -4959,7 +4959,7 @@
   {
     "id": "measurement",
     "library": "three",
-    "title": "测量",
+    "title": "测量：空间量尺",
     "titleEn": "Measurement",
     "description": "应用级案例专题",
     "category": "application",
@@ -5654,7 +5654,7 @@
   {
     "id": "threeLogo",
     "library": "three",
-    "title": "three.js Logo",
+    "title": "three.js Logo 展示",
     "titleEn": "Three Logo",
     "description": "着色器专题",
     "category": "shader",
@@ -6110,7 +6110,7 @@
   {
     "id": "radarScanShader",
     "library": "three",
-    "title": "雷达扫描",
+    "title": "雷达扫描（着色器版）",
     "titleEn": "Radar Scan",
     "description": "着色器专题",
     "category": "shader",
@@ -7768,7 +7768,7 @@
   {
     "id": "z2586300277Particle",
     "library": "three",
-    "title": "优雅永不过时",
+    "title": "优雅永不过时：粒子点缀",
     "titleEn": "Elegant Always",
     "description": "粒子专题",
     "category": "particle",
@@ -10026,7 +10026,7 @@
   {
     "id": "动画",
     "library": "three",
-    "title": "动画",
+    "title": "动画基础",
     "titleEn": "Animation",
     "description": "基础专题",
     "category": "basic",
@@ -10131,7 +10131,7 @@
   {
     "id": "几何体",
     "library": "three",
-    "title": "几何体",
+    "title": "基础几何体",
     "titleEn": "Geometry",
     "description": "基础专题",
     "category": "basic",
@@ -10267,7 +10267,7 @@
   {
     "id": "顶点颜色",
     "library": "three",
-    "title": "顶点颜色",
+    "title": "顶点颜色基础",
     "titleEn": "Vertex Color",
     "description": "基础专题",
     "category": "basic",
@@ -10463,7 +10463,7 @@
   {
     "id": "heatmapModel",
     "library": "three",
-    "title": "模型热力图",
+    "title": "模型热力图（OBJ 场景）",
     "titleEn": "Heatmap Model",
     "description": "扩展专题",
     "category": "expand",
@@ -11006,7 +11006,7 @@
   {
     "id": "css2d_label",
     "library": "three",
-    "title": "标签",
+    "title": "CSS2D：三维标注",
     "titleEn": "three.js css2d - label",
     "description": "这是一个基于 three.js 的示例，演示标签。运用了 轨道控制、纹理加载、GUI调试面板、CSS2D渲染 技术。",
     "category": "CSS2D",
@@ -11035,7 +11035,7 @@
   {
     "id": "css3d_molecules",
     "library": "three",
-    "title": "分子结构",
+    "title": "CSS3D：分子结构",
     "titleEn": "three.js css3d - molecules",
     "description": "这是一个基于 three.js 的示例，演示分子结构。运用了 轨迹球控制、分子数据(PDB)加载、GUI调试面板、CSS3D渲染 技术。",
     "category": "CSS3D",
@@ -11064,7 +11064,7 @@
   {
     "id": "css3d_orthographic",
     "library": "three",
-    "title": "正交投影",
+    "title": "CSS3D：正交投影",
     "titleEn": "three.js css3d - orthographic",
     "description": "这是一个基于 three.js 的示例，演示正交投影。运用了 轨道控制、GUI调试面板、CSS3D渲染、线框模式 技术。",
     "category": "CSS3D",
@@ -11093,7 +11093,7 @@
   {
     "id": "css3d_periodictable",
     "library": "three",
-    "title": "元素周期表",
+    "title": "CSS3D：元素周期表",
     "titleEn": "three.js css3d - periodic table",
     "description": "这是一个基于 three.js 的示例，演示元素周期表。运用了 轨迹球控制、CSS3D渲染 技术。",
     "category": "CSS3D",
@@ -11120,7 +11120,7 @@
   {
     "id": "css3d_sandbox",
     "library": "three",
-    "title": "沙盒",
+    "title": "CSS3D：沙盒",
     "titleEn": "three.js css3d - sandbox",
     "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 轨迹球控制、GUI调试面板、CSS3D渲染、线框模式 技术。",
     "category": "CSS3D",
@@ -11149,7 +11149,7 @@
   {
     "id": "css3d_sprites",
     "library": "three",
-    "title": "精灵",
+    "title": "CSS3D：精灵字幕",
     "titleEn": "three.js css3d - sprites",
     "description": "这是一个基于 three.js 的示例，演示精灵。运用了 轨迹球控制、CSS3D渲染 技术。",
     "category": "CSS3D",
@@ -11205,7 +11205,7 @@
   {
     "id": "misc_animation_groups",
     "library": "three",
-    "title": "杂项：动画组",
+    "title": "动画：动画组混合",
     "titleEn": "three.js webgl - animation - groups",
     "description": "动画专题",
     "category": "杂项",
@@ -11230,7 +11230,7 @@
   {
     "id": "misc_animation_keys",
     "library": "three",
-    "title": "杂项：动画关键帧",
+    "title": "动画：关键帧插值",
     "titleEn": "three.js webgl - animation - basic",
     "description": "动画专题",
     "category": "杂项",
@@ -11281,7 +11281,7 @@
   {
     "id": "misc_controls_arcball",
     "library": "three",
-    "title": "控制器：弧球",
+    "title": "控制器：ArcBall 弧球",
     "titleEn": "three.js webgl - arcball controls",
     "description": "这是一个基于 three.js 的控制器示例，演示弧球。运用了 OBJ模型加载、纹理加载、GUI调试面板、立方体/全景环境 技术。",
     "category": "控制器",
@@ -11366,7 +11366,7 @@
   {
     "id": "misc_controls_map",
     "library": "three",
-    "title": "控制器：地图",
+    "title": "控制器：地图平移",
     "titleEn": "three.js webgl - map controls",
     "description": "这是一个基于 three.js 的控制器示例，演示地图。运用了 地图控制、实例化(Instancing)、GUI调试面板、雾化、相机飞行 技术。",
     "category": "控制器",
@@ -11395,7 +11395,7 @@
   {
     "id": "misc_controls_orbit",
     "library": "three",
-    "title": "控制器：轨道",
+    "title": "控制器：轨道环绕",
     "titleEn": "three.js webgl - orbit controls",
     "description": "这是一个基于 three.js 的控制器示例，演示轨道。运用了 轨道控制、实例化(Instancing)、雾化 技术。",
     "category": "控制器",
@@ -11480,7 +11480,7 @@
   {
     "id": "misc_controls_transform",
     "library": "three",
-    "title": "控制器：变换",
+    "title": "控制器：变换手柄",
     "titleEn": "three.js webgl - transform controls",
     "description": "这是一个基于 three.js 的控制器示例，演示变换。运用了 轨道控制、变换控制(Gizmo)、纹理加载 技术。",
     "category": "控制器",
@@ -11508,7 +11508,7 @@
   {
     "id": "misc_exporter_draco",
     "library": "three",
-    "title": "three.js webgl - exporter - draco",
+    "title": "导出器：Draco 压缩导出",
     "titleEn": "three.js webgl - exporter - draco",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、雾化、实时阴影 技术。",
     "category": "导出器",
@@ -11537,7 +11537,7 @@
   {
     "id": "misc_exporter_exr",
     "library": "three",
-    "title": "three.js webgl - exporter - exr",
+    "title": "导出器：EXR 图像导出",
     "titleEn": "three.js webgl - exporter - exr",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "导出器",
@@ -11566,7 +11566,7 @@
   {
     "id": "misc_exporter_gcode",
     "library": "three",
-    "title": "three.js webgl - exporter - GCode",
+    "title": "导出器：G-code 路径导出",
     "titleEn": "three.js webgl - exporter - GCode",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、WebXR沉浸 技术。",
     "category": "导出器",
@@ -11594,7 +11594,7 @@
   {
     "id": "misc_exporter_gltf",
     "library": "three",
-    "title": "导出器：GLTF模型",
+    "title": "导出器：GLTF 模型导出",
     "titleEn": "three.js webgl - exporter - gltf",
     "description": "这是一个基于 three.js 的导出器示例，演示GLTF模型。运用了 粒子/点云、实例化(Instancing)、GLTF模型加载、纹理加载、线条/线框 等 技术。",
     "category": "导出器",
@@ -11623,7 +11623,7 @@
   {
     "id": "misc_exporter_gltf_normals",
     "library": "three",
-    "title": "导出器：GLTF模型",
+    "title": "导出器：GLTF 法线导出",
     "titleEn": "three.js webgl - exporter - gltf - normals",
     "description": "这是一个基于 three.js 的导出器示例，演示GLTF模型。运用了 轨道控制、纹理加载 技术。",
     "category": "导出器",
@@ -11650,7 +11650,7 @@
   {
     "id": "misc_exporter_ktx2",
     "library": "three",
-    "title": "three.js webgl - exporter - ktx2",
+    "title": "导出器：KTX2 纹理压缩导出",
     "titleEn": "three.js webgl - exporter - ktx2",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "导出器",
@@ -11679,7 +11679,7 @@
   {
     "id": "misc_exporter_obj",
     "library": "three",
-    "title": "three.js webgl - exporter - obj",
+    "title": "导出器：OBJ 模型导出",
     "titleEn": "three.js webgl - exporter - obj",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、粒子/点云、GUI调试面板 技术。",
     "category": "导出器",
@@ -11707,7 +11707,7 @@
   {
     "id": "misc_exporter_ply",
     "library": "three",
-    "title": "three.js webgl - exporter - ply",
+    "title": "导出器：PLY 点云导出",
     "titleEn": "three.js webgl - exporter - ply",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、雾化、实时阴影 技术。",
     "category": "导出器",
@@ -11736,7 +11736,7 @@
   {
     "id": "misc_exporter_stl",
     "library": "three",
-    "title": "three.js webgl - exporter - stl",
+    "title": "导出器：STL 模型导出",
     "titleEn": "three.js webgl - exporter - stl",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、雾化、实时阴影 技术。",
     "category": "导出器",
@@ -11765,7 +11765,7 @@
   {
     "id": "misc_exporter_usdz",
     "library": "three",
-    "title": "three.js webgl - USDZ exporter",
+    "title": "导出器：USDZ 模型导出",
     "titleEn": "three.js webgl - USDZ exporter",
     "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GLTF模型加载、纹理加载、Draco压缩、GUI调试面板 等 技术。",
     "category": "导出器",
@@ -11794,7 +11794,7 @@
   {
     "id": "misc_raycaster_helper",
     "library": "three",
-    "title": "three.js misc - raycaster - helper",
+    "title": "射线拾取辅助线",
     "titleEn": "three.js misc - raycaster - helper",
     "description": "这是一个基于 three.js 的杂项示例。运用了 射线拾取交互、WebXR沉浸 技术。",
     "category": "杂项",
@@ -11821,7 +11821,7 @@
   {
     "id": "misc_uv_tests",
     "library": "three",
-    "title": "three.js - uv mapping tests",
+    "title": "UV 映射测试场",
     "titleEn": "three.js - uv mapping tests",
     "description": "这是一个基于 three.js 的杂项示例。运用了 粒子/点云 技术。",
     "category": "杂项",
@@ -11905,7 +11905,7 @@
   {
     "id": "physics_ammo_instancing",
     "library": "three",
-    "title": "物理引擎：实例化",
+    "title": "物理引擎：实例化碰撞（Ammo.js）",
     "titleEn": "three.js physics - ammo.js instancing",
     "description": "这是一个基于 three.js 的物理引擎示例，演示实例化。运用了 轨道控制、实例化(Instancing)、物理引擎模拟、实时阴影 技术。",
     "category": "物理引擎",
@@ -11963,7 +11963,7 @@
   {
     "id": "physics_ammo_terrain",
     "library": "three",
-    "title": "物理引擎：地形",
+    "title": "物理引擎：地形高度场（Ammo.js）",
     "titleEn": "Ammo.js terrain heightfield demo",
     "description": "这是一个基于 three.js 的物理引擎示例，演示地形。运用了 轨道控制、纹理加载、物理引擎模拟、实时阴影、地形(Terrain) 技术。",
     "category": "物理引擎",
@@ -12021,7 +12021,7 @@
   {
     "id": "physics_jolt_instancing",
     "library": "three",
-    "title": "物理引擎：实例化",
+    "title": "物理引擎：实例化碰撞（Jolt）",
     "titleEn": "three.js physics - jolt instancing",
     "description": "这是一个基于 three.js 的物理引擎示例，演示实例化。运用了 轨道控制、实例化(Instancing)、物理引擎模拟、实时阴影 技术。",
     "category": "物理引擎",
@@ -12079,7 +12079,7 @@
   {
     "id": "physics_rapier_character_controller",
     "library": "three",
-    "title": "three.js physics - rapier3d character controller",
+    "title": "物理引擎：Rapier 角色控制器",
     "titleEn": "three.js physics - rapier3d character controller",
     "description": "这是一个基于 three.js 的物理引擎示例。运用了 轨道控制、纹理加载、物理引擎模拟、实时阴影 技术。",
     "category": "物理引擎",
@@ -12108,7 +12108,7 @@
   {
     "id": "physics_rapier_instancing",
     "library": "three",
-    "title": "物理引擎：实例化",
+    "title": "物理引擎：实例化碰撞（Rapier）",
     "titleEn": "three.js physics - rapier3d instancing",
     "description": "这是一个基于 three.js 的物理引擎示例，演示实例化。运用了 轨道控制、实例化(Instancing)、物理引擎模拟、实时阴影 技术。",
     "category": "物理引擎",
@@ -12137,7 +12137,7 @@
   {
     "id": "physics_rapier_joints",
     "library": "three",
-    "title": "three.js physics - rapier3d joints",
+    "title": "物理引擎：Rapier 关节约束",
     "titleEn": "three.js physics - rapier3d joints",
     "description": "这是一个基于 three.js 的物理引擎示例。运用了 轨道控制、物理引擎模拟、实时阴影 技术。",
     "category": "物理引擎",
@@ -12165,7 +12165,7 @@
   {
     "id": "physics_rapier_terrain",
     "library": "three",
-    "title": "物理引擎：地形",
+    "title": "物理引擎：地形高度场（Rapier）",
     "titleEn": "Rapier.js terrain heightfield demo",
     "description": "这是一个基于 three.js 的物理引擎示例，演示地形。运用了 轨道控制、纹理加载、物理引擎模拟、实时阴影、地形(Terrain) 技术。",
     "category": "物理引擎",
@@ -12194,7 +12194,7 @@
   {
     "id": "physics_rapier_vehicle_controller",
     "library": "three",
-    "title": "three.js physics - rapier3d vehicle controller",
+    "title": "物理引擎：Rapier 载具控制器",
     "titleEn": "three.js physics - rapier3d vehicle controller",
     "description": "这是一个基于 three.js 的物理引擎示例。运用了 轨道控制、纹理加载、物理引擎模拟、实时阴影 技术。",
     "category": "物理引擎",
@@ -12223,7 +12223,7 @@
   {
     "id": "svg_lines",
     "library": "three",
-    "title": "线条",
+    "title": "SVG：矢量线条",
     "titleEn": "three.js svg - lines",
     "description": "这是一个基于 three.js 的示例，演示线条。运用了 线条/线框、SVG矢量渲染 技术。",
     "category": "SVG",
@@ -12250,7 +12250,7 @@
   {
     "id": "svg_sandbox",
     "library": "three",
-    "title": "沙盒",
+    "title": "SVG：沙盒",
     "titleEn": "three.js svg - sandbox",
     "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 轨道控制、SVG矢量渲染 技术。",
     "category": "SVG",
@@ -12277,7 +12277,7 @@
   {
     "id": "webaudio_orientation",
     "library": "three",
-    "title": "朝向",
+    "title": "Web Audio：声源朝向",
     "titleEn": "three.js webaudio - orientation",
     "description": "这是一个基于 three.js 的示例，演示朝向。运用了 轨道控制、GLTF模型加载、纹理加载、空间音频(WebAudio)、立方体/全景环境 等 技术。",
     "category": "Web Audio",
@@ -12306,7 +12306,7 @@
   {
     "id": "webaudio_sandbox",
     "library": "three",
-    "title": "沙盒",
+    "title": "Web Audio：沙盒",
     "titleEn": "three.js webaudio - sandbox",
     "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 第一人称控制、GUI调试面板、空间音频(WebAudio)、雾化 技术。",
     "category": "Web Audio",
@@ -12335,7 +12335,7 @@
   {
     "id": "webaudio_timing",
     "library": "three",
-    "title": "时序",
+    "title": "Web Audio：节奏时序",
     "titleEn": "three.js webaudio - timing",
     "description": "这是一个基于 three.js 的示例，演示时序。运用了 轨道控制、空间音频(WebAudio)、实时阴影 技术。",
     "category": "Web Audio",
@@ -12363,7 +12363,7 @@
   {
     "id": "webaudio_visualizer",
     "library": "three",
-    "title": "可视化",
+    "title": "Web Audio：频谱可视化",
     "titleEn": "three.js webaudio - visualizer",
     "description": "这是一个基于 three.js 的示例，演示可视化。运用了 自定义GLSL着色器、空间音频(WebAudio) 技术。",
     "category": "Web Audio",
@@ -12390,7 +12390,7 @@
   {
     "id": "webgl_animation_keyframes",
     "library": "three",
-    "title": "动画：动画",
+    "title": "动画：关键帧（Ship 模型）",
     "titleEn": "three.js webgl - animation - keyframes",
     "description": "这是一个基于 three.js 的动画示例，演示动画。运用了 轨道控制、GLTF模型加载、天空盒、Draco压缩、环境反射(PBR) 技术。",
     "category": "动画",
@@ -12419,7 +12419,7 @@
   {
     "id": "webgl_animation_multiple",
     "library": "three",
-    "title": "动画：动画",
+    "title": "动画：多蒙皮网格",
     "titleEn": "Multiple animated skinned meshes",
     "description": "这是一个基于 three.js 的动画示例，演示动画。运用了 骨骼蒙皮动画、GLTF模型加载、GUI调试面板、雾化、实时阴影 技术。",
     "category": "动画",
@@ -12448,7 +12448,7 @@
   {
     "id": "webgl_animation_skinning_additive_blending",
     "library": "three",
-    "title": "动画：动画蒙皮",
+    "title": "动画：蒙皮叠加混合",
     "titleEn": "three.js webgl - additive animation - skinning",
     "description": "这是一个基于 three.js 的动画示例，演示动画蒙皮。运用了 轨道控制、骨骼蒙皮动画、GLTF模型加载、GUI调试面板、雾化 等 技术。",
     "category": "动画",
@@ -12477,7 +12477,7 @@
   {
     "id": "webgl_animation_skinning_blending",
     "library": "three",
-    "title": "动画：动画蒙皮",
+    "title": "动画：蒙皮交叉混合",
     "titleEn": "three.js webgl - animation - skinning",
     "description": "这是一个基于 three.js 的动画示例，演示动画蒙皮。运用了 骨骼蒙皮动画、GLTF模型加载、GUI调试面板、雾化、实时阴影 技术。",
     "category": "动画",
@@ -12506,7 +12506,7 @@
   {
     "id": "webgl_animation_skinning_ik",
     "library": "three",
-    "title": "动画：动画蒙皮",
+    "title": "动画：蒙皮 IK 反向动力学",
     "titleEn": "three.js webgl - animation - skinning - ik",
     "description": "这是一个基于 three.js 的动画示例，演示动画蒙皮。运用了 轨道控制、变换控制(Gizmo)、骨骼蒙皮动画、GLTF模型加载、反向动力学(IK) 等 技术。",
     "category": "动画",
@@ -12535,7 +12535,7 @@
   {
     "id": "webgl_animation_skinning_morph",
     "library": "three",
-    "title": "动画：动画蒙皮形变",
+    "title": "动画：蒙皮形变目标",
     "titleEn": "three.js webgl - skinning and morphing",
     "description": "这是一个基于 three.js 的动画示例，演示动画蒙皮形变。运用了 GLTF模型加载、GUI调试面板、雾化 技术。",
     "category": "动画",
@@ -12563,7 +12563,7 @@
   {
     "id": "webgl_animation_walk",
     "library": "three",
-    "title": "动画：动画",
+    "title": "动画：行走循环",
     "titleEn": "three.js webgl - animation - walk",
     "description": "这是一个基于 three.js 的动画示例，演示动画。运用了 轨道控制、骨骼蒙皮动画、GLTF模型加载、纹理加载、GUI调试面板 等 技术。",
     "category": "动画",
@@ -12621,7 +12621,7 @@
   {
     "id": "webgl_buffergeometry",
     "library": "three",
-    "title": "three.js webgl - buffergeometry",
+    "title": "缓冲几何体：基础",
     "titleEn": "three.js webgl - buffergeometry",
     "description": "这是一个基于 three.js 的缓冲几何体示例。运用了 雾化 技术。",
     "category": "缓冲几何体",
@@ -12647,7 +12647,7 @@
   {
     "id": "webgl_buffergeometry_attributes_integer",
     "library": "three",
-    "title": "缓冲几何体：属性",
+    "title": "缓冲几何体：整型属性",
     "titleEn": "three.js WebGL 2 - buffergeometry - integer attributes",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示属性。运用了 自定义GLSL着色器、纹理加载、雾化、地形(Terrain) 技术。",
     "category": "缓冲几何体",
@@ -12676,7 +12676,7 @@
   {
     "id": "webgl_buffergeometry_attributes_none",
     "library": "three",
-    "title": "缓冲几何体：属性",
+    "title": "缓冲几何体：无索引属性",
     "titleEn": "three.js WebGL 2 - buffergeometry - attributes - none",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示属性。运用了 自定义GLSL着色器、雾化 技术。",
     "category": "缓冲几何体",
@@ -12732,7 +12732,7 @@
   {
     "id": "webgl_buffergeometry_drawrange",
     "library": "three",
-    "title": "three.js webgl - buffergeometry - lines drawrange",
+    "title": "缓冲几何体：绘制范围 drawRange",
     "titleEn": "three.js webgl - buffergeometry - lines drawrange",
     "description": "这是一个基于 three.js 的缓冲几何体示例。运用了 轨道控制、粒子/点云、线条/线框、GUI调试面板、混合模式 技术。",
     "category": "缓冲几何体",
@@ -12761,7 +12761,7 @@
   {
     "id": "webgl_buffergeometry_glbufferattribute",
     "library": "three",
-    "title": "three.js webgl - buffergeometry - custom VBOs",
+    "title": "缓冲几何体：自定义 VBO",
     "titleEn": "three.js webgl - buffergeometry - custom VBOs",
     "description": "这是一个基于 three.js 的缓冲几何体示例。运用了 粒子/点云、雾化 技术。",
     "category": "缓冲几何体",
@@ -12788,7 +12788,7 @@
   {
     "id": "webgl_buffergeometry_indexed",
     "library": "three",
-    "title": "three.js webgl - buffergeometry - indexed",
+    "title": "缓冲几何体：索引绘制",
     "titleEn": "three.js webgl - buffergeometry - indexed",
     "description": "这是一个基于 three.js 的缓冲几何体示例。运用了 GUI调试面板、线框模式 技术。",
     "category": "缓冲几何体",
@@ -12815,7 +12815,7 @@
   {
     "id": "webgl_buffergeometry_instancing",
     "library": "three",
-    "title": "缓冲几何体：实例化",
+    "title": "缓冲几何体：实例化（单三角形）",
     "titleEn": "three.js webgl - instancing test (single triangle)",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示实例化。运用了 自定义GLSL着色器、GUI调试面板 技术。",
     "category": "缓冲几何体",
@@ -12842,7 +12842,7 @@
   {
     "id": "webgl_buffergeometry_instancing_billboards",
     "library": "three",
-    "title": "缓冲几何体：实例化",
+    "title": "缓冲几何体：实例化公告板",
     "titleEn": "three.js webgl - instanced particles - billboards - colors",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示实例化。运用了 自定义GLSL着色器、纹理加载 技术。",
     "category": "缓冲几何体",
@@ -12869,7 +12869,7 @@
   {
     "id": "webgl_buffergeometry_instancing_interleaved",
     "library": "three",
-    "title": "缓冲几何体：实例化",
+    "title": "缓冲几何体：实例化（交错缓冲）",
     "titleEn": "three.js webgl - indexed instancing (single box), interleaved buffers",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示实例化。运用了 实例化(Instancing)、纹理加载 技术。",
     "category": "缓冲几何体",
@@ -12896,7 +12896,7 @@
   {
     "id": "webgl_buffergeometry_lines",
     "library": "three",
-    "title": "缓冲几何体：线条",
+    "title": "缓冲几何体：线段",
     "titleEn": "three.js webgl - buffergeometry - lines",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示线条。运用了 线条/线框 技术。",
     "category": "缓冲几何体",
@@ -12922,7 +12922,7 @@
   {
     "id": "webgl_buffergeometry_lines_indexed",
     "library": "three",
-    "title": "缓冲几何体：线条",
+    "title": "缓冲几何体：索引线段",
     "titleEn": "three.js webgl - buffergeometry - lines - indexed",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示线条。运用了 粒子/点云、线条/线框 技术。",
     "category": "缓冲几何体",
@@ -12949,7 +12949,7 @@
   {
     "id": "webgl_buffergeometry_points",
     "library": "three",
-    "title": "缓冲几何体：点",
+    "title": "缓冲几何体：点粒子",
     "titleEn": "three.js webgl - buffergeometry - particles",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示点。运用了 粒子/点云、雾化 技术。",
     "category": "缓冲几何体",
@@ -12976,7 +12976,7 @@
   {
     "id": "webgl_buffergeometry_points_interleaved",
     "library": "three",
-    "title": "缓冲几何体：点",
+    "title": "缓冲几何体：点粒子（交错缓冲）",
     "titleEn": "three.js webgl - buffergeometry - particles",
     "description": "这是一个基于 three.js 的缓冲几何体示例，演示点。运用了 粒子/点云、雾化 技术。",
     "category": "缓冲几何体",
@@ -13003,7 +13003,7 @@
   {
     "id": "webgl_buffergeometry_rawshader",
     "library": "three",
-    "title": "three.js webgl - raw shader",
+    "title": "缓冲几何体：原生 Shader",
     "titleEn": "three.js webgl - raw shader",
     "description": "这是一个基于 three.js 的缓冲几何体示例。运用了 自定义GLSL着色器 技术。",
     "category": "缓冲几何体",
@@ -13029,7 +13029,7 @@
   {
     "id": "webgl_buffergeometry_selective_draw",
     "library": "three",
-    "title": "three.js webgl - buffergeometry - selective - draw",
+    "title": "缓冲几何体：选择性绘制",
     "titleEn": "three.js webgl - buffergeometry - selective - draw",
     "description": "这是一个基于 three.js 的缓冲几何体示例。运用了 自定义GLSL着色器、线条/线框 技术。",
     "category": "缓冲几何体",
@@ -13056,7 +13056,7 @@
   {
     "id": "webgl_buffergeometry_uint",
     "library": "three",
-    "title": "three.js webgl - buffergeometry - uint",
+    "title": "缓冲几何体：uint 索引",
     "titleEn": "three.js webgl - buffergeometry - uint",
     "description": "这是一个基于 three.js 的缓冲几何体示例。运用了 雾化 技术。",
     "category": "缓冲几何体",
@@ -13082,7 +13082,7 @@
   {
     "id": "webgl_camera",
     "library": "three",
-    "title": "相机：相机",
+    "title": "相机：透视与正交切换",
     "titleEn": "three.js webgl - cameras",
     "description": "这是一个基于 three.js 的相机示例，演示相机。运用了 粒子/点云、线框模式 技术。",
     "category": "相机",
@@ -13109,7 +13109,7 @@
   {
     "id": "webgl_camera_array",
     "library": "three",
-    "title": "相机：相机",
+    "title": "相机：阵列相机",
     "titleEn": "three.js webgl - arraycamera",
     "description": "这是一个基于 three.js 的相机示例，演示相机。运用了 实时阴影 技术。",
     "category": "相机",
@@ -13135,7 +13135,7 @@
   {
     "id": "webgl_camera_logarithmicdepthbuffer",
     "library": "three",
-    "title": "相机：相机",
+    "title": "相机：对数深度缓冲",
     "titleEn": "three.js webgl - cameras - logarithmic depth buffer",
     "description": "这是一个基于 three.js 的相机示例，演示相机。运用了 3D文字 技术。",
     "category": "相机",
@@ -13188,7 +13188,7 @@
   {
     "id": "webgl_clipping",
     "library": "three",
-    "title": "裁剪",
+    "title": "裁剪：基础裁剪面",
     "titleEn": "three.js webgl - clipping planes",
     "description": "这是一个基于 three.js 的示例，演示裁剪。运用了 轨道控制、GUI调试面板、实时阴影 技术。",
     "category": "WebGL",
@@ -13216,7 +13216,7 @@
   {
     "id": "webgl_clipping_advanced",
     "library": "three",
-    "title": "裁剪",
+    "title": "裁剪：进阶裁剪面",
     "titleEn": "three.js webgl - clipping planes - advanced",
     "description": "这是一个基于 three.js 的示例，演示裁剪。运用了 轨道控制、粒子/点云、实例化(Instancing)、GUI调试面板、实时阴影 技术。",
     "category": "WebGL",
@@ -13245,7 +13245,7 @@
   {
     "id": "webgl_clipping_intersection",
     "library": "three",
-    "title": "裁剪",
+    "title": "裁剪：多面相交裁剪",
     "titleEn": "three.js webgl - clipIntersection",
     "description": "这是一个基于 three.js 的示例，演示裁剪。运用了 轨道控制、GUI调试面板 技术。",
     "category": "WebGL",
@@ -13272,7 +13272,7 @@
   {
     "id": "webgl_clipping_stencil",
     "library": "three",
-    "title": "裁剪",
+    "title": "裁剪：模板缓冲裁切",
     "titleEn": "three.js webgl - clipping stencil",
     "description": "这是一个基于 three.js 的示例，演示裁剪。运用了 轨道控制、GUI调试面板、实时阴影 技术。",
     "category": "WebGL",
@@ -13300,7 +13300,7 @@
   {
     "id": "webgl_custom_attributes",
     "library": "three",
-    "title": "自定义属性",
+    "title": "自定义属性：几何体属性",
     "titleEn": "three.js webgl - custom attributes",
     "description": "这是一个基于 three.js 的示例，演示自定义属性。运用了 自定义GLSL着色器、纹理加载、水面模拟 技术。",
     "category": "WebGL",
@@ -13328,7 +13328,7 @@
   {
     "id": "webgl_custom_attributes_lines",
     "library": "three",
-    "title": "自定义属性线条",
+    "title": "自定义属性：线条",
     "titleEn": "three.js webgl - custom attributes [lines]",
     "description": "这是一个基于 three.js 的示例，演示自定义属性线条。运用了 自定义GLSL着色器、3D文字、混合模式 技术。",
     "category": "WebGL",
@@ -13356,7 +13356,7 @@
   {
     "id": "webgl_custom_attributes_points",
     "library": "three",
-    "title": "自定义属性点",
+    "title": "自定义属性：粒子点",
     "titleEn": "three.js webgl - custom attributes [particles]",
     "description": "这是一个基于 three.js 的示例，演示自定义属性点。运用了 自定义GLSL着色器、粒子/点云、纹理加载、混合模式 技术。",
     "category": "WebGL",
@@ -13385,7 +13385,7 @@
   {
     "id": "webgl_custom_attributes_points2",
     "library": "three",
-    "title": "自定义属性",
+    "title": "自定义属性：公告板粒子",
     "titleEn": "three.js webgl - custom attributes [particles][billboards]",
     "description": "这是一个基于 three.js 的示例，演示自定义属性。运用了 自定义GLSL着色器、粒子/点云、纹理加载 技术。",
     "category": "WebGL",
@@ -13413,7 +13413,7 @@
   {
     "id": "webgl_custom_attributes_points3",
     "library": "three",
-    "title": "自定义属性",
+    "title": "自定义属性：AlphaTest 粒子",
     "titleEn": "three.js webgl - custom attributes [particles][billboards][alphatest]",
     "description": "这是一个基于 three.js 的示例，演示自定义属性。运用了 自定义GLSL着色器、粒子/点云、纹理加载 技术。",
     "category": "WebGL",
@@ -13441,7 +13441,7 @@
   {
     "id": "webgl_decals",
     "library": "three",
-    "title": "three.js webgl - decal splatter",
+    "title": "贴花：弹孔喷射",
     "titleEn": "three.js webgl - decal splatter",
     "description": "这是一个基于 three.js 的贴花示例。运用了 轨道控制、粒子/点云、GLTF模型加载、纹理加载、线条/线框 等 技术。",
     "category": "贴花",
@@ -13499,7 +13499,7 @@
   {
     "id": "webgl_effects_anaglyph",
     "library": "three",
-    "title": "three.js webgl - effects - anaglyph",
+    "title": "特效：红蓝立体眼镜",
     "titleEn": "three.js webgl - effects - anaglyph",
     "description": "这是一个基于 three.js 的特效示例。运用了 纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "特效",
@@ -13527,7 +13527,7 @@
   {
     "id": "webgl_effects_ascii",
     "library": "three",
-    "title": "three.js webgl - effects - ascii",
+    "title": "特效：ASCII 字符画",
     "titleEn": "three.js webgl - effects - ascii",
     "description": "这是一个基于 three.js 的特效示例。运用了 轨迹球控制 技术。",
     "category": "特效",
@@ -13553,7 +13553,7 @@
   {
     "id": "webgl_effects_parallaxbarrier",
     "library": "three",
-    "title": "three.js webgl - effects - parallax barrier",
+    "title": "特效：视差栅格立体",
     "titleEn": "three.js webgl - effects - parallax barrier",
     "description": "这是一个基于 three.js 的特效示例。运用了 纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "特效",
@@ -13581,7 +13581,7 @@
   {
     "id": "webgl_effects_stereo",
     "library": "three",
-    "title": "three.js webgl - effects - stereo",
+    "title": "特效：左右双目立体",
     "titleEn": "three.js webgl - effects - stereo",
     "description": "这是一个基于 three.js 的特效示例。运用了 纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "特效",
@@ -13637,7 +13637,7 @@
   {
     "id": "webgl_furnace_test",
     "library": "three",
-    "title": "炉测试",
+    "title": "白炉测试",
     "titleEn": "three.js white furnace test",
     "description": "这是一个基于 three.js 的示例，演示炉测试。运用了 GUI调试面板、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -13691,7 +13691,7 @@
   {
     "id": "webgl_geometry_colors",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：顶点着色",
     "titleEn": "three.js webgl - geometry - vertex colors",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 线框模式 技术。",
     "category": "几何体",
@@ -13717,7 +13717,7 @@
   {
     "id": "webgl_geometry_colors_lookuptable",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：颜色查找表",
     "titleEn": "three.js webgl - lookup table",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、GUI调试面板 技术。",
     "category": "几何体",
@@ -13744,7 +13744,7 @@
   {
     "id": "webgl_geometry_convex",
     "library": "three",
-    "title": "几何体：几何体凸包",
+    "title": "几何体：凸包",
     "titleEn": "three.js webgl - convex geometry",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体凸包。运用了 轨道控制、粒子/点云、纹理加载 技术。",
     "category": "几何体",
@@ -13772,7 +13772,7 @@
   {
     "id": "webgl_geometry_csg",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：CSG 布尔运算",
     "titleEn": "three.js geometry - csg",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、GUI调试面板、线框模式、实时阴影、矢量几何 技术。",
     "category": "几何体",
@@ -13801,7 +13801,7 @@
   {
     "id": "webgl_geometry_cube",
     "library": "three",
-    "title": "几何体：几何体立方体",
+    "title": "几何体：立方体",
     "titleEn": "three.js webgl - geometry - cube",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体立方体。运用了 纹理加载 技术。",
     "category": "几何体",
@@ -13827,7 +13827,7 @@
   {
     "id": "webgl_geometry_extrude_shapes",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：拉伸成型",
     "titleEn": "three.js webgl - geometry - extrude shapes",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨迹球控制、粒子/点云、线框模式 技术。",
     "category": "几何体",
@@ -13855,7 +13855,7 @@
   {
     "id": "webgl_geometry_extrude_splines",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：样条拉伸管道",
     "titleEn": "three.js webgl - geometry - spline extrusion",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、GUI调试面板、线框模式 技术。",
     "category": "几何体",
@@ -13883,7 +13883,7 @@
   {
     "id": "webgl_geometry_minecraft",
     "library": "three",
-    "title": "几何体：几何体方块世界",
+    "title": "几何体：方块世界",
     "titleEn": "three.js webgl - geometry - minecraft",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体方块世界。运用了 第一人称控制、纹理加载 技术。",
     "category": "几何体",
@@ -13910,7 +13910,7 @@
   {
     "id": "webgl_geometry_nurbs",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：NURBS 曲面",
     "titleEn": "three.js webgl - geometry - NURBS",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 粒子/点云、纹理加载、线条/线框 技术。",
     "category": "几何体",
@@ -13938,7 +13938,7 @@
   {
     "id": "webgl_geometry_shapes",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：二维形状",
     "titleEn": "three.js webgl - geometry - shapes",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 粒子/点云、纹理加载、线条/线框 技术。",
     "category": "几何体",
@@ -13995,7 +13995,7 @@
   {
     "id": "webgl_geometry_teapot",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：犹他茶壶",
     "titleEn": "three.js webgl - teapot buffer geometry",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、纹理加载、GUI调试面板、立方体/全景环境、线框模式 等 技术。",
     "category": "几何体",
@@ -14024,7 +14024,7 @@
   {
     "id": "webgl_geometry_terrain",
     "library": "three",
-    "title": "几何体：几何体地形",
+    "title": "几何体：程序化地形（含雾）",
     "titleEn": "three.js webgl - geometry - terrain + fog",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体地形。运用了 第一人称控制、雾化、地形(Terrain) 技术。",
     "category": "几何体",
@@ -14052,7 +14052,7 @@
   {
     "id": "webgl_geometry_terrain_raycast",
     "library": "three",
-    "title": "几何体：几何体地形",
+    "title": "几何体：程序化地形（射线拾取）",
     "titleEn": "three.js webgl - geometry - terrain",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体地形。运用了 轨道控制、射线拾取交互、地形(Terrain) 技术。",
     "category": "几何体",
@@ -14080,7 +14080,7 @@
   {
     "id": "webgl_geometry_text",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：3D 文字",
     "titleEn": "three.js webgl - geometry - text",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 3D文字、GUI调试面板、雾化 技术。",
     "category": "几何体",
@@ -14108,7 +14108,7 @@
   {
     "id": "webgl_geometry_text_shapes",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：文字形状",
     "titleEn": "three.js webgl - simple text from json",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、粒子/点云、3D文字、线条/线框 技术。",
     "category": "几何体",
@@ -14137,7 +14137,7 @@
   {
     "id": "webgl_geometry_text_stroke",
     "library": "three",
-    "title": "几何体：几何体",
+    "title": "几何体：文字描边",
     "titleEn": "three.js webgl - simple text from json",
     "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、粒子/点云、3D文字 技术。",
     "category": "几何体",
@@ -14281,7 +14281,7 @@
   {
     "id": "webgl_helpers",
     "library": "three",
-    "title": "辅助对象",
+    "title": "辅助对象：Axes/Grid 等",
     "titleEn": "three.js webgl - helpers",
     "description": "这是一个基于 three.js 的示例，演示辅助对象。运用了 GLTF模型加载、线条/线框、线框模式 技术。",
     "category": "WebGL",
@@ -14309,7 +14309,7 @@
   {
     "id": "webgl_instancing_dynamic",
     "library": "three",
-    "title": "实例化动态",
+    "title": "实例化：动态增删",
     "titleEn": "three.js webgl - instancing - dynamic",
     "description": "这是一个基于 three.js 的示例，演示实例化动态。运用了 实例化(Instancing)、纹理加载、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -14337,7 +14337,7 @@
   {
     "id": "webgl_instancing_morph",
     "library": "three",
-    "title": "实例化形变",
+    "title": "实例化：形变目标动画",
     "titleEn": "three.js webgl - instancing - Morph Target Animations",
     "description": "这是一个基于 three.js 的示例，演示实例化形变。运用了 实例化(Instancing)、GLTF模型加载、雾化、实时阴影 技术。",
     "category": "WebGL",
@@ -14366,7 +14366,7 @@
   {
     "id": "webgl_instancing_performance",
     "library": "three",
-    "title": "实例化性能",
+    "title": "实例化：万级渲染性能",
     "titleEn": "three.js webgl - instancing - performance",
     "description": "这是一个基于 three.js 的示例，演示实例化性能。运用了 轨道控制、实例化(Instancing)、GUI调试面板 技术。",
     "category": "WebGL",
@@ -14394,7 +14394,7 @@
   {
     "id": "webgl_instancing_raycast",
     "library": "three",
-    "title": "实例化",
+    "title": "实例化：射线拾取",
     "titleEn": "three.js webgl - instancing - raycast",
     "description": "这是一个基于 three.js 的示例，演示实例化。运用了 轨道控制、实例化(Instancing)、射线拾取交互、GUI调试面板 技术。",
     "category": "WebGL",
@@ -14423,7 +14423,7 @@
   {
     "id": "webgl_instancing_scatter",
     "library": "three",
-    "title": "实例化",
+    "title": "实例化：草地散布",
     "titleEn": "three.js webgl - instancing - scatter",
     "description": "这是一个基于 three.js 的示例，演示实例化。运用了 粒子/点云、实例化(Instancing)、GLTF模型加载、GUI调试面板、线框模式 技术。",
     "category": "WebGL",
@@ -14452,7 +14452,7 @@
   {
     "id": "webgl_interactive_buffergeometry",
     "library": "three",
-    "title": "three.js webgl - interactive - buffergeometry",
+    "title": "交互：缓冲几何体拾取",
     "titleEn": "three.js webgl - interactive - buffergeometry",
     "description": "这是一个基于 three.js 的交互示例。运用了 线条/线框、射线拾取交互、雾化 技术。",
     "category": "交互",
@@ -14480,7 +14480,7 @@
   {
     "id": "webgl_interactive_cubes",
     "library": "three",
-    "title": "three.js webgl - interactive cubes",
+    "title": "交互：立方体射线拾取",
     "titleEn": "three.js webgl - interactive cubes",
     "description": "这是一个基于 three.js 的交互示例。运用了 射线拾取交互 技术。",
     "category": "交互",
@@ -14506,7 +14506,7 @@
   {
     "id": "webgl_interactive_cubes_gpu",
     "library": "three",
-    "title": "three.js webgl - interactive cubes (gpu)",
+    "title": "交互：GPU 拾取（颜色编码）",
     "titleEn": "three.js webgl - interactive cubes (gpu)",
     "description": "这是一个基于 three.js 的交互示例。运用了 轨迹球控制、自定义GLSL着色器 技术。",
     "category": "交互",
@@ -14559,7 +14559,7 @@
   {
     "id": "webgl_interactive_lines",
     "library": "three",
-    "title": "交互：线条",
+    "title": "交互：线条拾取",
     "titleEn": "three.js webgl - interactive lines",
     "description": "这是一个基于 three.js 的交互示例，演示线条。运用了 粒子/点云、线条/线框、射线拾取交互 技术。",
     "category": "交互",
@@ -14587,7 +14587,7 @@
   {
     "id": "webgl_interactive_points",
     "library": "three",
-    "title": "交互：点",
+    "title": "交互：点云拾取",
     "titleEn": "three.js webgl - interactive particles",
     "description": "这是一个基于 three.js 的交互示例，演示点。运用了 自定义GLSL着色器、粒子/点云、纹理加载、射线拾取交互 技术。",
     "category": "交互",
@@ -14643,7 +14643,7 @@
   {
     "id": "webgl_interactive_voxelpainter",
     "library": "three",
-    "title": "three.js webgl - interactive - voxel painter",
+    "title": "交互：体素画板",
     "titleEn": "three.js webgl - interactive - voxel painter",
     "description": "这是一个基于 three.js 的交互示例。运用了 纹理加载、射线拾取交互 技术。",
     "category": "交互",
@@ -14698,7 +14698,7 @@
   {
     "id": "webgl_lightprobe",
     "library": "three",
-    "title": "光照探针",
+    "title": "光照探针：环境光探针",
     "titleEn": "three.js webgl - light probe",
     "description": "这是一个基于 three.js 的示例，演示光照探针。运用了 轨道控制、纹理加载、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -14727,7 +14727,7 @@
   {
     "id": "webgl_lightprobe_cubecamera",
     "library": "three",
-    "title": "光照探针立方体相机",
+    "title": "光照探针：立方体相机采样",
     "titleEn": "three.js webgl - light probe from cubeCamera",
     "description": "这是一个基于 three.js 的示例，演示光照探针立方体相机。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -14756,7 +14756,7 @@
   {
     "id": "webgl_lightprobes",
     "library": "three",
-    "title": "光照探针",
+    "title": "光照探针：探针体积",
     "titleEn": "three.js webgl - light probe volume",
     "description": "这是一个基于 three.js 的示例，演示光照探针。运用了 轨道控制、GUI调试面板、实时阴影 技术。",
     "category": "WebGL",
@@ -14784,7 +14784,7 @@
   {
     "id": "webgl_lightprobes_complex",
     "library": "three",
-    "title": "光照探针复杂",
+    "title": "光照探针：复杂场景探针",
     "titleEn": "three.js webgl - light probe volume (multi-room)",
     "description": "这是一个基于 three.js 的示例，演示光照探针复杂。运用了 轨道控制、GUI调试面板、实时阴影 技术。",
     "category": "WebGL",
@@ -14812,7 +14812,7 @@
   {
     "id": "webgl_lightprobes_sponza",
     "library": "three",
-    "title": "光照探针",
+    "title": "光照探针：Sponza 场景",
     "titleEn": "three.js webgl - light probe volume (Sponza)",
     "description": "这是一个基于 three.js 的示例，演示光照探针。运用了 第一人称控制、GLTF模型加载、天空盒、GUI调试面板、实时阴影 技术。",
     "category": "WebGL",
@@ -14841,7 +14841,7 @@
   {
     "id": "webgl_lights_hemisphere",
     "library": "three",
-    "title": "光照：光照",
+    "title": "光照：半球光",
     "titleEn": "three.js webgl - lights - hemisphere light",
     "description": "这是一个基于 three.js 的光照示例，演示光照。运用了 自定义GLSL着色器、GLTF模型加载、天空盒、GUI调试面板、雾化 等 技术。",
     "category": "光照",
@@ -14870,7 +14870,7 @@
   {
     "id": "webgl_lights_physical",
     "library": "three",
-    "title": "光照：光照",
+    "title": "光照：物理光照",
     "titleEn": "three.js webgl - lights - physical lights",
     "description": "这是一个基于 three.js 的光照示例，演示光照。运用了 轨道控制、纹理加载、GUI调试面板、实时阴影 技术。",
     "category": "光照",
@@ -14899,7 +14899,7 @@
   {
     "id": "webgl_lights_rectarealight",
     "library": "three",
-    "title": "光照：光照",
+    "title": "光照：矩形面光源",
     "titleEn": "three.js webgl - lights - rect area light",
     "description": "这是一个基于 three.js 的光照示例，演示光照。运用了 轨道控制 技术。",
     "category": "光照",
@@ -14925,7 +14925,7 @@
   {
     "id": "webgl_lights_spotlight",
     "library": "three",
-    "title": "光照：光照",
+    "title": "光照：聚光灯",
     "titleEn": "three.js webgl - lights - spotlight",
     "description": "这是一个基于 three.js 的光照示例，演示光照。运用了 轨道控制、纹理加载、GUI调试面板、实时阴影 技术。",
     "category": "光照",
@@ -14954,7 +14954,7 @@
   {
     "id": "webgl_lights_spotlights",
     "library": "three",
-    "title": "光照：光照",
+    "title": "光照：多聚光灯",
     "titleEn": "three.js webgl - lights - spot light",
     "description": "这是一个基于 three.js 的光照示例，演示光照。运用了 轨道控制、实时阴影 技术。",
     "category": "光照",
@@ -14981,7 +14981,7 @@
   {
     "id": "webgl_lines_colors",
     "library": "three",
-    "title": "线条：线条",
+    "title": "线条：逐段着色",
     "titleEn": "three.js webgl - lines - colors",
     "description": "这是一个基于 three.js 的线条示例，演示线条。运用了 粒子/点云、线条/线框 技术。",
     "category": "线条",
@@ -15008,7 +15008,7 @@
   {
     "id": "webgl_lines_dashed",
     "library": "three",
-    "title": "线条：线条",
+    "title": "线条：虚线",
     "titleEn": "three.js webgl - dashed lines",
     "description": "这是一个基于 three.js 的线条示例，演示线条。运用了 粒子/点云、线条/线框、雾化 技术。",
     "category": "线条",
@@ -15036,7 +15036,7 @@
   {
     "id": "webgl_lines_fat",
     "library": "three",
-    "title": "线条：线条",
+    "title": "线条：粗线 Line2",
     "titleEn": "three.js webgl - lines - fat",
     "description": "这是一个基于 three.js 的线条示例，演示线条。运用了 轨道控制、粒子/点云、线条/线框、GUI调试面板 技术。",
     "category": "线条",
@@ -15065,7 +15065,7 @@
   {
     "id": "webgl_lines_fat_raycasting",
     "library": "three",
-    "title": "线条：线条射线拾取",
+    "title": "线条：粗线射线拾取",
     "titleEn": "three.js webgl - lines - fat",
     "description": "这是一个基于 three.js 的线条示例，演示线条射线拾取。运用了 轨道控制、粒子/点云、线条/线框、射线拾取交互、GUI调试面板 技术。",
     "category": "线条",
@@ -15094,7 +15094,7 @@
   {
     "id": "webgl_lines_fat_wireframe",
     "library": "three",
-    "title": "线条：线条",
+    "title": "线条：粗线线框",
     "titleEn": "three.js webgl - lines - fat - wireframe",
     "description": "这是一个基于 three.js 的线条示例，演示线条。运用了 轨道控制、线条/线框、GUI调试面板、线框模式 技术。",
     "category": "线条",
@@ -15123,7 +15123,7 @@
   {
     "id": "webgl_loader_3dm",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：Rhino 3DM 模型",
     "titleEn": "three.js webgl - loaders - Rhino 3DM loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15151,7 +15151,7 @@
   {
     "id": "webgl_loader_3ds",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：3DS 模型",
     "titleEn": "three.js webgl - loaders - 3DS loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15178,7 +15178,7 @@
   {
     "id": "webgl_loader_3dtiles",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：3D Tiles 瓦片与云层",
     "titleEn": "three.js loader - 3d tiles + clouds",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15207,7 +15207,7 @@
   {
     "id": "webgl_loader_3mf",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：3MF 模型",
     "titleEn": "three.js webgl - 3MF",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15234,7 +15234,7 @@
   {
     "id": "webgl_loader_3mf_materials",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：3MF 多材质模型",
     "titleEn": "three.js webgl - 3MF",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15262,7 +15262,7 @@
   {
     "id": "webgl_loader_amf",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：AMF 模型",
     "titleEn": "three.js webgl - AMF",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15288,7 +15288,7 @@
   {
     "id": "webgl_loader_bvh",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：BVH 动作捕捉",
     "titleEn": "three.js webgl - loaders - BVHLoader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15315,7 +15315,7 @@
   {
     "id": "webgl_loader_collada",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：Collada 模型",
     "titleEn": "three.js webgl - collada",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15340,7 +15340,7 @@
   {
     "id": "webgl_loader_collada_kinematics",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：Collada 运动学",
     "titleEn": "three.js webgl - collada - kinematics",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15365,7 +15365,7 @@
   {
     "id": "webgl_loader_collada_skinning",
     "library": "three",
-    "title": "加载器：模型加载蒙皮",
+    "title": "加载器：Collada 蒙皮动画",
     "titleEn": "three.js webgl - collada - skinning",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15391,7 +15391,7 @@
   {
     "id": "webgl_loader_draco",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：Draco 压缩模型",
     "titleEn": "three.js webgl - loaders - Draco loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15419,7 +15419,7 @@
   {
     "id": "webgl_loader_fbx",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：FBX 模型",
     "titleEn": "three.js webgl - FBX loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15448,7 +15448,7 @@
   {
     "id": "webgl_loader_fbx_nurbs",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：FBX NURBS 曲线",
     "titleEn": "three.js webgl - FBX loader - Nurbs",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15475,7 +15475,7 @@
   {
     "id": "webgl_loader_gcode",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：G-code 数控刀路",
     "titleEn": "three.js webgl - loaders - GCode loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15502,7 +15502,7 @@
   {
     "id": "webgl_loader_gltf",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 模型",
     "titleEn": "three.js webgl - GLTFloader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15531,7 +15531,7 @@
   {
     "id": "webgl_loader_gltf_animation_pointer",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型动画",
+    "title": "加载器：GLTF 动画指针",
     "titleEn": "three.js webgl - animation - keyframes",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15560,7 +15560,7 @@
   {
     "id": "webgl_loader_gltf_anisotropy",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 各向异性过滤",
     "titleEn": "three.js webgl - GLTFloader + Anisotropy",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15588,7 +15588,7 @@
   {
     "id": "webgl_loader_gltf_avif",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF AVIF 纹理",
     "titleEn": "three.js webgl - GLTFloader + EXT_texture_avif",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15616,7 +15616,7 @@
   {
     "id": "webgl_loader_gltf_compressed",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 压缩纹理",
     "titleEn": "three.js webgl - GLTFloader + compressed",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15645,7 +15645,7 @@
   {
     "id": "webgl_loader_gltf_dispersion",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 色散材质",
     "titleEn": "three.js webgl - GLTFloader + Dispersion",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15673,7 +15673,7 @@
   {
     "id": "webgl_loader_gltf_instancing",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型实例化",
+    "title": "加载器：GLTF 实例化",
     "titleEn": "three.js webgl - GLTFloader + Instancing",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15701,7 +15701,7 @@
   {
     "id": "webgl_loader_gltf_iridescence",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 虹彩薄膜",
     "titleEn": "three.js webgl - GLTFloader + Iridescence",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15758,7 +15758,7 @@
   {
     "id": "webgl_loader_gltf_sheen",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 光泽织物",
     "titleEn": "three.js webgl - GLTFloader + Sheen",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15787,7 +15787,7 @@
   {
     "id": "webgl_loader_gltf_transmission",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 透射材质",
     "titleEn": "three.js webgl - GLTFloader + transmission",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15816,7 +15816,7 @@
   {
     "id": "webgl_loader_gltf_variants",
     "library": "three",
-    "title": "加载器：模型加载GLTF模型",
+    "title": "加载器：GLTF 材质变体",
     "titleEn": "three.js webgl - GLTFloader + variants",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15845,7 +15845,7 @@
   {
     "id": "webgl_loader_ifc",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：IFC 建筑模型",
     "titleEn": "three.js webgl - IFCLoader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15872,7 +15872,7 @@
   {
     "id": "webgl_loader_imagebitmap",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：ImageBitmap 位图",
     "titleEn": "three.js webgl - loader - ImageBitmap",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15897,7 +15897,7 @@
   {
     "id": "webgl_loader_kmz",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：KMZ 模型",
     "titleEn": "three.js webgl - KMZLoader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15924,7 +15924,7 @@
   {
     "id": "webgl_loader_ldraw",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：LDraw 积木模型",
     "titleEn": "three.js webgl - LDrawLoader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15953,7 +15953,7 @@
   {
     "id": "webgl_loader_md2",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：MD2 形变动画",
     "titleEn": "three.js webgl - morphtargets - MD2",
     "description": "模型加载专题",
     "category": "加载器",
@@ -15982,7 +15982,7 @@
   {
     "id": "webgl_loader_md2_control",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：MD2 操控演示",
     "titleEn": "three.js webgl - morphtargets - MD2 controls",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16011,7 +16011,7 @@
   {
     "id": "webgl_loader_mdd",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：MDD 顶点动画",
     "titleEn": "three.js WebGL - MDDLoader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16036,7 +16036,7 @@
   {
     "id": "webgl_loader_obj",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：OBJ/MTL 模型",
     "titleEn": "three.js webgl - loaders - OBJ/MTL loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16063,7 +16063,7 @@
   {
     "id": "webgl_loader_pcd",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：PCD 点云",
     "titleEn": "three.js webgl - PCD",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16091,7 +16091,7 @@
   {
     "id": "webgl_loader_pdb",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：PDB 分子结构",
     "titleEn": "three.js webgl - molecules",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16120,7 +16120,7 @@
   {
     "id": "webgl_loader_ply",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：PLY 模型",
     "titleEn": "three.js webgl - PLY",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16147,7 +16147,7 @@
   {
     "id": "webgl_loader_stl",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：STL 模型",
     "titleEn": "three.js webgl - STL",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16175,7 +16175,7 @@
   {
     "id": "webgl_loader_svg",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：SVG 矢量图形",
     "titleEn": "three.js webgl - svg loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16204,7 +16204,7 @@
   {
     "id": "webgl_loader_texture_dds",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：DDS 压缩纹理",
     "titleEn": "three.js webgl - materials - compressed textures",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16231,7 +16231,7 @@
   {
     "id": "webgl_loader_texture_exr",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：EXR 高动态范围纹理",
     "titleEn": "three.js webgl - materials - EXR texture loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16258,7 +16258,7 @@
   {
     "id": "webgl_loader_texture_hdr",
     "library": "three",
-    "title": "加载器：模型加载纹理HDR",
+    "title": "加载器：HDR 高动态范围纹理",
     "titleEn": "three.js webgl - materials - HDR texture loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16284,7 +16284,7 @@
   {
     "id": "webgl_loader_texture_ktx",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：KTX 压缩纹理",
     "titleEn": "three.js webgl - materials - compressed textures",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16309,7 +16309,7 @@
   {
     "id": "webgl_loader_texture_ktx2",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：KTX2 压缩纹理",
     "titleEn": "three.js webgl - KTX2 texture loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16335,7 +16335,7 @@
   {
     "id": "webgl_loader_texture_lottie",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：Lottie 动画纹理",
     "titleEn": "three.js webgl - lottie loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16364,7 +16364,7 @@
   {
     "id": "webgl_loader_texture_pvrtc",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：PVRTC 压缩纹理",
     "titleEn": "three.js webgl - materials - compressed textures",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16391,7 +16391,7 @@
   {
     "id": "webgl_loader_texture_tga",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：TGA 纹理",
     "titleEn": "three.js webgl - materials - TGA texture",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16417,7 +16417,7 @@
   {
     "id": "webgl_loader_texture_tiff",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：TIFF 16 位纹理",
     "titleEn": "three.js webgl - materials - TIFF texture",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16442,7 +16442,7 @@
   {
     "id": "webgl_loader_texture_ultrahdr",
     "library": "three",
-    "title": "加载器：模型加载纹理",
+    "title": "加载器：UltraHDR 纹理",
     "titleEn": "three.js webgl - materials - UltraHDR texture loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16470,7 +16470,7 @@
   {
     "id": "webgl_loader_ttf",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：TTF 字体",
     "titleEn": "three.js webgl - loader - ttf",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16497,7 +16497,7 @@
   {
     "id": "webgl_loader_usdz",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：USDZ 模型",
     "titleEn": "three.js webgl - loaders - USDZLoader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16524,7 +16524,7 @@
   {
     "id": "webgl_loader_vox",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：VOX 体素模型",
     "titleEn": "three.js webgl - loaders - vox",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16550,7 +16550,7 @@
   {
     "id": "webgl_loader_vrml",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：VRML 模型",
     "titleEn": "three.js webgl - loaders - VRML loader",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16578,7 +16578,7 @@
   {
     "id": "webgl_loader_xyz",
     "library": "three",
-    "title": "加载器：模型加载",
+    "title": "加载器：XYZ 点云",
     "titleEn": "three.js webgl - loaders - XYZ",
     "description": "模型加载专题",
     "category": "加载器",
@@ -16604,7 +16604,7 @@
   {
     "id": "webgl_lod",
     "library": "three",
-    "title": "细节层次",
+    "title": "细节层次：LOD 切换",
     "titleEn": "three.js webgl - level of detail",
     "description": "这是一个基于 three.js 的示例，演示细节层次。运用了 飞行控制、线框模式、雾化 技术。",
     "category": "WebGL",
@@ -16632,7 +16632,7 @@
   {
     "id": "webgl_marchingcubes",
     "library": "three",
-    "title": "等值面",
+    "title": "等值面：Marching Cubes",
     "titleEn": "three.js webgl - marching cubes",
     "description": "这是一个基于 three.js 的示例，演示等值面。运用了 轨道控制、自定义GLSL着色器、纹理加载、等值面(MarchingCubes)、GUI调试面板 等 技术。",
     "category": "WebGL",
@@ -16661,7 +16661,7 @@
   {
     "id": "webgl_materials_alphahash",
     "library": "three",
-    "title": "three.js webgl - materials - alpha hash",
+    "title": "材质：Alpha 哈希透明",
     "titleEn": "three.js webgl - materials - alpha hash",
     "description": "材质专题",
     "category": "材质",
@@ -16690,7 +16690,7 @@
   {
     "id": "webgl_materials_blending",
     "library": "three",
-    "title": "three.js webgl - materials - blending",
+    "title": "材质：混合模式",
     "titleEn": "three.js webgl - materials - blending",
     "description": "材质专题",
     "category": "材质",
@@ -16717,7 +16717,7 @@
   {
     "id": "webgl_materials_blending_custom",
     "library": "three",
-    "title": "材质：自定义",
+    "title": "材质：自定义混合",
     "titleEn": "three.js webgl - materials - custom blending",
     "description": "材质专题",
     "category": "材质",
@@ -16744,7 +16744,7 @@
   {
     "id": "webgl_materials_bumpmap",
     "library": "three",
-    "title": "three.js webgl - materials - bump map [Lee Perry-Smith]",
+    "title": "材质：凹凸贴图（Lee Perry-Smith）",
     "titleEn": "three.js webgl - materials - bump map [Lee Perry-Smith]",
     "description": "材质专题",
     "category": "材质",
@@ -16802,7 +16802,7 @@
   {
     "id": "webgl_materials_channels",
     "library": "three",
-    "title": "three.js webgl - materials - channels",
+    "title": "材质：通道分离",
     "titleEn": "three.js webgl - materials - channels",
     "description": "材质专题",
     "category": "材质",
@@ -16831,7 +16831,7 @@
   {
     "id": "webgl_materials_cubemap",
     "library": "three",
-    "title": "材质：立方体贴图",
+    "title": "材质：立方体环境映射（Walt）",
     "titleEn": "three.js webgl - materials - cube reflection / refraction [Walt]",
     "description": "材质专题",
     "category": "材质",
@@ -16860,7 +16860,7 @@
   {
     "id": "webgl_materials_cubemap_dynamic",
     "library": "three",
-    "title": "材质：立方体贴图动态",
+    "title": "材质：动态立方体环境映射",
     "titleEn": "three.js webgl - materials - dynamic cube reflection",
     "description": "材质专题",
     "category": "材质",
@@ -16889,7 +16889,7 @@
   {
     "id": "webgl_materials_cubemap_mipmaps",
     "library": "three",
-    "title": "材质：立方体贴图",
+    "title": "材质：立方体贴图 Mipmap",
     "titleEn": "three.js webgl - materials - cubemap mipmaps",
     "description": "材质专题",
     "category": "材质",
@@ -16946,7 +16946,7 @@
   {
     "id": "webgl_materials_cubemap_render_to_mipmaps",
     "library": "three",
-    "title": "材质：立方体贴图",
+    "title": "材质：渲染到 Mipmap 链",
     "titleEn": "three.js webgl - materials - cubemap mipmaps",
     "description": "材质专题",
     "category": "材质",
@@ -16975,7 +16975,7 @@
   {
     "id": "webgl_materials_displacementmap",
     "library": "three",
-    "title": "three.js webgl - materials - displacement map",
+    "title": "材质：位移贴图",
     "titleEn": "three.js webgl - materials - displacement map",
     "description": "材质专题",
     "category": "材质",
@@ -17004,7 +17004,7 @@
   {
     "id": "webgl_materials_envmaps",
     "library": "three",
-    "title": "three.js webgl - materials - environment maps",
+    "title": "材质：环境映射",
     "titleEn": "three.js webgl - materials - environment maps",
     "description": "材质专题",
     "category": "材质",
@@ -17033,7 +17033,7 @@
   {
     "id": "webgl_materials_envmaps_exr",
     "library": "three",
-    "title": "threejs webgl - materials - equirectangular exr image based lighting",
+    "title": "材质：EXR 全景 IBL 环境光",
     "titleEn": "threejs webgl - materials - equirectangular exr image based lighting",
     "description": "材质专题",
     "category": "材质",
@@ -17062,7 +17062,7 @@
   {
     "id": "webgl_materials_envmaps_fasthdr",
     "library": "three",
-    "title": "threejs webgl - materials - equirectangular exr image based lighting",
+    "title": "材质：FastHDR 全景 IBL 环境光",
     "titleEn": "threejs webgl - materials - equirectangular exr image based lighting",
     "description": "材质专题",
     "category": "材质",
@@ -17091,7 +17091,7 @@
   {
     "id": "webgl_materials_envmaps_groundprojected",
     "library": "three",
-    "title": "threejs webgl - materials - ground projected environment mapping",
+    "title": "材质：地面投影环境映射",
     "titleEn": "threejs webgl - materials - ground projected environment mapping",
     "description": "材质专题",
     "category": "材质",
@@ -17149,7 +17149,7 @@
   {
     "id": "webgl_materials_matcap",
     "library": "three",
-    "title": "three.js webgl - materials - matcap",
+    "title": "材质：Matcap 材质捕获",
     "titleEn": "three.js webgl - materials - matcap",
     "description": "材质专题",
     "category": "材质",
@@ -17178,7 +17178,7 @@
   {
     "id": "webgl_materials_modified",
     "library": "three",
-    "title": "three.js webgl - materials - modified",
+    "title": "材质：在线修改材质",
     "titleEn": "three.js webgl - materials - modified",
     "description": "材质专题",
     "category": "材质",
@@ -17205,7 +17205,7 @@
   {
     "id": "webgl_materials_normalmap",
     "library": "three",
-    "title": "three.js webgl - materials - normal map [Lee Perry-Smith]",
+    "title": "材质：法线贴图（Lee Perry-Smith）",
     "titleEn": "three.js webgl - materials - normal map [Lee Perry-Smith]",
     "description": "材质专题",
     "category": "材质",
@@ -17234,7 +17234,7 @@
   {
     "id": "webgl_materials_normalmap_object_space",
     "library": "three",
-    "title": "three.js webgl - materials - normal map [object space]",
+    "title": "材质：物体空间法线贴图",
     "titleEn": "three.js webgl - materials - normal map [object space]",
     "description": "材质专题",
     "category": "材质",
@@ -17261,7 +17261,7 @@
   {
     "id": "webgl_materials_physical_clearcoat",
     "library": "three",
-    "title": "three.js webgl - materials - clearcoat",
+    "title": "材质：清漆涂层",
     "titleEn": "three.js webgl - materials - clearcoat",
     "description": "材质专题",
     "category": "材质",
@@ -17290,7 +17290,7 @@
   {
     "id": "webgl_materials_physical_transmission",
     "library": "three",
-    "title": "threejs webgl - materials - transmission",
+    "title": "材质：透射玻璃",
     "titleEn": "threejs webgl - materials - transmission",
     "description": "材质专题",
     "category": "材质",
@@ -17319,7 +17319,7 @@
   {
     "id": "webgl_materials_physical_transmission_alpha",
     "library": "three",
-    "title": "threejs webgl - materials - transmission - alpha",
+    "title": "材质：透射玻璃（透明背景）",
     "titleEn": "threejs webgl - materials - transmission - alpha",
     "description": "材质专题",
     "category": "材质",
@@ -17348,7 +17348,7 @@
   {
     "id": "webgl_materials_subsurface_scattering",
     "library": "three",
-    "title": "three.js webgl - Fast subsurface scattering in Blinn-Phong shading demo",
+    "title": "材质：次表面散射（Blinn-Phong）",
     "titleEn": "three.js webgl - Fast subsurface scattering in Blinn-Phong shading demo",
     "description": "材质专题",
     "category": "材质",
@@ -17377,7 +17377,7 @@
   {
     "id": "webgl_materials_texture_anisotropy",
     "library": "three",
-    "title": "材质：纹理",
+    "title": "材质：各向异性纹理过滤",
     "titleEn": "three.js webgl - materials - anisotropic texture filtering",
     "description": "材质专题",
     "category": "材质",
@@ -17404,7 +17404,7 @@
   {
     "id": "webgl_materials_texture_canvas",
     "library": "three",
-    "title": "材质：纹理画布",
+    "title": "材质：Canvas 动态纹理",
     "titleEn": "three.js webgl - materials - canvas texture",
     "description": "材质专题",
     "category": "材质",
@@ -17429,7 +17429,7 @@
   {
     "id": "webgl_materials_texture_filters",
     "library": "three",
-    "title": "材质：纹理",
+    "title": "材质：纹理过滤",
     "titleEn": "three.js webgl - materials - texture filtering",
     "description": "材质专题",
     "category": "材质",
@@ -17456,7 +17456,7 @@
   {
     "id": "webgl_materials_texture_manualmipmap",
     "library": "three",
-    "title": "材质：纹理",
+    "title": "材质：手动 Mipmap",
     "titleEn": "three.js webgl - materials - manual mipmaping",
     "description": "材质专题",
     "category": "材质",
@@ -17483,7 +17483,7 @@
   {
     "id": "webgl_materials_texture_partialupdate",
     "library": "three",
-    "title": "材质：纹理",
+    "title": "材质：纹理局部更新",
     "titleEn": "three.js webgl - texture - partial update",
     "description": "材质专题",
     "category": "材质",
@@ -17537,7 +17537,7 @@
   {
     "id": "webgl_materials_toon",
     "library": "three",
-    "title": "three.js webgl - materials",
+    "title": "材质：卡通着色",
     "titleEn": "three.js webgl - materials",
     "description": "材质专题",
     "category": "材质",
@@ -17564,7 +17564,7 @@
   {
     "id": "webgl_materials_video",
     "library": "three",
-    "title": "材质：视频",
+    "title": "材质：视频纹理",
     "titleEn": "three.js webgl - materials - video",
     "description": "材质专题",
     "category": "材质",
@@ -17593,7 +17593,7 @@
   {
     "id": "webgl_materials_video_webcam",
     "library": "three",
-    "title": "材质：视频",
+    "title": "材质：摄像头实时纹理",
     "titleEn": "three.js webgl - materials - video - webcam",
     "description": "材质专题",
     "category": "材质",
@@ -17620,7 +17620,7 @@
   {
     "id": "webgl_materials_wireframe",
     "library": "three",
-    "title": "three.js webgl - materials - wireframe",
+    "title": "材质：线框",
     "titleEn": "three.js webgl - materials - wireframe",
     "description": "材质专题",
     "category": "材质",
@@ -17704,7 +17704,7 @@
   {
     "id": "webgl_mesh_batch",
     "library": "three",
-    "title": "网格批处理",
+    "title": "网格：批处理 BatchedMesh",
     "titleEn": "three.js webgl - mesh - batch",
     "description": "这是一个基于 three.js 的示例，演示网格批处理。运用了 轨道控制、GUI调试面板 技术。",
     "category": "WebGL",
@@ -17731,7 +17731,7 @@
   {
     "id": "webgl_mirror",
     "library": "three",
-    "title": "镜面：镜像",
+    "title": "镜面：平面反射",
     "titleEn": "three.js webgl - mirror",
     "description": "这是一个基于 three.js 的镜面示例，演示镜像。运用了 轨道控制、GUI调试面板 技术。",
     "category": "镜面",
@@ -17758,7 +17758,7 @@
   {
     "id": "webgl_modifier_curve",
     "library": "three",
-    "title": "修改器曲线",
+    "title": "修改器：曲线变形",
     "titleEn": "three.js webgl - curve modifier",
     "description": "这是一个基于 three.js 的示例，演示修改器曲线。运用了 变换控制(Gizmo)、粒子/点云、3D文字、线条/线框、射线拾取交互 技术。",
     "category": "WebGL",
@@ -17787,7 +17787,7 @@
   {
     "id": "webgl_modifier_curve_instanced",
     "library": "three",
-    "title": "修改器曲线实例化",
+    "title": "修改器：曲线变形（实例化）",
     "titleEn": "three.js webgl - curve modifier - instanced",
     "description": "这是一个基于 three.js 的示例，演示修改器曲线实例化。运用了 变换控制(Gizmo)、粒子/点云、3D文字、线条/线框、射线拾取交互 技术。",
     "category": "WebGL",
@@ -17845,7 +17845,7 @@
   {
     "id": "webgl_modifier_simplifier",
     "library": "three",
-    "title": "修改器简化器",
+    "title": "修改器：网格简化",
     "titleEn": "three.js webgl - modifier - simplify modifier",
     "description": "这是一个基于 three.js 的示例，演示修改器简化器。运用了 轨道控制、GLTF模型加载、网格简化 技术。",
     "category": "WebGL",
@@ -17873,7 +17873,7 @@
   {
     "id": "webgl_modifier_subdivision",
     "library": "three",
-    "title": "修改器细分",
+    "title": "修改器：曲面细分细分",
     "titleEn": "three.js webgl - modifier - subdivision",
     "description": "这是一个基于 three.js 的示例，演示修改器细分。运用了 轨道控制、粒子/点云、纹理加载、GUI调试面板、线框模式 等 技术。",
     "category": "WebGL",
@@ -17902,7 +17902,7 @@
   {
     "id": "webgl_modifier_tessellation",
     "library": "three",
-    "title": "修改器细分",
+    "title": "修改器：细分曲面",
     "titleEn": "three.js webgl - modifier - tessellation",
     "description": "这是一个基于 three.js 的示例，演示修改器细分。运用了 轨迹球控制、自定义GLSL着色器、3D文字、网格简化 技术。",
     "category": "WebGL",
@@ -17931,7 +17931,7 @@
   {
     "id": "webgl_morphtargets",
     "library": "three",
-    "title": "变形目标：形变目标",
+    "title": "形变目标：基础",
     "titleEn": "three.js webgl - morph targets",
     "description": "这是一个基于 three.js 的变形目标示例，演示形变目标。运用了 轨道控制、GUI调试面板 技术。",
     "category": "变形目标",
@@ -17958,7 +17958,7 @@
   {
     "id": "webgl_morphtargets_face",
     "library": "three",
-    "title": "变形目标：形变目标",
+    "title": "形变目标：人脸",
     "titleEn": "three.js webgl - morph targets - face",
     "description": "这是一个基于 three.js 的变形目标示例，演示形变目标。运用了 轨道控制、GLTF模型加载、纹理加载、Meshopt优化、GUI调试面板 等 技术。",
     "category": "变形目标",
@@ -17987,7 +17987,7 @@
   {
     "id": "webgl_morphtargets_horse",
     "library": "three",
-    "title": "变形目标：形变目标马",
+    "title": "形变目标：奔跑的马",
     "titleEn": "three.js webgl - morph targets - horse",
     "description": "这是一个基于 three.js 的变形目标示例，演示形变目标马。运用了 GLTF模型加载 技术。",
     "category": "变形目标",
@@ -18013,7 +18013,7 @@
   {
     "id": "webgl_morphtargets_sphere",
     "library": "three",
-    "title": "变形目标：形变目标球体",
+    "title": "形变目标：球体波动",
     "titleEn": "three.js webgl - morph targets - sphere",
     "description": "这是一个基于 three.js 的变形目标示例，演示形变目标球体。运用了 轨道控制、粒子/点云、GLTF模型加载、纹理加载 技术。",
     "category": "变形目标",
@@ -18042,7 +18042,7 @@
   {
     "id": "webgl_multiple_elements",
     "library": "three",
-    "title": "three.js webgl - multiple elements",
+    "title": "多视图：HTML 内嵌多画布",
     "titleEn": "three.js webgl - multiple elements",
     "description": "这是一个基于 three.js 的多视图示例。运用了 轨道控制 技术。",
     "category": "多视图",
@@ -18068,7 +18068,7 @@
   {
     "id": "webgl_multiple_elements_text",
     "library": "three",
-    "title": "three.js webgl - multiple elements with text",
+    "title": "多视图：文字版内嵌画布",
     "titleEn": "three.js webgl - multiple elements with text",
     "description": "这是一个基于 three.js 的多视图示例。运用了 轨道控制、粒子/点云 技术。",
     "category": "多视图",
@@ -18095,7 +18095,7 @@
   {
     "id": "webgl_multiple_rendertargets",
     "library": "three",
-    "title": "three.js webgl - Multiple Render Targets",
+    "title": "多视图：多渲染目标 MRT",
     "titleEn": "three.js webgl - Multiple Render Targets",
     "description": "这是一个基于 three.js 的多视图示例。运用了 轨道控制、自定义GLSL着色器、WebGPU后处理、纹理加载、GUI调试面板 等 技术。",
     "category": "多视图",
@@ -18124,7 +18124,7 @@
   {
     "id": "webgl_multiple_scenes_comparison",
     "library": "three",
-    "title": "three.js webgl - scene - multiple - compare",
+    "title": "多视图：多场景对比",
     "titleEn": "three.js webgl - scene - multiple - compare",
     "description": "这是一个基于 three.js 的多视图示例。运用了 轨道控制、线框模式 技术。",
     "category": "多视图",
@@ -18151,7 +18151,7 @@
   {
     "id": "webgl_multiple_views",
     "library": "three",
-    "title": "three.js webgl - multiple views",
+    "title": "多视图：单画布多视口",
     "titleEn": "three.js webgl - multiple views",
     "description": "这是一个基于 three.js 的多视图示例。运用了 线框模式 技术。",
     "category": "多视图",
@@ -18177,7 +18177,7 @@
   {
     "id": "webgl_multisampled_renderbuffers",
     "library": "three",
-    "title": "多重采样渲染缓冲",
+    "title": "渲染：多重采样渲染缓冲",
     "titleEn": "three.js WebGL 2 - Multisampled Renderbuffers",
     "description": "这是一个基于 three.js 的示例，演示多重采样渲染缓冲。运用了 后处理管线、输出合成、WebGPU后处理、GUI调试面板、线框模式 等 技术。",
     "category": "WebGL",
@@ -18206,7 +18206,7 @@
   {
     "id": "webgl_panorama_cube",
     "library": "three",
-    "title": "全景立方体",
+    "title": "全景：立方体全景",
     "titleEn": "three.js webgl - panorama",
     "description": "这是一个基于 three.js 的示例，演示全景立方体。运用了 轨道控制 技术。",
     "category": "WebGL",
@@ -18232,7 +18232,7 @@
   {
     "id": "webgl_panorama_equirectangular",
     "library": "three",
-    "title": "全景",
+    "title": "全景：等距柱状全景",
     "titleEn": "three.js webgl - equirectangular panorama",
     "description": "这是一个基于 three.js 的示例，演示全景。运用了 纹理加载、立方体/全景环境 技术。",
     "category": "WebGL",
@@ -18259,7 +18259,7 @@
   {
     "id": "webgl_performance",
     "library": "three",
-    "title": "性能",
+    "title": "性能：静态场景渲染",
     "titleEn": "three.js webgl - GLTFloader",
     "description": "这是一个基于 three.js 的示例，演示性能。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGL",
@@ -18287,7 +18287,7 @@
   {
     "id": "webgl_pmrem_cubemap",
     "library": "three",
-    "title": "PMREM立方体贴图",
+    "title": "PMREM：立方体贴图预过滤",
     "titleEn": "three.js webgl - pmrem cubemap",
     "description": "这是一个基于 three.js 的示例，演示PMREM立方体贴图。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -18316,7 +18316,7 @@
   {
     "id": "webgl_pmrem_equirectangular",
     "library": "three",
-    "title": "PMREM全景",
+    "title": "PMREM：全景图预过滤",
     "titleEn": "three.js webgl - pmrem equirectangular",
     "description": "这是一个基于 three.js 的示例，演示PMREM全景。运用了 轨道控制、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -18344,7 +18344,7 @@
   {
     "id": "webgl_pmrem_test",
     "library": "three",
-    "title": "PMREM",
+    "title": "PMREM：白炉测试",
     "titleEn": "three.js PMREM directional light test",
     "description": "这是一个基于 three.js 的示例，演示PMREM。运用了 轨道控制、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -18373,7 +18373,7 @@
   {
     "id": "webgl_points_billboards",
     "library": "three",
-    "title": "点云：点",
+    "title": "点云：公告板粒子",
     "titleEn": "three.js webgl - particles - billboards",
     "description": "这是一个基于 three.js 的点云示例，演示点。运用了 粒子/点云、纹理加载、GUI调试面板、雾化 技术。",
     "category": "点云",
@@ -18402,7 +18402,7 @@
   {
     "id": "webgl_points_dynamic",
     "library": "three",
-    "title": "点云：点动态",
+    "title": "点云：动态点",
     "titleEn": "three.js webgl - particles - dynamic - postprocessing",
     "description": "这是一个基于 three.js 的点云示例，演示点动态。运用了 后处理管线、胶片滤镜、输出合成、着色器后处理、WebGPU后处理 等 技术。",
     "category": "点云",
@@ -18431,7 +18431,7 @@
   {
     "id": "webgl_points_sprites",
     "library": "three",
-    "title": "点云：点精灵",
+    "title": "点云：精灵粒子",
     "titleEn": "three.js webgl - particles - sprites",
     "description": "这是一个基于 three.js 的点云示例，演示点精灵。运用了 粒子/点云、纹理加载、GUI调试面板、雾化、混合模式 技术。",
     "category": "点云",
@@ -18460,7 +18460,7 @@
   {
     "id": "webgl_points_waves",
     "library": "three",
-    "title": "点云：点",
+    "title": "点云：波浪点阵",
     "titleEn": "three.js webgl - particles - waves",
     "description": "这是一个基于 three.js 的点云示例，演示点。运用了 自定义GLSL着色器、粒子/点云 技术。",
     "category": "点云",
@@ -18487,7 +18487,7 @@
   {
     "id": "webgl_portal",
     "library": "three",
-    "title": "three.js webgl - portal",
+    "title": "渲染：传送门（双相机嵌套）",
     "titleEn": "three.js webgl - portal",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、实时阴影 技术。",
     "category": "WebGL",
@@ -18514,7 +18514,7 @@
   {
     "id": "webgl_postprocessing",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：基础合成器",
     "titleEn": "three.js webgl - postprocessing",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、输出合成、着色器后处理、WebGPU后处理、雾化 技术。",
     "category": "后期处理",
@@ -18543,7 +18543,7 @@
   {
     "id": "webgl_postprocessing_3dlut",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：3D LUT 调色",
     "titleEn": "three.js webgl - 3d luts",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、输出合成、WebGPU后处理、GLTF模型加载 等 技术。",
     "category": "后期处理",
@@ -18572,7 +18572,7 @@
   {
     "id": "webgl_postprocessing_advanced",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：进阶组合",
     "titleEn": "three.js webgl - postprocessing",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、胶片滤镜、着色器后处理、WebGPU后处理、GLTF模型加载 等 技术。",
     "category": "后期处理",
@@ -18601,7 +18601,7 @@
   {
     "id": "webgl_postprocessing_afterimage",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：残影",
     "titleEn": "three.js webgl - postprocessing - afterimage",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、输出合成、WebGPU后处理、GUI调试面板、雾化 技术。",
     "category": "后期处理",
@@ -18630,7 +18630,7 @@
   {
     "id": "webgl_postprocessing_backgrounds",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：动态背景切换",
     "titleEn": "three.js webgl - postprocessing backgrounds",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、输出合成、WebGPU后处理、纹理加载 等 技术。",
     "category": "后期处理",
@@ -18659,7 +18659,7 @@
   {
     "id": "webgl_postprocessing_dof",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：景深模糊",
     "titleEn": "three.js webgl - postprocessing - depth-of-field",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、景深(DoF)、输出合成、WebGPU后处理、纹理加载 等 技术。",
     "category": "后期处理",
@@ -18688,7 +18688,7 @@
   {
     "id": "webgl_postprocessing_dof2",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：景深散景",
     "titleEn": "three.js webgl - postprocessing - depth-of-field",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 自定义GLSL着色器、WebGPU后处理、纹理加载、射线拾取交互、GUI调试面板 等 技术。",
     "category": "后期处理",
@@ -18717,7 +18717,7 @@
   {
     "id": "webgl_postprocessing_fxaa",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：FXAA 抗锯齿",
     "titleEn": "three.js WebGL  - postprocessing - FXAA",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、输出合成、WebGPU后处理、实例化(Instancing) 技术。",
     "category": "后期处理",
@@ -18746,7 +18746,7 @@
   {
     "id": "webgl_postprocessing_glitch",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：数字故障",
     "titleEn": "three.js webgl - postprocessing - digital glitch",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、输出合成、WebGPU后处理、实例化(Instancing)、雾化 技术。",
     "category": "后期处理",
@@ -18775,7 +18775,7 @@
   {
     "id": "webgl_postprocessing_godrays",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：上帝之光",
     "titleEn": "three.js webgl - postprocessing - godrays",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、WebGPU后处理、GLTF模型加载、实时阴影 技术。",
     "category": "后期处理",
@@ -18804,7 +18804,7 @@
   {
     "id": "webgl_postprocessing_gtao",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：GTAO 环境光遮蔽",
     "titleEn": "three.js webgl - postprocessing - GTAO",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、输出合成、WebGPU后处理、GLTF模型加载 等 技术。",
     "category": "后期处理",
@@ -18833,7 +18833,7 @@
   {
     "id": "webgl_postprocessing_masking",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：模板遮罩",
     "titleEn": "three.js webgl - postprocessing - masking",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、输出合成、WebGPU后处理、纹理加载 技术。",
     "category": "后期处理",
@@ -18862,7 +18862,7 @@
   {
     "id": "webgl_postprocessing_outline",
     "library": "three",
-    "title": "后期处理：后处理描边",
+    "title": "后期处理：描边",
     "titleEn": "three.js webgl - post processing - Outline Pass",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理描边。运用了 轨道控制、后处理管线、描边高亮、输出合成、着色器后处理 等 技术。",
     "category": "后期处理",
@@ -18891,7 +18891,7 @@
   {
     "id": "webgl_postprocessing_pixel",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：像素化",
     "titleEn": "three.js webgl - post processing - pixelation",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、输出合成、WebGPU后处理、纹理加载 等 技术。",
     "category": "后期处理",
@@ -18920,7 +18920,7 @@
   {
     "id": "webgl_postprocessing_procedural",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：程序化纹理特效",
     "titleEn": "three.js webgl - postprocessing procedural effects",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 自定义GLSL着色器、GUI调试面板 技术。",
     "category": "后期处理",
@@ -18947,7 +18947,7 @@
   {
     "id": "webgl_postprocessing_rgb_halftone",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：RGB 半调网版",
     "titleEn": "three.js webgl - postprocessing RGB Halftone",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、自定义GLSL着色器、WebGPU后处理、GUI调试面板 技术。",
     "category": "后期处理",
@@ -18976,7 +18976,7 @@
   {
     "id": "webgl_postprocessing_sao",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：SAO 环境光遮蔽",
     "titleEn": "three.js webgl - post processing - Scalable Ambient Occlusion (SAO)",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、环境光遮蔽(SSAO)、输出合成、WebGPU后处理、实例化(Instancing) 等 技术。",
     "category": "后期处理",
@@ -19005,7 +19005,7 @@
   {
     "id": "webgl_postprocessing_smaa",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：SMAA 抗锯齿",
     "titleEn": "three.js webgl - postprocessing smaa",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、输出合成、WebGPU后处理、纹理加载、GUI调试面板 等 技术。",
     "category": "后期处理",
@@ -19034,7 +19034,7 @@
   {
     "id": "webgl_postprocessing_sobel",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：Sobel 边缘检测",
     "titleEn": "three.js webgl - postprocessing - sobel (edge detection)",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、着色器后处理、WebGPU后处理、GUI调试面板 技术。",
     "category": "后期处理",
@@ -19063,7 +19063,7 @@
   {
     "id": "webgl_postprocessing_ssaa",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：SSAA 超采样",
     "titleEn": "three.js webgl - postprocessing manual ssaa",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、输出合成、WebGPU后处理、实例化(Instancing)、GUI调试面板 技术。",
     "category": "后期处理",
@@ -19092,7 +19092,7 @@
   {
     "id": "webgl_postprocessing_ssao",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：SSAO 环境光遮蔽",
     "titleEn": "three.js webgl - postprocessing - Screen Space Ambient Occlusion",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、环境光遮蔽(SSAO)、输出合成、WebGPU后处理、实例化(Instancing) 等 技术。",
     "category": "后期处理",
@@ -19121,7 +19121,7 @@
   {
     "id": "webgl_postprocessing_ssr",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：SSR 屏幕空间反射",
     "titleEn": "three.js webgl - postprocessing - Screen Space Reflection",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 轨道控制、后处理管线、输出合成、WebGPU后处理、Draco压缩 等 技术。",
     "category": "后期处理",
@@ -19150,7 +19150,7 @@
   {
     "id": "webgl_postprocessing_taa",
     "library": "three",
-    "title": "后期处理：后处理",
+    "title": "后期处理：TAA 时间抗锯齿",
     "titleEn": "three.js webgl - postprocessing manual taa and ssaa",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理。运用了 后处理管线、输出合成、WebGPU后处理、纹理加载、GUI调试面板 等 技术。",
     "category": "后期处理",
@@ -19179,7 +19179,7 @@
   {
     "id": "webgl_postprocessing_transition",
     "library": "three",
-    "title": "后期处理：后处理过渡",
+    "title": "后期处理：场景过渡",
     "titleEn": "three.js webgl - scenes transition",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理过渡。运用了 后处理管线、输出合成、WebGPU后处理、实例化(Instancing)、纹理加载 等 技术。",
     "category": "后期处理",
@@ -19208,7 +19208,7 @@
   {
     "id": "webgl_postprocessing_unreal_bloom",
     "library": "three",
-    "title": "后期处理：后处理辉光",
+    "title": "后期处理：Unreal 辉光",
     "titleEn": "three.js webgl - postprocessing - unreal bloom",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理辉光。运用了 轨道控制、后处理管线、辉光(Bloom)、输出合成、WebGPU后处理 等 技术。",
     "category": "后期处理",
@@ -19237,7 +19237,7 @@
   {
     "id": "webgl_postprocessing_unreal_bloom_selective",
     "library": "three",
-    "title": "后期处理：后处理辉光",
+    "title": "后期处理：Unreal 辉光（选择性）",
     "titleEn": "three.js webgl - postprocessing - unreal bloom selective",
     "description": "这是一个基于 three.js 的后期处理示例，演示后处理辉光。运用了 轨道控制、后处理管线、辉光(Bloom)、输出合成、着色器后处理 等 技术。",
     "category": "后期处理",
@@ -19266,7 +19266,7 @@
   {
     "id": "webgl_random_uv",
     "library": "three",
-    "title": "three.js webgl - random - uv",
+    "title": "渲染：随机 UV 偏移",
     "titleEn": "three.js webgl - random - uv",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、GLTF模型加载、纹理加载、Draco压缩、GUI调试面板 等 技术。",
     "category": "WebGL",
@@ -19295,7 +19295,7 @@
   {
     "id": "webgl_raycaster_bvh",
     "library": "three",
-    "title": "three.js raycaster - bvh",
+    "title": "射线检测：BVH 加速拾取",
     "titleEn": "three.js raycaster - bvh",
     "description": "这是一个基于 three.js 的射线检测示例。运用了 轨道控制、粒子/点云、实例化(Instancing)、FBX模型加载、线条/线框 等 技术。",
     "category": "射线检测",
@@ -19324,7 +19324,7 @@
   {
     "id": "webgl_raycaster_sprite",
     "library": "three",
-    "title": "three.js raycaster - sprite",
+    "title": "射线检测：精灵拾取",
     "titleEn": "three.js raycaster - sprite",
     "description": "这是一个基于 three.js 的射线检测示例。运用了 轨道控制、射线拾取交互 技术。",
     "category": "射线检测",
@@ -19351,7 +19351,7 @@
   {
     "id": "webgl_raycaster_texture",
     "library": "three",
-    "title": "射线检测：纹理",
+    "title": "射线检测：纹理坐标拾取",
     "titleEn": "three.js raycaster - texture",
     "description": "这是一个基于 three.js 的射线检测示例，演示纹理。运用了 射线拾取交互、GUI调试面板、立方体/全景环境 技术。",
     "category": "射线检测",
@@ -19379,7 +19379,7 @@
   {
     "id": "webgl_read_float_buffer",
     "library": "three",
-    "title": "缓冲",
+    "title": "渲染：读取浮点像素缓冲",
     "titleEn": "three.js webgl - read float pixels",
     "description": "这是一个基于 three.js 的示例，演示缓冲。运用了 自定义GLSL着色器 技术。",
     "category": "WebGL",
@@ -19405,7 +19405,7 @@
   {
     "id": "webgl_refraction",
     "library": "three",
-    "title": "折射",
+    "title": "折射：环境折射",
     "titleEn": "three.js refraction",
     "description": "这是一个基于 three.js 的示例，演示折射。运用了 轨道控制、纹理加载、水面模拟 技术。",
     "category": "WebGL",
@@ -19433,7 +19433,7 @@
   {
     "id": "webgl_renderer_pathtracer",
     "library": "three",
-    "title": "three.js webgl - three-gpu-pathtracer",
+    "title": "渲染：GPU 路径追踪",
     "titleEn": "three.js webgl - three-gpu-pathtracer",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、线条/线框、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGL",
@@ -19462,7 +19462,7 @@
   {
     "id": "webgl_rendertarget_texture2darray",
     "library": "three",
-    "title": "three.js webgl - 2D texture array framebuffer attachment",
+    "title": "纹理：帧缓冲挂载纹理数组",
     "titleEn": "three.js webgl - 2D texture array framebuffer attachment",
     "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器、GUI调试面板 技术。",
     "category": "WebGL",
@@ -19489,7 +19489,7 @@
   {
     "id": "webgl_reversed_depth_buffer",
     "library": "three",
-    "title": "景深缓冲",
+    "title": "渲染：反转深度缓冲",
     "titleEn": "three.js webgl - reverse depth buffer",
     "description": "这是一个基于 three.js 的示例，演示景深缓冲。运用了 后处理管线、输出合成、WebGPU后处理 技术。",
     "category": "WebGL",
@@ -19517,7 +19517,7 @@
   {
     "id": "webgl_rtt",
     "library": "three",
-    "title": "three.js webgl - render-to-texture",
+    "title": "渲染：渲染到纹理",
     "titleEn": "three.js webgl - render-to-texture",
     "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器 技术。",
     "category": "WebGL",
@@ -19543,7 +19543,7 @@
   {
     "id": "webgl_shader",
     "library": "three",
-    "title": "着色器",
+    "title": "着色器：Monjori 程序噪声",
     "titleEn": "three.js webgl - shader [Monjori]",
     "description": "这是一个基于 three.js 的示例，演示着色器。运用了 自定义GLSL着色器 技术。",
     "category": "WebGL",
@@ -19569,7 +19569,7 @@
   {
     "id": "webgl_shader_lava",
     "library": "three",
-    "title": "着色器",
+    "title": "着色器：熔岩球",
     "titleEn": "three.js webgl - materials - shaders [lava]",
     "description": "这是一个基于 three.js 的示例，演示着色器。运用了 后处理管线、输出合成、自定义GLSL着色器、WebGPU后处理、纹理加载 技术。",
     "category": "WebGL",
@@ -19627,7 +19627,7 @@
   {
     "id": "webgl_shaders_sky",
     "library": "three",
-    "title": "着色器：着色器",
+    "title": "天空：大气散射",
     "titleEn": "three.js webgl - shaders - sky sun shader",
     "description": "这是一个基于 three.js 的着色器示例，演示着色器。运用了 轨道控制、天空盒、GUI调试面板 技术。",
     "category": "着色器",
@@ -19655,7 +19655,7 @@
   {
     "id": "webgl_shadow_contact",
     "library": "three",
-    "title": "阴影",
+    "title": "阴影：接触阴影",
     "titleEn": "three.js webgl - contact shadows",
     "description": "这是一个基于 three.js 的示例，演示阴影。运用了 轨道控制、自定义GLSL着色器、GUI调试面板、线框模式 技术。",
     "category": "WebGL",
@@ -19684,7 +19684,7 @@
   {
     "id": "webgl_shadowmap",
     "library": "three",
-    "title": "three.js webgl - shadow map",
+    "title": "阴影：基础阴影贴图",
     "titleEn": "three.js webgl - shadow map",
     "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、GLTF模型加载、3D文字、雾化、实时阴影 技术。",
     "category": "阴影",
@@ -19713,7 +19713,7 @@
   {
     "id": "webgl_shadowmap_csm",
     "library": "three",
-    "title": "three.js webgl - cascaded shadow maps",
+    "title": "阴影：级联阴影 CSM",
     "titleEn": "three.js webgl - cascaded shadow maps",
     "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、GUI调试面板、实时阴影 技术。",
     "category": "阴影",
@@ -19741,7 +19741,7 @@
   {
     "id": "webgl_shadowmap_pcss",
     "library": "three",
-    "title": "three.js webgl - percent closer soft-shadows",
+    "title": "阴影：软阴影 PCSS",
     "titleEn": "three.js webgl - percent closer soft-shadows",
     "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、雾化、实时阴影 技术。",
     "category": "阴影",
@@ -19798,7 +19798,7 @@
   {
     "id": "webgl_shadowmap_pointlight",
     "library": "three",
-    "title": "three.js webgl - PointLight ShadowMap",
+    "title": "阴影：点光源阴影",
     "titleEn": "three.js webgl - PointLight ShadowMap",
     "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、实时阴影 技术。",
     "category": "阴影",
@@ -19825,7 +19825,7 @@
   {
     "id": "webgl_shadowmap_progressive",
     "library": "three",
-    "title": "three.js webgl - progressive lightmap accumulation",
+    "title": "阴影：渐进式光照贴图",
     "titleEn": "three.js webgl - progressive lightmap accumulation",
     "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、变换控制(Gizmo)、GLTF模型加载、GUI调试面板、雾化 等 技术。",
     "category": "阴影",
@@ -19854,7 +19854,7 @@
   {
     "id": "webgl_shadowmap_viewer",
     "library": "three",
-    "title": "three.js webgl - ShadowMapViewer example",
+    "title": "阴影：阴影调试查看器",
     "titleEn": "three.js webgl - ShadowMapViewer example",
     "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、实时阴影 技术。",
     "category": "阴影",
@@ -19881,7 +19881,7 @@
   {
     "id": "webgl_shadowmap_vsm",
     "library": "three",
-    "title": "three.js webgl - VSM Shadows example",
+    "title": "阴影：VSM 方差阴影",
     "titleEn": "three.js webgl - VSM Shadows example",
     "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、GUI调试面板、雾化、实时阴影 技术。",
     "category": "阴影",
@@ -19910,7 +19910,7 @@
   {
     "id": "webgl_shadowmesh",
     "library": "three",
-    "title": "three.js webgl - ShadowMesh",
+    "title": "阴影：ShadowMesh 平面阴影",
     "titleEn": "three.js webgl - ShadowMesh",
     "description": "阴影网格专题",
     "category": "WebGL",
@@ -19935,7 +19935,7 @@
   {
     "id": "webgl_simple_gi",
     "library": "three",
-    "title": "three.js webgl - simple global illumination",
+    "title": "渲染：简易全局光照",
     "titleEn": "three.js webgl - simple global illumination",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制 技术。",
     "category": "WebGL",
@@ -19961,7 +19961,7 @@
   {
     "id": "webgl_sprites",
     "library": "three",
-    "title": "精灵：精灵",
+    "title": "精灵：Sprite 标注",
     "titleEn": "three.js webgl - sprites",
     "description": "这是一个基于 three.js 的精灵示例，演示精灵。运用了 纹理加载、雾化 技术。",
     "category": "精灵",
@@ -19988,7 +19988,7 @@
   {
     "id": "webgl_test_memory",
     "library": "three",
-    "title": "three.js - webgl memory test I",
+    "title": "测试：内存回收 I",
     "titleEn": "three.js - webgl memory test I",
     "description": "这是一个基于 three.js 的示例。运用了 线框模式 技术。",
     "category": "WebGL",
@@ -20014,7 +20014,7 @@
   {
     "id": "webgl_test_memory2",
     "library": "three",
-    "title": "three.js - webgl memory test II",
+    "title": "测试：内存回收 II",
     "titleEn": "three.js - webgl memory test II",
     "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器 技术。",
     "category": "WebGL",
@@ -20040,7 +20040,7 @@
   {
     "id": "webgl_test_wide_gamut",
     "library": "three",
-    "title": "three.js webgl - test - wide gamut",
+    "title": "测试：广色域显示",
     "titleEn": "three.js webgl - test - wide gamut",
     "description": "这是一个基于 three.js 的示例。运用了 纹理加载 技术。",
     "category": "WebGL",
@@ -20066,7 +20066,7 @@
   {
     "id": "webgl_texture2darray",
     "library": "three",
-    "title": "three.js webgl - 2D texture array",
+    "title": "纹理：2D 纹理数组",
     "titleEn": "three.js webgl - 2D texture array",
     "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器 技术。",
     "category": "WebGL",
@@ -20092,7 +20092,7 @@
   {
     "id": "webgl_texture2darray_compressed",
     "library": "three",
-    "title": "three.js webgl - 2D compressed texture array",
+    "title": "纹理：2D 压缩纹理数组",
     "titleEn": "three.js webgl - 2D compressed texture array",
     "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器、纹理加载 技术。",
     "category": "WebGL",
@@ -20119,7 +20119,7 @@
   {
     "id": "webgl_texture2darray_layerupdate",
     "library": "three",
-    "title": "three.js webgl - texture array layer update",
+    "title": "纹理：纹理数组逐层更新",
     "titleEn": "three.js webgl - texture array layer update",
     "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器、实例化(Instancing)、纹理加载、GUI调试面板 技术。",
     "category": "WebGL",
@@ -20148,7 +20148,7 @@
   {
     "id": "webgl_texture3d",
     "library": "three",
-    "title": "three.js webgl - volume rendering example",
+    "title": "体积：3D 纹理体渲染",
     "titleEn": "three.js webgl - volume rendering example",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、自定义GLSL着色器、纹理加载、GUI调试面板 技术。",
     "category": "WebGL",
@@ -20177,7 +20177,7 @@
   {
     "id": "webgl_texture3d_partialupdate",
     "library": "three",
-    "title": "three.js webgl2 - volume - cloud",
+    "title": "体积：3D 纹理局部更新",
     "titleEn": "three.js webgl2 - volume - cloud",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、自定义GLSL着色器、天空盒、GUI调试面板 技术。",
     "category": "WebGL",
@@ -20206,7 +20206,7 @@
   {
     "id": "webgl_tonemapping",
     "library": "three",
-    "title": "three.js webgl - tone mapping",
+    "title": "色调映射：ACES vs 线性",
     "titleEn": "three.js webgl - tone mapping",
     "description": "这是一个基于 three.js 的色调映射示例。运用了 轨道控制、GLTF模型加载、Draco压缩、GUI调试面板、立方体/全景环境 技术。",
     "category": "色调映射",
@@ -20235,7 +20235,7 @@
   {
     "id": "webgl_tsl_clearcoat",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：清漆涂层",
     "titleEn": "three.js webgpu - materials - clearcoat",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、纹理加载、水面模拟、立方体/全景环境 技术。",
     "category": "WebGL",
@@ -20264,7 +20264,7 @@
   {
     "id": "webgl_tsl_instancing",
     "library": "three",
-    "title": "TSL着色器实例化",
+    "title": "TSL：实例化着色",
     "titleEn": "three.js webgl - instancing - performance",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器实例化。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、GUI调试面板 技术。",
     "category": "WebGL",
@@ -20293,7 +20293,7 @@
   {
     "id": "webgl_tsl_shadowmap",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：阴影贴图",
     "titleEn": "three.js webgpu - shadow map",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、雾化、实时阴影 技术。",
     "category": "WebGL",
@@ -20322,7 +20322,7 @@
   {
     "id": "webgl_tsl_skinning",
     "library": "three",
-    "title": "TSL着色器蒙皮",
+    "title": "TSL：蒙皮",
     "titleEn": "three.js webgpu - skinning",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器蒙皮。运用了 GLTF模型加载 技术。",
     "category": "WebGL",
@@ -20348,7 +20348,7 @@
   {
     "id": "webgl_ubo",
     "library": "three",
-    "title": "three.js WebGL 2 - Uniform Buffer Objects",
+    "title": "渲染：统一缓冲对象 UBO",
     "titleEn": "three.js WebGL 2 - Uniform Buffer Objects",
     "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器、纹理加载 技术。",
     "category": "WebGL",
@@ -20375,7 +20375,7 @@
   {
     "id": "webgl_ubo_arrays",
     "library": "three",
-    "title": "three.js WebGL 2 - Uniform Buffer Objects Arrays",
+    "title": "渲染：UBO 数组",
     "titleEn": "three.js WebGL 2 - Uniform Buffer Objects Arrays",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、自定义GLSL着色器、GUI调试面板 技术。",
     "category": "WebGL",
@@ -20432,7 +20432,7 @@
   {
     "id": "webgl_video_panorama_equirectangular",
     "library": "three",
-    "title": "视频：视频全景",
+    "title": "全景：360° 视频全景",
     "titleEn": "three.js webgl - equirectangular video panorama",
     "description": "这是一个基于 three.js 的视频示例，演示视频全景。运用了 视频纹理 技术。",
     "category": "视频",
@@ -20458,7 +20458,7 @@
   {
     "id": "webgl_volume_cloud",
     "library": "three",
-    "title": "体积",
+    "title": "体积：体积云",
     "titleEn": "three.js webgl2 - volume - cloud",
     "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、自定义GLSL着色器、天空盒、GUI调试面板 技术。",
     "category": "WebGL",
@@ -20487,7 +20487,7 @@
   {
     "id": "webgl_volume_instancing",
     "library": "three",
-    "title": "体积实例化",
+    "title": "体积：实例化云团",
     "titleEn": "three.js webgl2 - volume - instancing",
     "description": "这是一个基于 three.js 的示例，演示体积实例化。运用了 轨道控制、自定义GLSL着色器、实例化(Instancing) 技术。",
     "category": "WebGL",
@@ -20515,7 +20515,7 @@
   {
     "id": "webgl_volume_perlin",
     "library": "three",
-    "title": "体积",
+    "title": "体积：Perlin 噪声体积",
     "titleEn": "three.js webgl2 - volume",
     "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、自定义GLSL着色器、GUI调试面板 技术。",
     "category": "WebGL",
@@ -20543,7 +20543,7 @@
   {
     "id": "webgl_watch",
     "library": "three",
-    "title": "three.js webgl - watch",
+    "title": "渲染：DOM 监视器画布",
     "titleEn": "three.js webgl - watch",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、辉光(Bloom)、WebGPU后处理、GLTF模型加载、Draco压缩 等 技术。",
     "category": "WebGL",
@@ -20572,7 +20572,7 @@
   {
     "id": "webgl_worker_offscreencanvas",
     "library": "three",
-    "title": "three.js webgl - worker - offscreen canvas",
+    "title": "渲染：OffscreenCanvas 离屏工作线程",
     "titleEn": "three.js webgl - worker - offscreen canvas",
     "description": "Web Worker 专题",
     "category": "WebGL",
@@ -20597,7 +20597,7 @@
   {
     "id": "webgpu_animation_retargeting",
     "library": "three",
-    "title": "动画",
+    "title": "动画：骨骼重定向",
     "titleEn": "three.js webgpu - animation retargeting",
     "description": "这是一个基于 three.js 的示例，演示动画。运用了 轨道控制、TSL节点着色器、骨骼蒙皮动画、GLTF模型加载、天空盒 等 技术。",
     "category": "WebGPU",
@@ -20626,7 +20626,7 @@
   {
     "id": "webgpu_animation_retargeting_readyplayer",
     "library": "three",
-    "title": "动画",
+    "title": "动画：骨骼重定向（ReadyPlayer）",
     "titleEn": "three.js webgpu - animation retargeting",
     "description": "这是一个基于 three.js 的示例，演示动画。运用了 轨道控制、TSL节点着色器、骨骼蒙皮动画、GLTF模型加载、FBX模型加载 等 技术。",
     "category": "WebGPU",
@@ -20655,7 +20655,7 @@
   {
     "id": "webgpu_backdrop",
     "library": "three",
-    "title": "three.js - WebGPU - Backdrop",
+    "title": "背景幕：TSL 背景节点",
     "titleEn": "three.js - WebGPU - Backdrop",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载 技术。",
     "category": "WebGPU",
@@ -20683,7 +20683,7 @@
   {
     "id": "webgpu_backdrop_area",
     "library": "three",
-    "title": "three.js - WebGPU - Backdrop Area",
+    "title": "背景幕：区域背景",
     "titleEn": "three.js - WebGPU - Backdrop Area",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载 技术。",
     "category": "WebGPU",
@@ -20711,7 +20711,7 @@
   {
     "id": "webgpu_backdrop_water",
     "library": "three",
-    "title": "水面",
+    "title": "背景幕：水面",
     "titleEn": "three.js webgpu - backdrop water",
     "description": "这是一个基于 three.js 的示例，演示水面。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、水面模拟 等 技术。",
     "category": "WebGPU",
@@ -20740,7 +20740,7 @@
   {
     "id": "webgpu_camera",
     "library": "three",
-    "title": "相机",
+    "title": "相机：透视与正交切换（WebGPU 版）",
     "titleEn": "three.js webgpu - cameras",
     "description": "这是一个基于 three.js 的示例，演示相机。运用了 粒子/点云、线框模式 技术。",
     "category": "WebGPU",
@@ -20767,7 +20767,7 @@
   {
     "id": "webgpu_camera_array",
     "library": "three",
-    "title": "相机",
+    "title": "相机：阵列相机（WebGPU 版）",
     "titleEn": "three.js webgpu - arraycamera",
     "description": "这是一个基于 three.js 的示例，演示相机。运用了 实时阴影 技术。",
     "category": "WebGPU",
@@ -20793,7 +20793,7 @@
   {
     "id": "webgpu_camera_logarithmicdepthbuffer",
     "library": "three",
-    "title": "相机",
+    "title": "相机：对数深度缓冲（WebGPU 版）",
     "titleEn": "three.js webgpu - logarithmic depth buffer",
     "description": "这是一个基于 three.js 的示例，演示相机。运用了 3D文字 技术。",
     "category": "WebGPU",
@@ -20819,7 +20819,7 @@
   {
     "id": "webgpu_caustics",
     "library": "three",
-    "title": "焦散",
+    "title": "焦散：焦散效果",
     "titleEn": "three.js webgpu - caustics",
     "description": "这是一个基于 three.js 的示例，演示焦散。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、Draco压缩 等 技术。",
     "category": "WebGPU",
@@ -20848,7 +20848,7 @@
   {
     "id": "webgpu_centroid_sampling",
     "library": "three",
-    "title": "three.js webgpu - centroid sampling",
+    "title": "WebGPU：质心采样",
     "titleEn": "three.js webgpu - centroid sampling",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、WebGPU渲染 技术。",
     "category": "WebGPU",
@@ -20875,7 +20875,7 @@
   {
     "id": "webgpu_clearcoat",
     "library": "three",
-    "title": "three.js webgpu - materials - clearcoat",
+    "title": "TSL：清漆涂层（WebGPU 版）",
     "titleEn": "three.js webgpu - materials - clearcoat",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、纹理加载、水面模拟、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -20904,7 +20904,7 @@
   {
     "id": "webgpu_clipping",
     "library": "three",
-    "title": "裁剪",
+    "title": "裁剪：基础裁剪面（WebGPU 版）",
     "titleEn": "three.js webgpu - clipping planes",
     "description": "这是一个基于 three.js 的示例，演示裁剪。运用了 轨道控制、实时阴影 技术。",
     "category": "WebGPU",
@@ -20931,7 +20931,7 @@
   {
     "id": "webgpu_compile_async",
     "library": "three",
-    "title": "three.js webgpu - async node compilation",
+    "title": "WebGPU：异步着色编译",
     "titleEn": "three.js webgpu - async node compilation",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、GUI调试面板 技术。",
     "category": "WebGPU",
@@ -20958,7 +20958,7 @@
   {
     "id": "webgpu_compute_audio",
     "library": "three",
-    "title": "计算音频",
+    "title": "计算着色器：音频驱动",
     "titleEn": "three.js webgpu - audio processing",
     "description": "这是一个基于 three.js 的示例，演示计算音频。运用了 TSL节点着色器、实例化(Instancing)、空间音频(WebAudio) 技术。",
     "category": "WebGPU",
@@ -20986,7 +20986,7 @@
   {
     "id": "webgpu_compute_birds",
     "library": "three",
-    "title": "计算鸟群",
+    "title": "计算着色器：鸟群",
     "titleEn": "three.js webgpu - compute birds",
     "description": "这是一个基于 three.js 的示例，演示计算鸟群。运用了 轨道控制、TSL节点着色器、粒子/点云、实例化(Instancing)、天空盒 等 技术。",
     "category": "WebGPU",
@@ -21015,7 +21015,7 @@
   {
     "id": "webgpu_compute_cloth",
     "library": "three",
-    "title": "计算布料",
+    "title": "计算着色器：布料",
     "titleEn": "three.js webgpu - compute cloth",
     "description": "这是一个基于 three.js 的示例，演示计算布料。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、立方体/全景环境、线框模式 技术。",
     "category": "WebGPU",
@@ -21044,7 +21044,7 @@
   {
     "id": "webgpu_compute_geometry",
     "library": "three",
-    "title": "计算几何体",
+    "title": "计算着色器：几何形变",
     "titleEn": "three.js webgpu - compute geometry",
     "description": "这是一个基于 three.js 的示例，演示计算几何体。运用了 轨道控制、TSL节点着色器、GLTF模型加载、射线拾取交互 技术。",
     "category": "WebGPU",
@@ -21073,7 +21073,7 @@
   {
     "id": "webgpu_compute_particles",
     "library": "three",
-    "title": "计算粒子",
+    "title": "计算着色器：GPGPU 粒子",
     "titleEn": "three.js webgpu - compute particles",
     "description": "这是一个基于 three.js 的示例，演示计算粒子。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、射线拾取交互 技术。",
     "category": "WebGPU",
@@ -21102,7 +21102,7 @@
   {
     "id": "webgpu_compute_particles_fluid",
     "library": "three",
-    "title": "计算粒子",
+    "title": "计算着色器：粒子流体",
     "titleEn": "three.js webgpu - compute fluid particles",
     "description": "这是一个基于 three.js 的示例，演示计算粒子。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、射线拾取交互、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -21131,7 +21131,7 @@
   {
     "id": "webgpu_compute_particles_rain",
     "library": "three",
-    "title": "计算粒子",
+    "title": "计算着色器：粒子雨",
     "titleEn": "three.js webgpu - compute particles rain",
     "description": "这是一个基于 three.js 的示例，演示计算粒子。运用了 轨道控制、TSL节点着色器、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -21159,7 +21159,7 @@
   {
     "id": "webgpu_compute_particles_snow",
     "library": "three",
-    "title": "计算粒子",
+    "title": "计算着色器：粒子雪",
     "titleEn": "three.js webgpu - compute snow",
     "description": "这是一个基于 three.js 的示例，演示计算粒子。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、雾化 技术。",
     "category": "WebGPU",
@@ -21188,7 +21188,7 @@
   {
     "id": "webgpu_compute_points",
     "library": "three",
-    "title": "计算点",
+    "title": "计算着色器：计算点云",
     "titleEn": "three.js webgpu - compute",
     "description": "这是一个基于 three.js 的示例，演示计算点。运用了 TSL节点着色器、粒子/点云、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -21216,7 +21216,7 @@
   {
     "id": "webgpu_compute_rasterizer",
     "library": "three",
-    "title": "计算",
+    "title": "计算着色器：软件光栅化",
     "titleEn": "three.js webgpu - compute rasterizer",
     "description": "这是一个基于 three.js 的示例，演示计算。运用了 第一人称控制、TSL节点着色器、纹理加载、水面模拟 技术。",
     "category": "WebGPU",
@@ -21245,7 +21245,7 @@
   {
     "id": "webgpu_compute_rasterizer_ibl",
     "library": "three",
-    "title": "计算",
+    "title": "计算着色器：光栅化 IBL",
     "titleEn": "three.js webgpu - compute rasterizer ibl",
     "description": "这是一个基于 three.js 的示例，演示计算。运用了 第一人称控制、TSL节点着色器、GLTF模型加载、水面模拟、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -21274,7 +21274,7 @@
   {
     "id": "webgpu_compute_reduce",
     "library": "three",
-    "title": "计算",
+    "title": "计算着色器：并行归约",
     "titleEn": "three.js webgpu - compute reduction",
     "description": "这是一个基于 three.js 的示例，演示计算。运用了 TSL节点着色器、实例化(Instancing)、GUI调试面板 技术。",
     "category": "WebGPU",
@@ -21302,7 +21302,7 @@
   {
     "id": "webgpu_compute_sort_bitonic",
     "library": "three",
-    "title": "计算",
+    "title": "计算着色器：双调排序",
     "titleEn": "three.js webgpu - storage pbo external element",
     "description": "这是一个基于 three.js 的示例，演示计算。运用了 TSL节点着色器、GUI调试面板 技术。",
     "category": "WebGPU",
@@ -21329,7 +21329,7 @@
   {
     "id": "webgpu_compute_texture",
     "library": "three",
-    "title": "计算纹理",
+    "title": "计算着色器：计算纹理",
     "titleEn": "three.js webgpu - compute texture",
     "description": "这是一个基于 three.js 的示例，演示计算纹理。运用了 TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -21355,7 +21355,7 @@
   {
     "id": "webgpu_compute_texture_3d",
     "library": "three",
-    "title": "计算纹理",
+    "title": "计算着色器：3D 计算纹理",
     "titleEn": "three.js webgpu - compute texture 3D",
     "description": "这是一个基于 three.js 的示例，演示计算纹理。运用了 轨道控制、TSL节点着色器、天空盒 技术。",
     "category": "WebGPU",
@@ -21383,7 +21383,7 @@
   {
     "id": "webgpu_compute_texture_pingpong",
     "library": "three",
-    "title": "计算纹理",
+    "title": "计算着色器：Ping-Pong 纹理",
     "titleEn": "three.js webgpu - compute ping/pong texture",
     "description": "这是一个基于 three.js 的示例，演示计算纹理。运用了 TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -21409,7 +21409,7 @@
   {
     "id": "webgpu_compute_water",
     "library": "three",
-    "title": "计算水面",
+    "title": "计算着色器：水面模拟",
     "titleEn": "three.js webgpu - compute water",
     "description": "这是一个基于 three.js 的示例，演示计算水面。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、GLTF模型加载、水面模拟 等 技术。",
     "category": "WebGPU",
@@ -21438,7 +21438,7 @@
   {
     "id": "webgpu_cubemap_adjustments",
     "library": "three",
-    "title": "立方体贴图",
+    "title": "立方体环境映射：动态调节",
     "titleEn": "three.js webgpu - envmap adjustments",
     "description": "这是一个基于 three.js 的示例，演示立方体贴图。运用了 轨道控制、TSL节点着色器、GLTF模型加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -21496,7 +21496,7 @@
   {
     "id": "webgpu_cubemap_mix",
     "library": "three",
-    "title": "立方体贴图",
+    "title": "立方体环境映射：混合",
     "titleEn": "three.js webgpu - cubemap mix",
     "description": "这是一个基于 three.js 的示例，演示立方体贴图。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、立方体/全景环境 等 技术。",
     "category": "WebGPU",
@@ -21525,7 +21525,7 @@
   {
     "id": "webgpu_custom_fog",
     "library": "three",
-    "title": "自定义",
+    "title": "雾：自定义雾",
     "titleEn": "three.js webgpu - custom fog",
     "description": "这是一个基于 three.js 的示例，演示自定义。运用了 第一人称控制、TSL节点着色器、天空盒、雾化、实时阴影 等 技术。",
     "category": "WebGPU",
@@ -21554,7 +21554,7 @@
   {
     "id": "webgpu_custom_fog_background",
     "library": "three",
-    "title": "自定义",
+    "title": "雾：自定义雾（背景）",
     "titleEn": "three.js webgpu - custom fog background",
     "description": "这是一个基于 three.js 的示例，演示自定义。运用了 轨道控制、TSL节点着色器、GLTF模型加载、立方体/全景环境、雾化 技术。",
     "category": "WebGPU",
@@ -21583,7 +21583,7 @@
   {
     "id": "webgpu_custom_fog_scattering",
     "library": "three",
-    "title": "自定义",
+    "title": "雾：散射雾",
     "titleEn": "three.js webgpu - fog - scattering",
     "description": "这是一个基于 three.js 的示例，演示自定义。运用了 第一人称控制、TSL节点着色器、实例化(Instancing)、雾化 技术。",
     "category": "WebGPU",
@@ -21612,7 +21612,7 @@
   {
     "id": "webgpu_depth_texture",
     "library": "three",
-    "title": "景深纹理",
+    "title": "景深纹理（WebGPU 版）",
     "titleEn": "three.js webgpu - depth texture",
     "description": "这是一个基于 three.js 的示例，演示景深纹理。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -21639,7 +21639,7 @@
   {
     "id": "webgpu_display_stereo",
     "library": "three",
-    "title": "three.js webgpu - stereo effects",
+    "title": "特效：左右双目立体（WebGPU 版）",
     "titleEn": "three.js webgpu - stereo effects",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、实例化(Instancing)、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -21668,7 +21668,7 @@
   {
     "id": "webgpu_equirectangular",
     "library": "three",
-    "title": "全景",
+    "title": "全景：等距柱状全景（WebGPU 版）",
     "titleEn": "three.js webgpu - equirectangular",
     "description": "这是一个基于 three.js 的示例，演示全景。运用了 轨道控制、TSL节点着色器、纹理加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -21697,7 +21697,7 @@
   {
     "id": "webgpu_fog_height",
     "library": "three",
-    "title": "three.js webgpu - height fog",
+    "title": "雾：高度雾",
     "titleEn": "three.js webgpu - height fog",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、雾化 技术。",
     "category": "WebGPU",
@@ -21726,7 +21726,7 @@
   {
     "id": "webgpu_furnace_test",
     "library": "three",
-    "title": "炉测试",
+    "title": "白炉测试（WebGPU 版）",
     "titleEn": "three.js webgpu - white furnace test",
     "description": "这是一个基于 three.js 的示例，演示炉测试。运用了 GUI调试面板、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -21811,7 +21811,7 @@
   {
     "id": "webgpu_geometry_loft",
     "library": "three",
-    "title": "几何体",
+    "title": "几何体：放样几何",
     "titleEn": "three.js webgpu - loft geometry",
     "description": "这是一个基于 three.js 的示例，演示几何体。运用了 轨道控制、TSL节点着色器、粒子/点云、骨骼蒙皮动画、线条/线框 等 技术。",
     "category": "WebGPU",
@@ -21867,7 +21867,7 @@
   {
     "id": "webgpu_instance_mesh",
     "library": "three",
-    "title": "实例化网格",
+    "title": "实例化：实例网格",
     "titleEn": "three.js webgpu - instance mesh",
     "description": "这是一个基于 three.js 的示例，演示实例化网格。运用了 TSL节点着色器、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -21894,7 +21894,7 @@
   {
     "id": "webgpu_instance_path",
     "library": "three",
-    "title": "实例化路径",
+    "title": "实例化：路径排布",
     "titleEn": "three.js webgpu - instance path",
     "description": "这是一个基于 three.js 的示例，演示实例化路径。运用了 轨道控制、TSL节点着色器、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -21922,7 +21922,7 @@
   {
     "id": "webgpu_instance_points",
     "library": "three",
-    "title": "实例化点",
+    "title": "实例化：实例点",
     "titleEn": "three.js webgpu - points instanced",
     "description": "这是一个基于 three.js 的示例，演示实例化点。运用了 轨道控制、TSL节点着色器、粒子/点云 技术。",
     "category": "WebGPU",
@@ -21950,7 +21950,7 @@
   {
     "id": "webgpu_instance_sprites",
     "library": "three",
-    "title": "实例化精灵",
+    "title": "实例化：实例精灵",
     "titleEn": "three.js webgpu - instance sprites",
     "description": "这是一个基于 three.js 的示例，演示实例化精灵。运用了 TSL节点着色器、纹理加载、雾化 技术。",
     "category": "WebGPU",
@@ -21978,7 +21978,7 @@
   {
     "id": "webgpu_instance_uniform",
     "library": "three",
-    "title": "实例化",
+    "title": "实例化：逐实例 Uniform",
     "titleEn": "three.js webgpu - instance uniform",
     "description": "这是一个基于 three.js 的示例，演示实例化。运用了 轨道控制、TSL节点着色器、纹理加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -22007,7 +22007,7 @@
   {
     "id": "webgpu_instancing_morph",
     "library": "three",
-    "title": "实例化形变",
+    "title": "实例化：形变目标动画（WebGPU 版）",
     "titleEn": "three.js webgpu - instancing morph target animations",
     "description": "这是一个基于 three.js 的示例，演示实例化形变。运用了 实例化(Instancing)、GLTF模型加载、雾化、实时阴影 技术。",
     "category": "WebGPU",
@@ -22036,7 +22036,7 @@
   {
     "id": "webgpu_layers",
     "library": "three",
-    "title": "three.js webgpu - layers",
+    "title": "WebGPU：图层分层",
     "titleEn": "three.js webgpu - layers",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -22063,7 +22063,7 @@
   {
     "id": "webgpu_lensflares",
     "library": "three",
-    "title": "镜头光晕",
+    "title": "镜头光晕（WebGPU 版）",
     "titleEn": "three.js webgpu - lens flares",
     "description": "这是一个基于 three.js 的示例，演示镜头光晕。运用了 飞行控制、纹理加载、雾化 技术。",
     "category": "WebGPU",
@@ -22091,7 +22091,7 @@
   {
     "id": "webgpu_lightprobe",
     "library": "three",
-    "title": "光照探针",
+    "title": "光照探针：环境光探针（WebGPU 版）",
     "titleEn": "three.js webgpu - light probe",
     "description": "这是一个基于 three.js 的示例，演示光照探针。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -22120,7 +22120,7 @@
   {
     "id": "webgpu_lightprobe_cubecamera",
     "library": "three",
-    "title": "光照探针立方体相机",
+    "title": "光照探针：立方体相机采样（WebGPU 版）",
     "titleEn": "three.js webgpu - light probe from cube camera",
     "description": "这是一个基于 three.js 的示例，演示光照探针立方体相机。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -22149,7 +22149,7 @@
   {
     "id": "webgpu_lights_clustered",
     "library": "three",
-    "title": "光照",
+    "title": "光照：聚类光照",
     "titleEn": "three.js webgpu - clustered lighting",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、TSL节点着色器、WebGPU后处理、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -22232,7 +22232,7 @@
   {
     "id": "webgpu_lights_ies_spotlight",
     "library": "three",
-    "title": "光照",
+    "title": "光照：IES 光域网聚光",
     "titleEn": "three.js webgpu - ies spotlight",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、实时阴影 技术。",
     "category": "WebGPU",
@@ -22259,7 +22259,7 @@
   {
     "id": "webgpu_lights_phong",
     "library": "three",
-    "title": "光照",
+    "title": "光照：Phong 光照模型",
     "titleEn": "three.js webgpu - phong lighting model",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、TSL节点着色器、纹理加载、水面模拟、雾化 技术。",
     "category": "WebGPU",
@@ -22288,7 +22288,7 @@
   {
     "id": "webgpu_lights_physical",
     "library": "three",
-    "title": "光照",
+    "title": "光照：物理光照（WebGPU 版）",
     "titleEn": "three.js webgpu - physical lights",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、纹理加载、实时阴影 技术。",
     "category": "WebGPU",
@@ -22316,7 +22316,7 @@
   {
     "id": "webgpu_lights_pointlights",
     "library": "three",
-    "title": "光照",
+    "title": "光照：追逐点光源",
     "titleEn": "three.js webgpu - point lights",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、TSL节点着色器、粒子/点云、OBJ模型加载 技术。",
     "category": "WebGPU",
@@ -22345,7 +22345,7 @@
   {
     "id": "webgpu_lights_projector",
     "library": "three",
-    "title": "光照投影",
+    "title": "光照：投影纹理灯",
     "titleEn": "three.js webgpu - projector light",
     "description": "这是一个基于 three.js 的示例，演示光照投影。运用了 轨道控制、TSL节点着色器、纹理加载、水面模拟、视频纹理 等 技术。",
     "category": "WebGPU",
@@ -22374,7 +22374,7 @@
   {
     "id": "webgpu_lights_rectarealight",
     "library": "three",
-    "title": "光照",
+    "title": "光照：矩形面光源（WebGPU 版）",
     "titleEn": "three.js webgpu - rect area light",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -22401,7 +22401,7 @@
   {
     "id": "webgpu_lights_selective",
     "library": "three",
-    "title": "光照",
+    "title": "光照：选择性光照",
     "titleEn": "three.js webgpu - selective lights",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、TSL节点着色器、纹理加载、水面模拟、雾化 技术。",
     "category": "WebGPU",
@@ -22430,7 +22430,7 @@
   {
     "id": "webgpu_lights_spotlight",
     "library": "three",
-    "title": "光照",
+    "title": "光照：聚光灯（WebGPU 版）",
     "titleEn": "three.js webgpu - spotlight",
     "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、纹理加载、实时阴影 技术。",
     "category": "WebGPU",
@@ -22458,7 +22458,7 @@
   {
     "id": "webgpu_lines_fat",
     "library": "three",
-    "title": "线条",
+    "title": "线条：粗线 Line2（WebGPU 版）",
     "titleEn": "three.js webgpu - fat lines",
     "description": "这是一个基于 three.js 的示例，演示线条。运用了 轨道控制、TSL节点着色器、粒子/点云、线条/线框、GUI调试面板 技术。",
     "category": "WebGPU",
@@ -22487,7 +22487,7 @@
   {
     "id": "webgpu_lines_fat_raycasting",
     "library": "three",
-    "title": "线条射线拾取",
+    "title": "线条：粗线射线拾取（WebGPU 版）",
     "titleEn": "three.js webgpu - fat lines",
     "description": "这是一个基于 three.js 的示例，演示线条射线拾取。运用了 轨道控制、粒子/点云、线条/线框、射线拾取交互 技术。",
     "category": "WebGPU",
@@ -22516,7 +22516,7 @@
   {
     "id": "webgpu_lines_fat_wireframe",
     "library": "three",
-    "title": "线条",
+    "title": "线条：粗线线框（WebGPU 版）",
     "titleEn": "three.js webgpu - fat wireframe",
     "description": "这是一个基于 three.js 的示例，演示线条。运用了 轨道控制、TSL节点着色器、线条/线框、线框模式 技术。",
     "category": "WebGPU",
@@ -22545,7 +22545,7 @@
   {
     "id": "webgpu_loader_gltf",
     "library": "three",
-    "title": "模型加载GLTF模型",
+    "title": "加载器：GLTF 模型（WebGPU 版）",
     "titleEn": "three.js webgpu - gltf loader",
     "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -22573,7 +22573,7 @@
   {
     "id": "webgpu_loader_gltf_anisotropy",
     "library": "three",
-    "title": "模型加载GLTF模型",
+    "title": "加载器：GLTF 各向异性过滤（WebGPU 版）",
     "titleEn": "three.js webgpu - glTF + anisotropy",
     "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -22601,7 +22601,7 @@
   {
     "id": "webgpu_loader_gltf_compressed",
     "library": "three",
-    "title": "模型加载GLTF模型",
+    "title": "加载器：GLTF 压缩纹理（WebGPU 版）",
     "titleEn": "three.js webgpu - glTF + compressed",
     "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、纹理加载、Meshopt优化 技术。",
     "category": "WebGPU",
@@ -22630,7 +22630,7 @@
   {
     "id": "webgpu_loader_gltf_dispersion",
     "library": "three",
-    "title": "模型加载GLTF模型",
+    "title": "加载器：GLTF 色散材质（WebGPU 版）",
     "titleEn": "three.js webgpu - glTF + dispersion",
     "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -22658,7 +22658,7 @@
   {
     "id": "webgpu_loader_gltf_iridescence",
     "library": "three",
-    "title": "模型加载GLTF模型",
+    "title": "加载器：GLTF 虹彩薄膜（WebGPU 版）",
     "titleEn": "three.js webgpu - glTF + iridescence",
     "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -22686,7 +22686,7 @@
   {
     "id": "webgpu_loader_gltf_sheen",
     "library": "three",
-    "title": "模型加载GLTF模型",
+    "title": "加载器：GLTF 光泽织物（WebGPU 版）",
     "titleEn": "three.js webgpu - sheen",
     "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -22715,7 +22715,7 @@
   {
     "id": "webgpu_loader_gltf_transmission",
     "library": "three",
-    "title": "模型加载GLTF模型",
+    "title": "加载器：GLTF 透射材质（WebGPU 版）",
     "titleEn": "three.js webgpu - glTF + transmission",
     "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、Draco压缩、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -22773,7 +22773,7 @@
   {
     "id": "webgpu_loader_texture_ktx2",
     "library": "three",
-    "title": "模型加载纹理",
+    "title": "加载器：KTX2 压缩纹理（WebGPU 版）",
     "titleEn": "three.js WebGPU - KTX2 texture loader",
     "description": "这是一个基于 three.js 的示例，演示模型加载纹理。运用了 纹理加载 技术。",
     "category": "WebGPU",
@@ -22799,7 +22799,7 @@
   {
     "id": "webgpu_materials",
     "library": "three",
-    "title": "three.js webgpu - materials",
+    "title": "WebGPU：材质总览",
     "titleEn": "three.js webgpu - materials",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -22826,7 +22826,7 @@
   {
     "id": "webgpu_materials_alphahash",
     "library": "three",
-    "title": "three.js webgpu - alpha hash",
+    "title": "材质：Alpha 哈希透明（WebGPU 版）",
     "titleEn": "three.js webgpu - alpha hash",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、WebGPU后处理、实例化(Instancing)、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -22855,7 +22855,7 @@
   {
     "id": "webgpu_materials_arrays",
     "library": "three",
-    "title": "three.js webgpu - materials arrays and geometry groups",
+    "title": "WebGPU：材质数组与几何分组",
     "titleEn": "three.js webgpu - materials arrays and geometry groups",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、线框模式 技术。",
     "category": "WebGPU",
@@ -22910,7 +22910,7 @@
   {
     "id": "webgpu_materials_cubemap_mipmaps",
     "library": "three",
-    "title": "立方体贴图",
+    "title": "材质：立方体贴图 Mipmap（WebGPU 版）",
     "titleEn": "three.js webgpu - cubemap mipmaps",
     "description": "这是一个基于 three.js 的示例，演示立方体贴图。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -22939,7 +22939,7 @@
   {
     "id": "webgpu_materials_displacementmap",
     "library": "three",
-    "title": "three.js webgpu - displacement map",
+    "title": "材质：位移贴图（WebGPU 版）",
     "titleEn": "three.js webgpu - displacement map",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、OBJ模型加载、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -22968,7 +22968,7 @@
   {
     "id": "webgpu_materials_envmaps",
     "library": "three",
-    "title": "three.js webgpu - environment maps",
+    "title": "材质：环境映射（WebGPU 版）",
     "titleEn": "three.js webgpu - environment maps",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -22997,7 +22997,7 @@
   {
     "id": "webgpu_materials_envmaps_bpcem",
     "library": "three",
-    "title": "three.js webgpu - bpcem",
+    "title": "WebGPU：BPCEM 环境映射",
     "titleEn": "three.js webgpu - bpcem",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、纹理加载、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -23026,7 +23026,7 @@
   {
     "id": "webgpu_materials_envmaps_groundprojected",
     "library": "three",
-    "title": "threejs webgpu - materials - ground projected environment mapping",
+    "title": "材质：地面投影环境映射（WebGPU 版）",
     "titleEn": "threejs webgpu - materials - ground projected environment mapping",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、Draco压缩 等 技术。",
     "category": "WebGPU",
@@ -23055,7 +23055,7 @@
   {
     "id": "webgpu_materials_lightmap",
     "library": "three",
-    "title": "three.js webgpu - lightmap",
+    "title": "WebGPU：光照贴图",
     "titleEn": "three.js webgpu - lightmap",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、天空盒 技术。",
     "category": "WebGPU",
@@ -23083,7 +23083,7 @@
   {
     "id": "webgpu_materials_matcap",
     "library": "three",
-    "title": "three.js webgpu - matcap material",
+    "title": "材质：Matcap 材质捕获（WebGPU 版）",
     "titleEn": "three.js webgpu - matcap material",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、GLTF模型加载、HDR环境贴图、纹理加载 技术。",
     "category": "WebGPU",
@@ -23112,7 +23112,7 @@
   {
     "id": "webgpu_materials_sss",
     "library": "three",
-    "title": "three.js webgpu - sss",
+    "title": "WebGPU：次表面散射",
     "titleEn": "three.js webgpu - sss",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、FBX模型加载、纹理加载 技术。",
     "category": "WebGPU",
@@ -23167,7 +23167,7 @@
   {
     "id": "webgpu_materials_texture_manualmipmap",
     "library": "three",
-    "title": "纹理",
+    "title": "材质：手动 Mipmap（WebGPU 版）",
     "titleEn": "three.js webgpu - manual mipmaping",
     "description": "这是一个基于 three.js 的示例，演示纹理。运用了 纹理加载、雾化 技术。",
     "category": "WebGPU",
@@ -23194,7 +23194,7 @@
   {
     "id": "webgpu_materials_toon",
     "library": "three",
-    "title": "three.js webgpu - toon material",
+    "title": "材质：卡通着色（WebGPU 版）",
     "titleEn": "three.js webgpu - toon material",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、描边高亮、TSL节点着色器、3D文字 技术。",
     "category": "WebGPU",
@@ -23223,7 +23223,7 @@
   {
     "id": "webgpu_materials_transmission",
     "library": "three",
-    "title": "threejs webgpu - transmission",
+    "title": "材质：透射玻璃（WebGPU 版）",
     "titleEn": "threejs webgpu - transmission",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -23251,7 +23251,7 @@
   {
     "id": "webgpu_materials_video",
     "library": "three",
-    "title": "视频",
+    "title": "材质：视频纹理（WebGPU 版）",
     "titleEn": "three.js webgpu - video material",
     "description": "这是一个基于 three.js 的示例，演示视频。运用了 视频纹理 技术。",
     "category": "WebGPU",
@@ -23306,7 +23306,7 @@
   {
     "id": "webgpu_mesh_batch",
     "library": "three",
-    "title": "网格批处理",
+    "title": "网格：批处理 BatchedMesh（WebGPU 版）",
     "titleEn": "three.js webgpu - batch mesh",
     "description": "这是一个基于 three.js 的示例，演示网格批处理。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -23333,7 +23333,7 @@
   {
     "id": "webgpu_mirror",
     "library": "three",
-    "title": "镜像",
+    "title": "镜面：平面反射（WebGPU 版）",
     "titleEn": "three.js webgpu - mirror",
     "description": "这是一个基于 three.js 的示例，演示镜像。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -23361,7 +23361,7 @@
   {
     "id": "webgpu_modifier_curve",
     "library": "three",
-    "title": "修改器曲线",
+    "title": "修改器：曲线变形（WebGPU 版）",
     "titleEn": "three.js webgpu - curve modifier",
     "description": "这是一个基于 three.js 的示例，演示修改器曲线。运用了 变换控制(Gizmo)、粒子/点云、3D文字、线条/线框、射线拾取交互 技术。",
     "category": "WebGPU",
@@ -23390,7 +23390,7 @@
   {
     "id": "webgpu_morphtargets",
     "library": "three",
-    "title": "形变目标",
+    "title": "形变目标：基础（WebGPU 版）",
     "titleEn": "three.js webgpu - morph targets",
     "description": "这是一个基于 three.js 的示例，演示形变目标。运用了 轨道控制 技术。",
     "category": "WebGPU",
@@ -23416,7 +23416,7 @@
   {
     "id": "webgpu_morphtargets_face",
     "library": "three",
-    "title": "形变目标",
+    "title": "形变目标：人脸（WebGPU 版）",
     "titleEn": "three.js webgpu - morph face targets",
     "description": "这是一个基于 three.js 的示例，演示形变目标。运用了 轨道控制、GLTF模型加载、纹理加载、Meshopt优化、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -23445,7 +23445,7 @@
   {
     "id": "webgpu_mrt",
     "library": "three",
-    "title": "three.js webgpu - mrt",
+    "title": "WebGPU：多渲染目标 MRT",
     "titleEn": "three.js webgpu - mrt",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -23474,7 +23474,7 @@
   {
     "id": "webgpu_mrt_mask",
     "library": "three",
-    "title": "three.js webgpu - mrt mask",
+    "title": "WebGPU：MRT 蒙版",
     "titleEn": "three.js webgpu - mrt mask",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载 技术。",
     "category": "WebGPU",
@@ -23502,7 +23502,7 @@
   {
     "id": "webgpu_multiple_canvas",
     "library": "three",
-    "title": "画布",
+    "title": "多视图：多画布渲染",
     "titleEn": "three.js webgpu - multiple canvas",
     "description": "这是一个基于 three.js 的示例，演示画布。运用了 轨道控制、TSL节点着色器、WebGPU渲染 技术。",
     "category": "WebGPU",
@@ -23530,7 +23530,7 @@
   {
     "id": "webgpu_multiple_elements",
     "library": "three",
-    "title": "three.js webgpu - multiple elements",
+    "title": "多视图：HTML 内嵌多画布（WebGPU 版）",
     "titleEn": "three.js webgpu - multiple elements",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -23557,7 +23557,7 @@
   {
     "id": "webgpu_multiple_rendertargets",
     "library": "three",
-    "title": "three.js webgpu - multiple render targets",
+    "title": "多视图：多渲染目标 MRT（WebGPU 版）",
     "titleEn": "three.js webgpu - multiple render targets",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -23585,7 +23585,7 @@
   {
     "id": "webgpu_multiple_rendertargets_readback",
     "library": "three",
-    "title": "three.js webgpu - mrt readback",
+    "title": "WebGPU：MRT 回读",
     "titleEn": "three.js webgpu - mrt readback",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -23613,7 +23613,7 @@
   {
     "id": "webgpu_multisampled_renderbuffers",
     "library": "three",
-    "title": "多重采样渲染缓冲",
+    "title": "渲染：多重采样渲染缓冲（WebGPU 版）",
     "titleEn": "three.js webgpu - multisampled renderbuffers",
     "description": "这是一个基于 three.js 的示例，演示多重采样渲染缓冲。运用了 TSL节点着色器、实例化(Instancing)、线框模式 技术。",
     "category": "WebGPU",
@@ -23641,7 +23641,7 @@
   {
     "id": "webgpu_occlusion",
     "library": "three",
-    "title": "three.js webgpu - occlusion",
+    "title": "WebGPU：遮挡查询",
     "titleEn": "three.js webgpu - occlusion",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -23697,7 +23697,7 @@
   {
     "id": "webgpu_parallax_uv",
     "library": "three",
-    "title": "three.js webgpu - parallax uv",
+    "title": "WebGPU：视差 UV",
     "titleEn": "three.js webgpu - parallax uv",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、纹理加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -23726,7 +23726,7 @@
   {
     "id": "webgpu_particles",
     "library": "three",
-    "title": "粒子",
+    "title": "粒子：粒子系统（WebGPU）",
     "titleEn": "three.js webgpu - particles",
     "description": "这是一个基于 three.js 的示例，演示粒子。运用了 轨道控制、TSL节点着色器、纹理加载、混合模式 技术。",
     "category": "WebGPU",
@@ -23755,7 +23755,7 @@
   {
     "id": "webgpu_particles_soft",
     "library": "three",
-    "title": "粒子",
+    "title": "粒子：软粒子",
     "titleEn": "three.js webgpu - particles - soft",
     "description": "这是一个基于 three.js 的示例，演示粒子。运用了 轨道控制、TSL节点着色器、纹理加载、雾化 技术。",
     "category": "WebGPU",
@@ -23784,7 +23784,7 @@
   {
     "id": "webgpu_performance",
     "library": "three",
-    "title": "性能",
+    "title": "性能：静态场景渲染（WebGPU 版）",
     "titleEn": "three.js webgpu - performance",
     "description": "这是一个基于 three.js 的示例，演示性能。运用了 轨道控制、GLTF模型加载、Draco压缩、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -23840,7 +23840,7 @@
   {
     "id": "webgpu_pmrem_cubemap",
     "library": "three",
-    "title": "PMREM立方体贴图",
+    "title": "PMREM：立方体贴图预过滤（WebGPU 版）",
     "titleEn": "three.js webgpu - pmrem cubemap",
     "description": "这是一个基于 three.js 的示例，演示PMREM立方体贴图。运用了 轨道控制、TSL节点着色器、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -23869,7 +23869,7 @@
   {
     "id": "webgpu_pmrem_equirectangular",
     "library": "three",
-    "title": "PMREM全景",
+    "title": "PMREM：全景图预过滤（WebGPU 版）",
     "titleEn": "three.js webgpu - pmrem equirectangular",
     "description": "这是一个基于 three.js 的示例，演示PMREM全景。运用了 轨道控制、TSL节点着色器、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -23898,7 +23898,7 @@
   {
     "id": "webgpu_pmrem_scene",
     "library": "three",
-    "title": "PMREM",
+    "title": "PMREM：场景预过滤",
     "titleEn": "three.js webgpu - pmrem scene",
     "description": "这是一个基于 three.js 的示例，演示PMREM。运用了 轨道控制、TSL节点着色器、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -23927,7 +23927,7 @@
   {
     "id": "webgpu_pmrem_test",
     "library": "three",
-    "title": "PMREM",
+    "title": "PMREM：白炉测试（WebGPU 版）",
     "titleEn": "three.js webgpu - PMREM directional light test",
     "description": "这是一个基于 three.js 的示例，演示PMREM。运用了 轨道控制、立方体/全景环境、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -23955,7 +23955,7 @@
   {
     "id": "webgpu_portal",
     "library": "three",
-    "title": "three.js webgpu - portal",
+    "title": "渲染：传送门（双相机嵌套）（WebGPU 版）",
     "titleEn": "three.js webgpu - portal",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、线框模式 技术。",
     "category": "WebGPU",
@@ -23984,7 +23984,7 @@
   {
     "id": "webgpu_postprocessing",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：基础合成器（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、WebGPU后处理、雾化 技术。",
     "category": "WebGPU",
@@ -24012,7 +24012,7 @@
   {
     "id": "webgpu_postprocessing_3dlut",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：3D LUT 调色（WebGPU 版）",
     "titleEn": "three.js webgpu - 3d luts",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、输出合成、TSL节点着色器、GLTF模型加载、纹理加载 技术。",
     "category": "WebGPU",
@@ -24041,7 +24041,7 @@
   {
     "id": "webgpu_postprocessing_afterimage",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：残影（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing afterimage",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、WebGPU后处理、纹理加载、混合模式 技术。",
     "category": "WebGPU",
@@ -24070,7 +24070,7 @@
   {
     "id": "webgpu_postprocessing_anamorphic",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：变形镜头光斑",
     "titleEn": "three.js webgpu - postprocessing anamorphic",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -24098,7 +24098,7 @@
   {
     "id": "webgpu_postprocessing_ao",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：环境光遮蔽",
     "titleEn": "three.js webgpu - ambient occlusion",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、GLTF模型加载、Draco压缩、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -24127,7 +24127,7 @@
   {
     "id": "webgpu_postprocessing_bloom",
     "library": "three",
-    "title": "后处理辉光",
+    "title": "后处理：辉光",
     "titleEn": "three.js webgpu - postprocessing - bloom",
     "description": "这是一个基于 three.js 的示例，演示后处理辉光。运用了 轨道控制、TSL节点着色器、GLTF模型加载 技术。",
     "category": "WebGPU",
@@ -24155,7 +24155,7 @@
   {
     "id": "webgpu_postprocessing_bloom_emissive",
     "library": "three",
-    "title": "后处理辉光",
+    "title": "后处理：辉光（自发光）",
     "titleEn": "three.js webgpu - bloom emissive",
     "description": "这是一个基于 three.js 的示例，演示后处理辉光。运用了 轨道控制、输出合成、TSL节点着色器、GLTF模型加载、立方体/全景环境 等 技术。",
     "category": "WebGPU",
@@ -24184,7 +24184,7 @@
   {
     "id": "webgpu_postprocessing_bloom_selective",
     "library": "three",
-    "title": "后处理辉光",
+    "title": "后处理：辉光（选择性）",
     "titleEn": "three.js webgpu - bloom selective",
     "description": "这是一个基于 three.js 的示例，演示后处理辉光。运用了 轨道控制、输出合成、TSL节点着色器、射线拾取交互 技术。",
     "category": "WebGPU",
@@ -24213,7 +24213,7 @@
   {
     "id": "webgpu_postprocessing_ca",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：色差",
     "titleEn": "three.js webgpu - chromatic aberration",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、输出合成、TSL节点着色器、粒子/点云、实时阴影 等 技术。",
     "category": "WebGPU",
@@ -24242,7 +24242,7 @@
   {
     "id": "webgpu_postprocessing_difference",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：帧间差异",
     "titleEn": "three.js webgpu - frame difference",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、纹理加载、雾化 技术。",
     "category": "WebGPU",
@@ -24271,7 +24271,7 @@
   {
     "id": "webgpu_postprocessing_dof",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：景深模糊（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing dof",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、纹理加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -24329,7 +24329,7 @@
   {
     "id": "webgpu_postprocessing_fxaa",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：FXAA 抗锯齿（WebGPU 版）",
     "titleEn": "three.js webgpu - FXAA",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 输出合成、TSL节点着色器、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -24357,7 +24357,7 @@
   {
     "id": "webgpu_postprocessing_godrays",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：上帝之光（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing - godrays",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、GLTF模型加载、实时阴影 技术。",
     "category": "WebGPU",
@@ -24386,7 +24386,7 @@
   {
     "id": "webgpu_postprocessing_lensflare",
     "library": "three",
-    "title": "后处理镜头光晕",
+    "title": "后处理：镜头光斑",
     "titleEn": "three.js webgpu - postprocessing lensflares",
     "description": "这是一个基于 three.js 的示例，演示后处理镜头光晕。运用了 轨道控制、输出合成、TSL节点着色器、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -24415,7 +24415,7 @@
   {
     "id": "webgpu_postprocessing_masking",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：模板遮罩（WebGPU 版）",
     "titleEn": "three.js webgpu - masking",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -24442,7 +24442,7 @@
   {
     "id": "webgpu_postprocessing_motion_blur",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：运动模糊",
     "titleEn": "three.js webgpu - motion blur",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、水面模拟 等 技术。",
     "category": "WebGPU",
@@ -24471,7 +24471,7 @@
   {
     "id": "webgpu_postprocessing_outline",
     "library": "three",
-    "title": "后处理描边",
+    "title": "后期处理：描边（WebGPU 版）",
     "titleEn": "three.js webgpu - post processing - Outline Pass",
     "description": "这是一个基于 three.js 的示例，演示后处理描边。运用了 轨道控制、描边高亮、TSL节点着色器、WebGPU后处理、OBJ模型加载 等 技术。",
     "category": "WebGPU",
@@ -24500,7 +24500,7 @@
   {
     "id": "webgpu_postprocessing_pixel",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：像素化（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing pixel",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、纹理加载、实时阴影 技术。",
     "category": "WebGPU",
@@ -24529,7 +24529,7 @@
   {
     "id": "webgpu_postprocessing_radial_blur",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：径向模糊",
     "titleEn": "three.js webgpu - radial blur",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -24556,7 +24556,7 @@
   {
     "id": "webgpu_postprocessing_retro",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：复古像素风",
     "titleEn": "three.js webgpu - retro",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、天空盒 等 技术。",
     "category": "WebGPU",
@@ -24585,7 +24585,7 @@
   {
     "id": "webgpu_postprocessing_smaa",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：SMAA 抗锯齿（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing smaa",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、纹理加载、线框模式 技术。",
     "category": "WebGPU",
@@ -24613,7 +24613,7 @@
   {
     "id": "webgpu_postprocessing_sobel",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：Sobel 边缘检测（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing sobel",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、WebGPU后处理、GLTF模型加载、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -24642,7 +24642,7 @@
   {
     "id": "webgpu_postprocessing_ssaa",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：SSAA 超采样（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing ssaa",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 WebGPU后处理、实例化(Instancing) 技术。",
     "category": "WebGPU",
@@ -24669,7 +24669,7 @@
   {
     "id": "webgpu_postprocessing_ssgi",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：SSGI 全局光照",
     "titleEn": "three.js webgpu - SSGI",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、WebGPU后处理、实时阴影 技术。",
     "category": "WebGPU",
@@ -24698,7 +24698,7 @@
   {
     "id": "webgpu_postprocessing_ssgi_ballpool",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：SSGI 球池",
     "titleEn": "three.js webgpu - SSGI Ball Pool",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、实例化(Instancing)、射线拾取交互、实时阴影 技术。",
     "category": "WebGPU",
@@ -24727,7 +24727,7 @@
   {
     "id": "webgpu_postprocessing_ssr",
     "library": "three",
-    "title": "后处理",
+    "title": "后期处理：SSR 屏幕空间反射（WebGPU 版）",
     "titleEn": "three.js webgpu - postprocessing - Screen Space Reflections (SSR)",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、GLTF模型加载、Draco压缩、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -24756,7 +24756,7 @@
   {
     "id": "webgpu_postprocessing_ssr_denoise",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：SSR 屏幕空间反射（降噪）",
     "titleEn": "three.js webgpu - postprocessing - Screen Space Reflections (SSR) + denoise",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、WebGPU后处理、GLTF模型加载、立方体/全景环境 等 技术。",
     "category": "WebGPU",
@@ -24785,7 +24785,7 @@
   {
     "id": "webgpu_postprocessing_sss",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：次表面散射",
     "titleEn": "three.js webgpu - SSS",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、WebGPU后处理、GLTF模型加载、Draco压缩 等 技术。",
     "category": "WebGPU",
@@ -24814,7 +24814,7 @@
   {
     "id": "webgpu_postprocessing_traa",
     "library": "three",
-    "title": "后处理",
+    "title": "后处理：TRAA 抗锯齿",
     "titleEn": "three.js webgpu - postprocessing traa",
     "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、WebGPU后处理、纹理加载、线框模式 技术。",
     "category": "WebGPU",
@@ -24843,7 +24843,7 @@
   {
     "id": "webgpu_postprocessing_transition",
     "library": "three",
-    "title": "后处理过渡",
+    "title": "后期处理：场景过渡（WebGPU 版）",
     "titleEn": "three.js webgpu - scenes transition",
     "description": "这是一个基于 three.js 的示例，演示后处理过渡。运用了 TSL节点着色器、实例化(Instancing)、纹理加载 技术。",
     "category": "WebGPU",
@@ -24871,7 +24871,7 @@
   {
     "id": "webgpu_procedural_texture",
     "library": "three",
-    "title": "纹理",
+    "title": "纹理：程序化纹理",
     "titleEn": "three.js webgpu - procedural texture",
     "description": "这是一个基于 three.js 的示例，演示纹理。运用了 TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -24897,7 +24897,7 @@
   {
     "id": "webgpu_reflection",
     "library": "three",
-    "title": "three.js webgpu - reflection",
+    "title": "WebGPU：实时反射",
     "titleEn": "three.js webgpu - reflection",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、纹理加载、雾化、实时阴影 技术。",
     "category": "WebGPU",
@@ -24926,7 +24926,7 @@
   {
     "id": "webgpu_reflection_blurred",
     "library": "three",
-    "title": "three.js webgpu - blurred reflection",
+    "title": "WebGPU：模糊反射",
     "titleEn": "three.js webgpu - blurred reflection",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、水面模拟 等 技术。",
     "category": "WebGPU",
@@ -24955,7 +24955,7 @@
   {
     "id": "webgpu_reflection_roughness",
     "library": "three",
-    "title": "three.js webgpu - roughness reflection",
+    "title": "WebGPU：粗糙度反射",
     "titleEn": "three.js webgpu - roughness reflection",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、纹理加载、立方体/全景环境、雾化 技术。",
     "category": "WebGPU",
@@ -24984,7 +24984,7 @@
   {
     "id": "webgpu_refraction",
     "library": "three",
-    "title": "折射",
+    "title": "折射：环境折射（WebGPU 版）",
     "titleEn": "three.js webgpu - refraction",
     "description": "这是一个基于 three.js 的示例，演示折射。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -25012,7 +25012,7 @@
   {
     "id": "webgpu_rendertarget_2d-array_3d",
     "library": "three",
-    "title": "three.js webgpu - RenderTargetArray and RenderTarget3D",
+    "title": "WebGPU：渲染目标数组与 3D 纹理",
     "titleEn": "three.js webgpu - RenderTargetArray and RenderTarget3D",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -25039,7 +25039,7 @@
   {
     "id": "webgpu_reversed_depth_buffer",
     "library": "three",
-    "title": "景深缓冲",
+    "title": "渲染：反转深度缓冲（WebGPU 版）",
     "titleEn": "three.js webgpu - reverse depth buffer",
     "description": "这是一个基于 three.js 的示例，演示景深缓冲。运用了 TSL节点着色器、WebGPU渲染 技术。",
     "category": "WebGPU",
@@ -25066,7 +25066,7 @@
   {
     "id": "webgpu_rtt",
     "library": "three",
-    "title": "three.js webgpu - rtt",
+    "title": "渲染：渲染到纹理（WebGPU 版）",
     "titleEn": "three.js webgpu - rtt",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -25121,7 +25121,7 @@
   {
     "id": "webgpu_shadertoy",
     "library": "three",
-    "title": "three.js webgpu - shadertoy",
+    "title": "WebGPU：Shadertoy 移植",
     "titleEn": "three.js webgpu - shadertoy",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -25147,7 +25147,7 @@
   {
     "id": "webgpu_shadow_contact",
     "library": "three",
-    "title": "阴影",
+    "title": "阴影：接触阴影（WebGPU 版）",
     "titleEn": "three.js webgpu - contact shadows",
     "description": "这是一个基于 three.js 的示例，演示阴影。运用了 轨道控制、TSL节点着色器、线框模式 技术。",
     "category": "WebGPU",
@@ -25175,7 +25175,7 @@
   {
     "id": "webgpu_shadowmap",
     "library": "three",
-    "title": "three.js webgpu - shadow map",
+    "title": "TSL：阴影贴图（WebGPU 版）",
     "titleEn": "three.js webgpu - shadow map",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、雾化、实时阴影 技术。",
     "category": "WebGPU",
@@ -25204,7 +25204,7 @@
   {
     "id": "webgpu_shadowmap_array",
     "library": "three",
-    "title": "three.js webgpu - shadow map array tile demo",
+    "title": "WebGPU：阴影贴图阵列",
     "titleEn": "three.js webgpu - shadow map array tile demo",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、天空盒、雾化 等 技术。",
     "category": "WebGPU",
@@ -25233,7 +25233,7 @@
   {
     "id": "webgpu_shadowmap_csm",
     "library": "three",
-    "title": "three.js webgpu - cascaded shadow maps",
+    "title": "阴影：级联阴影 CSM（WebGPU 版）",
     "titleEn": "three.js webgpu - cascaded shadow maps",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、实时阴影 技术。",
     "category": "WebGPU",
@@ -25260,7 +25260,7 @@
   {
     "id": "webgpu_shadowmap_opacity",
     "library": "three",
-    "title": "three.js webgpu - shadowmap + opacity",
+    "title": "WebGPU：阴影与透明度",
     "titleEn": "three.js webgpu - shadowmap + opacity",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、实时阴影 技术。",
     "category": "WebGPU",
@@ -25289,7 +25289,7 @@
   {
     "id": "webgpu_shadowmap_pointlight",
     "library": "three",
-    "title": "three.js webgpu - point light shadow-map",
+    "title": "阴影：点光源阴影（WebGPU 版）",
     "titleEn": "three.js webgpu - point light shadow-map",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、实时阴影 技术。",
     "category": "WebGPU",
@@ -25316,7 +25316,7 @@
   {
     "id": "webgpu_shadowmap_progressive",
     "library": "three",
-    "title": "three.js webgpu - progressive lightmap accumulation",
+    "title": "阴影：渐进式光照贴图（WebGPU 版）",
     "titleEn": "three.js webgpu - progressive lightmap accumulation",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、变换控制(Gizmo)、GLTF模型加载、雾化、实时阴影 技术。",
     "category": "WebGPU",
@@ -25345,7 +25345,7 @@
   {
     "id": "webgpu_shadowmap_vsm",
     "library": "three",
-    "title": "three.js webgpu - vsm shadows example",
+    "title": "阴影：VSM 方差阴影（WebGPU 版）",
     "titleEn": "three.js webgpu - vsm shadows example",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、雾化、实时阴影 技术。",
     "category": "WebGPU",
@@ -25373,7 +25373,7 @@
   {
     "id": "webgpu_skinning",
     "library": "three",
-    "title": "蒙皮",
+    "title": "TSL：蒙皮（WebGPU 版）",
     "titleEn": "three.js webgpu - skinning",
     "description": "这是一个基于 three.js 的示例，演示蒙皮。运用了 TSL节点着色器、GLTF模型加载 技术。",
     "category": "WebGPU",
@@ -25400,7 +25400,7 @@
   {
     "id": "webgpu_skinning_instancing",
     "library": "three",
-    "title": "蒙皮实例化",
+    "title": "蒙皮：实例化蒙皮",
     "titleEn": "three.js webgpu - skinning instancing",
     "description": "这是一个基于 three.js 的示例，演示蒙皮实例化。运用了 TSL节点着色器、实例化(Instancing)、GLTF模型加载 技术。",
     "category": "WebGPU",
@@ -25428,7 +25428,7 @@
   {
     "id": "webgpu_skinning_instancing_individual",
     "library": "three",
-    "title": "蒙皮实例化",
+    "title": "蒙皮：独立实例蒙皮",
     "titleEn": "three.js webgpu - skinning individual instancing",
     "description": "这是一个基于 three.js 的示例，演示蒙皮实例化。运用了 轨道控制、TSL节点着色器、骨骼蒙皮动画、GLTF模型加载、实时阴影 等 技术。",
     "category": "WebGPU",
@@ -25486,7 +25486,7 @@
   {
     "id": "webgpu_sky",
     "library": "three",
-    "title": "three.js webgpu - sky",
+    "title": "天空：大气散射（WebGPU 版）",
     "titleEn": "three.js webgpu - sky",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、天空盒 技术。",
     "category": "WebGPU",
@@ -25513,7 +25513,7 @@
   {
     "id": "webgpu_sprites",
     "library": "three",
-    "title": "精灵",
+    "title": "精灵：Sprite 标注（WebGPU 版）",
     "titleEn": "three.js webgpu - sprites",
     "description": "这是一个基于 three.js 的示例，演示精灵。运用了 TSL节点着色器、纹理加载、雾化 技术。",
     "category": "WebGPU",
@@ -25541,7 +25541,7 @@
   {
     "id": "webgpu_storage_buffer",
     "library": "three",
-    "title": "缓冲",
+    "title": "缓冲：存储缓冲 Storage",
     "titleEn": "three.js webgpu - storage pbo external element",
     "description": "这是一个基于 three.js 的示例，演示缓冲。运用了 TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -25567,7 +25567,7 @@
   {
     "id": "webgpu_struct_drawindirect",
     "library": "three",
-    "title": "three.js webgpu - struct drawIndirect",
+    "title": "WebGPU：struct drawIndirect",
     "titleEn": "three.js webgpu - struct drawIndirect",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -25594,7 +25594,7 @@
   {
     "id": "webgpu_test_memory",
     "library": "three",
-    "title": "three.js webgpu - memory test I",
+    "title": "测试：内存回收 I（WebGPU 版）",
     "titleEn": "three.js webgpu - memory test I",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、WebGPU后处理、实时阴影 技术。",
     "category": "WebGPU",
@@ -25622,7 +25622,7 @@
   {
     "id": "webgpu_texturegather",
     "library": "three",
-    "title": "three.js webgpu - texture gather",
+    "title": "WebGPU：纹理聚合采样",
     "titleEn": "three.js webgpu - texture gather",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -25648,7 +25648,7 @@
   {
     "id": "webgpu_texturegrad",
     "library": "three",
-    "title": "three.js webgpu - texture gradient",
+    "title": "WebGPU：纹理梯度采样",
     "titleEn": "three.js webgpu - texture gradient",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -25675,7 +25675,7 @@
   {
     "id": "webgpu_textures_2d-array",
     "library": "three",
-    "title": "three.js webgpu - 2d texture array",
+    "title": "纹理：2D 纹理数组（WebGPU 版）",
     "titleEn": "three.js webgpu - 2d texture array",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -25701,7 +25701,7 @@
   {
     "id": "webgpu_textures_2d-array_compressed",
     "library": "three",
-    "title": "three.js webgpu - 2D compressed texture array",
+    "title": "纹理：2D 压缩纹理数组（WebGPU 版）",
     "titleEn": "three.js webgpu - 2D compressed texture array",
     "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -25728,7 +25728,7 @@
   {
     "id": "webgpu_textures_anisotropy",
     "library": "three",
-    "title": "three.js webgpu - anisotropic texture filtering",
+    "title": "材质：各向异性纹理过滤（WebGPU 版）",
     "titleEn": "three.js webgpu - anisotropic texture filtering",
     "description": "这是一个基于 three.js 的示例。运用了 纹理加载、雾化 技术。",
     "category": "WebGPU",
@@ -25755,7 +25755,7 @@
   {
     "id": "webgpu_textures_partialupdate",
     "library": "three",
-    "title": "three.js webgl - webgpu partial texture update",
+    "title": "材质：纹理局部更新（WebGPU 版）",
     "titleEn": "three.js webgl - webgpu partial texture update",
     "description": "这是一个基于 three.js 的示例。运用了 纹理加载 技术。",
     "category": "WebGPU",
@@ -25781,7 +25781,7 @@
   {
     "id": "webgpu_tonemapping",
     "library": "three",
-    "title": "three.js webgpu - tone mapping",
+    "title": "色调映射：ACES vs 线性（WebGPU 版）",
     "titleEn": "three.js webgpu - tone mapping",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、GLTF模型加载、Draco压缩、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -25810,7 +25810,7 @@
   {
     "id": "webgpu_tsl_angular_slicing",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：角度切片体渲染",
     "titleEn": "three.js webgpu - angular slicing",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、GLTF模型加载、Draco压缩、立方体/全景环境 等 技术。",
     "category": "WebGPU",
@@ -25839,7 +25839,7 @@
   {
     "id": "webgpu_tsl_compute_attractors_particles",
     "library": "three",
-    "title": "TSL着色器计算粒子",
+    "title": "TSL：引力场粒子",
     "titleEn": "three.js webgpu - attractors particles",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器计算粒子。运用了 轨道控制、变换控制(Gizmo)、TSL节点着色器、实例化(Instancing)、混合模式 技术。",
     "category": "WebGPU",
@@ -25925,7 +25925,7 @@
   {
     "id": "webgpu_tsl_graph",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：节点图编辑器",
     "titleEn": "three.js webgpu - tsl graph",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、GLTF模型加载、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -25954,7 +25954,7 @@
   {
     "id": "webgpu_tsl_halftone",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：半调滤镜",
     "titleEn": "three.js webgpu - halftone",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、GLTF模型加载 技术。",
     "category": "WebGPU",
@@ -25982,7 +25982,7 @@
   {
     "id": "webgpu_tsl_interoperability",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：WGSL 互操作",
     "titleEn": "three.js - wgsl/tsl interoperability",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 自定义GLSL着色器、TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -26010,7 +26010,7 @@
   {
     "id": "webgpu_tsl_procedural_terrain",
     "library": "three",
-    "title": "TSL着色器地形",
+    "title": "TSL：程序化地形",
     "titleEn": "three.js webgpu - procedural terrain",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器地形。运用了 轨道控制、TSL节点着色器、水面模拟、射线拾取交互、立方体/全景环境 等 技术。",
     "category": "WebGPU",
@@ -26066,7 +26066,7 @@
   {
     "id": "webgpu_tsl_vfx_flames",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：火焰特效",
     "titleEn": "three.js webgpu - vfx flames",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
     "category": "WebGPU",
@@ -26094,7 +26094,7 @@
   {
     "id": "webgpu_tsl_vfx_linkedparticles",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：链式粒子特效",
     "titleEn": "three.js webgpu - vfx linked particles",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、射线拾取交互、混合模式 技术。",
     "category": "WebGPU",
@@ -26123,7 +26123,7 @@
   {
     "id": "webgpu_tsl_vfx_tornado",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：龙卷风特效",
     "titleEn": "three.js webgpu - vfx tornado",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、纹理加载、线框模式 技术。",
     "category": "WebGPU",
@@ -26152,7 +26152,7 @@
   {
     "id": "webgpu_tsl_wood",
     "library": "three",
-    "title": "TSL着色器",
+    "title": "TSL：程序化木纹",
     "titleEn": "Three.js webgpu - procedural wood materials",
     "description": "这是一个基于 three.js 的示例，演示TSL着色器。运用了 轨道控制、TSL节点着色器、3D文字、立方体/全景环境 技术。",
     "category": "WebGPU",
@@ -26181,7 +26181,7 @@
   {
     "id": "webgpu_upscaling_fsr1",
     "library": "three",
-    "title": "three.js webgpu - fsr1",
+    "title": "WebGPU：FSR1 超分放大",
     "titleEn": "three.js webgpu - fsr1",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、Draco压缩、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -26210,7 +26210,7 @@
   {
     "id": "webgpu_upscaling_taau",
     "library": "three",
-    "title": "three.js webgpu - postprocessing taau",
+    "title": "WebGPU：TAAU 超分放大",
     "titleEn": "three.js webgpu - postprocessing taau",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、Draco压缩、环境反射(PBR) 技术。",
     "category": "WebGPU",
@@ -26239,7 +26239,7 @@
   {
     "id": "webgpu_video_frame",
     "library": "three",
-    "title": "视频",
+    "title": "视频：逐帧纹理",
     "titleEn": "three.js webgpu - video frames",
     "description": "这是一个基于 three.js 的示例，演示视频。运用了 视频纹理 技术。",
     "category": "WebGPU",
@@ -26265,7 +26265,7 @@
   {
     "id": "webgpu_video_panorama",
     "library": "three",
-    "title": "视频全景",
+    "title": "全景：360° 视频全景（WebGPU 版）",
     "titleEn": "three.js webgpu - video panorama",
     "description": "这是一个基于 three.js 的示例，演示视频全景。运用了 视频纹理 技术。",
     "category": "WebGPU",
@@ -26291,7 +26291,7 @@
   {
     "id": "webgpu_volume_caustics",
     "library": "three",
-    "title": "体积焦散",
+    "title": "焦散：体积焦散",
     "titleEn": "three.js webgpu - volumetric caustics",
     "description": "这是一个基于 three.js 的示例，演示体积焦散。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、Draco压缩 等 技术。",
     "category": "WebGPU",
@@ -26320,7 +26320,7 @@
   {
     "id": "webgpu_volume_cloud",
     "library": "three",
-    "title": "体积",
+    "title": "体积：体积云（WebGPU 版）",
     "titleEn": "three.js webgpu - volumetric cloud",
     "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、TSL节点着色器、天空盒 技术。",
     "category": "WebGPU",
@@ -26377,7 +26377,7 @@
   {
     "id": "webgpu_volume_lighting",
     "library": "three",
-    "title": "体积",
+    "title": "体积：体积光照",
     "titleEn": "three.js webgpu - volumetric lighting",
     "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、TSL节点着色器、纹理加载、雾化、实时阴影 技术。",
     "category": "WebGPU",
@@ -26406,7 +26406,7 @@
   {
     "id": "webgpu_volume_lighting_rectarea",
     "library": "three",
-    "title": "体积",
+    "title": "体积：体积光照（面光源）",
     "titleEn": "three.js webgpu - volumetric lighting rect area",
     "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、TSL节点着色器、雾化、实时阴影 技术。",
     "category": "WebGPU",
@@ -26435,7 +26435,7 @@
   {
     "id": "webgpu_volume_lighting_traa",
     "library": "three",
-    "title": "体积",
+    "title": "体积：体积光照（TRAA）",
     "titleEn": "three.js webgpu - volumetric lighting using TRAA",
     "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、TSL节点着色器、WebGPU后处理、纹理加载、雾化 等 技术。",
     "category": "WebGPU",
@@ -26464,7 +26464,7 @@
   {
     "id": "webgpu_volume_perlin",
     "library": "three",
-    "title": "体积",
+    "title": "体积：Perlin 噪声体积（WebGPU 版）",
     "titleEn": "three.js webgpu - volumetric perlin",
     "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、TSL节点着色器 技术。",
     "category": "WebGPU",
@@ -26491,7 +26491,7 @@
   {
     "id": "webgpu_water",
     "library": "three",
-    "title": "水面",
+    "title": "水面：海洋波浪",
     "titleEn": "three.js webgpu - water",
     "description": "这是一个基于 three.js 的示例，演示水面。运用了 轨道控制、输出合成、TSL节点着色器、WebGPU后处理、GLTF模型加载 等 技术。",
     "category": "WebGPU",
@@ -26520,7 +26520,7 @@
   {
     "id": "webgpu_xr_cubes",
     "library": "three",
-    "title": "three.js xr - cubes",
+    "title": "XR：抓取方块（WebGPU 版）",
     "titleEn": "three.js xr - cubes",
     "description": "这是一个基于 three.js 的示例。运用了 线条/线框、射线拾取交互、WebXR沉浸、混合模式 技术。",
     "category": "WebGPU",
@@ -26549,7 +26549,7 @@
   {
     "id": "webgpu_xr_native_layers",
     "library": "three",
-    "title": "three.js vr - xr layers",
+    "title": "WebGPU：XR 原生图层",
     "titleEn": "three.js vr - xr layers",
     "description": "这是一个基于 three.js 的示例。运用了 GLTF模型加载、线条/线框、射线拾取交互、GUI调试面板、WebXR沉浸 等 技术。",
     "category": "WebGPU",
@@ -26578,7 +26578,7 @@
   {
     "id": "webgpu_xr_rollercoaster",
     "library": "three",
-    "title": "three.js vr - roller coaster",
+    "title": "XR：过山车（WebGPU 版）",
     "titleEn": "three.js vr - roller coaster",
     "description": "这是一个基于 three.js 的示例。运用了 WebXR沉浸 技术。",
     "category": "WebGPU",
@@ -26604,7 +26604,7 @@
   {
     "id": "webxr_ar_camera_access",
     "library": "three",
-    "title": "相机",
+    "title": "AR：相机访问",
     "titleEn": "three.js ar - camera access",
     "description": "这是一个基于 three.js 的示例，演示相机。运用了 WebXR沉浸 技术。",
     "category": "WebXR",
@@ -26630,7 +26630,7 @@
   {
     "id": "webxr_ar_cones",
     "library": "three",
-    "title": "three.js ar - cones",
+    "title": "AR：锥体放置",
     "titleEn": "three.js ar - cones",
     "description": "这是一个基于 three.js 的示例。运用了 WebXR沉浸 技术。",
     "category": "WebXR",
@@ -26656,7 +26656,7 @@
   {
     "id": "webxr_ar_hittest",
     "library": "three",
-    "title": "three.js ar - hit test",
+    "title": "AR：平面命中检测",
     "titleEn": "three.js ar - hit test",
     "description": "这是一个基于 three.js 的示例。运用了 WebXR沉浸 技术。",
     "category": "WebXR",
@@ -26682,7 +26682,7 @@
   {
     "id": "webxr_ar_lighting",
     "library": "three",
-    "title": "three.js ar - lighting estimation",
+    "title": "AR：光照估计",
     "titleEn": "three.js ar - lighting estimation",
     "description": "这是一个基于 three.js 的示例。运用了 WebXR沉浸、立方体/全景环境 技术。",
     "category": "WebXR",
@@ -26735,7 +26735,7 @@
   {
     "id": "webxr_vr_handinput",
     "library": "three",
-    "title": "three.js vr - handinput",
+    "title": "VR：手部追踪",
     "titleEn": "three.js vr - handinput",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、粒子/点云、WebXR沉浸、实时阴影 技术。",
     "category": "WebXR",
@@ -26764,7 +26764,7 @@
   {
     "id": "webxr_vr_handinput_cubes",
     "library": "three",
-    "title": "three.js vr - handinput - cubes",
+    "title": "VR：手部抓取方块",
     "titleEn": "three.js vr - handinput - cubes",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、粒子/点云、WebXR沉浸、实时阴影 技术。",
     "category": "WebXR",
@@ -26793,7 +26793,7 @@
   {
     "id": "webxr_vr_handinput_pointerclick",
     "library": "three",
-    "title": "three.js vr - handinput - point and click",
+    "title": "VR：手部点击",
     "titleEn": "three.js vr - handinput - point and click",
     "description": "这是一个基于 three.js 的示例。运用了 WebXR沉浸、实时阴影、实体(Entity) 技术。",
     "category": "WebXR",
@@ -26821,7 +26821,7 @@
   {
     "id": "webxr_vr_handinput_pointerdrag",
     "library": "three",
-    "title": "three.js ve - handinput - point and drag",
+    "title": "VR：手部拖拽",
     "titleEn": "three.js ve - handinput - point and drag",
     "description": "这是一个基于 three.js 的示例。运用了 WebXR沉浸、实时阴影、实体(Entity) 技术。",
     "category": "WebXR",
@@ -26849,7 +26849,7 @@
   {
     "id": "webxr_vr_handinput_pressbutton",
     "library": "three",
-    "title": "three.js vr - handinput - press button",
+    "title": "VR：手部按压按钮",
     "titleEn": "three.js vr - handinput - press button",
     "description": "这是一个基于 three.js 的示例。运用了 空间音频(WebAudio)、WebXR沉浸、实时阴影 技术。",
     "category": "WebXR",
@@ -26877,7 +26877,7 @@
   {
     "id": "webxr_vr_handinput_profiles",
     "library": "three",
-    "title": "three.js vr - handinput - profiles",
+    "title": "VR：手部控制器配置",
     "titleEn": "three.js vr - handinput - profiles",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、粒子/点云、WebXR沉浸、实时阴影 技术。",
     "category": "WebXR",
@@ -26906,7 +26906,7 @@
   {
     "id": "webxr_vr_layers",
     "library": "three",
-    "title": "three.js vr - layers",
+    "title": "VR：XR 图层",
     "titleEn": "three.js vr - layers",
     "description": "这是一个基于 three.js 的示例。运用了 粒子/点云、纹理加载、线条/线框、GUI调试面板、WebXR沉浸 等 技术。",
     "category": "WebXR",
@@ -26935,7 +26935,7 @@
   {
     "id": "webxr_vr_panorama",
     "library": "three",
-    "title": "全景",
+    "title": "VR：全景漫游",
     "titleEn": "three.js vr - panorama",
     "description": "这是一个基于 three.js 的示例，演示全景。运用了 WebXR沉浸 技术。",
     "category": "WebXR",
@@ -26961,7 +26961,7 @@
   {
     "id": "webxr_vr_panorama_depth",
     "library": "three",
-    "title": "全景景深",
+    "title": "VR：景深全景",
     "titleEn": "three.js vr - panorama with depth",
     "description": "这是一个基于 three.js 的示例，演示全景景深。运用了 纹理加载、WebXR沉浸 技术。",
     "category": "WebXR",
@@ -26988,7 +26988,7 @@
   {
     "id": "webxr_vr_rollercoaster",
     "library": "three",
-    "title": "three.js vr - roller coaster",
+    "title": "XR：过山车",
     "titleEn": "three.js vr - roller coaster",
     "description": "这是一个基于 three.js 的示例。运用了 WebXR沉浸 技术。",
     "category": "WebXR",
@@ -27014,7 +27014,7 @@
   {
     "id": "webxr_vr_sandbox",
     "library": "three",
-    "title": "沙盒",
+    "title": "VR：沙盒",
     "titleEn": "three.js vr - sandbox",
     "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 粒子/点云、GUI调试面板、WebXR沉浸、立方体/全景环境 技术。",
     "category": "WebXR",
@@ -27043,7 +27043,7 @@
   {
     "id": "webxr_vr_teleport",
     "library": "three",
-    "title": "three.js vr - teleport",
+    "title": "VR：传送移动",
     "titleEn": "three.js vr - teleport",
     "description": "这是一个基于 three.js 的示例。运用了 线条/线框、射线拾取交互、WebXR沉浸、混合模式 技术。",
     "category": "WebXR",
@@ -27072,7 +27072,7 @@
   {
     "id": "webxr_vr_video",
     "library": "three",
-    "title": "视频",
+    "title": "VR：360° 立体视频",
     "titleEn": "three.js vr - 360 stereo video",
     "description": "这是一个基于 three.js 的示例，演示视频。运用了 WebXR沉浸、视频纹理 技术。",
     "category": "WebXR",
@@ -27099,7 +27099,7 @@
   {
     "id": "webxr_xr_ballshooter",
     "library": "three",
-    "title": "three.js xr - ball shooter",
+    "title": "XR：弹球发射器",
     "titleEn": "three.js xr - ball shooter",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、实例化(Instancing)、线条/线框、物理引擎模拟、WebXR沉浸 等 技术。",
     "category": "WebXR",
@@ -27128,7 +27128,7 @@
   {
     "id": "webxr_xr_controls_transform",
     "library": "three",
-    "title": "变换",
+    "title": "XR：控制器变换手柄",
     "titleEn": "three.js xr - controls - transform",
     "description": "这是一个基于 three.js 的示例，演示变换。运用了 变换控制(Gizmo)、辉光(Bloom)、WebGPU后处理、粒子/点云、射线拾取交互 等 技术。",
     "category": "WebXR",
@@ -27157,7 +27157,7 @@
   {
     "id": "webxr_xr_cubes",
     "library": "three",
-    "title": "three.js xr - cubes",
+    "title": "XR：抓取方块",
     "titleEn": "three.js xr - cubes",
     "description": "这是一个基于 three.js 的示例。运用了 线条/线框、射线拾取交互、WebXR沉浸、混合模式 技术。",
     "category": "WebXR",
@@ -27186,7 +27186,7 @@
   {
     "id": "webxr_xr_dragging",
     "library": "three",
-    "title": "three.js xr - dragging",
+    "title": "XR：拖拽物体",
     "titleEn": "three.js xr - dragging",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、粒子/点云、射线拾取交互、WebXR沉浸、实时阴影 技术。",
     "category": "WebXR",
@@ -27244,7 +27244,7 @@
   {
     "id": "webxr_xr_haptics",
     "library": "three",
-    "title": "three.js xr - haptics",
+    "title": "XR：震动反馈",
     "titleEn": "three.js xr - haptics",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、空间音频(WebAudio)、WebXR沉浸、实时阴影 技术。",
     "category": "WebXR",
@@ -27273,7 +27273,7 @@
   {
     "id": "webxr_xr_marchingcubes",
     "library": "three",
-    "title": "等值面",
+    "title": "XR：等值面雕刻",
     "titleEn": "three.js xr - marching cubes",
     "description": "这是一个基于 three.js 的示例，演示等值面。运用了 轨道控制、粒子/点云、纹理加载、等值面(MarchingCubes)、WebXR沉浸 等 技术。",
     "category": "WebXR",
@@ -27302,7 +27302,7 @@
   {
     "id": "webxr_xr_paint",
     "library": "three",
-    "title": "three.js xr - paint",
+    "title": "XR：空中绘画",
     "titleEn": "three.js xr - paint",
     "description": "这是一个基于 three.js 的示例。运用了 轨道控制、WebXR沉浸 技术。",
     "category": "WebXR",
