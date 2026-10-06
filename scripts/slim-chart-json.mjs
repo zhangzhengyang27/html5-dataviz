@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { readdirSync } from 'node:fs'
 
 const CODE_FIELDS = ['componentCode', 'optionCode', 'initCode']
-const LIBS = ['antv', 'echarts', 'three']
+const LIBS = ['antv', 'echarts', 'three', 'webgl']
 
 function sfcIds(lib) {
   const ids = new Set()
