@@ -13,6 +13,7 @@ import AppIcon from '@/components/common/AppIcon.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
 import SkeletonGrid from '@/components/layout/SkeletonGrid.vue'
 import Pagination from '@/components/layout/Pagination.vue'
+import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 
 /** 库元数据：从共享注册表派生（导航下拉与本页单一真源） */
@@ -308,6 +309,30 @@ const sidebarItems = computed<TreeNode[]>(() =>
 
 const activeSidebarId = computed(() => filters.category)
 
+// ─── 章节分组条（全部视图） ───
+// webgl 库的条目来自逐课时教学源（kaikeba 课程等），同章在数据顺序里连排；
+// "全部"视图下按页内连续同分类切段并插分组头，把整屏相似卡变成可扫描的课程结构。
+// 选中分类或搜索时不分组（此时分组头无信息量、搜索结果穿插会碎片化）。
+const groupedExamples = computed(() => {
+  if (library.value !== 'webgl') return null
+  if (filters.category) return null
+  if (debouncedFilters.value.search.trim()) return null
+  return groupContiguousBy(examples.value, (e) => e.category)
+})
+
+type ListRow =
+  | { kind: 'header'; key: string; count: number }
+  | { kind: 'card'; example: ChartExample }
+
+const listRows = computed<ListRow[]>(() => {
+  const groups = groupedExamples.value
+  if (!groups) return examples.value.map((example) => ({ kind: 'card' as const, example }))
+  return groups.flatMap((g) => [
+    { kind: 'header' as const, key: g.key, count: g.items.length },
+    ...g.items.map((example) => ({ kind: 'card' as const, example })),
+  ])
+})
+
 function handleSidebarSelect(id: string) {
   // TreeSidebar 的 "全部" 按钮 emit id = allId（默认 'all'）
   filters.category = id === 'all' ? '' : id
@@ -510,30 +535,37 @@ onDeactivated(() => {
 
           <template v-else>
             <div class="chart-grid">
-              <div v-for="example in examples" :key="example.id" class="chart-item">
-                <article class="chart-card" @click="handleChartExampleClick(example)">
-                  <div class="chart-card__preview">
-                    <div v-if="failedThumbnails.has(example.id)" class="chart-card__placeholder">
-                      📊
-                    </div>
-                    <img
-                      v-else
-                      :src="getThumbSrc(example)"
-                      :alt="example.title"
-                      class="chart-card__thumb"
-                      loading="lazy"
-                      @error="handleThumbError(example.id)"
-                    />
-                  </div>
-                </article>
-                <div class="chart-item__meta">
-                  <h3 class="chart-item__title card-title">{{ example.title }}</h3>
-                  <p v-if="example.titleEn" class="chart-item__subtitle">{{ example.titleEn }}</p>
-                  <p v-else-if="example.description" class="chart-item__subtitle">
-                    {{ example.description }}
-                  </p>
+              <template v-for="row in listRows" :key="row.kind === 'header' ? `h-${row.key}` : row.example.id">
+                <div v-if="row.kind === 'header'" class="category-section-header">
+                  <AppIcon :icon="getCategoryIcon(row.key)" :size="15" />
+                  <span class="category-section-header__name">{{ row.key }}</span>
+                  <span class="category-section-header__count">{{ row.count }} 个示例</span>
                 </div>
-              </div>
+                <div v-else class="chart-item">
+                  <article class="chart-card" @click="handleChartExampleClick(row.example)">
+                    <div class="chart-card__preview">
+                      <div v-if="failedThumbnails.has(row.example.id)" class="chart-card__placeholder">
+                        📊
+                      </div>
+                      <img
+                        v-else
+                        :src="getThumbSrc(row.example)"
+                        :alt="row.example.title"
+                        class="chart-card__thumb"
+                        loading="lazy"
+                        @error="handleThumbError(row.example.id)"
+                      />
+                    </div>
+                  </article>
+                  <div class="chart-item__meta">
+                    <h3 class="chart-item__title card-title">{{ row.example.title }}</h3>
+                    <p v-if="row.example.titleEn" class="chart-item__subtitle">{{ row.example.titleEn }}</p>
+                    <p v-else-if="row.example.description" class="chart-item__subtitle">
+                      {{ row.example.description }}
+                    </p>
+                  </div>
+                </div>
+              </template>
             </div>
 
             <Pagination
@@ -879,6 +911,31 @@ onDeactivated(() => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
+}
+
+/* ─── 章节分组条：webgl 库"全部"视图按连续同分类切段，占满整行 ─── */
+.category-section-header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.15);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb) / 0.85);
+}
+
+.category-section-header:first-child {
+  margin-top: 0;
+}
+
+.category-section-header__count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgb(var(--color-text-rgb) / 0.5);
 }
 
 .chart-item {
