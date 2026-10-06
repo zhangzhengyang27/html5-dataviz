@@ -17,8 +17,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/01-webgl-入门-webgl/1-刷底色.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "3-多姿多彩的画布",
@@ -38,30 +38,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/01-webgl-入门-webgl/3-多姿多彩的画布.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "4-一个点",
-    "library": "webgl",
-    "title": "一个点",
-    "titleEn": null,
-    "description": "WebGL 入门课时，涉及点图元。",
-    "category": "webgl",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 2,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/01-webgl-入门-webgl/4-一个点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "1-js改变点位",
@@ -82,8 +60,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/1-js改变点位.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "10-绘制圆点",
@@ -104,31 +82,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/10-绘制圆点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "11-绘制星空",
-    "library": "webgl",
-    "title": "绘制星空",
-    "titleEn": null,
-    "description": "「JS 与着色器数据传输」章节课时，涉及点图元、鼠标键盘交互、attribute 顶点传值。",
-    "category": "02-js与着色器间的数据传输",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云",
-      "天空盒"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 5,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/11-绘制星空.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "12-星星向你眨眼睛",
@@ -150,8 +105,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/12-星星向你眨眼睛.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "2-鼠标控制点位",
@@ -172,8 +127,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/2-鼠标控制点位.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "4-webgl同步绘图原理",
@@ -194,145 +149,13 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/4-webgl同步绘图原理.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "5-鼠标连续绘点",
-    "library": "webgl",
-    "title": "鼠标连续绘点",
-    "titleEn": null,
-    "description": "「JS 与着色器数据传输」章节课时，涉及点图元、鼠标键盘交互、attribute 顶点传值。",
-    "category": "02-js与着色器间的数据传输",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 10,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/5-鼠标连续绘点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "6-js改变顶点尺寸",
-    "library": "webgl",
-    "title": "js改变顶点尺寸",
-    "titleEn": null,
-    "description": "「JS 与着色器数据传输」章节课时，涉及点图元、attribute 顶点传值。",
-    "category": "02-js与着色器间的数据传输",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 11,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/6-js改变顶点尺寸.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "7-鼠标随机改变顶点尺寸",
-    "library": "webgl",
-    "title": "鼠标随机改变顶点尺寸",
-    "titleEn": null,
-    "description": "「JS 与着色器数据传输」章节课时，涉及点图元、鼠标键盘交互、attribute 顶点传值。",
-    "category": "02-js与着色器间的数据传输",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 12,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/7-鼠标随机改变顶点尺寸.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "8-js修改顶点颜色",
-    "library": "webgl",
-    "title": "js修改顶点颜色",
-    "titleEn": null,
-    "description": "「JS 与着色器数据传输」章节课时，涉及点图元、attribute 顶点传值。",
-    "category": "02-js与着色器间的数据传输",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 13,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/8-js修改顶点颜色.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "9-鼠标绘制随机颜色的点",
-    "library": "webgl",
-    "title": "鼠标绘制随机颜色的点",
-    "titleEn": null,
-    "description": "「JS 与着色器数据传输」章节课时，涉及点图元、鼠标键盘交互、attribute 顶点传值。",
-    "category": "02-js与着色器间的数据传输",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 14,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/9-鼠标绘制随机颜色的点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "1-绘制多点",
-    "library": "webgl",
-    "title": "绘制多点",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及点图元、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 15,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/1-绘制多点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "10-异步绘图",
     "library": "webgl",
-    "title": "异步绘图 II",
+    "title": "异步绘图",
     "titleEn": null,
     "description": "「绘制三角形」章节课时，涉及点图元、线段图元、attribute 顶点传值、顶点缓冲。",
     "category": "03-绘制三角形",
@@ -348,8 +171,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/10-异步绘图.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "11-多边形模块化",
@@ -370,8 +193,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/11-多边形模块化.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "12-鼠标绘制线条",
@@ -392,31 +215,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/12-鼠标绘制线条.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "13-鼠标画多线",
-    "library": "webgl",
-    "title": "鼠标画多线",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及鼠标键盘交互、attribute 顶点传值。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云",
-      "天空盒"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 19,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/13-鼠标画多线.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "14-狮子座",
@@ -438,30 +238,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/14-狮子座.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "15-图形转面",
-    "library": "webgl",
-    "title": "图形转面",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及attribute 顶点传值。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 21,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/15-图形转面.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "16-鼠标绘制面",
@@ -482,205 +260,29 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/16-鼠标绘制面.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
-    "id": "2-绘制三角面",
+    "id": "primitive-modes",
     "library": "webgl",
-    "title": "绘制三角面",
+    "title": "图元绘制模式",
     "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及三角形面、attribute 顶点传值、顶点缓冲。",
+    "description": "「绘制三角形」章节合并课时：点/线段/线带/线圈/三角面/三角带/三角扇等 10 种图元模式一键切换，涉及点图元、线段图元、三角带、三角扇。",
     "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 23,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/2-绘制三角面.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "3-线",
-    "library": "webgl",
-    "title": "线",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及线段图元、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 24,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/3-线.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "4-独立三角形",
-    "library": "webgl",
-    "title": "独立三角形",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及三角形面、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 25,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/4-独立三角形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "5-三角带",
-    "library": "webgl",
-    "title": "三角带",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及三角带、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 26,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/5-三角带.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "6-三角带画矩形",
-    "library": "webgl",
-    "title": "三角带画矩形",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及三角带、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 27,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/6-三角带画矩形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "7-三角扇画矩形",
-    "library": "webgl",
-    "title": "三角扇画矩形",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及三角扇、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 28,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/7-三角扇画矩形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "8-独立三角形拼矩形",
-    "library": "webgl",
-    "title": "独立三角形拼矩形",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及三角形面、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 29,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/8-独立三角形拼矩形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "9-异步绘图",
-    "library": "webgl",
-    "title": "异步绘图 I",
-    "titleEn": null,
-    "description": "「绘制三角形」章节课时，涉及点图元、线段图元、attribute 顶点传值、顶点缓冲。",
-    "category": "03-绘制三角形",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 30,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/9-异步绘图.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "10-js建立四维矩阵",
-    "library": "webgl",
-    "title": "js建立四维矩阵",
-    "titleEn": null,
-    "description": "「矩阵变换」章节课时，涉及三角形面、动画循环、attribute 顶点传值、顶点缓冲。",
-    "category": "04-矩阵变换",
     "loaderKind": "local",
     "tags": [
       "WebGL"
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 31,
+    "sortOrder": 0,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/10-js建立四维矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/1-绘制多点.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "13-矩阵库",
@@ -700,136 +302,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/13-矩阵库.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "7-二维矩阵",
-    "library": "webgl",
-    "title": "二维矩阵",
-    "titleEn": null,
-    "description": "「矩阵变换」章节课时，涉及三角形面、attribute 顶点传值、顶点缓冲。",
-    "category": "04-矩阵变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 33,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/7-二维矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "8-js建立二维矩阵",
-    "library": "webgl",
-    "title": "js建立二维矩阵",
-    "titleEn": null,
-    "description": "「矩阵变换」章节课时，涉及三角形面、动画循环、attribute 顶点传值、顶点缓冲。",
-    "category": "04-矩阵变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 34,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/8-js建立二维矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "9-四维矩阵",
-    "library": "webgl",
-    "title": "四维矩阵",
-    "titleEn": null,
-    "description": "「矩阵变换」章节课时，涉及三角形面、attribute 顶点传值、顶点缓冲。",
-    "category": "04-矩阵变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 35,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/9-四维矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "1-位移加位移",
-    "library": "webgl",
-    "title": "位移加位移",
-    "titleEn": null,
-    "description": "「复合变换」章节课时，涉及三角形面、矩阵变换、attribute 顶点传值、顶点缓冲。",
-    "category": "05-复合变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 36,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/1-位移加位移.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "10-布点",
-    "library": "webgl",
-    "title": "布点",
-    "titleEn": null,
-    "description": "「复合变换」章节课时，涉及矩阵变换、attribute 顶点传值。",
-    "category": "05-复合变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 37,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/10-布点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "11-塑形",
-    "library": "webgl",
-    "title": "塑形",
-    "titleEn": null,
-    "description": "「复合变换」章节课时，涉及矩阵变换、attribute 顶点传值。",
-    "category": "05-复合变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 38,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/11-塑形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "12-风起",
@@ -850,8 +324,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/12-风起.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "2-先移动后旋转",
@@ -871,29 +345,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/2-先移动后旋转.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "4-先旋转后缩放",
-    "library": "webgl",
-    "title": "先旋转后缩放",
-    "titleEn": null,
-    "description": "「复合变换」章节课时，涉及三角形面、矩阵变换、attribute 顶点传值、顶点缓冲。",
-    "category": "05-复合变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 42,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/4-先旋转后缩放.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "5-综合变换",
@@ -913,71 +366,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/5-综合变换.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "6-视图矩阵",
-    "library": "webgl",
-    "title": "视图矩阵",
-    "titleEn": null,
-    "description": "「复合变换」章节课时，涉及线段图元、矩阵变换、attribute 顶点传值、顶点缓冲。",
-    "category": "05-复合变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 44,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/6-视图矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "7-视图矩阵-threejs",
-    "library": "webgl",
-    "title": "视图矩阵threejs",
-    "titleEn": null,
-    "description": "「复合变换」章节课时，涉及线段图元、矩阵变换、attribute 顶点传值、顶点缓冲。",
-    "category": "05-复合变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 45,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/7-视图矩阵-threejs.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "8-模型矩阵",
-    "library": "webgl",
-    "title": "模型矩阵",
-    "titleEn": null,
-    "description": "「复合变换」章节课时，涉及线段图元、矩阵变换、动画循环、attribute 顶点传值、顶点缓冲。",
-    "category": "05-复合变换",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 46,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/8-模型矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "9-跳动的盒子",
@@ -997,8 +387,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/9-跳动的盒子.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "04-彩色三角形",
@@ -1019,179 +409,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/04-彩色三角形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "05-一抹绿意",
-    "library": "webgl",
-    "title": "一抹绿意",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及矩阵变换、动画循环、attribute 顶点传值。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 49,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/05-一抹绿意.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "06-一片春色",
-    "library": "webgl",
-    "title": "一片春色",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及矩阵变换、动画循环、attribute 顶点传值。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 50,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/06-一片春色.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "07-纹理",
-    "library": "webgl",
-    "title": "纹理",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、attribute 顶点传值、顶点缓冲。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 51,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/07-纹理.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "08-非二次幂图像",
-    "library": "webgl",
-    "title": "非二次幂图像",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、attribute 顶点传值、顶点缓冲。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 52,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/08-非二次幂图像.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "09-纹理复制",
-    "library": "webgl",
-    "title": "纹理复制",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、纹理平铺、attribute 顶点传值、顶点缓冲。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 53,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/09-纹理复制.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "1-多点同色",
-    "library": "webgl",
-    "title": "多点同色",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及点图元、attribute 顶点传值、顶点缓冲。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 54,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/1-多点同色.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "10-纹理镜像复制",
-    "library": "webgl",
-    "title": "纹理镜像复制",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、纹理平铺、attribute 顶点传值、顶点缓冲。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 55,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/10-纹理镜像复制.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "11-分子贴图",
-    "library": "webgl",
-    "title": "分子贴图",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、多级贴图、attribute 顶点传值、顶点缓冲。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 56,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/11-分子贴图.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "12-魔方",
@@ -1211,29 +430,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/12-魔方.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "13-纹理模块化",
-    "library": "webgl",
-    "title": "纹理模块化",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、多级贴图、attribute 顶点传值。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 58,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/13-纹理模块化.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "14-正片叠底",
@@ -1253,29 +451,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/14-正片叠底.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "15-纹理混合",
-    "library": "webgl",
-    "title": "纹理混合",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、attribute 顶点传值。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 60,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/15-纹理混合.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "16-纹理转场",
@@ -1295,29 +472,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/16-纹理转场.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "17-花样转场",
-    "library": "webgl",
-    "title": "花样转场",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及三角带、纹理采样、动画循环、attribute 顶点传值。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 62,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/17-花样转场.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "18-换装达人",
@@ -1337,52 +493,29 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/18-换装达人.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
-    "id": "2-多点异色",
+    "id": "texture-wrap",
     "library": "webgl",
-    "title": "多点异色",
+    "title": "纹理采样与平铺",
     "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及点图元、attribute 顶点传值、顶点缓冲。",
+    "description": "「颜色与纹理」章节合并课时：REPEAT 平铺/MIRROR 镜像/MIPMAP 多级贴图与非二次幂合规参数一键切换，涉及纹理采样、多级贴图、纹理平铺。",
     "category": "06-颜色与纹理",
     "loaderKind": "local",
     "tags": [
-      "WebGL",
-      "粒子/点云"
+      "WebGL"
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 64,
+    "sortOrder": 0,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/2-多点异色.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "3-数据合一",
-    "library": "webgl",
-    "title": "数据合一",
-    "titleEn": null,
-    "description": "「颜色与纹理」章节课时，涉及点图元、attribute 顶点传值、顶点缓冲。",
-    "category": "06-颜色与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 65,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/3-数据合一.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/07-纹理.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "01-构建模型矩阵",
@@ -1402,8 +535,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/07-视图矩阵的本质/01-构建模型矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "02-构建视图矩阵",
@@ -1423,8 +556,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/07-视图矩阵的本质/02-构建视图矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "01-打印向量",
@@ -1445,161 +578,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/01-打印向量.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "02-01-打印多个向量",
-    "library": "webgl",
-    "title": "01打印多个向量",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、矩阵变换、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 69,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/02-01-打印多个向量.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "02-02-打印多个向量-适配不同分辨率的设备",
-    "library": "webgl",
-    "title": "02打印多个向量适配不同分辨率的设备",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、矩阵变换、像素读取、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 70,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/02-02-打印多个向量-适配不同分辨率的设备.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "04-变量",
-    "library": "webgl",
-    "title": "变量",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 72,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/04-变量.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "05-向量",
-    "library": "webgl",
-    "title": "向量",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 73,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/05-向量.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "06-矩阵",
-    "library": "webgl",
-    "title": "矩阵",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、矩阵变换、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 74,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/06-矩阵.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "07-向量运算",
-    "library": "webgl",
-    "title": "向量运算",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、矩阵变换、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 75,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/07-向量运算.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "08-矩阵运算",
-    "library": "webgl",
-    "title": "矩阵运算",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、矩阵变换、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 76,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/08-矩阵运算.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "09-struct",
@@ -1620,52 +600,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/09-struct.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "10-数组",
-    "library": "webgl",
-    "title": "数组",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 78,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/10-数组.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "11-for循环",
-    "library": "webgl",
-    "title": "for循环",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、矩阵变换、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 79,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/11-for循环.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "12-函数",
@@ -1686,8 +622,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/12-函数.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "13-限定词",
@@ -1708,30 +644,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/13-限定词.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "14-变量的作用域",
-    "library": "webgl",
-    "title": "变量的作用域",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及点图元、像素读取。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 82,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/14-变量的作用域.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "15-渐变的画布",
@@ -1751,92 +665,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/15-渐变的画布.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "16-线性渐变",
-    "library": "webgl",
-    "title": "线性渐变",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 84,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/16-线性渐变.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "17-多节点线性渐变",
-    "library": "webgl",
-    "title": "多节点线性渐变",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 85,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/17-多节点线性渐变.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "18-多节点线性渐变-js传值",
-    "library": "webgl",
-    "title": "多节点线性渐变js传值",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、矩阵变换、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 86,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/18-多节点线性渐变-js传值.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "19-多节点线性渐变-js传值-数据优化",
-    "library": "webgl",
-    "title": "多节点线性渐变js传值数据优化",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、矩阵变换、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 87,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/19-多节点线性渐变-js传值-数据优化.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "20-径向渐变",
@@ -1856,29 +686,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/20-径向渐变.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "21-极坐标渐变",
-    "library": "webgl",
-    "title": "极坐标渐变",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、矩阵变换、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 89,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/21-极坐标渐变.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "22-三点渐变",
@@ -1898,8 +707,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/22-三点渐变.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "23-杂色",
@@ -1919,29 +728,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/23-杂色.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "24-杂色动画",
-    "library": "webgl",
-    "title": "杂色动画",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、动画循环、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 92,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/24-杂色动画.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "25-肌理",
@@ -1961,8 +749,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/25-肌理.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "26-放射",
@@ -1982,134 +770,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/26-放射.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "27-放射旋转",
-    "library": "webgl",
-    "title": "放射旋转",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、动画循环、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 95,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/27-放射旋转.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "28-放射闪烁",
-    "library": "webgl",
-    "title": "放射闪烁",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、动画循环、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 96,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/28-放射闪烁.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "29-来自深渊的凝视",
-    "library": "webgl",
-    "title": "来自深渊的凝视",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、动画循环、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 97,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/29-来自深渊的凝视.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "30-数字山谷",
-    "library": "webgl",
-    "title": "数字山谷",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、动画循环、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 98,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/30-数字山谷.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "31-正弦型放射",
-    "library": "webgl",
-    "title": "正弦型放射",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、动画循环、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 99,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/31-正弦型放射.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "32-光影沉浮",
-    "library": "webgl",
-    "title": "光影沉浮",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、动画循环、attribute 顶点传值。",
-    "category": "08-GlSl ES语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 100,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/32-光影沉浮.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "33-湍流",
@@ -2129,8 +791,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/33-湍流.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "34-全景图",
@@ -2150,8 +812,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/34-全景图.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "35-金属按钮",
@@ -2171,8 +833,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/35-金属按钮.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "1-绘制单个点",
@@ -2193,8 +855,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/1-绘制单个点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "15-使用框架实现时钟",
@@ -2214,96 +876,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/15-使用框架实现时钟.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "3-动态绘制点并改变颜色",
-    "library": "webgl",
-    "title": "动态绘制点并改变颜色",
-    "titleEn": null,
-    "description": "「WebGL 基础」章节课时，涉及矩阵变换、投影变换、鼠标键盘交互、attribute 顶点传值、顶点缓冲。",
-    "category": "1-base",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 106,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/3-动态绘制点并改变颜色.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "4-绘制线",
-    "library": "webgl",
-    "title": "绘制线",
-    "titleEn": null,
-    "description": "「WebGL 基础」章节课时，涉及线段图元、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
-    "category": "1-base",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 107,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/4-绘制线.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "5-绘制三角形",
-    "library": "webgl",
-    "title": "绘制三角形",
-    "titleEn": null,
-    "description": "「WebGL 基础」章节课时，涉及三角带、三角扇、三角形面、矩阵变换、投影变换。",
-    "category": "1-base",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 108,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/5-绘制三角形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "6-绘制多边形",
-    "library": "webgl",
-    "title": "绘制多边形",
-    "titleEn": null,
-    "description": "「WebGL 基础」章节课时，涉及线段图元、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
-    "category": "1-base",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 109,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/6-绘制多边形.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "8-贪吃蛇案例",
@@ -2323,8 +897,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/8-贪吃蛇案例.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "1-单纹理",
@@ -2345,8 +919,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/1-单纹理.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "2-多重纹理",
@@ -2367,30 +941,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/2-多重纹理.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "3-多重纹理坐标系关系",
-    "library": "webgl",
-    "title": "多重纹理坐标系关系",
-    "titleEn": null,
-    "description": "「纹理进阶」章节课时，涉及三角形面、纹理采样、纹理平铺、矩阵变换、投影变换。",
-    "category": "2-texture",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 113,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/3-多重纹理坐标系关系.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "多重纹理雾气效果draweelemnts",
@@ -2411,29 +963,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/多重纹理雾气效果draweelemnts.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "1-视点改变影响三维展示效果",
-    "library": "webgl",
-    "title": "视点改变影响三维展示效果",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、attribute 顶点传值、顶点缓冲。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 115,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/1-视点改变影响三维展示效果.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "10-深度冲突",
@@ -2454,92 +985,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/10-深度冲突.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "13-绘制穿衣服的正方体",
-    "library": "webgl",
-    "title": "绘制穿衣服的正方体",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、纹理采样、矩阵变换、投影变换、attribute 顶点传值。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 117,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/13-绘制穿衣服的正方体.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "14-让正方体动起来",
-    "library": "webgl",
-    "title": "让正方体动起来",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、纹理采样、矩阵变换、投影变换、鼠标键盘交互。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 118,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/14-让正方体动起来.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "15-平行光",
-    "library": "webgl",
-    "title": "平行光",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 119,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/15-平行光.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "16-点光源",
-    "library": "webgl",
-    "title": "点光源",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 120,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/16-点光源.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "19-逐片元光照",
@@ -2559,29 +1006,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/19-逐片元光照.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "2-模型矩阵与视图矩阵共同作用",
-    "library": "webgl",
-    "title": "模型矩阵与视图矩阵共同作用",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、attribute 顶点传值、顶点缓冲。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 122,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/2-模型矩阵与视图矩阵共同作用.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "3-键盘动态改变视点",
@@ -2601,50 +1027,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/3-键盘动态改变视点.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "4-动态改变可视域范围",
-    "library": "webgl",
-    "title": "动态改变可视域范围",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、鼠标键盘交互、attribute 顶点传值。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 124,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/4-动态改变可视域范围.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "5-正射投影",
-    "library": "webgl",
-    "title": "正射投影",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、鼠标键盘交互、attribute 顶点传值。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 125,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/5-正射投影.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "6-透视投影",
@@ -2664,8 +1048,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/6-透视投影.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "7-三位一体-mvp",
@@ -2685,8 +1069,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/7-三位一体-mvp.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "8-画家算法应用",
@@ -2706,29 +1090,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/8-画家算法应用.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "9-隐藏面消除",
-    "library": "webgl",
-    "title": "隐藏面消除",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
-    "category": "3-三维世界与光照",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 129,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/9-隐藏面消除.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "单节点绘制",
@@ -2748,8 +1111,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/4-层次模型/单节点绘制.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "多节点绘制",
@@ -2769,8 +1132,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/4-层次模型/多节点绘制.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "transform-composite",
@@ -2790,8 +1153,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/transform-composite.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "matrix-transform-composite",
@@ -2811,8 +1174,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/matrix-transform-composite.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "Metaball",
@@ -2835,8 +1198,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/city-realtime-webgl/city-realtime/Metaball.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "BlindsTransition",
@@ -2859,8 +1222,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/city-realtime-webgl/city-realtime/BlindsTransition.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "axis-angle",
@@ -2883,8 +1246,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/3d-model/axis-angle.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "euler-angle",
@@ -2905,8 +1268,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/3d-model/euler-angle.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "bezier-easing",
@@ -2927,8 +1290,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/bezier-easing.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "cellular-animation",
@@ -2949,8 +1312,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/cellular-animation.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "fragment-rotation-animator",
@@ -2971,30 +1334,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/fragment-rotation-animator.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "fragment-rotation-animator2",
-    "library": "webgl",
-    "title": "片元旋转动画 II",
-    "titleEn": null,
-    "description": "ogl 渲染栈 shader 动画示例，涉及attribute 顶点传值。",
-    "category": "animate_webgl",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 5,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/animate_webgl/fragment-rotation-animator2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "frame-animate",
@@ -3015,30 +1356,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/frame-animate.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "lerp",
-    "library": "webgl",
-    "title": "线性插值动画",
-    "titleEn": null,
-    "description": "ogl 渲染栈 shader 动画示例，涉及attribute 顶点传值。",
-    "category": "animate_webgl",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 7,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/animate_webgl/lerp.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "lerp-easing",
@@ -3059,8 +1378,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/lerp-easing.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "particle",
@@ -3081,8 +1400,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/particle.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "vertex-move-animator",
@@ -3103,8 +1422,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-move-animator.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "vertex-move-easing",
@@ -3125,8 +1444,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-move-easing.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "vertex-rotation",
@@ -3147,8 +1466,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-rotation.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "vertex-rotation-animator",
@@ -3169,8 +1488,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-rotation-animator.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "covid-dynamic",
@@ -3192,8 +1511,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/covid-vis/covid-dynamic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "covid-static",
@@ -3215,8 +1534,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/covid-vis/covid-static.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "mercator-topojson",
@@ -3238,32 +1557,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/covid-vis/mercator-topojson.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "mercator",
-    "library": "webgl",
-    "title": "墨卡托投影",
-    "titleEn": null,
-    "description": "d3-geo 地理数据可视化示例。",
-    "category": "covid-vis",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云",
-      "GeoJSON",
-      "矢量几何"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 17,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/covid-vis/mercator.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "d3-dom",
@@ -3283,8 +1578,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3/d3-dom.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "d3-spritejs",
@@ -3304,8 +1599,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3/d3-spritejs.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "bar-graph",
@@ -3325,8 +1620,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3-spritejs/bar-graph.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "force",
@@ -3346,8 +1641,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3-spritejs/force.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "charts",
@@ -3369,8 +1664,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "charts2",
@@ -3391,8 +1686,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "charts3",
@@ -3413,8 +1708,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts3.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "charts4",
@@ -3435,8 +1730,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts4.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "source",
@@ -3456,8 +1751,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/source.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "areagraph",
@@ -3478,8 +1773,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/areagraph.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "bargraph-data-graph-css",
@@ -3499,8 +1794,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/bargraph-data-graph-css.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "linegraph",
@@ -3520,8 +1815,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/linegraph.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "piegraph",
@@ -3541,8 +1836,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/piegraph.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "bargraph-data-graph-svg",
@@ -3562,52 +1857,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-svg/bargraph-data-graph-svg.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "ambient-light",
-    "library": "webgl",
-    "title": "环境光",
-    "titleEn": null,
-    "description": "ogl 光照模型示例，涉及动画循环、attribute 顶点传值。",
-    "category": "lights",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 41,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/lights/ambient-light.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "directional-light",
-    "library": "webgl",
-    "title": "Ogl 平行光",
-    "titleEn": null,
-    "description": "ogl 光照模型示例，涉及动画循环、attribute 顶点传值。",
-    "category": "lights",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 42,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/lights/directional-light.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "phong",
@@ -3628,30 +1879,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/lights/phong.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "point-light",
-    "library": "webgl",
-    "title": "Ogl 点光源",
-    "titleEn": null,
-    "description": "ogl 光照模型示例，涉及动画循环、attribute 顶点传值。",
-    "category": "lights",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 44,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/lights/point-light.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "specular",
@@ -3672,52 +1901,29 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/lights/specular.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
-    "id": "spot-light",
+    "id": "ogl-lights",
     "library": "webgl",
-    "title": "聚光灯",
+    "title": "Ogl 光照模型",
     "titleEn": null,
-    "description": "ogl 光照模型示例，涉及动画循环、attribute 顶点传值。",
+    "description": "ogl 光照模型合并示例：环境光/平行光/点光源/聚光灯四种光照在同一四几何场景一键切换，涉及 Ogl 渲染栈、动画循环、鼠标键盘交互。",
     "category": "lights",
     "loaderKind": "local",
     "tags": [
-      "Graphics",
-      "GUI调试面板"
+      "Graphics"
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 46,
+    "sortOrder": 0,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/lights/spot-light.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "path-intersection",
-    "library": "webgl",
-    "title": "Path 相交检测",
-    "titleEn": null,
-    "description": "图形算法示例，涉及鼠标键盘交互、Path2D。",
-    "category": "misc",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 47,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/misc/path-intersection.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "thumbnail": "/example-thumbs/graphics/lights/ambient-light.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "path-intersection-record",
@@ -3738,8 +1944,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/misc/path-intersection-record.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "video",
@@ -3759,8 +1965,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/misc/video.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "g-cube",
@@ -3780,8 +1986,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/normal-maps/cube.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "rock",
@@ -3801,8 +2007,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/normal-maps/rock.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "canvas-circles",
@@ -3822,8 +2028,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-basic/canvas-circles.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "ogl-circles",
@@ -3843,8 +2049,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-basic/ogl-circles.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "svg-circles",
@@ -3864,8 +2070,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-basic/svg-circles.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "point-primitives-circle",
@@ -3886,8 +2092,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/point-primitives-circle.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "point-primitives-rect",
@@ -3908,8 +2114,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/point-primitives-rect.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "spots-batch",
@@ -3929,8 +2135,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/spots-batch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "spots-normal",
@@ -3950,8 +2156,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/spots-normal.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "spots-points-batch",
@@ -3972,8 +2178,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/spots-points-batch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "random-shapes-1",
@@ -3993,29 +2199,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-webgl/random-shapes-1.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes-2",
-    "library": "webgl",
-    "title": "随机多边形 II",
-    "titleEn": null,
-    "description": "WebGL 批量渲染性能示例，涉及动画循环、attribute 顶点传值。",
-    "category": "performance-webgl",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 61,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-webgl/random-shapes-2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "random-triangles-1",
@@ -4035,224 +2220,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-webgl/random-triangles-1.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-triangles-2",
-    "library": "webgl",
-    "title": "随机三角形 II",
-    "titleEn": null,
-    "description": "WebGL 批量渲染性能示例，涉及动画循环、attribute 顶点传值。",
-    "category": "performance-webgl",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 63,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-webgl/random-triangles-2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-triangles-3",
-    "library": "webgl",
-    "title": "随机三角形 III",
-    "titleEn": null,
-    "description": "WebGL 批量渲染性能示例，涉及动画循环、attribute 顶点传值。",
-    "category": "performance-webgl",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 64,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-webgl/random-triangles-3.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "layers",
-    "library": "webgl",
-    "title": "分层绘制随机图形",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及动画循环、Path2D。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 65,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/layers.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes",
-    "library": "webgl",
-    "title": "随机图形基线",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及动画循环。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 66,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes-cache",
-    "library": "webgl",
-    "title": "随机图形：离屏缓存",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及动画循环、Worker 离屏渲染。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 67,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes-cache.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes-filter",
-    "library": "webgl",
-    "title": "随机图形：过滤优化",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及动画循环、Worker 离屏渲染。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 68,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes-filter.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes-filter-pass",
-    "library": "webgl",
-    "title": "随机图形：过滤传递",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及动画循环、Worker 离屏渲染。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 69,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes-filter-pass.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes-optimized",
-    "library": "webgl",
-    "title": "随机图形：综合优化",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及动画循环。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 70,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes-optimized.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes-path2d",
-    "library": "webgl",
-    "title": "随机图形：Path2D",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及动画循环、Path2D。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 71,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes-path2d.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random-shapes-worker",
-    "library": "webgl",
-    "title": "随机图形：Worker",
-    "titleEn": null,
-    "description": "Canvas2D 性能优化示例，涉及Worker 离屏渲染。",
-    "category": "performance_canvas",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 72,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes-worker.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "fill-canvas2d",
@@ -4273,8 +2242,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polygon-fill/fill-canvas2d.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "canvas2d",
@@ -4296,8 +2265,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polyline-curve/canvas2d.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "webgl-lines-extrude",
@@ -4319,8 +2288,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polyline-curve/webgl-lines-extrude.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "webgl-lines",
@@ -4342,8 +2311,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polyline-curve/webgl-lines.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "area",
@@ -4363,8 +2332,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/area.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "bar",
@@ -4384,8 +2353,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/bar.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "basic",
@@ -4405,8 +2374,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/basic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "line-bar",
@@ -4426,8 +2395,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/line-bar.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "g-line",
@@ -4447,8 +2416,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/line.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "pie",
@@ -4468,8 +2437,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/pie.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "g-radar",
@@ -4489,8 +2458,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/radar.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "grids",
@@ -4511,8 +2480,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/grids.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "mandelbrot",
@@ -4533,8 +2502,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/mandelbrot.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "maze",
@@ -4555,8 +2524,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/maze.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "random",
@@ -4577,240 +2546,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/random.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "random2",
-    "library": "webgl",
-    "title": "随机网格 II",
-    "titleEn": null,
-    "description": "重复与随机图形示例，涉及动画循环、attribute 顶点传值。",
-    "category": "repeat-and-random",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 90,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/repeat-and-random/random2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index1-sketch",
-    "library": "webgl",
-    "title": "手绘 Sketch I",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 91,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index1-sketch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index10",
-    "library": "webgl",
-    "title": "手绘 Sketch X",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 92,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index10.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index2-sketch",
-    "library": "webgl",
-    "title": "手绘 Sketch II",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 93,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index2-sketch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index3-sketch",
-    "library": "webgl",
-    "title": "手绘 Sketch III",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 94,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index3-sketch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index4-sketch",
-    "library": "webgl",
-    "title": "手绘 Sketch IV",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 95,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index4-sketch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index5-sketch",
-    "library": "webgl",
-    "title": "手绘 Sketch V",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 96,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index5-sketch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index6-sketch",
-    "library": "webgl",
-    "title": "手绘 Sketch VI",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 97,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index6-sketch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index7-sketch",
-    "library": "webgl",
-    "title": "手绘 Sketch VII",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 98,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index7-sketch.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index8",
-    "library": "webgl",
-    "title": "手绘 Sketch VIII",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 99,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index8.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index9",
-    "library": "webgl",
-    "title": "手绘 Sketch IX",
-    "titleEn": null,
-    "description": "Canvas 手绘风格示例。",
-    "category": "sketch",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 100,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/sketch/index9.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-demos",
@@ -4830,8 +2567,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/demos/index-demos.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "b-globe",
@@ -4853,8 +2590,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/b-globe.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "beam",
@@ -4875,8 +2612,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/beam.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "mars",
@@ -4896,8 +2633,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/mars.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "normalmap",
@@ -4917,8 +2654,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/normalmap.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "g-test",
@@ -4938,8 +2675,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/test.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "with-texture",
@@ -4959,8 +2696,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/with-texture.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "mg-cube",
@@ -4981,8 +2718,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-basic/cube.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "cylinder-3d-basic",
@@ -5003,8 +2740,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-basic/cylinder-3d-basic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "cylinder-clip",
@@ -5025,74 +2762,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-camera/cylinder-clip.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "cylinder-ortho",
-    "library": "webgl",
-    "title": "正交",
-    "titleEn": null,
-    "description": "ogl 相机控制示例，涉及投影变换、动画循环、attribute 顶点传值。",
-    "category": "3d-camera",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 3,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/3d-camera/cylinder-ortho.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "cylinder-perspective",
-    "library": "webgl",
-    "title": "透视",
-    "titleEn": null,
-    "description": "ogl 相机控制示例，涉及投影变换、动画循环、attribute 顶点传值。",
-    "category": "3d-camera",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 4,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/3d-camera/cylinder-perspective.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "cylinder-3d-camera",
-    "library": "webgl",
-    "title": "相机",
-    "titleEn": null,
-    "description": "ogl 相机控制示例，涉及动画循环、attribute 顶点传值。",
-    "category": "3d-camera",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 5,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/3d-camera/cylinder-3d-camera.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "ogl-basic",
@@ -5112,8 +2783,29 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-camera/ogl-basic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
+  },
+  {
+    "id": "cylinder-camera",
+    "library": "webgl",
+    "title": "投影与轨道相机",
+    "titleEn": null,
+    "description": "圆柱场景投影对比合并示例：透视/正交投影一键切换 + 拖拽轨道相机，涉及投影变换、矩阵变换、鼠标键盘交互。",
+    "category": "3d-camera",
+    "loaderKind": "local",
+    "tags": [
+      "MyGrapics"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/mygrapics/3d-camera/cylinder-perspective.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "animate-delta",
@@ -5133,8 +2825,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/animate-delta.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "animate-time",
@@ -5154,8 +2846,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/animate-time.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "animator",
@@ -5175,29 +2867,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/animator.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "frame-animate-animate",
-    "library": "webgl",
-    "title": "逐帧播放器",
-    "titleEn": null,
-    "description": "2D 动画技术示例。",
-    "category": "animate",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 10,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/animate/frame-animate-animate.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "lerp-bezier-css",
@@ -5217,8 +2888,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/lerp-bezier-css.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "lerp-bezier",
@@ -5238,8 +2909,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/lerp-bezier.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "lerp-animate",
@@ -5259,8 +2930,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/lerp-animate.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "cubic",
@@ -5280,8 +2951,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/bezier/cubic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "quadratic",
@@ -5301,8 +2972,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/bezier/quadratic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-basic",
@@ -5322,8 +2993,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/canvas/basic/index-basic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-hierarchy",
@@ -5343,8 +3014,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/canvas/hierarchy/index-hierarchy.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "mg-test",
@@ -5364,8 +3035,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/canvas/test.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "color-cubehelix",
@@ -5385,8 +3056,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-cubehelix.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "color-hints-hsl",
@@ -5406,8 +3077,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-hints-hsl.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "color-hints-rgb",
@@ -5427,8 +3098,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-hints-rgb.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "color-hsl-problem",
@@ -5448,8 +3119,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-hsl-problem.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "color-lab",
@@ -5469,8 +3140,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-lab.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-coordinates",
@@ -5490,8 +3161,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/coordinates/index-coordinates.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "basic-noise",
@@ -5512,8 +3183,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/basic-noise.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "cellular-noise",
@@ -5534,8 +3205,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/cellular-noise.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "clouds",
@@ -5556,8 +3227,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/clouds.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "gradient-noise",
@@ -5578,8 +3249,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/gradient-noise.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "noise-lines",
@@ -5600,8 +3271,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise-lines.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "noise-sdf",
@@ -5622,8 +3293,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise-sdf.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "noise-sky",
@@ -5644,8 +3315,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise-sky.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "noise2d",
@@ -5666,8 +3337,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise2d.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "simplex-noise",
@@ -5688,8 +3359,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/simplex-noise.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-parametric",
@@ -5709,8 +3380,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/parametric/index-parametric.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-parametric-polar",
@@ -5730,8 +3401,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/parametric-polar/index-parametric-polar.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-parametric2",
@@ -5751,8 +3422,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/parametric2/index-parametric2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "bloom",
@@ -5773,8 +3444,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pass/bloom.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "blur",
@@ -5795,8 +3466,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pass/blur.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "mg-smoke",
@@ -5817,197 +3488,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pass/smoke.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index1",
-    "library": "webgl",
-    "title": "像素处理：灰度化（手写遍历）",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 40,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index1.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index2-2",
-    "library": "webgl",
-    "title": "像素处理：色彩矩阵滤镜",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 41,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index2-2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index2-3",
-    "library": "webgl",
-    "title": "像素处理：高斯模糊",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 42,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index2-3.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index2",
-    "library": "webgl",
-    "title": "像素处理：灰度化（traverse 封装）",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 43,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index3",
-    "library": "webgl",
-    "title": "像素处理：灰度渐显动画",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列，涉及动画循环。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 44,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index3.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index4",
-    "library": "webgl",
-    "title": "像素处理：组合滤镜",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 45,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index4.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index5",
-    "library": "webgl",
-    "title": "像素处理：光照贴图叠加",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 46,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index5.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index6",
-    "library": "webgl",
-    "title": "像素处理：混合贴图采样",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 47,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index6.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index7",
-    "library": "webgl",
-    "title": "像素处理：径向渐隐遮罩",
-    "titleEn": null,
-    "description": "Canvas 像素处理系列。",
-    "category": "pixels",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 48,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels/index7.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "combine",
@@ -6028,8 +3510,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels-shader/combine.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "particle-pixels-shader",
@@ -6050,8 +3532,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels-shader/particle-pixels-shader.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "texture",
@@ -6072,8 +3554,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels-shader/texture.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "bud",
@@ -6094,8 +3576,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/bud.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "circle-polar-shader",
@@ -6116,8 +3598,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/circle-polar-shader.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "clover",
@@ -6138,8 +3620,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/clover.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "conic",
@@ -6160,8 +3642,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/conic.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "hsvwheel",
@@ -6182,8 +3664,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/hsvwheel.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "rose",
@@ -6204,8 +3686,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/rose.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "rose2",
@@ -6226,8 +3708,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/rose2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "basic-shaping-functions",
@@ -6248,30 +3730,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/basic-shaping-functions.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "circle-repeat",
-    "library": "webgl",
-    "title": "圆形平铺",
-    "titleEn": null,
-    "description": "造型函数（shaping functions）示例，涉及attribute 顶点传值。",
-    "category": "shaping-functions",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 60,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-repeat.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "circle-shaping-functions",
@@ -6292,8 +3752,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-shaping-functions.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "circle-particle",
@@ -6314,8 +3774,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-particle.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "clip",
@@ -6336,8 +3796,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/clip.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "line-mouse",
@@ -6358,30 +3818,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/line-mouse.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "line-repeat",
-    "library": "webgl",
-    "title": "线条平铺",
-    "titleEn": null,
-    "description": "造型函数（shaping functions）示例，涉及attribute 顶点传值。",
-    "category": "shaping-functions",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 65,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/shaping-functions/line-repeat.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "mg-line",
@@ -6402,8 +3840,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/line.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "lineseg-mouse",
@@ -6424,8 +3862,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/lineseg-mouse.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "progress",
@@ -6446,30 +3884,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/progress.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "triangle-repeat",
-    "library": "webgl",
-    "title": "三角平铺",
-    "titleEn": null,
-    "description": "造型函数（shaping functions）示例，涉及attribute 顶点传值。",
-    "category": "shaping-functions",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 69,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/shaping-functions/triangle-repeat.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "triangles",
@@ -6490,8 +3906,29 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/triangles.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
+  },
+  {
+    "id": "repeat-patterns",
+    "library": "webgl",
+    "title": "造型函数平铺图案",
+    "titleEn": null,
+    "description": "造型函数（shaping functions）合并示例：圆环/线条/三角三种距离场平铺图案一键切换。",
+    "category": "shaping-functions",
+    "loaderKind": "local",
+    "tags": [
+      "MyGrapics"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-repeat.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-basic-2",
@@ -6511,29 +3948,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/svg/basic/index-basic-2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
-  },
-  {
-    "id": "index-hierarchy-2",
-    "library": "webgl",
-    "title": "Canvas 层级渲染 II",
-    "titleEn": null,
-    "description": "层级结构渲染示例。",
-    "category": "hierarchy",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 72,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/svg/hierarchy/index-hierarchy-2.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "polygon2d-collision",
@@ -6553,8 +3969,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/triangluations/polygon2d-collision.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "polygon2d",
@@ -6574,8 +3990,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/triangluations/polygon2d.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "trianglu-polygon",
@@ -6595,8 +4011,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/triangluations/trianglu-polygon.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-vector-draw",
@@ -6616,8 +4032,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/vector_draw/index-vector-draw.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-vector-tree",
@@ -6637,8 +4053,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/vector_tree/index-vector-tree.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "hello-world",
@@ -6659,8 +4075,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/webgl/hello-world.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   },
   {
     "id": "index-webgl-particles",
@@ -6680,7 +4096,70 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/webgl_particles/index-webgl-particles.webp",
-    "createdAt": "2026-10-06T12:05:20.620Z",
-    "updatedAt": "2026-10-06T12:05:20.620Z"
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
+  },
+  {
+    "id": "random-shapes-perf",
+    "library": "webgl",
+    "title": "随机图形渲染性能",
+    "titleEn": null,
+    "description": "Canvas2D 性能优化合并示例：基线/离屏缓存/Path2D/滤镜/分层/Worker/综合 8 种策略切换并实时对比 FPS，涉及 Worker 离屏渲染、Path2D、动画循环。",
+    "category": "performance_canvas",
+    "loaderKind": "local",
+    "tags": [
+      "Graphics"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
+  },
+  {
+    "id": "pixel-processing",
+    "library": "webgl",
+    "title": "像素处理滤镜集",
+    "titleEn": null,
+    "description": "Canvas 像素处理合并示例：灰度/色彩矩阵/高斯模糊/组合滤镜/光照叠加/径向渐隐 8 种效果一键切换，涉及 Canvas 像素处理。",
+    "category": "pixels",
+    "loaderKind": "local",
+    "tags": [
+      "MyGrapics"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/mygrapics/pixels/index1.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
+  },
+  {
+    "id": "turtle-sketch",
+    "library": "webgl",
+    "title": "海龟绘图笔迹集",
+    "titleEn": null,
+    "description": "Canvas 手绘风格合并示例：同一海龟绘图引擎的 8 组笔迹脚本（彩虹旋转方/科赫雪花/分形树等）一键切换。",
+    "category": "sketch",
+    "loaderKind": "local",
+    "tags": [
+      "Graphics"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/graphics/sketch/index7-sketch.webp",
+    "createdAt": "2026-10-06T13:34:59.229Z",
+    "updatedAt": "2026-10-06T13:34:59.229Z"
   }
 ]

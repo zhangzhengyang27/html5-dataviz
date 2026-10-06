@@ -43,6 +43,83 @@ const EXCLUDE_IDS = new Set([
   // - 03-基本规范   ≡ 01-打印向量（08 章课时源码未更新）
   // - 3-webgl同步绘图原理：与 4- 只差画 1 点 vs 画 2 点，保留信息量更大的 4-
   '3-先旋转后位移', '03-基本规范', '3-webgl同步绘图原理',
+
+  // ── 合并吸收（2026-10-06 二期治理）：以下 50 条并入 8 个带切换控件的合并示例
+  // （src/chart-examples/webgl/merged/，见 MERGED_EXAMPLES），原 id 全部下架 ──
+  // primitive-modes ← kaikeba 03 章 8 条图元课时
+  '1-绘制多点', '2-绘制三角面', '3-线', '4-独立三角形', '5-三角带',
+  '6-三角带画矩形', '7-三角扇画矩形', '8-独立三角形拼矩形',
+  // texture-wrap ← kaikeba 06 章 5 条纹理平铺课时
+  '07-纹理', '08-非二次幂图像', '09-纹理复制', '10-纹理镜像复制', '11-分子贴图',
+  // random-shapes-perf ← graphics/performance_canvas 8 条策略课时
+  'layers', 'random-shapes', 'random-shapes-cache', 'random-shapes-filter',
+  'random-shapes-filter-pass', 'random-shapes-optimized', 'random-shapes-path2d',
+  'random-shapes-worker',
+  // pixel-processing ← mygrapics/pixels 9 条滤镜课时
+  'index1', 'index2', 'index2-2', 'index2-3', 'index3', 'index4', 'index5', 'index6', 'index7',
+  // ogl-lights ← graphics/lights 4 条光照课时
+  'ambient-light', 'directional-light', 'point-light', 'spot-light',
+  // cylinder-camera ← mygrapics/3d-camera 3 条投影/相机课时
+  'cylinder-3d-camera', 'cylinder-ortho', 'cylinder-perspective',
+  // repeat-patterns ← mygrapics/shaping-functions 3 条平铺课时
+  'circle-repeat', 'line-repeat', 'triangle-repeat',
+  // turtle-sketch ← graphics/sketch 10 条海龟笔迹课时
+  'index1-sketch', 'index2-sketch', 'index3-sketch', 'index4-sketch', 'index5-sketch',
+  'index6-sketch', 'index7-sketch', 'index8', 'index9', 'index10',
+
+  // ── 琐碎变体下架（同程序仅差随机种子/序号/记录开关，无可合并价值，保留信息量
+  //    最大的一条；audit-webgl-duplicates.mjs ≥0.9 簇内人工甄别）──
+  'random-triangles-2', 'random-triangles-3', // 保留 random-triangles-1
+  'random-shapes-2', // 保留 random-shapes-1
+  'random2', // 保留 random
+  'path-intersection', // 保留 record 版
+  'index-hierarchy-2', // 保留 index-hierarchy
+  'mercator', // 保留 topojson 版
+  'frame-animate-animate', // 保留 graphics/frame-animate
+  'lerp', // 保留 lerp-easing
+  'fragment-rotation-animator2', // 保留 fragment-rotation-animator
+
+  // ── kaikeba 课程章节收敛（用户拍板：渐进课时只留代表性课时；每条删除均有
+  //    同章或跨章的保留条目覆盖同一技术点）──
+  // webgl 入门：4-一个点 与 1-base/1-绘制单个点 跨课程重复
+  '4-一个点',
+  // 02 章：JS 传值模式三连（点位/尺寸/颜色）保留 1-；鼠标交互三连保留 2-；
+  // 星空动画保留 12-（眨眼），删静态 11-
+  '6-js改变顶点尺寸', '8-js修改顶点颜色',
+  '7-鼠标随机改变顶点尺寸', '9-鼠标绘制随机颜色的点', '5-鼠标连续绘点',
+  '11-绘制星空',
+  // 03 章：异步绘图保留 II；多线/转面由 14-狮子座、16-鼠标绘制面 覆盖
+  '9-异步绘图', '13-鼠标画多线', '15-图形转面',
+  // 04 章：手写矩阵四连由 13-矩阵库 覆盖（实用终态），保留综合应用
+  '7-二维矩阵', '8-js建立二维矩阵', '9-四维矩阵', '10-js建立四维矩阵',
+  // 05 章：变换顺序由 2-/5- 覆盖；视图/模型矩阵由 07 章与 3 章 MVP 覆盖；
+  // 布点/塑形艺术变体与 mygrapics 造型函数族重复，保留 12-风起
+  '1-位移加位移', '4-先旋转后缩放',
+  '6-视图矩阵', '7-视图矩阵-threejs', '8-模型矩阵',
+  '10-布点', '11-塑形',
+  // 06 章：顶点色渐进三连 + 色彩变体由 04-彩色三角形 覆盖；纹理模块化是重构课；
+  // 15-/17- 与 14-正片叠底/16-纹理转场 同族
+  '1-多点同色', '2-多点异色', '3-数据合一', '05-一抹绿意', '06-一片春色',
+  '13-纹理模块化', '15-纹理混合', '17-花样转场',
+  // 08 章：GLSL 语言课保留 打印向量/struct/函数/限定词；渐变族保留 画布/径向/三点；
+  // 放射与噪声艺术族保留 杂色/肌理/放射/湍流/全景图/金属按钮
+  '02-01-打印多个向量', '02-02-打印多个向量-适配不同分辨率的设备',
+  '04-变量', '05-向量', '06-矩阵', '07-向量运算', '08-矩阵运算', '10-数组',
+  '11-for循环', '14-变量的作用域',
+  '16-线性渐变', '17-多节点线性渐变', '18-多节点线性渐变-js传值',
+  '19-多节点线性渐变-js传值-数据优化', '21-极坐标渐变',
+  '24-杂色动画', '27-放射旋转', '28-放射闪烁', '29-来自深渊的凝视',
+  '30-数字山谷', '31-正弦型放射', '32-光影沉浮',
+  // 1-base：与 02/03 章跨章重复的入门步，保留 单个点/贪吃蛇/时钟/变换综合
+  '3-动态绘制点并改变颜色', '4-绘制线', '5-绘制三角形', '6-绘制多边形',
+  // 2-texture：坐标系关系是多重纹理的细节课，保留 单纹理/多重纹理/雾气
+  '3-多重纹理坐标系关系',
+  // 3 章：视点/投影/光照的渐进步——交互视点保留 3-；投影保留 6-透视（正交由
+  // cylinder-camera 覆盖）；光照保留 19-逐片元（光源类型由 ogl-lights 覆盖）；
+  // 隐藏面/穿衣正方体/动起来由 MVP/魔方/跳动的盒子 覆盖
+  '1-视点改变影响三维展示效果', '2-模型矩阵与视图矩阵共同作用',
+  '4-动态改变可视域范围', '5-正射投影', '9-隐藏面消除',
+  '13-绘制穿衣服的正方体', '14-让正方体动起来', '15-平行光', '16-点光源',
 ])
 
 const REGISTRY_FILES = {
@@ -241,8 +318,7 @@ const TITLE_OVERRIDES = new Map([
   ['mygrapics/polygon2d-collision', '三角剖分碰撞检测'],
   ['mygrapics/trianglu-polygon', '三角剖分填充'],
   // kaikeba 章内同名对（另一条已下架/跨章同名）
-  ['webgl/9-异步绘图', '异步绘图 I'],
-  ['webgl/10-异步绘图', '异步绘图 II'],
+  ['webgl/10-异步绘图', '异步绘图'],
   // 与 kaikeba 光照课时同名的 graphics 侧条目
   ['graphics/directional-light', 'Ogl 平行光'],
   ['graphics/point-light', 'Ogl 点光源'],
@@ -443,6 +519,77 @@ function rewriteDescription(e, source, srcText) {
   return sig.length ? `${intent}，涉及${sig.join('、')}。` : `${intent}。`
 }
 
+// ── 合并示例（2026-10-06 二期治理，用户拍板"全合并+下架"）───────────────────
+// 8 个近重复族各收敛为一个带切换控件的组件（src/chart-examples/webgl/merged/，
+// 手写维护，gen 不拷贝不覆盖）；被吸收的原条目 id 在 EXCLUDE_IDS「合并吸收」段。
+// 缩略图沿用族内代表条目的 webp；sortOrder 由注入逻辑插到同分类末尾。
+const MERGED_EXAMPLES = [
+  {
+    id: 'primitive-modes',
+    title: '图元绘制模式',
+    category: '03-绘制三角形',
+    tags: ['WebGL'],
+    thumbnail: '/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/1-绘制多点.webp',
+    description: '「绘制三角形」章节合并课时：点/线段/线带/线圈/三角面/三角带/三角扇等 10 种图元模式一键切换，涉及点图元、线段图元、三角带、三角扇。',
+  },
+  {
+    id: 'texture-wrap',
+    title: '纹理采样与平铺',
+    category: '06-颜色与纹理',
+    tags: ['WebGL'],
+    thumbnail: '/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/07-纹理.webp',
+    description: '「颜色与纹理」章节合并课时：REPEAT 平铺/MIRROR 镜像/MIPMAP 多级贴图与非二次幂合规参数一键切换，涉及纹理采样、多级贴图、纹理平铺。',
+  },
+  {
+    id: 'random-shapes-perf',
+    title: '随机图形渲染性能',
+    category: 'performance_canvas',
+    tags: ['Graphics'],
+    thumbnail: '/example-thumbs/graphics/performance_canvas/random-shapes.webp',
+    description: 'Canvas2D 性能优化合并示例：基线/离屏缓存/Path2D/滤镜/分层/Worker/综合 8 种策略切换并实时对比 FPS，涉及 Worker 离屏渲染、Path2D、动画循环。',
+  },
+  {
+    id: 'pixel-processing',
+    title: '像素处理滤镜集',
+    category: 'pixels',
+    tags: ['MyGrapics'],
+    thumbnail: '/example-thumbs/mygrapics/pixels/index1.webp',
+    description: 'Canvas 像素处理合并示例：灰度/色彩矩阵/高斯模糊/组合滤镜/光照叠加/径向渐隐 8 种效果一键切换，涉及 Canvas 像素处理。',
+  },
+  {
+    id: 'ogl-lights',
+    title: 'Ogl 光照模型',
+    category: 'lights',
+    tags: ['Graphics'],
+    thumbnail: '/example-thumbs/graphics/lights/ambient-light.webp',
+    description: 'ogl 光照模型合并示例：环境光/平行光/点光源/聚光灯四种光照在同一四几何场景一键切换，涉及 Ogl 渲染栈、动画循环、鼠标键盘交互。',
+  },
+  {
+    id: 'cylinder-camera',
+    title: '投影与轨道相机',
+    category: '3d-camera',
+    tags: ['MyGrapics'],
+    thumbnail: '/example-thumbs/mygrapics/3d-camera/cylinder-perspective.webp',
+    description: '圆柱场景投影对比合并示例：透视/正交投影一键切换 + 拖拽轨道相机，涉及投影变换、矩阵变换、鼠标键盘交互。',
+  },
+  {
+    id: 'repeat-patterns',
+    title: '造型函数平铺图案',
+    category: 'shaping-functions',
+    tags: ['MyGrapics'],
+    thumbnail: '/example-thumbs/mygrapics/shaping-functions/circle-repeat.webp',
+    description: '造型函数（shaping functions）合并示例：圆环/线条/三角三种距离场平铺图案一键切换。',
+  },
+  {
+    id: 'turtle-sketch',
+    title: '海龟绘图笔迹集',
+    category: 'sketch',
+    tags: ['Graphics'],
+    thumbnail: '/example-thumbs/graphics/sketch/index7-sketch.webp',
+    description: 'Canvas 手绘风格合并示例：同一海龟绘图引擎的 8 组笔迹脚本（彩虹旋转方/科赫雪花/分形树等）一键切换。',
+  },
+]
+
 const now = new Date().toISOString()
 const outJsonPath = join(REPO, 'src/data/charts/webgl.json')
 const existing = existsSync(outJsonPath) ? JSON.parse(readFileSync(outJsonPath, 'utf8')) : []
@@ -546,6 +693,42 @@ for (const source of sources) {
 }
 
 const newIds = new Set(newEntries.map((e) => e.id))
+
+// 合并示例注入：插到同分类最后一个条目之后，保持列表页章节分组条内聚
+for (const merged of MERGED_EXAMPLES) {
+  if (newIds.has(merged.id)) errors.push(`合并示例 id 与既有条目冲突 ${merged.id}`)
+  newIds.add(merged.id)
+  if (foreignIds.has(merged.id)) errors.push(`合并示例 id 与既有库冲突 ${merged.id}`)
+  const entry = {
+    id: merged.id,
+    library: 'webgl',
+    title: merged.title,
+    titleEn: null,
+    description: merged.description,
+    category: merged.category,
+    loaderKind: 'local',
+    tags: merged.tags,
+    difficulty: null,
+    sourceUrl: null,
+    sortOrder: 0,
+    status: 'published',
+    requiresGl: false,
+    requiresMap: false,
+    thumbnail: merged.thumbnail,
+    createdAt: now,
+    updatedAt: now,
+  }
+  let insertAt = newEntries.length
+  for (let i = newEntries.length - 1; i >= 0; i--) {
+    if (newEntries[i].category === merged.category) {
+      insertAt = i + 1
+      break
+    }
+  }
+  // 分类被整体合并吸收时（如 performance_canvas 8 条全并入合并示例）没有同分类
+  // 锚点，兜底追加到列表末尾——章节分组条仍会按其 category 归组展示
+  newEntries.splice(insertAt, 0, entry)
+}
 // 下架条目顺带从旧数据清除（同 three 版幂等合并语义）
 const otherEntries = existing
   .filter((e) => !newIds.has(e.id))
