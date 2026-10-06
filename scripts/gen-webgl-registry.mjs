@@ -37,6 +37,12 @@ const EXCLUDE_IDS = new Set([
   // ?url+原生 import 下 sprite-extend-3d 与 spritejs 的实例图仍解析失败，
   // 'attributes'/'Attr' undefined）——curio 的 vite8 行为无法在 vite5 复刻，2 轮改造后下架
   'index-github-contributions',
+  // 渲染结果完全重复（2026-10-06 查重 audit-webgl-duplicates.mjs：与保留方逐字节
+  // 仅差注释/一个顶点，同屏并存即"重复条目"观感的直接来源）：
+  // - 3-先旋转后位移 ≡ 2-先移动后旋转（课程源 05 章 bug：变换顺序没改）
+  // - 03-基本规范   ≡ 01-打印向量（08 章课时源码未更新）
+  // - 3-webgl同步绘图原理：与 4- 只差画 1 点 vs 画 2 点，保留信息量更大的 4-
+  '3-先旋转后位移', '03-基本规范', '3-webgl同步绘图原理',
 ])
 
 const REGISTRY_FILES = {
@@ -69,6 +75,191 @@ const RENAMES = new Map([
 
 // 源级共享文件（相对 components/{source}/）——curio 侧已确认：loadGlMatrix 在 utils（随壳层移植）
 const EXTRA_FILES = {}
+
+// 标题消歧覆盖（key: `${source}/${id}`）：curio 三源存在 33 组同名标题（153 条），
+// 列表页同章连排时卡片无法区分（audit-webgl-duplicates.mjs 输出）。按组件实际内容
+// 逐条人工命名；id 与路由不变，仅改展示名。kaikeba 课时名保持原样，仅跨源重名时
+// 给 graphics/mygrapics 侧加限定。
+const TITLE_OVERRIDES = new Map([
+  // 「shader动画」×10（graphics/animate_webgl：ogl + 缓动/插值/顶点/片元动画族）
+  ['graphics/bezier-easing', '贝塞尔缓动动画'],
+  ['graphics/fragment-rotation-animator', '片元旋转动画'],
+  ['graphics/fragment-rotation-animator2', '片元旋转动画 II'],
+  ['graphics/lerp', '线性插值动画'],
+  ['graphics/lerp-easing', '缓动插值动画'],
+  ['graphics/particle', '粒子动画'],
+  ['graphics/vertex-move-animator', '顶点位移动画'],
+  ['graphics/vertex-move-easing', '顶点位移缓动'],
+  ['graphics/vertex-rotation', '顶点旋转动画'],
+  ['graphics/vertex-rotation-animator', '顶点旋转缓动'],
+  // 「噪声」×9
+  ['graphics/cellular-animation', '细胞噪声动画'],
+  ['mygrapics/cellular-noise', '细胞噪声'],
+  ['mygrapics/clouds', '云层噪声'],
+  ['mygrapics/gradient-noise', '梯度噪声'],
+  ['mygrapics/noise-lines', '噪声线条'],
+  ['mygrapics/noise-sdf', '噪声 SDF 造型'],
+  ['mygrapics/noise-sky', '噪声星空'],
+  ['mygrapics/noise2d', '二维噪声'],
+  ['mygrapics/simplex-noise', '单纯形噪声'],
+  // 「帧动画」×2
+  ['graphics/frame-animate', '逐帧动画序列'],
+  ['mygrapics/frame-animate-animate', '逐帧播放器'],
+  // 「Document」×10（curio 占位标题，按实际渲染内容命名）
+  ['graphics/d3-dom', 'd3 + DOM 混合渲染'],
+  ['graphics/d3-spritejs', 'd3 + SpriteJS 混合渲染'],
+  ['graphics/b-globe', 'TopoJSON 3D 地球'],
+  ['graphics/beam', '地球光束飞线'],
+  ['graphics/mars', '火星贴图球体'],
+  ['graphics/normalmap', '地球法线贴图'],
+  ['mygrapics/animate-delta', '帧间隔驱动动画'],
+  ['mygrapics/animate-time', '时间戳驱动动画'],
+  ['mygrapics/animator', '动画控制器'],
+  ['mygrapics/lerp-animate', '插值动画'],
+  // 「人群-时间-性别」×4（graphics/park-people 公园人流看板系列）
+  ['graphics/charts', '人流看板：时段折线'],
+  ['graphics/charts2', '人流看板：性别饼图'],
+  ['graphics/charts3', '人流看板：分布与地图'],
+  ['graphics/charts4', '人流看板：折线柱状组合'],
+  // 「Bar graph」×4（data-graph-css/svg）
+  ['graphics/areagraph', 'CSS 面积图'],
+  ['graphics/bargraph-data-graph-css', 'CSS 柱状图'],
+  ['graphics/linegraph', 'CSS 折线图'],
+  ['graphics/bargraph-data-graph-svg', 'SVG 柱状图'],
+  // 「光照」×4（graphics/lights Ogl 光照族）
+  ['graphics/ambient-light', '环境光'],
+  ['graphics/directional-light', '平行光'],
+  ['graphics/point-light', '点光源'],
+  ['graphics/spot-light', '聚光灯'],
+  // 「Ogl」×2
+  ['graphics/phong', 'Phong 光照圆环'],
+  ['graphics/specular', '高光反射'],
+  // 「纹理」「立方体」「Canvas性能」「Path相交」「线条」「Mercator」「Hierarchy」跨源重名
+  // 注意：经 RENAMES 改名的条目（mg-/g- 前缀）覆盖键必须用 curio 旧 id
+  ['graphics/with-texture', '贴图地球'],
+  ['mygrapics/cube', '3D 立方体'],
+  ['graphics/cube', '法线贴图立方体'],
+  ['graphics/canvas-circles', 'Canvas2D 圆点性能'],
+  ['graphics/svg-circles', 'SVG 圆点性能'],
+  ['graphics/path-intersection', 'Path 相交检测'],
+  ['graphics/path-intersection-record', 'Path 相交记录'],
+  ['graphics/webgl-lines', 'WebGL 线条'],
+  ['graphics/webgl-lines-extrude', 'WebGL 挤出线条'],
+  ['graphics/mercator', '墨卡托投影'],
+  ['graphics/mercator-topojson', '墨卡托投影（TopoJSON）'],
+  ['mygrapics/index-hierarchy', 'Canvas 层级渲染'],
+  ['mygrapics/index-hierarchy-2', 'Canvas 层级渲染 II'],
+  // 「Spots」×3（performance-more 光斑性能）
+  ['graphics/point-primitives-circle', '圆形光斑性能'],
+  ['graphics/point-primitives-rect', '方形光斑性能'],
+  ['graphics/spots-normal', '常规模式光斑'],
+  // 「随机多边形」「随机三角形」「随机图形」（performance_webgl / performance_canvas 性能族）
+  ['graphics/random-shapes-1', '随机多边形 I'],
+  ['graphics/random-shapes-2', '随机多边形 II'],
+  ['graphics/random-triangles-1', '随机三角形 I'],
+  ['graphics/random-triangles-2', '随机三角形 II'],
+  ['graphics/random-triangles-3', '随机三角形 III'],
+  ['graphics/layers', '分层绘制随机图形'],
+  ['graphics/random-shapes', '随机图形基线'],
+  ['graphics/random-shapes-cache', '随机图形：离屏缓存'],
+  ['graphics/random-shapes-filter', '随机图形：过滤优化'],
+  ['graphics/random-shapes-filter-pass', '随机图形：过滤传递'],
+  ['graphics/random-shapes-optimized', '随机图形：综合优化'],
+  ['graphics/random-shapes-path2d', '随机图形：Path2D'],
+  ['graphics/random-shapes-worker', '随机图形：Worker'],
+  // 「重复网格」×5（repeat-and-random）
+  ['graphics/grids', '重复网格'],
+  ['graphics/mandelbrot', '曼德博集合'],
+  ['graphics/maze', '迷宫生成'],
+  ['graphics/random', '随机网格 I'],
+  ['graphics/random2', '随机网格 II'],
+  // 「Sketch」×10（graphics/sketch 手绘系列）
+  ['graphics/index1-sketch', '手绘 Sketch I'],
+  ['graphics/index2-sketch', '手绘 Sketch II'],
+  ['graphics/index3-sketch', '手绘 Sketch III'],
+  ['graphics/index4-sketch', '手绘 Sketch IV'],
+  ['graphics/index5-sketch', '手绘 Sketch V'],
+  ['graphics/index6-sketch', '手绘 Sketch VI'],
+  ['graphics/index7-sketch', '手绘 Sketch VII'],
+  ['graphics/index8', '手绘 Sketch VIII'],
+  ['graphics/index9', '手绘 Sketch IX'],
+  ['graphics/index10', '手绘 Sketch X'],
+  // 「贝塞尔」「贝塞尔曲线」×4
+  ['mygrapics/lerp-bezier', '贝塞尔插值动画'],
+  ['mygrapics/lerp-bezier-css', 'CSS 贝塞尔缓动'],
+  ['mygrapics/cubic', '三次贝塞尔曲线'],
+  ['mygrapics/quadratic', '二次贝塞尔曲线'],
+  // 「颜色」×5（color-hints 颜色空间）
+  ['mygrapics/color-cubehelix', '立方螺旋色环'],
+  ['mygrapics/color-hints-hsl', 'HSL 颜色提示'],
+  ['mygrapics/color-hints-rgb', 'RGB 颜色提示'],
+  ['mygrapics/color-hsl-problem', 'HSL 色彩失真'],
+  ['mygrapics/color-lab', 'LAB 颜色空间'],
+  // 「造型函数」×22（mygrapics book-of-shaders 风格，按各 shader 实际造型命名；
+  // mg-smoke/mg-line 经 RENAMES 改名，键用旧 id smoke/line）
+  ['mygrapics/basic-noise', '噪声基础造型'],
+  ['mygrapics/bloom', '辉光后处理'],
+  ['mygrapics/blur', '模糊后处理'],
+  ['mygrapics/smoke', '烟雾 shader'],
+  ['mygrapics/bud', '花苞极坐标造型'],
+  ['mygrapics/circle-polar-shader', '极坐标圆'],
+  ['mygrapics/clover', '三叶草造型'],
+  ['mygrapics/conic', '锥形渐变'],
+  ['mygrapics/hsvwheel', 'HSV 色轮'],
+  ['mygrapics/rose', '玫瑰线'],
+  ['mygrapics/rose2', '玫瑰线 II'],
+  ['mygrapics/basic-shaping-functions', '造型函数基础'],
+  ['mygrapics/circle-repeat', '圆形平铺'],
+  ['mygrapics/circle-shaping-functions', '圆形造型'],
+  ['mygrapics/clip', '区域裁剪'],
+  ['mygrapics/line-mouse', '随鼠标线条'],
+  ['mygrapics/line-repeat', '线条平铺'],
+  ['mygrapics/line', '线条造型'],
+  ['mygrapics/lineseg-mouse', '鼠标线段跟踪'],
+  ['mygrapics/progress', '进度造型'],
+  ['mygrapics/triangle-repeat', '三角平铺'],
+  ['mygrapics/triangles', '三角形造型'],
+  // 「参数方程」×2
+  ['mygrapics/index-parametric', '参数方程曲线'],
+  ['mygrapics/index-parametric2', '参数方程曲面'],
+  // 「像素处理」×9（mygrapics/pixels：getImageData 像素级滤镜系列，变换已逐一核实）
+  ['mygrapics/index1', '像素处理：灰度化（手写遍历）'],
+  ['mygrapics/index2', '像素处理：灰度化（traverse 封装）'],
+  ['mygrapics/index2-2', '像素处理：色彩矩阵滤镜'],
+  ['mygrapics/index2-3', '像素处理：高斯模糊'],
+  ['mygrapics/index3', '像素处理：灰度渐显动画'],
+  ['mygrapics/index4', '像素处理：组合滤镜'],
+  ['mygrapics/index5', '像素处理：光照贴图叠加'],
+  ['mygrapics/index6', '像素处理：混合贴图采样'],
+  ['mygrapics/index7', '像素处理：径向渐隐遮罩'],
+  // 「加载纹理」×3（pixels-shader）
+  ['mygrapics/combine', '纹理叠加'],
+  ['mygrapics/particle-pixels-shader', '像素化粒子'],
+  ['mygrapics/texture', '纹理像素采样'],
+  // 「三角剖分」×3
+  ['mygrapics/polygon2d', '多边形三角剖分'],
+  ['mygrapics/polygon2d-collision', '三角剖分碰撞检测'],
+  ['mygrapics/trianglu-polygon', '三角剖分填充'],
+  // kaikeba 章内同名对（另一条已下架/跨章同名）
+  ['webgl/9-异步绘图', '异步绘图 I'],
+  ['webgl/10-异步绘图', '异步绘图 II'],
+  // 与 kaikeba 光照课时同名的 graphics 侧条目
+  ['graphics/directional-light', 'Ogl 平行光'],
+  ['graphics/point-light', 'Ogl 点光源'],
+  // qcharts「基础图形元素」×7：按图元类型命名
+  ['graphics/area', '面积图元'],
+  ['graphics/bar', '柱状图元'],
+  ['graphics/basic', '基础图元组合'],
+  ['graphics/line-bar', '折柱混合图元'],
+  ['graphics/line', '折线图元'],
+  ['graphics/pie', '饼图图元'],
+  ['graphics/radar', '雷达图元'],
+  // 「基础」×4（ogl/mygrapics 起手示例）
+  ['mygrapics/cylinder-3d-basic', '圆柱体基础场景'],
+  ['mygrapics/ogl-basic', 'Ogl 起手示例'],
+  ['mygrapics/index-basic', '基础示例 I'],
+  ['mygrapics/index-basic-2', '基础示例 II'],
+])
 
 const args = process.argv.slice(2)
 const curioRoot = resolve(args.indexOf('--curio') > -1 ? args[args.indexOf('--curio') + 1] : CURIO_DEFAULT)
@@ -139,14 +330,117 @@ function extractAssetPaths(text, hosts = {}) {
   return paths
 }
 
-/** 空洞描述自动重写：模板句 → 按分类/技术标签生成带信息量的描述 */
+/** 空洞描述自动重写 v2（2026-10-06）：curio 三源描述是模板句，v1 按章节 tags 改写
+ * 后仍高度同质（136 条被粗粒度 tags 误标「粒子/点云」）。v2 从组件源码提取真实技术
+ * 信号 + 分类意图短语生成描述，保留手写文案（city 等）。 */
 const CONTENT_FREE = /通过标准渲染流程呈现|这是一个基于/
-function rewriteDescription(e) {
+
+const CATEGORY_INTENTS = {
+  // ── kaikeba 课程章节 ──
+  'webgl': 'WebGL 入门课时',
+  '02-js与着色器间的数据传输': '「JS 与着色器数据传输」章节课时',
+  '03-绘制三角形': '「绘制三角形」章节课时',
+  '04-矩阵变换': '「矩阵变换」章节课时',
+  '05-复合变换': '「复合变换」章节课时',
+  '06-颜色与纹理': '「颜色与纹理」章节课时',
+  '07-视图矩阵的本质': '「视图矩阵的本质」章节课时',
+  '08-GlSl ES语言': '「GLSL ES 语言」章节课时',
+  '1-base': '「WebGL 基础」章节课时',
+  '2-texture': '「纹理进阶」章节课时',
+  '3-三维世界与光照': '「三维世界与光照」章节课时',
+  '4-层次模型': '「层次模型」章节课时',
+  // ── graphics 源 ──
+  'animate_webgl': 'ogl 渲染栈 shader 动画示例',
+  'lights': 'ogl 光照模型示例',
+  'qcharts': 'qcharts 图表图元示例',
+  'performance-basic': '渲染性能基线示例',
+  'performance-more': '渲染性能对比示例',
+  'performance-webgl': 'WebGL 批量渲染性能示例',
+  'performance_canvas': 'Canvas2D 性能优化示例',
+  'repeat-and-random': '重复与随机图形示例',
+  'sketch': 'Canvas 手绘风格示例',
+  'covid-vis': 'd3-geo 地理数据可视化示例',
+  'd3': 'd3 集成示例',
+  'd3-spritejs': 'd3 + SpriteJS 集成示例',
+  'data-graph-css': '纯 CSS 数据图示例',
+  'data-graph-svg': 'SVG 数据图示例',
+  'park-people': '公园人流数据看板系列',
+  'polyline-curve': '折线与曲线绘制示例',
+  'polygon-fill': 'Canvas2D 多边形填充示例',
+  'normal-maps': '法线贴图材质示例',
+  'misc': '图形算法示例',
+  'examples': 'SpriteJS 3D 地球示例',
+  '3d-model': '城市三维模型示例',
+  // ── mygrapics 源 ──
+  'noise': 'GLSL 噪声算法示例',
+  'shaping-functions': '造型函数（shaping functions）示例',
+  'polar-shader': '极坐标 shader 造型示例',
+  'pass': '后处理效果示例',
+  'pixels': 'Canvas 像素处理系列',
+  'pixels-shader': '纹理像素混合示例',
+  'animate': '2D 动画技术示例',
+  'bezier': '贝塞尔曲线算法示例',
+  'triangluations': '三角剖分算法示例',
+  'color-hints': '颜色空间与色彩映射示例',
+  'parametric': '参数方程图形示例',
+  'parametric-polar': '极坐标参数方程示例',
+  'parametric2': '参数方程进阶示例',
+  'vector_draw': '向量图形绘制示例',
+  'vector_tree': '向量树形结构示例',
+  '3d-basic': 'ogl 3D 基础示例',
+  '3d-camera': 'ogl 相机控制示例',
+  'hierarchy': '层级结构渲染示例',
+  'canvas': 'Canvas 2D 示例',
+  'coordinates': '坐标系示例',
+  'demos': 'SpriteJS 演示示例',
+  'webgl_particles': 'WebGL 粒子示例',
+  'basic': 'ogl 基础示例',
+}
+
+/** 从组件源码提取真实技术信号（宁缺勿滥：全部为可从代码直接验证的特征） */
+function extractSignals(text) {
+  const sig = []
+  const has = (re) => re.test(text)
+  if (has(/drawArrays\(gl\.POINTS|drawElements\(gl\.POINTS/)) sig.push('点图元')
+  if (has(/gl\.LINES\b|gl\.LINE_STRIP|gl\.LINE_LOOP/)) sig.push('线段图元')
+  if (has(/TRIANGLE_STRIP/)) sig.push('三角带')
+  if (has(/TRIANGLE_FAN/)) sig.push('三角扇')
+  if (has(/gl\.TRIANGLES\b/)) sig.push('三角形面')
+  if (has(/texImage2D|createTexture|sampler2D/)) sig.push('纹理采样')
+  if (has(/generateMipmap|MIPMAP/)) sig.push('多级贴图')
+  if (has(/REPEAT\b|MIRRORED_REPEAT/)) sig.push('纹理平铺')
+  if (has(/uniformMatrix|mat4\(|Matrix4|glMatrix/)) sig.push('矩阵变换')
+  if (has(/\bperspective\(|\bortho\(|\bfrustum\(/)) sig.push('投影变换')
+  if (has(/createFramebuffer|framebuffer/i)) sig.push('帧缓冲')
+  if (has(/readPixels/i)) sig.push('像素读取')
+  if (has(/getImageData|putImageData/)) sig.push('Canvas 像素处理')
+  if (has(/\bnoise/i)) sig.push('噪声')
+  if (has(/requestAnimationFrame|setInterval/)) sig.push('动画循环')
+  if (has(/mousemove|mousedown|click|keydown|touchstart|wheel/i)) sig.push('鼠标键盘交互')
+  if (has(/\battribute\s+\w/)) sig.push('attribute 顶点传值')
+  if (has(/vertexAttribPointer/)) sig.push('顶点缓冲')
+  if (has(/from 'ogl'|from "ogl"/)) sig.push('Ogl 渲染栈')
+  if (has(/d3-geo|geoMercator|geoPath/)) sig.push('d3-geo 地理投影')
+  if (has(/[Ss]priteJS|sprite-extend/)) sig.push('SpriteJS')
+  if (has(/qcharts/)) sig.push('qcharts')
+  if (has(/topojson/)) sig.push('TopoJSON')
+  if (has(/csvParse|\.csv/)) sig.push('CSV 数据')
+  if (has(/OffscreenCanvas|new Worker\(/)) sig.push('Worker 离屏渲染')
+  if (has(/Path2D/)) sig.push('Path2D')
+  if (has(/particle|粒子/i)) sig.push('粒子系统')
+  return sig.slice(0, 5)
+}
+
+function rewriteDescription(e, source, srcText) {
   const d = e.description ?? ''
-  if (!CONTENT_FREE.test(d)) return d
-  const tech = (e.tags ?? []).filter((t) => t && !/^(原生|WebGL|webgl|Graphics|MyGrapics|CityRealtime)/i.test(t))
-  const head = `基于原生 WebGL 的「${e.title}」教学示例`
-  return tech.length ? `${head}，运用了 ${tech.slice(0, 4).join('、')} 技术。` : `${head}，演示对应章节的渲染流程。`
+  // 手写文案（city-realtime-webgl 等）原样保留
+  if (!CONTENT_FREE.test(d) && d.trim()) return d
+  const intent =
+    CATEGORY_INTENTS[e.categoryLabel] ?? CATEGORY_INTENTS[e.category]
+    ?? (source === 'webgl' ? 'WebGL 教学课时' : '图形学示例')
+  // 信号已包含在意图短语里的不再重复（如「Canvas 像素处理」×「Canvas 像素处理系列」）
+  const sig = extractSignals(srcText ?? '').filter((s) => !intent.includes(s))
+  return sig.length ? `${intent}，涉及${sig.join('、')}。` : `${intent}。`
 }
 
 const now = new Date().toISOString()
@@ -198,6 +492,7 @@ for (const source of sources) {
     copyRelativeSiblings(hit, srcText0, compRoot, join(REPO, 'src/chart-examples/webgl'), copiedComponents)
 
     // 资产裁剪：静态字面量 + loadScript 运行时路径（graphics/mygrapics 的主要形态）
+    let thumbFinal = null
     for (const p of extractAssetPaths(srcText0, e.globals ?? {})) {
       const from = join(pubRoot, p)
       if (!existsSync(from)) continue
@@ -205,17 +500,30 @@ for (const source of sources) {
       else copyFilePreserve(p, pubRoot, join(REPO, 'public'), copiedAssets)
     }
     if (e.thumbnail) {
-      const thumbRel = e.thumbnail.replace(/^\//, '')
-      if (!copyFilePreserve(thumbRel, pubRoot, join(REPO, 'public'), copiedAssets) && thumbRel.includes('%')) {
-        copyFilePreserve(decodeURIComponent(thumbRel), pubRoot, join(REPO, 'public'), copiedAssets)
+      // thumbnail 保真（2026-10-06 陷阱根除）：封面已批量转 webp 后，gen 重跑曾把
+      // 字段回卷为 curio registry 的 .jpg 并重拷 jpg → 字段指向被 convert 删掉的
+      // jpg。现先查同 stem 的 webp 是否已存在，存在则直接沿用 webp 字段、跳过拷贝。
+      const rawThumb = e.thumbnail.replace(/^\//, '')
+      const decodedThumb = rawThumb.includes('%') ? decodeURIComponent(rawThumb) : rawThumb
+      const webpDecoded = decodedThumb.replace(/\.[a-z]+$/i, '.webp')
+      const webpRaw = rawThumb.replace(/\.[a-z]+$/i, '.webp')
+      if (existsSync(join(REPO, 'public', webpDecoded))) {
+        thumbFinal = '/' + webpDecoded
+      } else if (existsSync(join(REPO, 'public', webpRaw))) {
+        thumbFinal = '/' + webpRaw
+      } else {
+        if (!copyFilePreserve(rawThumb, pubRoot, join(REPO, 'public'), copiedAssets) && rawThumb.includes('%')) {
+          copyFilePreserve(decodedThumb, pubRoot, join(REPO, 'public'), copiedAssets)
+        }
+        thumbFinal = e.thumbnail
       }
     }
 
-    const rewrittenDesc = rewriteDescription(e)
+    const rewrittenDesc = rewriteDescription(e, source, srcText0)
     newEntries.push({
       id,
       library: 'webgl',
-      title: e.title,
+      title: TITLE_OVERRIDES.get(`${source}/${e.id}`) ?? e.title,
       titleEn: e.titleEn ?? null,
       description: rewrittenDesc,
       category: e.categoryLabel || e.category || '',
@@ -227,7 +535,7 @@ for (const source of sources) {
       status: 'published',
       requiresGl: false,
       requiresMap: false,
-      thumbnail: e.thumbnail || null,
+      thumbnail: thumbFinal ?? null,
       createdAt: now,
       updatedAt: now,
       ...(e.globals ? { globals: e.globals } : {}),
