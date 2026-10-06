@@ -26,13 +26,17 @@ three/
   - 外链清零（内网部署硬前提）：`webgl_loader_3dm.vue` 改 1 行（rhino3dm 库路径 →
     /vendor-rhino3dm/，npm 包 wasm 拷至该处）；three-cesium `loadTiles.vue` 改 2 行
     （draco/basis 解码器路径 → /vendor-draco/、/vendor-basis/）。
-  - 下架条目 6 条（EXCLUDE_IDS in scripts/gen-three-registry.mjs）：textParticle、
-    personFirstMove（暗用 Cesium）、test（curio 标记调试页）、webgpu_tsl_editor、
-    webgpu_tsl_transpiler（monaco 重依赖）、webgl_morphtargets_webcam（mediapipe wasm）。
+  - 下架条目共 8 条（2026-10-05 终态，总数 997→989）：
+    - EXCLUDE_IDS 7 条（scripts/gen-three-registry.mjs）：textParticle、personFirstMove
+      （暗用 Cesium）；webgpu_tsl_editor、webgpu_tsl_transpiler（monaco 重依赖）；
+      webgl_morphtargets_webcam（mediapipe wasm）；webgl_materials_texture_html
+      （实验性 HTML-in-canvas API + polyfill 自身 throw）；webgl_loader_nrrd
+      （0.186 重构 Volume/VolumeSlice API，转换稿不兼容）。
+    - displayOverrides hidden 1 条：test（curio 标记的调试页，走 metadata 通道）。
 
 ## 类型检查
 
-`src/chart-examples/three` 已加入 tsconfig exclude：991 个示例按 curio 的
+`src/chart-examples/three` 已加入 tsconfig exclude：989 个示例按 curio 的
 "three 类型不可见"现实写作（curio 的 vendored three 无类型声明，代码大量依赖 any 逃逸），
 接入 npm three 的严格 @types 后会产生 2500+ 误报，且逐条修会破坏与上游的一致性。
 壳层 stage/*.ts 在目录内同样豁免；站点自有代码保持 strict 不变。

@@ -233,6 +233,7 @@ for (const lib of ['echarts', 'antv']) {
 const newEntries = []
 const copiedComponents = new Set()
 const copiedAssets = new Set()
+const sourceMap = new Map() // id → source（剥离进 sidecar，见写盘处注释）
 const errors = []
 const excluded = []
 const seenIds = new Set()
@@ -357,6 +358,7 @@ for (const source of sources) {
       ...(e.globals ? { globals: e.globals } : {}),
       __source: source,
     })
+    sourceMap.set(e.id, source)
   }
 
   // 4) 源级共享文件/目录（目录整体递归拷）
@@ -393,8 +395,14 @@ if (errors.length) {
 }
 
 if (!dryRun) {
-  // 保留 __source：下次按 source 合并时识别归属（幂等重跑的前提），也便于溯源
-  writeFileSync(outJsonPath, JSON.stringify(all, null, 2) + '\n')
+  // __source 剥离到 sidecar：three.json 经动态 import 进客户端 bundle，
+  // 内部溯源字段（989 条 ×~30B）不该让用户下载；合并按 id 集合替换（见下），不依赖 __source
+  writeFileSync(
+    join(REPO, 'scripts/_three_source_map.json'),
+    JSON.stringify(Object.fromEntries(sourceMap), null, 2) + '\n'
+  )
+  const clean = all.map(({ __source, ...rest }) => rest)
+  writeFileSync(outJsonPath, JSON.stringify(clean, null, 2) + '\n')
   // manifest 同步生成（manifest.ts 只做 import，不再手改条目）
   const q = (s) => "'" + s + "'"
   const lines = all

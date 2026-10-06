@@ -35,6 +35,8 @@ const from = fromArg > -1 ? Number(process.argv[fromArg + 1]) : 0
 const toArg = process.argv.indexOf('--to')
 const to = toArg > -1 ? Number(process.argv[toArg + 1]) : Infinity
 const CONCURRENCY = Number(process.env.SWEEP_CONCURRENCY ?? 6)
+// 明细文件：每轮独立（启动时间戳命名），SWEEP_DETAIL_FILE 可覆盖（heal-sweep 按轮传参）
+const DETAIL_FILE = process.env.SWEEP_DETAIL_FILE ?? `detail-${new Date().toISOString().replace(/[:.]/g, '-')}.jsonl`
 
 const three = JSON.parse(await readFile('src/data/charts/three.json', 'utf8'))
 const targets = three
@@ -92,6 +94,7 @@ async function checkEntry(entry, workerId) {
   page.on('request', onRequest)
 
   let canvasCount = 0
+  const shotIssues = [] // 截图类失败单独归桶：本机负载假阳性（GPU/renderer 冻结），页面 JS 可能零错误
   try {
     await page.goto(`${BASE}/charts/three/${entry.id}`, { waitUntil: 'domcontentloaded', timeout: 30000 })
     try {
@@ -106,34 +109,38 @@ async function checkEntry(entry, workerId) {
     } catch { /* 页面已跳转等场景忽略 */ }
     await page.screenshot({ path: join(PNG_DIR, `${entry.id}.png`) })
   } catch (err) {
-    pageErrors.push(`nav: ${err.message.slice(0, 160)}`)
+    const msg = `nav: ${err.message.slice(0, 160)}`
+    // 按类别归桶而非消息文本匹配：404 URL/报错文本恰好含 "screenshot" 时文本匹配会把
+    // 真失败误降级为假阳性（曾复现 screenshots/ 封面 404 被吞）
+    if (/screenshot|captureScreenshot/i.test(err.message)) shotIssues.push(msg)
+    else pageErrors.push(msg)
   }
 
   await page.close()
-  const issues = [...pageErrors, ...consoleMsgs, ...failedRequests, ...externalRequests, ...badFetches.map((b) => `badFetch ${b}`)]
-  // 逐条目即时落盘（长跑中断也保住已采集明细；detail.jsonl 不清空，追加式）
+  // 硬信号 = pageerror/console/404/外链/badFetch；截图类失败不算（假阳性）
+  const hardIssues = [...pageErrors, ...consoleMsgs, ...failedRequests, ...externalRequests, ...badFetches.map((b) => `badFetch ${b}`)]
+  const issues = [...hardIssues, ...shotIssues]
+  // 逐条目即时落盘：默认写 detail-<启动时间戳>.jsonl（每轮独立，杜绝跨轮次追加污染——
+  // heal-sweep 按"出现过即已完成"判定，混写会让上一轮失败条目被旧行吞掉）；兼容 SWEEP_DETAIL_FILE 覆盖
   await appendFile(
-    join(PNG_DIR, 'detail.jsonl'),
-    JSON.stringify({ id: entry.id, canvas: canvasCount, pageErrors, consoleMsgs, failedRequests, externalRequests, badFetches }) + '\n'
+    join(PNG_DIR, DETAIL_FILE),
+    JSON.stringify({ id: entry.id, canvas: canvasCount, pageErrors, consoleMsgs, failedRequests, externalRequests, badFetches, shotIssues }) + '\n'
   )
-  return { id: entry.id, title: entry.title, canvas: canvasCount, issues, workerId }
+  return { id: entry.id, title: entry.title, canvas: canvasCount, issues, hardIssues, workerId }
 }
 
 // 并发池
 const results = []
 let next = 0
 let failed = 0
-/** 截图超时/协议错是本机负载假阳性（GPU/renderer 冻结），页面 JS 可能零错误——
- *  只有 pageerror/console/404/外链/badFetch 是硬信号 */
-const isHardIssue = (issues) => issues.some((i) => !/screenshot|captureScreenshot/i.test(i))
 async function worker(workerId) {
   while (next < targets.length) {
     const entry = targets[next++]
     const r = await checkEntry(entry, workerId)
     results.push(r)
-    if (r.issues.length && isHardIssue(r.issues)) {
+    if (r.hardIssues.length) {
       failed++
-      console.log(`✗ ${r.id}  canvas=${r.canvas}\n    ${r.issues.slice(0, 4).join('\n    ')}`)
+      console.log(`✗ ${r.id}  canvas=${r.canvas}\n    ${r.hardIssues.slice(0, 4).join('\n    ')}`)
     } else {
       if (r.issues.length) console.log(`~ ${r.id}  canvas=${r.canvas}（仅截图失败，非硬信号）`)
       else console.log(`✓ ${r.id}  canvas=${r.canvas}  [w${workerId}]`)
@@ -144,6 +151,6 @@ await Promise.all(Array.from({ length: CONCURRENCY }, (_, i) => worker(i)))
 
 await browser.close()
 await writeFile(join(PNG_DIR, 'sweep-results.json'), JSON.stringify(results, null, 2))
-const ok = results.filter((r) => !r.issues.length).length
-console.log(`\n${ok}/${results.length} 干净（失败 ${failed}），截图与明细: ${PNG_DIR}`)
+const ok = results.filter((r) => !r.hardIssues.length).length
+console.log(`\n${ok}/${results.length} 干净（硬失败 ${failed}），截图与明细: ${join(PNG_DIR, DETAIL_FILE)}`)
 process.exit(failed > 0 ? 1 : 0)
