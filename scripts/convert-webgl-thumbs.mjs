@@ -26,8 +26,15 @@ for (const e of data) {
   let rel = e.thumbnail.replace(/^\//, '')
   try { rel = decodeURIComponent(rel) } catch { /* 原样 */ }
   const src = join('public', rel)
-  if (!existsSync(src)) { missing++; continue }
   const webpRel = rel.replace(/\.jpg$/, '.webp')
+  // jpg 缺失但 webp 已在（此前轮次已转换）：只需改字段
+  if (!existsSync(src)) {
+    if (existsSync(join('public', webpRel))) {
+      e.thumbnail = '/' + webpRel
+      converted++
+    } else missing++
+    continue
+  }
   const dst = join('public', webpRel)
   if (!existsSync(dst)) {
     const buf = await sharp(src).resize({ width: TARGET_WIDTH, withoutEnlargement: true }).webp({ quality: QUALITY }).toBuffer()
