@@ -14,6 +14,15 @@ export default defineConfig({
       '@ioftv': resolve(__dirname, 'src/views/bigscreen/ioftv-screen'),
       // three 示例库（迁移自 curio）的壳组件/共享件引用别名，深度无关
       '@three-examples': resolve(__dirname, 'src/chart-examples/three'),
+      // webgl/graphics/mygrapics 示例库（迁移自 curio）同款别名
+      '@webgl-examples': resolve(__dirname, 'src/chart-examples/webgl'),
+      // curio 转换稿存在裸 import '/graphics/...'（public ESM，vite 8/Rolldown 容忍、
+      // vite 5/rollup 拒绝）——alias 到文件系统路径进 bundle，dev/prod 行为一致
+      '/graphics/assets/external/spritejs.esm.js': resolve(__dirname, 'public/graphics/assets/external/spritejs.esm.js'),
+      '/graphics/assets/external/sprite-extend-3d.esm.js': resolve(__dirname, 'public/graphics/assets/external/sprite-extend-3d.esm.js'),
+      // ?url 取 URL 用（见 github-contributions 组件）
+      '@spritejs-esm-url': resolve(__dirname, 'public/graphics/assets/external/spritejs.esm.js'),
+      '@sprite-extend-3d-url': resolve(__dirname, 'public/graphics/assets/external/sprite-extend-3d.esm.js'),
       // npm three@0.186 已移除 ecsy；3 个 webxr 手势示例仍需，用 curio 快照续命
       'three/examples/jsm/libs/ecsy.module.js': resolve(__dirname, 'src/chart-examples/three/vendor/ecsy.module.js'),
       // three 官方 TTFLoader/demuxer_mp4 裸写 jsdelivr CDN import（会被 rollup 提升进

@@ -30,4 +30,10 @@ export const CHART_LIBRARIES: ChartLibraryDef[] = [
     nav: 'standalone',
     description: 'Three.js 三维示例集合（迁移自 curio 示例库）：几何/材质/灯光/加载器/CSS2D 标注等场景化演示。',
   },
+  {
+    id: 'webgl',
+    name: 'WebGL / 图形学',
+    nav: 'standalone',
+    description: '原生 WebGL 与图形学示例集合（迁移自 curio 示例库）：kaikeba/study 教学序列、ogl 渲染栈、创作编码与数据可视化专题。',
+  },
 ]

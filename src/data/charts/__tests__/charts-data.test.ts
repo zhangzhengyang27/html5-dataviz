@@ -3,12 +3,14 @@ import { readdirSync } from 'node:fs'
 import antv from '../antv.json'
 import echarts from '../echarts.json'
 import three from '../three.json'
-import { echartsLocalManifest, antvLocalManifest, threeLocalManifest } from '@/chart-examples/manifest'
+import webgl from '../webgl.json'
+import { echartsLocalManifest, antvLocalManifest, threeLocalManifest, webglLocalManifest } from '@/chart-examples/manifest'
 
 const FILES = [
   { library: 'antv', data: antv, expected: 351 },
   { library: 'echarts', data: echarts, expected: 348 },
   { library: 'three', data: three, expected: 989 },
+  { library: 'webgl', data: webgl, expected: 313 },
 ]
 
 const REQUIRED_KEYS = [
@@ -62,8 +64,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 1688（echarts 348 + antv 351 + three 989）', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1688)
+  it('总数为 2001（echarts 348 + antv 351 + three 989 + webgl 313）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(2001)
   })
 
   it('每条记录包含全部元数据 key', () => {
@@ -113,7 +115,7 @@ describe('静态图表数据', () => {
         }
       }
     }
-    for (const meta of [...echartsLocalManifest, ...antvLocalManifest, ...threeLocalManifest]) {
+    for (const meta of [...echartsLocalManifest, ...antvLocalManifest, ...threeLocalManifest, ...webglLocalManifest]) {
       expect(meta.title, `manifest ${meta.id}`).not.toMatch(/\$\{/)
     }
   })

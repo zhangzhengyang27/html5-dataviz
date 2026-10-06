@@ -15,7 +15,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@ioftv/*": ["./src/views/bigscreen/ioftv-screen/*"],
-      "@three-examples/*": ["./src/chart-examples/three/*"]
+      "@three-examples/*": ["./src/chart-examples/three/*"],
+      "@webgl-examples/*": ["./src/chart-examples/webgl/*"]
     },
     "types": ["vite/client", "element-plus/global"]
   },
@@ -23,7 +24,8 @@
   "exclude": [
     "node_modules",
     "dist",
-    "src/chart-examples/three"
+    "src/chart-examples/three",
+    "src/chart-examples/webgl"
   ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

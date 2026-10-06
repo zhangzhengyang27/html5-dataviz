@@ -3802,6 +3802,10 @@ export const antvLocalIds: Set<string> = new Set(antvLocalManifest.map((m) => m.
 import { threeLocalManifest, threeLocalIds } from './three-manifest'
 export { threeLocalManifest, threeLocalIds }
 
+// ── webgl：由 scripts/gen-webgl-registry.mjs 生成到 ./webgl-manifest.ts（勿手改）──
+import { webglLocalManifest, webglLocalIds } from './webgl-manifest'
+export { webglLocalManifest, webglLocalIds }
+
 export const LOCAL_LIBRARY_MANIFESTS: Record<
   string,
   { manifest: ChartExampleLocalMeta[]; ids: Set<string> }
@@ -3809,4 +3813,5 @@ export const LOCAL_LIBRARY_MANIFESTS: Record<
   echarts: { manifest: echartsLocalManifest, ids: echartsLocalIds },
   antv: { manifest: antvLocalManifest, ids: antvLocalIds },
   three: { manifest: threeLocalManifest, ids: threeLocalIds },
+  webgl: { manifest: webglLocalManifest, ids: webglLocalIds },
 }

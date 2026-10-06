@@ -1,0 +1,57 @@
+# webgl / graphics 示例库（迁移自 curio）
+
+本目录是「WebGL / 图形学」示例库（`/charts/webgl`，独立顶级导航），2026-10-06 从 curio 项目
+四源整体迁入 **325 条**：webgl 134（kaikeba 8 章 + study 4 章教学序列）+ graphics 109（ogl
+渲染栈 + 数据可视化专题）+ mygrapics 80（创作编码专题）+ city-realtime-webgl 2（并入 webgl 源）。
+cesium-examples 78 条**未迁**（76/78 硬编码 arcgisonline 在线底图，内网部署必然降级）。
+
+## 布局约定
+
+```
+webgl/
+├── WebGLExampleScene.vue     # 统一壳（迁移自 curio，canvas+rAF+ResizeObserver+清理）
+├── stage/useGraphicsCleanup.ts   # GPU 资源清理 composable（原样）
+├── shared/loadGlMatrix.ts        # gl-matrix 运行时注入器（原样，路径在 public/webgl/libs）
+├── jsm-compat/                   # 课程自研库（自包含，无 npm 依赖）
+│   ├── graphics/  (58 文件)      # ogl 全套 + dat.gui + spritejs 支撑等
+│   ├── mygrapics/ (80 文件)      # ogl 副本（仅 alias 前缀之差）+ 各分类 app
+│   ├── webgl/     (26 文件)      # kaikeba jsm/Utils + gl-matrix 支撑
+│   └── gl-renderer.esm.js        # 课程渲染器 esm 化生成物（勿手改）
+├── webgl/kaikeba-webgl/<章节>/<id>.vue
+├── graphics/<专题>/<id>.vue
+└── mygrapics/<专题>/<id>.vue
+```
+
+- 组件按 `{id}.vue` 落盘，目录镜像 curio；`@/examples/...` 引用在拷贝时统一改写为
+  `@webgl-examples/...`（别名注册于 vite.config.ts / tsconfig.json）。
+  ⚠ 改写必须覆盖 .mjs——ogl 的 index.mjs barrel 各有 ~37 处别名引用，曾因只扫
+  .js/.ts/.vue 漏改导致构建失败。
+- **gl-renderer 链是本库的生命线**：public/graphics|mygrapics/common/lib/gl-renderer.js
+  （UMD，运行时 loadScript）+ jsm-compat/gl-renderer.esm.js（静态 import 侧，由
+  `scripts/generate-gl-renderer-esm.mjs` 从 UMD 生成、勿手改）。curio 曾因丢失该链
+  84 个示例全挂（GL_RENDERER_FIX.md）；两份 UMD md5 相同。
+- `loadScript('/graphics|/mygrapics/...')` 运行时加载的 spritejs/d3/topojson 等在
+  public/{graphics,mygrapics}/assets/external/，随引用裁剪拷入。
+- 9 条 id 改名（RENAMES in gen-webgl-registry.mjs）：跨源重名 cube/test/line +
+  gauge/radar 撞 echarts + smoke 撞 three——mg-/g- 前缀消歧，组件内部无 id 自引用，安全。
+- 169 条空洞描述（「通过标准渲染流程呈现」模板句）已按 tags 自动重写（rewriteDescription）；
+  city-realtime-webgl 2 条手写文案原样保留。
+
+## 类型检查
+
+`src/chart-examples/webgl` 已加入 tsconfig exclude（同 three 的理由：curio 转换稿按
+类型宽松现实写作，逐条修会破坏与上游一致性）。jsm-compat 以 .js 为主天然不在检查范围。
+
+## 再生成 / 校验
+
+```bash
+node scripts/gen-webgl-registry.mjs            # 幂等重跑（按 id 集合替换式合并）
+node scripts/sweep-webgl.mjs                   # 逐条渲染清扫（前置：preview 4173）
+node scripts/convert-webgl-thumbs.mjs          # 封面 → webp（640/q78，已执行）
+```
+
+## 防线
+
+- `webgl-data.test.ts`：webgl.json ↔ manifest ↔ 封面文件三方一致。
+- `charts-data.test.ts`：id↔SFC 守恒、schema（webgl 段已并入 FILES，总数 2013）。
+- sweep 外链检测 + badFetch 拦截兜底资产漏拷。
