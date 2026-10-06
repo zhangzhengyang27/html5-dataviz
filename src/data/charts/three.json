@@ -25,72 +25,6 @@
     "updatedAt": "2026-10-06T00:57:05.771Z"
   },
   {
-    "id": "dpr",
-    "library": "three",
-    "title": "设备像素比",
-    "titleEn": null,
-    "description": "Three.js 基础专题",
-    "category": "基础",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "基础"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 1,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/threejs-lesson/03-basics/dpr.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "illustration",
-    "library": "three",
-    "title": "三维插图",
-    "titleEn": null,
-    "description": "Three.js 基础专题",
-    "category": "基础",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "基础"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 2,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/threejs-lesson/03-basics/illustration.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "renderStructure",
-    "library": "three",
-    "title": "渲染结构",
-    "titleEn": null,
-    "description": "Three.js 基础专题",
-    "category": "基础",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "基础"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 3,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/threejs-lesson/03-basics/renderStructure.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
     "id": "customGeo",
     "library": "three",
     "title": "自定义几何体",
@@ -515,102 +449,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/spotLightTest.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "rotate01",
-    "library": "three",
-    "title": "旋转01",
-    "titleEn": null,
-    "description": "这是一个基于 Three.js 的四元数示例。运用了 粒子/点云、线条/线框 技术。",
-    "category": "四元数",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "四元数",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 22,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate01.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "rotate02",
-    "library": "three",
-    "title": "旋转02",
-    "titleEn": null,
-    "description": "这是一个基于 Three.js 的四元数示例。运用了 粒子/点云、线条/线框 技术。",
-    "category": "四元数",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "四元数",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 23,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate02.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "rotate03",
-    "library": "three",
-    "title": "旋转03",
-    "titleEn": null,
-    "description": "这是一个基于 Three.js 的四元数示例。运用了 粒子/点云、线条/线框 技术。",
-    "category": "四元数",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "四元数",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 24,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate03.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "rotate04",
-    "library": "three",
-    "title": "旋转04",
-    "titleEn": null,
-    "description": "这是一个基于 Three.js 的四元数示例。运用了 粒子/点云、线条/线框 技术。",
-    "category": "四元数",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "四元数",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 25,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate04.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z"
   },
@@ -3369,138 +3207,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/particle/WaterWaveSprite.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "05-country-borders",
-    "library": "three",
-    "title": "球面国家边界线",
-    "titleEn": null,
-    "description": "地球案例专题",
-    "category": "地球可视化教程",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "地球可视化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 0,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/earth-lessons/earth-lessons/05-country-borders.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "09-railway-lines",
-    "library": "three",
-    "title": "铁路线数据可视化",
-    "titleEn": null,
-    "description": "地球案例专题",
-    "category": "地球可视化教程",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "地球可视化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 1,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/earth-lessons/earth-lessons/09-railway-lines.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "11-airports",
-    "library": "three",
-    "title": "全球机场标注",
-    "titleEn": null,
-    "description": "地球案例专题",
-    "category": "地球可视化教程",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "地球可视化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 2,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/earth-lessons/earth-lessons/11-airports.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "13-hotnews",
-    "library": "three",
-    "title": "新闻热点标注",
-    "titleEn": null,
-    "description": "地球案例专题",
-    "category": "地球可视化教程",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "地球可视化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 3,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/earth-lessons/earth-lessons/13-hotnews.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "22-gdp-color",
-    "library": "three",
-    "title": "国家 GDP 颜色可视化",
-    "titleEn": null,
-    "description": "地球案例专题",
-    "category": "地球可视化教程",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "地球可视化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 4,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/earth-lessons/earth-lessons/22-gdp-color.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "23-land-grid",
-    "library": "three",
-    "title": "地球陆地网格点阵特效",
-    "titleEn": null,
-    "description": "地球案例专题",
-    "category": "地球可视化教程",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "地球可视化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 5,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/earth-lessons/earth-lessons/23-land-grid.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z"
   },
@@ -9945,32 +9651,6 @@
     }
   },
   {
-    "id": "辅助线",
-    "library": "three",
-    "title": "辅助线",
-    "titleEn": "Helper Line",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 228,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/辅助线.png",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "光线",
     "library": "three",
     "title": "光线",
@@ -10024,84 +9704,6 @@
     }
   },
   {
-    "id": "动画",
-    "library": "three",
-    "title": "动画基础",
-    "titleEn": "Animation",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 231,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/动画.png",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "全屏",
-    "library": "three",
-    "title": "全屏",
-    "titleEn": "Fullscreen",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 232,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/全屏.png",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "帧率",
-    "library": "three",
-    "title": "帧率",
-    "titleEn": "Frame Rate",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 233,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/帧率.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "阵列模型",
     "library": "three",
     "title": "阵列模型",
@@ -10129,61 +9731,6 @@
     }
   },
   {
-    "id": "几何体",
-    "library": "three",
-    "title": "基础几何体",
-    "titleEn": "Geometry",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "轨道控制"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 235,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/几何体.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "点线",
-    "library": "three",
-    "title": "点、线",
-    "titleEn": "Points Lines",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 236,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/three-cesium-examples/threeExamples/basic/%E7%82%B9%E7%BA%BF.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "网格",
     "library": "three",
     "title": "网格",
@@ -10202,61 +9749,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/网格.png",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "索引",
-    "library": "three",
-    "title": "索引",
-    "titleEn": "Index",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 238,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/索引.png",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "自带几何体顶点",
-    "library": "three",
-    "title": "自带几何体顶点",
-    "titleEn": "Vertices",
-    "description": "基础专题",
-    "category": "basic",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "轨道控制"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 239,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/自带几何体顶点.png",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -27325,5 +26817,147 @@
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
+  },
+  {
+    "id": "earth-lessons",
+    "library": "three",
+    "title": "地球可视化教程（六课合集）",
+    "titleEn": null,
+    "description": "原六门地球课程（球面国家边界线、铁路线、机场标注、新闻热点、GDP 着色、陆地网格点阵）的壳组件逐字节同构，合并为课程切换合集：GUI 下拉切换课程，每课动态加载对应 earth.js 数据层并绕地球自转展示。",
+    "category": "地球可视化教程",
+    "loaderKind": "local",
+    "tags": [
+      "Three.js",
+      "地球可视化",
+      "课程切换",
+      "正交相机"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/earth-lessons/earth-lessons/05-country-borders.jpg",
+    "createdAt": "2026-10-06T14:05:22.069Z",
+    "updatedAt": "2026-10-06T14:05:22.069Z"
+  },
+  {
+    "id": "render-basics",
+    "library": "three",
+    "title": "渲染基础三讲：像素比·插图·渲染结构",
+    "titleEn": null,
+    "description": "三种画布配置的对比演示（原 dpr/illustration/renderStructure 三课合并，场景逐字节同构）：设备像素比适配、固定 1 倍像素比、画布不填满容器；GUI 切换讲次，切换时壳层整体重建。",
+    "category": "基础",
+    "loaderKind": "local",
+    "tags": [
+      "Three.js",
+      "像素比",
+      "画布适配"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/threejs-lesson/03-basics/dpr.jpg",
+    "createdAt": "2026-10-06T14:05:22.069Z",
+    "updatedAt": "2026-10-06T14:05:22.069Z"
+  },
+  {
+    "id": "sceneBasics",
+    "library": "three",
+    "title": "基础场景四课：场景·动画·帧率·辅助线",
+    "titleEn": null,
+    "description": "同一红色长方体场景的递进演示（原全屏/动画/帧率/辅助线四课合并）：基础场景搭建、渲染动画与帧间隔打印、Stats.js 帧率监视面板、AxesHelper 三轴方向（X 红 / Y 绿 / Z 蓝）；GUI 切换课程。",
+    "category": "basic",
+    "loaderKind": "local",
+    "tags": [
+      "Three.js",
+      "基础教程",
+      "渲染动画",
+      "Stats",
+      "AxesHelper"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/全屏.png",
+    "createdAt": "2026-10-06T14:05:22.069Z",
+    "updatedAt": "2026-10-06T14:05:22.069Z"
+  },
+  {
+    "id": "rotate-around-axis",
+    "library": "three",
+    "title": "绕轴旋转四法：罗德里格斯·矩阵·坐标面·四元数",
+    "titleEn": null,
+    "description": "点 A 绕单位轴 u 连续旋转的四种数学实现对比（原 rotate01~04 四课合并，轨迹场景同构）：罗德里格斯公式、旋转矩阵、坐标面约简、四元数 API；GUI 切换解法，渐隐轨迹展示旋转路径。",
+    "category": "四元数",
+    "loaderKind": "local",
+    "tags": [
+      "Three.js",
+      "四元数",
+      "旋转矩阵",
+      "罗德里格斯公式"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate01.jpg",
+    "createdAt": "2026-10-06T14:05:22.069Z",
+    "updatedAt": "2026-10-06T14:05:22.069Z"
+  },
+  {
+    "id": "basicGeometry",
+    "library": "three",
+    "title": "基础几何体总览（含顶点探查）",
+    "titleEn": null,
+    "description": "五种内置几何体一排展示：Box / Sphere / Cylinder / Plane / Circle（原几何体/自带几何体顶点两课合并）；顶点探查模式为平面增加细分数并把各几何体顶点属性输出到控制台。",
+    "category": "basic",
+    "loaderKind": "local",
+    "tags": [
+      "Three.js",
+      "几何体",
+      "顶点数据"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/几何体.jpg",
+    "createdAt": "2026-10-06T14:05:22.069Z",
+    "updatedAt": "2026-10-06T14:05:22.069Z"
+  },
+  {
+    "id": "points-lines-index",
+    "library": "three",
+    "title": "点、线与索引绘制",
+    "titleEn": null,
+    "description": "BufferGeometry 两种顶点组织方式对比（原点线/索引两课合并）：连续顶点（两三角形 6 顶点）vs 索引复用（4 顶点 + index），并展示点 / 线 / 网格三种渲染模式。",
+    "category": "basic",
+    "loaderKind": "local",
+    "tags": [
+      "Three.js",
+      "BufferGeometry",
+      "索引"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 0,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/example-thumbs/three-cesium-examples/threeExamples/basic/%E7%82%B9%E7%BA%BF.jpg",
+    "createdAt": "2026-10-06T14:05:22.069Z",
+    "updatedAt": "2026-10-06T14:05:22.069Z"
   }
 ]

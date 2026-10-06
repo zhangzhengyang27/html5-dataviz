@@ -560,8 +560,6 @@ export const TITLE_FIXES = {
   // ── three-cesium-examples / threejs-lesson 同名消歧 ───────────────────────
   vertextColors: '顶点着色入门',
   '顶点颜色': '顶点颜色基础',
-  几何体: '基础几何体',
-  动画: '动画基础',
   z2586300277: '优雅永不过时：路径动画',
   z2586300277Particle: '优雅永不过时：粒子点缀',
   lineMeasure: '测量：距离标注',
@@ -574,6 +572,14 @@ export const TITLE_FIXES = {
   lensflareTest: '镜头光晕示例',
   webgpu_skinning_instancing: '蒙皮：实例化蒙皮',
   webgpu_skinning_instancing_individual: '蒙皮：独立实例蒙皮',
+
+  // ── 教学系列合并后的新条目（2026-10-06 处置③，见 merge-three-teaching-series.mjs）──
+  'earth-lessons': '地球可视化教程（六课合集）',
+  'render-basics': '渲染基础三讲：像素比·插图·渲染结构',
+  sceneBasics: '基础场景四课：场景·动画·帧率·辅助线',
+  'rotate-around-axis': '绕轴旋转四法：罗德里格斯·矩阵·坐标面·四元数',
+  basicGeometry: '基础几何体总览（含顶点探查）',
+  'points-lines-index': '点、线与索引绘制',
 }
 
 /**

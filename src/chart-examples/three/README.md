@@ -33,10 +33,22 @@ three/
       （实验性 HTML-in-canvas API + polyfill 自身 throw）；webgl_loader_nrrd
       （0.186 重构 Volume/VolumeSlice API，转换稿不兼容）。
     - displayOverrides hidden 1 条：test（curio 标记的调试页，走 metadata 通道）。
+  - 教学系列合并 15 条（2026-10-06，重复排查处置，总数 989→974）：
+    earth-lessons 六课合 1（课程切换）；dpr/illustration/renderStructure 合 1；
+    全屏/动画/帧率/辅助线 合 1；rotate01~04 合 1；几何体/自带几何体顶点 合 1；
+    点线/索引 合 1。新组件：earth-lessons.vue、render-basics.vue、sceneBasics.vue、
+    rotate-around-axis.vue、basicGeometry.vue、points-lines-index.vue；
+    数据手术见 scripts/merge-three-teaching-series.mjs。
+  - earth-lessons 课程 JS 迁入组件树（2026-10-06）：55 个 .js 从
+    `public/external-examples/earth-lessons/<key>/` 移至
+    `earth-lessons/lessons/<key>/`——public 下的裸导入 `'three'` 走原生 ESM 直载
+    无法解析（生产构建下六课从未真正渲染过，sweep 实证），进 src 后由 vite
+    解析为站内同一 three 实例；贴图/JSON 数据仍留 public，相对路径由
+    useEarthLessonsBaseUrl 的 loader 补丁解析。
 
 ## 类型检查
 
-`src/chart-examples/three` 已加入 tsconfig exclude：989 个示例按 curio 的
+`src/chart-examples/three` 已加入 tsconfig exclude：974 个示例按 curio 的
 "three 类型不可见"现实写作（curio 的 vendored three 无类型声明，代码大量依赖 any 逃逸），
 接入 npm three 的严格 @types 后会产生 2500+ 误报，且逐条修会破坏与上游的一致性。
 壳层 stage/*.ts 在目录内同样豁免；站点自有代码保持 strict 不变。
@@ -61,14 +73,17 @@ npm three 官方源码裸写 CDN URL，本站逐一处理：
 
 ## 再生成 / 扩量
 
+**gen-three-registry.mjs 已不可跑（2026-10-06）**：其输入 curio registry 的 three 侧
+分片已随 curio 清理删除。此后 `three.json` + `three-manifest.ts` 即事实源，元数据改动走：
+
 ```bash
-node scripts/gen-three-registry.mjs --source threejs-lesson,granary-3d   # 已迁源
-node scripts/gen-three-registry.mjs --source threejs-official            # P1 扩量
+node scripts/fix-three-titles.mjs --dry-run   # 标题修复（映射见 three-title-fixes.mjs）
+node scripts/merge-three-teaching-series.mjs  # 教学系列合并（2026-10-06 已应用）
 ```
 
-脚本职责：curio registry 解析（容忍手写分片的尾随逗号）→ 组件拷贝改名 →
-`src/data/charts/three.json` 按 source 合并（幂等）→ 静态路径扫描式资产裁剪拷贝 →
-id 唯一性 / 组件存在 / 封面存在校验。
+原 gen 脚本职责（保留作历史参考）：curio registry 解析（容忍手写分片的尾随逗号）→
+组件拷贝改名 → `src/data/charts/three.json` 按 source 合并（幂等）→
+静态路径扫描式资产裁剪拷贝 → id 唯一性 / 组件存在 / 封面存在校验。
 
 ## 防线
 

@@ -1,6 +1,6 @@
 // 由 scripts/gen-three-registry.mjs 自动生成（迁移自 curio 示例库），请勿手改。
 // 与 src/data/charts/three.json 的对齐由 three-data.test.ts 锁定。
-// 注：2026-10-06 起标题由 scripts/fix-three-titles.mjs 维护（curio registry 源已删，gen 不可跑）。
+// 注：2026-10-06 起标题由 scripts/fix-three-titles.mjs 维护、教学系列合并见 merge-three-teaching-series.mjs（curio registry 源已删，gen 不可跑）。
 import type { ChartExampleLocalMeta } from './manifest'
 
 export const threeLocalManifest: ChartExampleLocalMeta[] = [
@@ -9,24 +9,6 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     title: '机房展示',
     category: '机房',
     tags: ['Three.js', '机房', 'GLTF模型加载', '纹理加载', '射线拾取交互'],
-  },
-  {
-    id: 'dpr',
-    title: '设备像素比',
-    category: '基础',
-    tags: ['Three.js', '基础'],
-  },
-  {
-    id: 'illustration',
-    title: '三维插图',
-    category: '基础',
-    tags: ['Three.js', '基础'],
-  },
-  {
-    id: 'renderStructure',
-    title: '渲染结构',
-    category: '基础',
-    tags: ['Three.js', '基础'],
   },
   {
     id: 'customGeo',
@@ -135,30 +117,6 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     title: '聚光灯',
     category: '灯光',
     tags: ['Three.js', '灯光', '实时阴影'],
-  },
-  {
-    id: 'rotate01',
-    title: '旋转01',
-    category: '四元数',
-    tags: ['Three.js', '四元数', '粒子/点云', '线条/线框'],
-  },
-  {
-    id: 'rotate02',
-    title: '旋转02',
-    category: '四元数',
-    tags: ['Three.js', '四元数', '粒子/点云', '线条/线框'],
-  },
-  {
-    id: 'rotate03',
-    title: '旋转03',
-    category: '四元数',
-    tags: ['Three.js', '四元数', '粒子/点云', '线条/线框'],
-  },
-  {
-    id: 'rotate04',
-    title: '旋转04',
-    category: '四元数',
-    tags: ['Three.js', '四元数', '粒子/点云', '线条/线框'],
   },
   {
     id: 'memory01',
@@ -831,42 +789,6 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     title: '水波粒子',
     category: '粒子效果',
     tags: ['Three.js', 'Three.js'],
-  },
-  {
-    id: '05-country-borders',
-    title: '球面国家边界线',
-    category: '地球可视化教程',
-    tags: ['Three.js', '地球可视化'],
-  },
-  {
-    id: '09-railway-lines',
-    title: '铁路线数据可视化',
-    category: '地球可视化教程',
-    tags: ['Three.js', '地球可视化'],
-  },
-  {
-    id: '11-airports',
-    title: '全球机场标注',
-    category: '地球可视化教程',
-    tags: ['Three.js', '地球可视化'],
-  },
-  {
-    id: '13-hotnews',
-    title: '新闻热点标注',
-    category: '地球可视化教程',
-    tags: ['Three.js', '地球可视化'],
-  },
-  {
-    id: '22-gdp-color',
-    title: '国家 GDP 颜色可视化',
-    category: '地球可视化教程',
-    tags: ['Three.js', '地球可视化'],
-  },
-  {
-    id: '23-land-grid',
-    title: '地球陆地网格点阵特效',
-    category: '地球可视化教程',
-    tags: ['Three.js', '地球可视化'],
   },
   {
     id: 'areaMap',
@@ -2444,13 +2366,6 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: '辅助线',
-    title: '辅助线',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: '光线',
     title: '光线',
     category: 'basic',
@@ -2465,27 +2380,6 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: '动画',
-    title: '动画基础',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: '全屏',
-    title: '全屏',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: '帧率',
-    title: '帧率',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: '阵列模型',
     title: '阵列模型',
     category: 'basic',
@@ -2493,38 +2387,10 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: '几何体',
-    title: '基础几何体',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium', '轨道控制'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: '点线',
-    title: '点、线',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium', '粒子/点云', '线条/线框'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: '网格',
     title: '网格',
     category: 'basic',
     tags: ['Three.js', 'Three.js+Cesium'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: '索引',
-    title: '索引',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium', '粒子/点云', '线条/线框'],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: '自带几何体顶点',
-    title: '自带几何体顶点',
-    category: 'basic',
-    tags: ['Three.js', 'Three.js+Cesium', '轨道控制'],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
@@ -6782,6 +6648,42 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     category: 'WebXR',
     tags: ['Three.js', 'Three.js', '轨道控制', 'WebXR沉浸'],
     globals: {"ASSET_HOST":"/threejs-official/"},
+  },
+  {
+    id: 'earth-lessons',
+    title: '地球可视化教程（六课合集）',
+    category: '地球可视化教程',
+    tags: ['Three.js', '地球可视化', '课程切换', '正交相机'],
+  },
+  {
+    id: 'render-basics',
+    title: '渲染基础三讲：像素比·插图·渲染结构',
+    category: '基础',
+    tags: ['Three.js', '像素比', '画布适配'],
+  },
+  {
+    id: 'sceneBasics',
+    title: '基础场景四课：场景·动画·帧率·辅助线',
+    category: 'basic',
+    tags: ['Three.js', '基础教程', '渲染动画', 'Stats', 'AxesHelper'],
+  },
+  {
+    id: 'rotate-around-axis',
+    title: '绕轴旋转四法：罗德里格斯·矩阵·坐标面·四元数',
+    category: '四元数',
+    tags: ['Three.js', '四元数', '旋转矩阵', '罗德里格斯公式'],
+  },
+  {
+    id: 'basicGeometry',
+    title: '基础几何体总览（含顶点探查）',
+    category: 'basic',
+    tags: ['Three.js', '几何体', '顶点数据'],
+  },
+  {
+    id: 'points-lines-index',
+    title: '点、线与索引绘制',
+    category: 'basic',
+    tags: ['Three.js', 'BufferGeometry', '索引'],
   },
 ]
 export const threeLocalIds: Set<string> = new Set(threeLocalManifest.map((m) => m.id))
