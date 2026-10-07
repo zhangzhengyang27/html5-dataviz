@@ -1,8 +1,11 @@
 <template>
   <div class="graphics-root" ref="gContainer">
-    <canvas width="600" height="600"></canvas>
+    <div class="graphics-stage">
+      <canvas width="600" height="600"></canvas>
+      <p class="graphics-hint">点击画布添加折点（路径自相交会变红），双击结束并回放绘制过程</p>
+    </div>
     <div id="videoContainer">
-      <h2>视频</h2>
+      <h2>绘制过程回放</h2>
       <video
         width="300"
         height="300"
@@ -83,39 +86,45 @@ async function initGraphicsExample() {
           const {x: x0, y: y0} = (evt.target as HTMLElement).getBoundingClientRect();
           points.push([x - x0, y - y0]);
           // draw(ctx, points);
-          if(recorder.state !== 'recording') {
+          if(recorder && recorder.state !== 'recording') {
             data.length = 0;
             recorder.start();
           }
           // console.log(recorder);
         });
-    
+
         canvas.addEventListener('dblclick', (evt) => {
           points.length = 0;
           // draw(ctx, points);
-          if(recorder.state === 'recording') {
+          if(recorder && recorder.state === 'recording') {
             recorder.stop();
           }
         });
-    
+
         function update() {
           draw(ctx, points);
           requestAnimationFrame(update);
         }
         update();
-    
-        const stream = canvas.captureStream();
-        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-        recorder.ondataavailable = function (event) {
-          if (event.data && event.data.size) {
-            data.push(event.data);
-          }
-        };
-        recorder.onstop = () => {
-          const url = URL.createObjectURL(new Blob(data, { type: 'video/webm' }));
-          (gContainer.value!.querySelector('#videoContainer') as HTMLElement).style.display = "block";
-          (gContainer.value!.querySelector("video") as HTMLVideoElement).src = url;
-        };
+
+        // 环境不支持 MediaRecorder/captureStream（如内嵌面板后台态 rAF 冻结、旧浏览器）
+        // 时降级为纯绘制演示，点击处理器经 recorder 判空跳过录制
+        let recorder: MediaRecorder | null = null;
+        try {
+          recorder = new MediaRecorder(canvas.captureStream(), { mimeType: 'video/webm' });
+          recorder.ondataavailable = function (event) {
+            if (event.data && event.data.size) {
+              data.push(event.data);
+            }
+          };
+          recorder.onstop = () => {
+            const url = URL.createObjectURL(new Blob(data, { type: 'video/webm' }));
+            (gContainer.value!.querySelector('#videoContainer') as HTMLElement).style.display = "block";
+            (gContainer.value!.querySelector("video") as HTMLVideoElement).src = url;
+          };
+        } catch {
+          // 录制不可用：静默降级
+        }
   }
 }
 
@@ -137,5 +146,20 @@ onMounted(() => {
     }
     canvas {
       background: #eee;
+    }
+    /* 录制回放区：录制完成（recorder.onstop）后才显示，初始隐藏空播放器 */
+    #videoContainer {
+      display: none;
+    }
+    .graphics-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .graphics-hint {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: #8a8f98;
+      user-select: none;
     }
 </style>
