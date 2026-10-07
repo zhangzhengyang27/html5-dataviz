@@ -66,7 +66,12 @@ async function checkEntry(entry) {
       }
       for (const img of document.querySelectorAll('img')) {
         if (img.complete && img.naturalWidth === 0 && img.offsetWidth > 0) {
-          out.brokenImgs.push(img.src.slice(-90))
+          // 必须查可见性含祖先链（granary-3d 信息面板 visibility:hidden 内的空 src 图标
+          // offsetWidth>0，曾误报）：checkVisibility 连祖先一起算，旧内核回退 manual
+          let visible = typeof img.checkVisibility === 'function'
+            ? img.checkVisibility({ visibilityProperty: true })
+            : (() => { let n = img; while (n && n.nodeType === 1) { if (getComputedStyle(n).visibility === 'hidden') return false; n = n.parentElement } return true })()
+          if (visible) out.brokenImgs.push(img.src.slice(-90))
         }
       }
       for (const c of document.querySelectorAll('canvas')) {

@@ -28,13 +28,12 @@ async function onReady(ctx: any) {
   const renderer = ctx.renderer
   const controls = ctx.controls
 
-  const data = await new Promise<any>((r) => {
-      fetch('https://api.github.com/repos/z2586300277/three-cesium-examples').then(res => res.json()).then(d => r(d))
-      setTimeout(() => r({
-          stargazers_count: 230,
-          forks_count: 40
-      }), 1000)
-  })
+  // 原 demo 运行时 fetch GitHub API 取 star/fork 数（违反本站"零外链"硬前提，
+  // 且 403 时渲染 undefined），直接采用其自带的兜底数值
+  const data = {
+      stargazers_count: 230,
+      forks_count: 40
+  }
   
   let mesh, uniforms: any;
   let trackballControls: any;

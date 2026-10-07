@@ -547,10 +547,6 @@ function onReady(ctx: any) {
     }
   `;
   
-  const canvas = document.createElement("canvas");
-  canvas.style.width = "100vw !important";
-  canvas.style.height = "100vh !important";
-  document.body.appendChild(canvas);
   
   const fence = new Fence({
     range: { x: 100, y: 10, z: 100 },

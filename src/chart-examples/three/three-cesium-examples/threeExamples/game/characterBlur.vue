@@ -38,10 +38,6 @@ async function onReady(ctx: any) {
 
   const modelUrl = "/external-examples/3d-file-server/threeExamples/ylfq/walk.fbx";
   
-  const canvas = document.createElement("canvas");
-  canvas.style.width = "100vw !important";
-  canvas.style.height = "100vh !important";
-  document.body.appendChild(canvas);
   
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;

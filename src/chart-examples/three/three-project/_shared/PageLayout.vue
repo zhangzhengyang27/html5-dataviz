@@ -69,6 +69,16 @@
     overflow: hidden;
   }
 
+  /* Three.js 渲染容器（各课时模板里的 <div ref="containerRef" />，无 class）：
+     原形态是无高度 div，renderer 按容器 0 高 setSize 后画布高度塌陷为 0，
+     ResizeObserver 随之死锁在 0 —— 整页黑屏（2026-10-07 呈现质量审计发现，
+     three-project 全族约 70 页受累）。撑满 page-container，挂载前即有真实高度。
+     已有 class 的容器（自带高度样式、渲染正常）不受影响。 */
+  .page-container > :deep(div:not(.page-info):not([class])) {
+    position: absolute;
+    inset: 0;
+  }
+
   .page-info {
     position: absolute;
     top: 12px;
