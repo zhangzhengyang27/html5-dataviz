@@ -10,6 +10,9 @@
  *  - 描述重写：curio 的 webgl/graphics/mygrapics 三源描述是模板句（「…通过标准渲染
  *    流程呈现。」），按 tags 自动改写为带技术点的真实描述；city 手写文案原样保留
  *  - 无 EXCLUDE_IDS（四源全量 325 条全迁）
+ *  - 分类归并（2026-10-07）：57 个源目录名归并为 11 个语义分类（CATEGORY_MERGE），
+ *    数据按 NEW_CATEGORIES 全局排序保证同分类连续；侧边栏/分组条顺序由
+ *    webgl-manifest.ts 的 webglCategoryOrder 输出
  *
  * 用法：node scripts/gen-webgl-registry.mjs [--dry-run] [--curio /path/to/curio]
  */
@@ -473,6 +476,87 @@ const CATEGORY_INTENTS = {
   'basic': 'ogl 基础示例',
 }
 
+// ── 分类归并（2026-10-07，用户拍板「侧边栏菜单太多，合并一些」）─────────────────
+// 迁移源的 57 个原始目录名（kaikeba 章节号 / graphics·mygrapics 仓库目录）对访客无
+// 信息量且撑爆侧边栏，归并为 11 个语义分类。NEW_CATEGORIES 顺序即侧边栏与「全部」
+// 视图分组条的展示顺序（数据按此全局排序，同分类保证连续）。
+// 键空间与 CATEGORY_INTENTS 一致 = 迁移源输出分类 e.categoryLabel || e.category；
+// 未收录键直接报错——curio 新增目录时必须在此显式归类，防静默漂移。
+const NEW_CATEGORIES = [
+  'WebGL 入门与绘制',
+  '矩阵变换与三维世界',
+  '纹理与像素处理',
+  'GLSL 着色器语言',
+  '生成艺术',
+  '动画与交互',
+  '数据可视化应用',
+  '光照与后处理',
+  '2D 图形算法',
+  '渲染性能优化',
+  '3D 场景与地球',
+]
+
+const CATEGORY_MERGE = {
+  // kaikeba/study 两套课程按主题归并（章号仅是课时顺序，访客不需要）
+  'webgl': 'WebGL 入门与绘制',
+  '02-js与着色器间的数据传输': 'WebGL 入门与绘制',
+  '03-绘制三角形': 'WebGL 入门与绘制',
+  '1-base': 'WebGL 入门与绘制',
+  '04-矩阵变换': '矩阵变换与三维世界',
+  '05-复合变换': '矩阵变换与三维世界',
+  '07-视图矩阵的本质': '矩阵变换与三维世界',
+  '3-三维世界与光照': '矩阵变换与三维世界',
+  '4-层次模型': '矩阵变换与三维世界',
+  '3d-model': '矩阵变换与三维世界', // axis-angle / euler-angle 旋转表示法
+  '06-颜色与纹理': '纹理与像素处理',
+  '2-texture': '纹理与像素处理',
+  'pixels': '纹理与像素处理',
+  'pixels-shader': '纹理与像素处理',
+  '08-GlSl ES语言': 'GLSL 着色器语言',
+  'noise': '生成艺术',
+  'shaping-functions': '生成艺术',
+  'polar-shader': '生成艺术',
+  'color-hints': '生成艺术',
+  'repeat-and-random': '生成艺术',
+  'animate_webgl': '动画与交互',
+  'animate': '动画与交互',
+  'City Realtime': '动画与交互', // 元球融合 / 百叶窗过渡（实时渲染效果演示）
+  'webgl_particles': '动画与交互',
+  'qcharts': '数据可视化应用',
+  'data-graph-css': '数据可视化应用',
+  'data-graph-svg': '数据可视化应用',
+  'd3': '数据可视化应用',
+  'd3-spritejs': '数据可视化应用',
+  'covid-vis': '数据可视化应用',
+  'park-people': '数据可视化应用',
+  'lights': '光照与后处理',
+  'normal-maps': '光照与后处理',
+  'pass': '光照与后处理',
+  'bezier': '2D 图形算法',
+  'triangluations': '2D 图形算法',
+  'parametric': '2D 图形算法',
+  'parametric-polar': '2D 图形算法',
+  'parametric2': '2D 图形算法',
+  'vector_draw': '2D 图形算法',
+  'vector_tree': '2D 图形算法',
+  'polygon-fill': '2D 图形算法',
+  'polyline-curve': '2D 图形算法',
+  'coordinates': '2D 图形算法',
+  'canvas': '2D 图形算法',
+  'hierarchy': '2D 图形算法',
+  'misc': '2D 图形算法',
+  'sketch': '2D 图形算法',
+  'performance-basic': '渲染性能优化',
+  'performance-more': '渲染性能优化',
+  'performance-webgl': '渲染性能优化',
+  'performance_canvas': '渲染性能优化',
+  '3d-basic': '3D 场景与地球',
+  '3d-camera': '3D 场景与地球',
+  'basic': '3D 场景与地球',
+  'examples': '3D 场景与地球',
+  'demos': '3D 场景与地球',
+}
+
 /** 从组件源码提取真实技术信号（宁缺勿滥：全部为可从代码直接验证的特征） */
 function extractSignals(text) {
   const sig = []
@@ -527,7 +611,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'primitive-modes',
     title: '图元绘制模式',
-    category: '03-绘制三角形',
+    category: 'WebGL 入门与绘制',
     tags: ['WebGL'],
     thumbnail: '/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/1-绘制多点.webp',
     description: '「绘制三角形」章节合并课时：点/线段/线带/线圈/三角面/三角带/三角扇等 10 种图元模式一键切换，涉及点图元、线段图元、三角带、三角扇。',
@@ -535,7 +619,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'texture-wrap',
     title: '纹理采样与平铺',
-    category: '06-颜色与纹理',
+    category: '纹理与像素处理',
     tags: ['WebGL'],
     thumbnail: '/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/07-纹理.webp',
     description: '「颜色与纹理」章节合并课时：REPEAT 平铺/MIRROR 镜像/MIPMAP 多级贴图与非二次幂合规参数一键切换，涉及纹理采样、多级贴图、纹理平铺。',
@@ -543,7 +627,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'random-shapes-perf',
     title: '随机图形渲染性能',
-    category: 'performance_canvas',
+    category: '渲染性能优化',
     tags: ['Graphics'],
     thumbnail: '/example-thumbs/graphics/performance_canvas/random-shapes.webp',
     description: 'Canvas2D 性能优化合并示例：基线/离屏缓存/Path2D/滤镜/分层/Worker/综合 8 种策略切换并实时对比 FPS，涉及 Worker 离屏渲染、Path2D、动画循环。',
@@ -551,7 +635,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'pixel-processing',
     title: '像素处理滤镜集',
-    category: 'pixels',
+    category: '纹理与像素处理',
     tags: ['MyGrapics'],
     thumbnail: '/example-thumbs/mygrapics/pixels/index1.webp',
     description: 'Canvas 像素处理合并示例：灰度/色彩矩阵/高斯模糊/组合滤镜/光照叠加/径向渐隐 8 种效果一键切换，涉及 Canvas 像素处理。',
@@ -559,7 +643,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'ogl-lights',
     title: 'Ogl 光照模型',
-    category: 'lights',
+    category: '光照与后处理',
     tags: ['Graphics'],
     thumbnail: '/example-thumbs/graphics/lights/ambient-light.webp',
     description: 'ogl 光照模型合并示例：环境光/平行光/点光源/聚光灯四种光照在同一四几何场景一键切换，涉及 Ogl 渲染栈、动画循环、鼠标键盘交互。',
@@ -567,7 +651,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'cylinder-camera',
     title: '投影与轨道相机',
-    category: '3d-camera',
+    category: '3D 场景与地球',
     tags: ['MyGrapics'],
     thumbnail: '/example-thumbs/mygrapics/3d-camera/cylinder-perspective.webp',
     description: '圆柱场景投影对比合并示例：透视/正交投影一键切换 + 拖拽轨道相机，涉及投影变换、矩阵变换、鼠标键盘交互。',
@@ -575,7 +659,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'repeat-patterns',
     title: '造型函数平铺图案',
-    category: 'shaping-functions',
+    category: '生成艺术',
     tags: ['MyGrapics'],
     thumbnail: '/example-thumbs/mygrapics/shaping-functions/circle-repeat.webp',
     description: '造型函数（shaping functions）合并示例：圆环/线条/三角三种距离场平铺图案一键切换。',
@@ -583,7 +667,7 @@ const MERGED_EXAMPLES = [
   {
     id: 'turtle-sketch',
     title: '海龟绘图笔迹集',
-    category: 'sketch',
+    category: '2D 图形算法',
     tags: ['Graphics'],
     thumbnail: '/example-thumbs/graphics/sketch/index7-sketch.webp',
     description: 'Canvas 手绘风格合并示例：同一海龟绘图引擎的 8 组笔迹脚本（彩虹旋转方/科赫雪花/分形树等）一键切换。',
@@ -604,7 +688,7 @@ const excluded = []
 const compRoot = join(curioRoot, 'src/examples/components')
 const pubRoot = join(curioRoot, 'public')
 
-for (const source of sources) {
+for (const [srcIdx, source] of sources.entries()) {
   const reg = parseRegistry(source)
   for (const [i, e] of reg.examples.entries()) {
     if (EXCLUDE_IDS.has(e.id)) { excluded.push(`${source}/${e.id}`); continue }
@@ -667,13 +751,18 @@ for (const source of sources) {
     }
 
     const rewrittenDesc = rewriteDescription(e, source, srcText0)
+    const srcCategory = e.categoryLabel || e.category || ''
+    const mergedCategory = CATEGORY_MERGE[srcCategory]
+    if (!mergedCategory) {
+      errors.push(`${source}/${e.id}: 未归类分类「${srcCategory}」，请更新 gen-webgl-registry.mjs 的 CATEGORY_MERGE`)
+    }
     newEntries.push({
       id,
       library: 'webgl',
       title: TITLE_OVERRIDES.get(`${source}/${e.id}`) ?? e.title,
       titleEn: e.titleEn ?? null,
       description: rewrittenDesc,
-      category: e.categoryLabel || e.category || '',
+      category: mergedCategory ?? srcCategory,
       loaderKind: 'local',
       tags: e.tags ?? [],
       difficulty: null,
@@ -687,6 +776,9 @@ for (const source of sources) {
       updatedAt: now,
       ...(e.globals ? { globals: e.globals } : {}),
       __source: source,
+      __catIdx: Math.max(0, NEW_CATEGORIES.indexOf(mergedCategory)),
+      __srcIdx: srcIdx,
+      __regIdx: i,
     })
     sourceMap.set(id, source)
   }
@@ -694,12 +786,12 @@ for (const source of sources) {
 
 const newIds = new Set(newEntries.map((e) => e.id))
 
-// 合并示例注入：插到同分类最后一个条目之后，保持列表页章节分组条内聚
+// 合并示例注入（2026-10-07 起：落点由下方全局排序决定，终态固定在同分类段末尾）
 for (const merged of MERGED_EXAMPLES) {
   if (newIds.has(merged.id)) errors.push(`合并示例 id 与既有条目冲突 ${merged.id}`)
   newIds.add(merged.id)
   if (foreignIds.has(merged.id)) errors.push(`合并示例 id 与既有库冲突 ${merged.id}`)
-  const entry = {
+  newEntries.push({
     id: merged.id,
     library: 'webgl',
     title: merged.title,
@@ -717,23 +809,26 @@ for (const merged of MERGED_EXAMPLES) {
     thumbnail: merged.thumbnail,
     createdAt: now,
     updatedAt: now,
-  }
-  let insertAt = newEntries.length
-  for (let i = newEntries.length - 1; i >= 0; i--) {
-    if (newEntries[i].category === merged.category) {
-      insertAt = i + 1
-      break
-    }
-  }
-  // 分类被整体合并吸收时（如 performance_canvas 8 条全并入合并示例）没有同分类
-  // 锚点，兜底追加到列表末尾——章节分组条仍会按其 category 归组展示
-  newEntries.splice(insertAt, 0, entry)
+    __catIdx: NEW_CATEGORIES.indexOf(merged.category),
+    __srcIdx: sources.length,
+    __regIdx: 0,
+  })
 }
+
+// 全局排序：新分类顺序 → 源顺序 → 源内注册顺序。每个语义分类在数据里连续成段，
+// 列表页「全部」视图的相邻分组条（groupContiguousBy）每分类只出一次头，跨源
+// 同分类也合并为同一段。排序后按新位次重排 sortOrder。
+newEntries.sort(
+  (a, b) => a.__catIdx - b.__catIdx || a.__srcIdx - b.__srcIdx || a.__regIdx - b.__regIdx
+)
+newEntries.forEach((e, idx) => {
+  e.sortOrder = idx
+})
 // 下架条目顺带从旧数据清除（同 three 版幂等合并语义）
 const otherEntries = existing
   .filter((e) => !newIds.has(e.id))
   .filter((e) => !EXCLUDE_IDS.has(e.id))
-const all = [...otherEntries, ...newEntries]
+const all = [...newEntries, ...otherEntries]
 const dup = all.length - new Set(all.map((e) => e.id)).size
 if (dup) errors.push(`webgl.json 内部 id 重复 ${dup} 处`)
 if (errors.length) {
@@ -747,7 +842,7 @@ if (!dryRun) {
     join(REPO, 'scripts/_webgl_source_map.json'),
     JSON.stringify(Object.fromEntries(sourceMap), null, 2) + '\n'
   )
-  const clean = all.map(({ __source, ...rest }) => rest)
+  const clean = all.map(({ __source, __catIdx, __srcIdx, __regIdx, ...rest }) => rest)
   writeFileSync(outJsonPath, JSON.stringify(clean, null, 2) + '\n')
   const q = (s) => "'" + s + "'"
   const lines = all
@@ -760,6 +855,12 @@ if (!dryRun) {
     + "import type { ChartExampleLocalMeta } from './manifest'\n\n"
     + 'export const webglLocalManifest: ChartExampleLocalMeta[] = [\n' + lines + '\n]\n'
     + 'export const webglLocalIds: Set<string> = new Set(webglLocalManifest.map((m) => m.id))\n'
+    + '\n'
+    + '// 语义分类展示顺序（gen 的 NEW_CATEGORIES 原样输出）：列表页侧边栏与\n'
+    + '// 「全部」视图分组条按此排序，webgl-data.test.ts 锁定其覆盖全部分类。\n'
+    + 'export const webglCategoryOrder: string[] = [\n'
+    + NEW_CATEGORIES.map((c) => '  ' + q(c) + ',').join('\n')
+    + '\n]\n'
   )
 }
 

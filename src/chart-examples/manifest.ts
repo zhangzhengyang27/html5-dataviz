@@ -3803,8 +3803,8 @@ import { threeLocalManifest, threeLocalIds } from './three-manifest'
 export { threeLocalManifest, threeLocalIds }
 
 // ── webgl：由 scripts/gen-webgl-registry.mjs 生成到 ./webgl-manifest.ts（勿手改）──
-import { webglLocalManifest, webglLocalIds } from './webgl-manifest'
-export { webglLocalManifest, webglLocalIds }
+import { webglLocalManifest, webglLocalIds, webglCategoryOrder } from './webgl-manifest'
+export { webglLocalManifest, webglLocalIds, webglCategoryOrder }
 
 export const LOCAL_LIBRARY_MANIFESTS: Record<
   string,

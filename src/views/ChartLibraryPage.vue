@@ -15,6 +15,7 @@ import SkeletonGrid from '@/components/layout/SkeletonGrid.vue'
 import Pagination from '@/components/layout/Pagination.vue'
 import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
+import { webglCategoryOrder } from '@/chart-examples/webgl-manifest'
 
 /** 库元数据：从共享注册表派生（导航下拉与本页单一真源） */
 const LIBRARY_META: Record<
@@ -119,6 +120,18 @@ const CATEGORY_ICONS: Record<string, string> = {
   funnel: 'filter-alt',
   radar: 'radar',
   label: 'label',
+  // ── webgl 语义分类（2026-10-07 分类归并，gen-webgl-registry.mjs NEW_CATEGORIES）──
+  'WebGL 入门与绘制': 'draw',
+  '矩阵变换与三维世界': 'view-in-ar',
+  '纹理与像素处理': 'texture',
+  'GLSL 着色器语言': 'code',
+  生成艺术: 'auto-awesome',
+  动画与交互: 'animation',
+  数据可视化应用: 'insights',
+  光照与后处理: 'flare',
+  '2D 图形算法': 'polyline',
+  渲染性能优化: 'speed',
+  '3D 场景与地球': 'public',
 }
 
 function getCategoryIcon(name: string): string {
@@ -298,14 +311,24 @@ watch(library, () => {
 })
 
 // ─── 侧边栏数据（TreeSidebar 适配） ───
-const sidebarItems = computed<TreeNode[]>(() =>
-  chartCategories.value.map((c) => ({
+// webgl 的分类接口按数量降序返回；语义分类有既定的教学顺序（gen 的
+// NEW_CATEGORIES → webglCategoryOrder），webgl 库按它排序，其余库维持数量降序。
+const sidebarItems = computed<TreeNode[]>(() => {
+  const cats =
+    library.value === 'webgl'
+      ? [...chartCategories.value].sort((a, b) => {
+          const ia = webglCategoryOrder.indexOf(a.category)
+          const ib = webglCategoryOrder.indexOf(b.category)
+          return (ia === -1 ? webglCategoryOrder.length : ia) - (ib === -1 ? webglCategoryOrder.length : ib)
+        })
+      : chartCategories.value
+  return cats.map((c) => ({
     id: c.category,
     label: c.category,
     icon: getCategoryIcon(c.category),
     count: c.count,
   }))
-)
+})
 
 const activeSidebarId = computed(() => filters.category)
 
