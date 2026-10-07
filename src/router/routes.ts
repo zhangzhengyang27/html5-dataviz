@@ -36,6 +36,23 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/ChartLibraryPage.vue'),
     meta: { title: '图表库', keepAliveComponent: 'ChartLibraryPage' },
   },
+  // three/webgl 详情页沉浸式（整页示例，无顶部导航）：显式记录须先于通用记录，
+  // meta.hideHeader 驱动 App.vue 卸载 AppHeader（与大屏详情同机制）。
+  // 静态段路径没有 :library 参数，用 props 函数显式注入库名。
+  {
+    path: '/charts/three/:id',
+    name: 'ChartExampleDetailThree',
+    component: () => import('@/views/ChartExampleDetailPage.vue'),
+    meta: { title: '图表示例详情', hideHeader: true },
+    props: (route) => ({ library: 'three', id: String(route.params.id) }),
+  },
+  {
+    path: '/charts/webgl/:id',
+    name: 'ChartExampleDetailWebGL',
+    component: () => import('@/views/ChartExampleDetailPage.vue'),
+    meta: { title: '图表示例详情', hideHeader: true },
+    props: (route) => ({ library: 'webgl', id: String(route.params.id) }),
+  },
   {
     path: '/charts/:library/:id',
     name: 'ChartExampleDetail',

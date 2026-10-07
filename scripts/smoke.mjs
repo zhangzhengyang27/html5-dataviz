@@ -73,6 +73,26 @@ try {
   failures.push('源代码弹窗关闭失败（leave 动画未完成或事件绑定断裂）')
 }
 
+// three/webgl 详情沉浸态：整页即示例——顶部导航/页头/按钮组全部移除，
+// 右下角「查看代码」直链仓库内示例源文件（src/chart-examples/...）
+for (const detailPath of ['/charts/three/machineRoom', '/charts/webgl/1-刷底色']) {
+  await page.goto(BASE + detailPath, { waitUntil: 'networkidle', timeout: 60000 })
+  await page.waitForTimeout(1500)
+  if ((await page.locator('header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染顶部导航`)
+  if ((await page.locator('.detail-header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染页头`)
+  if ((await page.locator('.title-actions').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染按钮组`)
+  const codeLink = page.locator('a.immersive-code')
+  if ((await codeLink.count()) === 0) {
+    failures.push(`${detailPath} 缺少右下角「查看代码」链接`)
+  } else {
+    const href = await codeLink.getAttribute('href')
+    if (!href || !href.includes('/blob/main/src/chart-examples/')) {
+      failures.push(`${detailPath} 查看代码 href 未指向示例源文件: ${href}`)
+    }
+  }
+}
+console.log('沉浸详情页（three/webgl）: 导航/页头/按钮组已移除，查看代码链接正常')
+
 // JSON 兜底链路（GL + 运行时取数）：globe 示例必须有 canvas 且无渲染失败
 // （该条目覆盖"api-async 求值 + echarts-gl 预载 + fetch 数据文件"整条兜底通路）
 await page.goto(BASE + '/charts/echarts/gl-lines3d-airline-on-globe', {

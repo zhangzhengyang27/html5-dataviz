@@ -6,9 +6,7 @@ import {
   onMounted,
   onBeforeUnmount,
   onErrorCaptured,
-  defineAsyncComponent,
   shallowRef,
-  type Component,
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getChartExample } from '@/api/chart-examples'
@@ -19,14 +17,9 @@ import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
 import type { ChartExample } from '@/types/chart-examples'
 import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
+import { githubSourceUrl } from '@/config/siteLinks'
+import { resolveLocalExample, type LocalExample } from '@/composables/useLocalExample'
 // 确保进入示例详情页时 echarts 已加载（<v-chart> 依赖全局 echarts 实例）
-
-// 本地图表示例（方案 B：直接落 .vue 文件，vite glob 导入，不经过后端）
-const localModules = import.meta.glob('@/chart-examples/**/*.vue')
-const localSources = import.meta.glob('@/chart-examples/**/*.vue', {
-  query: '?raw',
-  import: 'default',
-})
 
 const props = defineProps<{
   library?: string
@@ -37,14 +30,22 @@ const router = useRouter()
 
 const library = computed(() => props.library ?? (route.params.library as string) ?? 'echarts')
 
+// 沉浸态（three/webgl）：整页即示例——无页头/按钮组/源码弹窗，右下角「查看代码」
+// 直链 GitHub 源文件，左上角悬浮返回。echarts/antv 详情保持现状（路由侧已 hideHeader）
+const IMMERSIVE_LIBRARIES = new Set(['three', 'webgl'])
+const immersive = computed(() => IMMERSIVE_LIBRARIES.has(library.value))
+
 const example = ref<ChartExample | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
 const rendererRef = ref<InstanceType<typeof ChartExampleRenderer> | null>(null)
 
 // 本地渲染分支（组件对象只做整体替换，用 shallowRef 避免被深度代理）
-const localComp = shallowRef<ReturnType<typeof defineAsyncComponent> | null>(null)
-const localSource = ref<string>('')
+const localExample = shallowRef<LocalExample | null>(null)
+const localComp = computed(() => localExample.value?.component ?? null)
+const localSource = computed(() => localExample.value?.source ?? '')
+// 本地 SFC 在仓库内的真实路径（glob key），供「查看代码」直链 GitHub
+const sourceFilePath = computed(() => localExample.value?.path ?? null)
 // 本地组件刷新：递增 key 强制重挂载
 const renderKey = ref(0)
 
@@ -68,50 +69,11 @@ const difficultyMeta = computed(() => {
   return DIFFICULTY_META[d] ?? { label: d, tone: 'default' }
 })
 
-function findLocalModule(
-  id: string
-): { loader: () => Promise<Component>; srcLoader: () => Promise<string> } | null {
-  const file = `${id}.vue`
-  // 优先精确匹配：{library}/{id}.vue（避免 chartjs/antv/apexcharts 的 xx-{id}.vue 误命中）
-  for (const k of Object.keys(localModules)) {
-    if (k.endsWith('/' + file)) {
-      return {
-        loader: localModules[k] as () => Promise<Component>,
-        srcLoader: localSources[k] as () => Promise<string>,
-      }
-    }
-  }
-  // 兜底：仅当无精确匹配时才用宽松匹配（兼容历史命名）
-  for (const k of Object.keys(localModules)) {
-    if (k.endsWith(file)) {
-      return {
-        loader: localModules[k] as () => Promise<Component>,
-        srcLoader: localSources[k] as () => Promise<string>,
-      }
-    }
-  }
-  return null
-}
-
 async function tryLoadLocal(id: string): Promise<boolean> {
-  const libManifest = LOCAL_LIBRARY_MANIFESTS[library.value]
-  if (!libManifest || !libManifest.ids.has(id)) return false
-  const found = findLocalModule(id)
+  const found = await resolveLocalExample(library.value, id)
   if (!found) return false
-  localComp.value = defineAsyncComponent(found.loader)
-  localSource.value = (await found.srcLoader()) ?? ''
-  const meta = libManifest.manifest.find((e) => e.id === id)
-  example.value = {
-    id,
-    title: meta?.title ?? id,
-    description: '',
-    category: meta?.category ?? '',
-    tags: meta?.tags ?? [],
-    loaderKind: 'local',
-    componentCode: localSource.value,
-    // three 库：资产根路径注入（ASSET_HOST/FILE_HOST/HOST），组件经 props.example.globals 拼接
-    globals: meta?.globals,
-  } as ChartExample
+  localExample.value = found
+  example.value = found.example
   return true
 }
 
@@ -133,6 +95,11 @@ const sourceFilename = computed<string>(() => {
   return `${example.value.id}.${sourceLanguage.value === 'vue' ? 'vue' : 'js'}`
 })
 
+/** 「查看代码」跳转地址：本地 SFC 直链源文件；非本地兜底条目链到库数据 JSON */
+const githubHref = computed<string>(() =>
+  githubSourceUrl(sourceFilePath.value ?? `src/data/charts/${library.value}.json`)
+)
+
 const notFoundHtml = computed<string>(
   () => `示例 <code>${route.params.id}</code> 不存在或已被移除。`
 )
@@ -140,8 +107,7 @@ const notFoundHtml = computed<string>(
 async function loadExample(id: string) {
   loading.value = true
   error.value = null
-  localComp.value = null
-  localSource.value = ''
+  localExample.value = null
   renderKey.value = 0
   try {
     // 方案 B：本地 .vue 优先，避免依赖后端
@@ -255,9 +221,26 @@ onBeforeUnmount(() => {
     </EmptyState>
 
     <!-- Detail Page -->
-    <div v-else-if="example" class="detail-page">
-      <!-- ── Header ─────────────────────────────────────────────── -->
-      <header class="detail-header">
+    <div v-else-if="example" class="detail-page" :class="{ 'detail-page--immersive': immersive }">
+      <!-- ── 沉浸态悬浮控件（three/webgl）：返回 + 查看代码 ───────────── -->
+      <template v-if="immersive">
+        <button class="immersive-back" title="返回列表" @click="goBack">
+          <AppIcon icon="ms:arrow_back" :size="18" />
+        </button>
+        <a
+          class="immersive-code"
+          :href="githubHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="在 GitHub 查看源码"
+        >
+          <AppIcon icon="ms:code" :size="16" />
+          查看代码
+        </a>
+      </template>
+
+      <!-- ── Header（沉浸态不渲染）────────────────────────────────── -->
+      <header v-if="!immersive" class="detail-header">
         <el-breadcrumb class="detail-breadcrumb" separator="/">
           <el-breadcrumb-item :to="{ path: '/' }">
             <AppIcon icon="ms:query_stats" :size="14" />
@@ -324,7 +307,7 @@ onBeforeUnmount(() => {
           class="chart-panel"
           :class="{ 'chart-panel--fullscreen': isFullscreen }"
         >
-          <div class="chart-panel__head">
+          <div v-if="!immersive" class="chart-panel__head">
             <span class="chart-panel__label">
               <AppIcon icon="ms:monitoring" :size="14" />
               实时预览
@@ -344,8 +327,9 @@ onBeforeUnmount(() => {
       </section>
     </div>
 
-    <!-- 源代码弹窗（只读） -->
+    <!-- 源代码弹窗（只读；沉浸态无入口按钮，不挂载） -->
     <SourceCodeModal
+      v-if="!immersive"
       v-model:open="sourceModalOpen"
       :title="example?.title ?? ''"
       :code="sourceCode"
@@ -552,6 +536,75 @@ onBeforeUnmount(() => {
   min-height: 0;
   position: relative;
   padding: 12px;
+}
+
+/* ── 沉浸态（three/webgl）：整页即示例 ──────────────────────────────────── */
+.detail-page--immersive {
+  max-width: none;
+  padding: 0;
+}
+
+.detail-page--immersive .chart-panel {
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.detail-page--immersive .chart-panel:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.detail-page--immersive .chart-panel__stage {
+  padding: 0;
+}
+
+.immersive-back,
+.immersive-code {
+  position: fixed;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.4);
+  background: rgb(var(--m3-surface-container-rgb) / 0.72);
+  backdrop-filter: blur(10px);
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.immersive-back {
+  top: 16px;
+  left: 16px;
+  width: 36px;
+  padding: 0;
+}
+
+.immersive-code {
+  right: 16px;
+  bottom: 16px;
+  padding: 0 14px;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+.immersive-back:hover,
+.immersive-code:hover {
+  color: rgb(var(--color-primary-rgb));
+  border-color: rgb(var(--color-primary-rgb) / 0.5);
+  background: rgb(var(--m3-surface-container-highest-rgb) / 0.85);
 }
 
 /* ── 全屏态 ──────────────────────────────────────────────────────────────── */
