@@ -1,8 +1,10 @@
-@import 'tailwindcss';
-
-/* 排除 public/static-sites 目录：其中的 HTML 含 &quot; 实体类名，
-   Tailwind 误提取后生成的 url(&quot;...&quot;) 会导致 PostCSS 解析失败 */
-@source not '../../public/static-sites';
+/* 关闭 Tailwind 自动源检测：默认会全量读取项目根下所有未 gitignore 的文件找
+   class 候选——public/ 已近 1GB（three/webgl 迁移后的纹理/wasm/数据资产，且部分
+   示例文件含非法 UTF-8），dev 冷启动因此陷入扫描风暴（进程 6GB+、首页加载超时）。
+   改为显式声明扫描源：站点 class 全部在 index.html 与 src/ 下。 */
+@import 'tailwindcss' source(none);
+@source '../../index.html';
+@source '../../src/**/*.{vue,ts,js,html}';
 
 @custom-variant dark (&:is(.dark *));
 
