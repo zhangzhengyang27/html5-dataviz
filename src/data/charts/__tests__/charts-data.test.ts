@@ -10,7 +10,7 @@ const FILES = [
   { library: 'antv', data: antv, expected: 351 },
   { library: 'echarts', data: echarts, expected: 348 },
   { library: 'three', data: three, expected: 974 },
-  { library: 'webgl', data: webgl, expected: 193 },
+  { library: 'webgl', data: webgl, expected: 191 },
 ]
 
 const REQUIRED_KEYS = [
@@ -64,8 +64,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 1866（echarts 348 + antv 351 + three 974 + webgl 193）', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1866)
+  it('总数为 1864（echarts 348 + antv 351 + three 974 + webgl 191）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1864)
   })
 
   it('每条记录包含全部元数据 key', () => {

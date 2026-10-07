@@ -946,12 +946,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics'],
   },
   {
-    id: 'mg-test',
-    title: '画布',
-    category: '2D 图形算法',
-    tags: ['MyGrapics'],
-  },
-  {
     id: 'index-coordinates',
     title: '坐标系',
     category: '2D 图形算法',
@@ -1075,12 +1069,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     id: 'random-shapes-perf',
     title: '随机图形渲染性能',
     category: '渲染性能优化',
-    tags: ['Graphics'],
-  },
-  {
-    id: 'index-demos',
-    title: 'SpriteJS',
-    category: '3D 场景与地球',
     tags: ['Graphics'],
   },
   {

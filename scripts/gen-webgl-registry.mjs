@@ -123,6 +123,16 @@ const EXCLUDE_IDS = new Set([
   '1-视点改变影响三维展示效果', '2-模型矩阵与视图矩阵共同作用',
   '4-动态改变可视域范围', '5-正射投影', '9-隐藏面消除',
   '13-绘制穿衣服的正方体', '14-让正方体动起来', '15-平行光', '16-点光源',
+
+  // ── 空壳组件下架（2026-10-07 呈现质量审计 scripts/_tmp-audit-presentation.mjs 全库
+  //    扫描结论）：curio 侧就是空脚手架（init 函数为空、无任何渲染内容），发布即
+  //    "空白方块/空页面"：
+  // - mygrapics/canvas/test（mg-test「画布」）：裸 512×512 canvas + 空 init
+  // - graphics/vis-geo-earth/demos/index-demos（「SpriteJS」）：空 div + 空 init
+  // 注意 registry 旧 id 'test' 在 graphics/test（g-test，真条目）与 mygrapics/test 撞名，
+  // 排除键必须用 source 限定形式（下方生成循环同时匹配裸 id 与 source/id）。
+  'mygrapics/test', 'mg-test',
+  'index-demos',
 ])
 
 const REGISTRY_FILES = {
@@ -691,7 +701,7 @@ const pubRoot = join(curioRoot, 'public')
 for (const [srcIdx, source] of sources.entries()) {
   const reg = parseRegistry(source)
   for (const [i, e] of reg.examples.entries()) {
-    if (EXCLUDE_IDS.has(e.id)) { excluded.push(`${source}/${e.id}`); continue }
+    if (EXCLUDE_IDS.has(e.id) || EXCLUDE_IDS.has(`${source}/${e.id}`)) { excluded.push(`${source}/${e.id}`); continue }
     const id = RENAMES.get(`${source}/${e.id}`) ?? e.id
     // 唯一性检查基于消歧后的 id（curio 侧 source+category 内唯一，本库要求全局唯一）
     if (seenIds.has(id)) errors.push(`${source}: id 重复 ${id}`)

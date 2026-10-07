@@ -17,8 +17,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/01-webgl-入门-webgl/1-刷底色.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "3-多姿多彩的画布",
@@ -38,8 +38,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/01-webgl-入门-webgl/3-多姿多彩的画布.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "1-js改变点位",
@@ -60,8 +60,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/1-js改变点位.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "10-绘制圆点",
@@ -82,8 +82,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/10-绘制圆点.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "12-星星向你眨眼睛",
@@ -105,8 +105,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/12-星星向你眨眼睛.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "2-鼠标控制点位",
@@ -127,8 +127,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/2-鼠标控制点位.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "4-webgl同步绘图原理",
@@ -149,8 +149,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/02-js与着色器间的数据传输/4-webgl同步绘图原理.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "10-异步绘图",
@@ -171,8 +171,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/10-异步绘图.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "11-多边形模块化",
@@ -193,8 +193,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/11-多边形模块化.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "12-鼠标绘制线条",
@@ -215,8 +215,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/12-鼠标绘制线条.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "14-狮子座",
@@ -238,8 +238,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/14-狮子座.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "16-鼠标绘制面",
@@ -260,8 +260,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/16-鼠标绘制面.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "1-绘制单个点",
@@ -282,8 +282,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/1-绘制单个点.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "15-使用框架实现时钟",
@@ -303,8 +303,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/15-使用框架实现时钟.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "8-贪吃蛇案例",
@@ -324,8 +324,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/8-贪吃蛇案例.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "transform-composite",
@@ -345,8 +345,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/1-base/transform-composite.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "hello-world",
@@ -367,8 +367,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/webgl/hello-world.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "primitive-modes",
@@ -388,8 +388,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/03-绘制三角形/1-绘制多点.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "13-矩阵库",
@@ -409,8 +409,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/13-矩阵库.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "12-风起",
@@ -431,8 +431,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/12-风起.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "2-先移动后旋转",
@@ -452,8 +452,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/2-先移动后旋转.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "5-综合变换",
@@ -473,8 +473,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/5-综合变换.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "9-跳动的盒子",
@@ -494,8 +494,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/05-复合变换/9-跳动的盒子.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "01-构建模型矩阵",
@@ -515,8 +515,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/07-视图矩阵的本质/01-构建模型矩阵.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "02-构建视图矩阵",
@@ -536,8 +536,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/07-视图矩阵的本质/02-构建视图矩阵.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "10-深度冲突",
@@ -558,8 +558,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/10-深度冲突.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "19-逐片元光照",
@@ -579,8 +579,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/19-逐片元光照.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "3-键盘动态改变视点",
@@ -600,8 +600,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/3-键盘动态改变视点.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "6-透视投影",
@@ -621,8 +621,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/6-透视投影.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "7-三位一体-mvp",
@@ -642,8 +642,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/7-三位一体-mvp.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "8-画家算法应用",
@@ -663,8 +663,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/8-画家算法应用.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "单节点绘制",
@@ -684,8 +684,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/4-层次模型/单节点绘制.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "多节点绘制",
@@ -705,8 +705,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/4-层次模型/多节点绘制.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "matrix-transform-composite",
@@ -726,8 +726,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/04-矩阵变换/matrix-transform-composite.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "axis-angle",
@@ -750,8 +750,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/3d-model/axis-angle.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "euler-angle",
@@ -772,8 +772,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/3d-model/euler-angle.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "04-彩色三角形",
@@ -794,8 +794,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/04-彩色三角形.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "12-魔方",
@@ -815,8 +815,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/12-魔方.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "14-正片叠底",
@@ -836,8 +836,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/14-正片叠底.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "16-纹理转场",
@@ -857,8 +857,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/16-纹理转场.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "18-换装达人",
@@ -878,8 +878,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/18-换装达人.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "1-单纹理",
@@ -900,8 +900,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/1-单纹理.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "2-多重纹理",
@@ -922,8 +922,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/2-多重纹理.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "多重纹理雾气效果draweelemnts",
@@ -944,8 +944,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/多重纹理雾气效果draweelemnts.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "combine",
@@ -966,8 +966,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels-shader/combine.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "particle-pixels-shader",
@@ -988,8 +988,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels-shader/particle-pixels-shader.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "texture",
@@ -1010,8 +1010,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels-shader/texture.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "texture-wrap",
@@ -1031,8 +1031,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/06-颜色与纹理/07-纹理.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "pixel-processing",
@@ -1052,8 +1052,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels/index1.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "01-打印向量",
@@ -1074,8 +1074,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/01-打印向量.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "09-struct",
@@ -1096,8 +1096,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/09-struct.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "12-函数",
@@ -1118,8 +1118,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/12-函数.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "13-限定词",
@@ -1140,8 +1140,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/13-限定词.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "15-渐变的画布",
@@ -1161,8 +1161,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/15-渐变的画布.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "20-径向渐变",
@@ -1182,8 +1182,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/20-径向渐变.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "22-三点渐变",
@@ -1203,8 +1203,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/22-三点渐变.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "23-杂色",
@@ -1224,8 +1224,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/23-杂色.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "25-肌理",
@@ -1245,8 +1245,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/25-肌理.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "26-放射",
@@ -1266,8 +1266,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/26-放射.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "33-湍流",
@@ -1287,8 +1287,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/33-湍流.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "34-全景图",
@@ -1308,8 +1308,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/34-全景图.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "35-金属按钮",
@@ -1329,8 +1329,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/35-金属按钮.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "grids",
@@ -1351,8 +1351,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/grids.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "mandelbrot",
@@ -1373,8 +1373,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/mandelbrot.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "maze",
@@ -1395,8 +1395,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/maze.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "random",
@@ -1417,8 +1417,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/repeat-and-random/random.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "color-cubehelix",
@@ -1438,8 +1438,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-cubehelix.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "color-hints-hsl",
@@ -1459,8 +1459,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-hints-hsl.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "color-hints-rgb",
@@ -1480,8 +1480,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-hints-rgb.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "color-hsl-problem",
@@ -1501,8 +1501,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-hsl-problem.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "color-lab",
@@ -1522,8 +1522,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-lab.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "basic-noise",
@@ -1544,8 +1544,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/basic-noise.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "cellular-noise",
@@ -1566,8 +1566,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/cellular-noise.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "clouds",
@@ -1588,8 +1588,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/clouds.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "gradient-noise",
@@ -1610,8 +1610,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/gradient-noise.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "noise-lines",
@@ -1632,8 +1632,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise-lines.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "noise-sdf",
@@ -1654,8 +1654,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise-sdf.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "noise-sky",
@@ -1676,8 +1676,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise-sky.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "noise2d",
@@ -1698,8 +1698,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise2d.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "simplex-noise",
@@ -1720,8 +1720,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/simplex-noise.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "bud",
@@ -1742,8 +1742,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/bud.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "circle-polar-shader",
@@ -1764,8 +1764,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/circle-polar-shader.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "clover",
@@ -1786,8 +1786,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/clover.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "conic",
@@ -1808,8 +1808,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/conic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "hsvwheel",
@@ -1830,8 +1830,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/hsvwheel.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "rose",
@@ -1852,8 +1852,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/rose.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "rose2",
@@ -1874,8 +1874,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/rose2.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "basic-shaping-functions",
@@ -1896,8 +1896,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/basic-shaping-functions.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "circle-shaping-functions",
@@ -1918,8 +1918,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-shaping-functions.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "circle-particle",
@@ -1940,8 +1940,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-particle.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "clip",
@@ -1962,8 +1962,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/clip.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "line-mouse",
@@ -1984,8 +1984,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/line-mouse.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "mg-line",
@@ -2006,8 +2006,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/line.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "lineseg-mouse",
@@ -2028,8 +2028,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/lineseg-mouse.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "progress",
@@ -2050,8 +2050,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/progress.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "triangles",
@@ -2072,8 +2072,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/triangles.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "repeat-patterns",
@@ -2093,8 +2093,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-repeat.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "Metaball",
@@ -2117,8 +2117,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/city-realtime-webgl/city-realtime/Metaball.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "BlindsTransition",
@@ -2141,8 +2141,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/city-realtime-webgl/city-realtime/BlindsTransition.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "bezier-easing",
@@ -2163,8 +2163,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/bezier-easing.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "cellular-animation",
@@ -2185,8 +2185,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/cellular-animation.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "fragment-rotation-animator",
@@ -2207,8 +2207,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/fragment-rotation-animator.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "frame-animate",
@@ -2229,8 +2229,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/frame-animate.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "lerp-easing",
@@ -2251,8 +2251,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/lerp-easing.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "particle",
@@ -2273,8 +2273,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/particle.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "vertex-move-animator",
@@ -2295,8 +2295,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-move-animator.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "vertex-move-easing",
@@ -2317,8 +2317,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-move-easing.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "vertex-rotation",
@@ -2339,8 +2339,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-rotation.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "vertex-rotation-animator",
@@ -2361,8 +2361,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/vertex-rotation-animator.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "animate-delta",
@@ -2382,8 +2382,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/animate-delta.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "animate-time",
@@ -2403,8 +2403,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/animate-time.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "animator",
@@ -2424,8 +2424,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/animator.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "lerp-bezier-css",
@@ -2445,8 +2445,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/lerp-bezier-css.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "lerp-bezier",
@@ -2466,8 +2466,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/lerp-bezier.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "lerp-animate",
@@ -2487,8 +2487,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/lerp-animate.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-webgl-particles",
@@ -2508,8 +2508,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/webgl_particles/index-webgl-particles.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "covid-dynamic",
@@ -2531,8 +2531,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/covid-vis/covid-dynamic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "covid-static",
@@ -2554,8 +2554,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/covid-vis/covid-static.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "mercator-topojson",
@@ -2577,8 +2577,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/covid-vis/mercator-topojson.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "d3-dom",
@@ -2598,8 +2598,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3/d3-dom.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "d3-spritejs",
@@ -2619,8 +2619,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3/d3-spritejs.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "bar-graph",
@@ -2640,8 +2640,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3-spritejs/bar-graph.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "force",
@@ -2661,8 +2661,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/d3-spritejs/force.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "charts",
@@ -2684,8 +2684,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "charts2",
@@ -2706,8 +2706,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts2.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "charts3",
@@ -2728,8 +2728,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts3.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "charts4",
@@ -2750,8 +2750,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/charts4.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "source",
@@ -2771,8 +2771,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data/park-people/source.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "areagraph",
@@ -2793,8 +2793,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/areagraph.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "bargraph-data-graph-css",
@@ -2814,8 +2814,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/bargraph-data-graph-css.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "linegraph",
@@ -2835,8 +2835,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/linegraph.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "piegraph",
@@ -2856,8 +2856,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-css/piegraph.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "bargraph-data-graph-svg",
@@ -2877,8 +2877,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/data-graph-svg/bargraph-data-graph-svg.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "area",
@@ -2898,8 +2898,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/area.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "bar",
@@ -2919,8 +2919,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/bar.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "basic",
@@ -2940,8 +2940,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/basic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "line-bar",
@@ -2961,8 +2961,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/line-bar.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "g-line",
@@ -2982,8 +2982,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/line.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "pie",
@@ -3003,8 +3003,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/pie.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "g-radar",
@@ -3024,8 +3024,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/radar.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "phong",
@@ -3046,8 +3046,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/lights/phong.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "specular",
@@ -3068,8 +3068,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/lights/specular.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "g-cube",
@@ -3089,8 +3089,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/normal-maps/cube.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "rock",
@@ -3110,8 +3110,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/normal-maps/rock.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "bloom",
@@ -3132,8 +3132,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pass/bloom.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "blur",
@@ -3154,8 +3154,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pass/blur.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "mg-smoke",
@@ -3176,8 +3176,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pass/smoke.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "ogl-lights",
@@ -3197,8 +3197,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/lights/ambient-light.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "path-intersection-record",
@@ -3219,8 +3219,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/misc/path-intersection-record.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "video",
@@ -3240,8 +3240,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/misc/video.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "fill-canvas2d",
@@ -3262,8 +3262,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polygon-fill/fill-canvas2d.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "canvas2d",
@@ -3285,8 +3285,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polyline-curve/canvas2d.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "webgl-lines-extrude",
@@ -3308,8 +3308,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polyline-curve/webgl-lines-extrude.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "webgl-lines",
@@ -3331,8 +3331,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/polyline-curve/webgl-lines.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "cubic",
@@ -3352,8 +3352,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/bezier/cubic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "quadratic",
@@ -3373,8 +3373,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/bezier/quadratic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-hierarchy",
@@ -3394,29 +3394,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/canvas/hierarchy/index-hierarchy.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
-  },
-  {
-    "id": "mg-test",
-    "library": "webgl",
-    "title": "画布",
-    "titleEn": null,
-    "description": "Canvas 2D 示例。",
-    "category": "2D 图形算法",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 157,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/canvas/test.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-coordinates",
@@ -3431,13 +3410,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 158,
+    "sortOrder": 157,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/coordinates/index-coordinates.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-parametric",
@@ -3452,13 +3431,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 159,
+    "sortOrder": 158,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/parametric/index-parametric.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-parametric-polar",
@@ -3473,13 +3452,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 160,
+    "sortOrder": 159,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/parametric-polar/index-parametric-polar.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-parametric2",
@@ -3494,13 +3473,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 161,
+    "sortOrder": 160,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/parametric2/index-parametric2.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "polygon2d-collision",
@@ -3515,13 +3494,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 162,
+    "sortOrder": 161,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/triangluations/polygon2d-collision.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "polygon2d",
@@ -3536,13 +3515,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 163,
+    "sortOrder": 162,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/triangluations/polygon2d.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "trianglu-polygon",
@@ -3557,13 +3536,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 164,
+    "sortOrder": 163,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/triangluations/trianglu-polygon.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-vector-draw",
@@ -3578,13 +3557,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 165,
+    "sortOrder": 164,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/vector_draw/index-vector-draw.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-vector-tree",
@@ -3599,13 +3578,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 166,
+    "sortOrder": 165,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/vector_tree/index-vector-tree.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "turtle-sketch",
@@ -3620,13 +3599,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 167,
+    "sortOrder": 166,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/sketch/index7-sketch.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "canvas-circles",
@@ -3641,13 +3620,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 168,
+    "sortOrder": 167,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-basic/canvas-circles.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "ogl-circles",
@@ -3662,13 +3641,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 169,
+    "sortOrder": 168,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-basic/ogl-circles.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "svg-circles",
@@ -3683,13 +3662,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 170,
+    "sortOrder": 169,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-basic/svg-circles.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "point-primitives-circle",
@@ -3705,13 +3684,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 171,
+    "sortOrder": 170,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/point-primitives-circle.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "point-primitives-rect",
@@ -3727,13 +3706,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 172,
+    "sortOrder": 171,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/point-primitives-rect.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "spots-batch",
@@ -3748,13 +3727,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 173,
+    "sortOrder": 172,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/spots-batch.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "spots-normal",
@@ -3769,13 +3748,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 174,
+    "sortOrder": 173,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/spots-normal.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "spots-points-batch",
@@ -3791,13 +3770,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 175,
+    "sortOrder": 174,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/spots-points-batch.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "random-shapes-1",
@@ -3812,13 +3791,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 176,
+    "sortOrder": 175,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-webgl/random-shapes-1.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "random-triangles-1",
@@ -3833,13 +3812,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 177,
+    "sortOrder": 176,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-webgl/random-triangles-1.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "random-shapes-perf",
@@ -3854,34 +3833,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 178,
+    "sortOrder": 177,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance_canvas/random-shapes.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
-  },
-  {
-    "id": "index-demos",
-    "library": "webgl",
-    "title": "SpriteJS",
-    "titleEn": null,
-    "description": "SpriteJS 演示示例。",
-    "category": "3D 场景与地球",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 179,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/vis-geo-earth/demos/index-demos.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "b-globe",
@@ -3898,13 +3856,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 180,
+    "sortOrder": 178,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/b-globe.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "beam",
@@ -3920,13 +3878,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 181,
+    "sortOrder": 179,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/beam.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "mars",
@@ -3941,13 +3899,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 182,
+    "sortOrder": 180,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/mars.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "normalmap",
@@ -3962,13 +3920,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 183,
+    "sortOrder": 181,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/normalmap.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "g-test",
@@ -3983,13 +3941,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 184,
+    "sortOrder": 182,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/test.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "with-texture",
@@ -4004,13 +3962,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 185,
+    "sortOrder": 183,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/with-texture.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "mg-cube",
@@ -4026,13 +3984,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 186,
+    "sortOrder": 184,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-basic/cube.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "cylinder-3d-basic",
@@ -4048,13 +4006,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 187,
+    "sortOrder": 185,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-basic/cylinder-3d-basic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "cylinder-clip",
@@ -4070,13 +4028,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 188,
+    "sortOrder": 186,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-camera/cylinder-clip.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "ogl-basic",
@@ -4091,13 +4049,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 189,
+    "sortOrder": 187,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-camera/ogl-basic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-basic",
@@ -4112,13 +4070,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 190,
+    "sortOrder": 188,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/canvas/basic/index-basic.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "index-basic-2",
@@ -4133,13 +4091,13 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 191,
+    "sortOrder": 189,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/svg/basic/index-basic-2.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
     "id": "cylinder-camera",
@@ -4154,12 +4112,12 @@
     ],
     "difficulty": null,
     "sourceUrl": null,
-    "sortOrder": 192,
+    "sortOrder": 190,
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/3d-camera/cylinder-perspective.webp",
-    "createdAt": "2026-10-07T04:20:19.775Z",
-    "updatedAt": "2026-10-07T04:20:19.775Z"
+    "createdAt": "2026-10-07T05:42:47.448Z",
+    "updatedAt": "2026-10-07T05:42:47.448Z"
   }
 ]
