@@ -1,5 +1,5 @@
-// 由 scripts/gen-webgl-registry.mjs 自动生成（迁移自 curio 示例库），请勿手改。
-// 与 src/data/charts/webgl.json 的对齐由 webgl-data.test.ts 锁定。
+// 迁移自 curio 示例库（gen-webgl-registry.mjs 已于 2026-10-08 移除，curio 源已清理）——
+// 本文件为冻结数据，直接手改；与 src/data/charts/webgl.json 的对齐由 webgl-data.test.ts 锁定。
 import type { ChartExampleLocalMeta } from './manifest'
 
 export const webglLocalManifest: ChartExampleLocalMeta[] = [

@@ -3798,11 +3798,11 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
 ]
 export const antvLocalIds: Set<string> = new Set(antvLocalManifest.map((m) => m.id))
 
-// ── three：由 scripts/gen-three-registry.mjs 生成到 ./three-manifest.ts（勿手改）──
+// ── three：迁移自 curio（gen-three-registry.mjs 已移除，./three-manifest.ts 为冻结数据）──
 import { threeLocalManifest, threeLocalIds } from './three-manifest'
 export { threeLocalManifest, threeLocalIds }
 
-// ── webgl：由 scripts/gen-webgl-registry.mjs 生成到 ./webgl-manifest.ts（勿手改）──
+// ── webgl：迁移自 curio（gen-webgl-registry.mjs 已移除，./webgl-manifest.ts 为冻结数据）──
 import { webglLocalManifest, webglLocalIds, webglCategoryOrder } from './webgl-manifest'
 export { webglLocalManifest, webglLocalIds, webglCategoryOrder }
 

@@ -32,21 +32,30 @@ webgl/
   84 个示例全挂（GL_RENDERER_FIX.md）；两份 UMD md5 相同。
 - `loadScript('/graphics|/mygrapics/...')` 运行时加载的 spritejs/d3/topojson 等在
   public/{graphics,mygrapics}/assets/external/，随引用裁剪拷入。
-- 9 条 id 改名（RENAMES in gen-webgl-registry.mjs）：跨源重名 cube/test/line +
+- 9 条 id 改名（原 RENAMES 表，见 git 历史的 gen-webgl-registry.mjs）：跨源重名 cube/test/line +
   gauge/radar 撞 echarts + smoke 撞 three——mg-/g- 前缀消歧，组件内部无 id 自引用，安全。
 - 169 条空洞描述（「通过标准渲染流程呈现」模板句）已按 tags 自动重写（rewriteDescription）；
   city-realtime-webgl 2 条手写文案原样保留。
+- 2026-10-07 分类归并：57 个源目录名归并为 11 个语义分类（数据按分类全局排序，
+  顺序表 webglCategoryOrder 在 webgl-manifest.ts）。
+- 2026-10-08 空壳下架：mg-test（画布）与 index-demos（SpriteJS）为 curio 侧空脚手架，
+  325→323 条盘面（本库现役 191，其余为迁移后各轮治理下架，见数据文件与提交历史）。
 
 ## 类型检查
 
 `src/chart-examples/webgl` 已加入 tsconfig exclude（同 three 的理由：curio 转换稿按
 类型宽松现实写作，逐条修会破坏与上游一致性）。jsm-compat 以 .js 为主天然不在检查范围。
 
-## 再生成 / 校验
+## 数据维护（2026-10-08 起）
+
+**gen-webgl-registry.mjs 已移除、curio 侧四源已清理**——webgl.json / webgl-manifest.ts
+转为冻结数据，条目级增删改直接手改这两个文件（webgl-data.test.ts 三方一致性会兜底）。
+gen 重跑会从 curio 原版覆盖组件文件（曾冲掉 path-intersection-record 的手修），这是移除
+它的直接原因；历史上需跨源重建时去 git 历史找 gen 脚本。
 
 ```bash
-node scripts/gen-webgl-registry.mjs            # 幂等重跑（按 id 集合替换式合并）
 node scripts/sweep-webgl.mjs                   # 逐条渲染清扫（前置：preview 4173）
+node scripts/audit-webgl-presentation.mjs webgl  # 呈现质量审计（空媒体/破图/死画布）
 node scripts/convert-webgl-thumbs.mjs          # 封面 → webp（640/q78，已执行）
 ```
 
