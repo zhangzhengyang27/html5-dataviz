@@ -68,16 +68,11 @@ const renderFailCount = await page.getByText('渲染失败').count()
 if (renderFailCount > 0) failures.push('图表详情页出现"渲染失败"文案（图表未成功初始化）')
 console.log(`图表详情 canvas 数: ${detailCanvas}, 渲染失败文案: ${renderFailCount}`)
 
-// 源代码弹窗：打开 → 出现 → 关闭 → 移除（rAF 正常的独立 Chromium 下验证 Transition 全流程）
-await page.locator('.title-actions [title="查看源代码"]').click()
-await page.waitForSelector('.scm', { timeout: 5000 })
-await page.locator('.scm__close').click()
-try {
-  await page.waitForSelector('.scm', { state: 'detached', timeout: 5000 })
-  console.log('源代码弹窗开合正常')
-} catch {
-  failures.push('源代码弹窗关闭失败（leave 动画未完成或事件绑定断裂）')
-}
+// 详情页 UI 精简（2026-10-14）：「实时预览」标签条与右上四按钮组（含源代码弹窗入口）
+// 已移除——断言其不再渲染，防回归。
+if ((await page.locator('.chart-panel__head').count()) > 0) failures.push('详情页仍渲染「实时预览」标签条（应已移除）')
+if ((await page.locator('.title-actions').count()) > 0) failures.push('详情页仍渲染右上按钮组（应已移除）')
+console.log('详情页精简态（无标签条/按钮组）正常')
 
 // three/webgl 详情沉浸态：整页即示例——顶部导航/页头/按钮组全部移除，
 // 右下角「查看代码」直链仓库内示例源文件（src/chart-examples/...）
