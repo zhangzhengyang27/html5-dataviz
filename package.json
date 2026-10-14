@@ -67,6 +67,7 @@
     "pinia": "^2.1.0",
     "postprocessing": "^6.39.5",
     "rhino3dm": "^8.35.0",
+    "supercluster": "^9.1.0",
     "three": "^0.186.1",
     "three-bvh-csg": "^0.0.18",
     "three-good-godrays": "^0.12.1",

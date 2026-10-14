@@ -59,9 +59,9 @@ async function onReady(ctx: any) {
   class SweepShader extends Cesium.CustomShader {
   
       constructor(opt: any = {}) {
-          const { sweepColor = new Cesium.Color.fromCssColorString('green'),
-              mixColor1 = new Cesium.Color.fromCssColorString('red'),
-              mixColor2 = new Cesium.Color.fromCssColorString('white')
+          const { sweepColor = Cesium.Color.fromCssColorString('green'),
+              mixColor1 = Cesium.Color.fromCssColorString('red'),
+              mixColor2 = Cesium.Color.fromCssColorString('white')
           } = opt;
   
           super({

@@ -8,6 +8,9 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import Supercluster from 'supercluster'
+// 原稿经 HTML 全局 script（CDN）取 Supercluster，改用 npm 包注入同一全局
+;(globalThis as any).Supercluster = Supercluster
 
 
 const props = defineProps({

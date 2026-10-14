@@ -70,7 +70,9 @@ function onReady(ctx: any) {
       maxWidth: '100px' // 最小宽度
   })
   // 转换遗留:原 HTML 全局变量,此处声明保持行为(未定义即抛错)
-  let box: any
+  let box: any = document.createElement('div') // 原 HTML 全局容器缺失，补建挂 viewer 容器
+  box.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;'
+  viewer.container.appendChild(box)
   // 将弹窗元素添加到CSS容器中
   box.appendChild(trackInfoElement)
   // 监听场景更新事件

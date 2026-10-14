@@ -70,6 +70,25 @@ node scripts/sweep-cesium.mjs                     # 逐条渲染清扫（前置�
 node scripts/audit-webgl-presentation.mjs cesium  # 呈现质量审计（空媒体/破图/死画布）
 ```
 
+## 已知缺陷（curio 原版存量，迁移时修复 11 条、遗留 2 条）
+
+迁移 sweep 全量清扫揪出的组件级缺陷（curio 原版即坏——原 HTML 胶水/CDN 全局脚本在
+Vue 转换稿中丢失，curio 的 E2E 从未覆盖 cesium 示例渲染所以从未暴露）。已修复 11 条：
+cz-cssElement/cssElementTrack/drawDivElement（css2d 容器转换丢失→补建挂 viewer 容器）、
+cz-flyLine/curvePipe（`new Event()` 误用 DOM 构造器→Cesium.Event）、ripple/tilesShader/
+dynamicWallSimple（`new Cesium.Color.fromCssColorString` 静态方法误 new）、ripple
+（`Cesium.defaultValue` 1.142 已移除→`??`）、gradienGeojsonFace（ES2022 类字段遮蔽
+createPropertyDescriptor accessor→`declare`）、gaodeTrans（AmapMercatorTilingScheme
+全局类丢失→Cesium.WebMercatorTilingScheme）、multPointCluster（Supercluster CDN 全局
+→npm 包注入）、3DheatMap（heatmap 容器 getElementById null→viewer 容器回退）、
+viewshedSphere（TILESET_URL 全局丢失→本地 3dtiles 路径）。
+
+**遗留 2 条（依赖原 HTML 大块胶水，未修，页面显示错误提示）**：
+- `echartsFlyLine`：依赖原 HTML 注入的 `globalThis.echarts`（含 echarts-gl 的 GLMap
+  自定义坐标系 glue——非官方包导出，需整块移植）
+- `viewshedSphere`：依赖原 HTML 引入的 3147 行 viewshedSphere.js（视域分析器，顶层
+  GUI 副作用 + npm `import 'cesium'`，直接搬会把 27MB 引擎打进 bundle，需工厂化改造）
+
 ## 防线
 
 - `cesium-data.test.ts`：cesium.json ↔ manifest ↔ 封面文件三方一致 + 分类结构锁 +

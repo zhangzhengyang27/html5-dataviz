@@ -83,7 +83,7 @@ function onReady(ctx: any) {
   
       constructor(image: any, color = Color.WHITE, duration = 1000, repeat = 60) {
   
-          this._definitionChanged = new (Event as any)()
+          this._definitionChanged = new Cesium.Event() // 原稿误用 DOM Event 构造器，对齐 Cesium.Event
   
           this._color = undefined
   

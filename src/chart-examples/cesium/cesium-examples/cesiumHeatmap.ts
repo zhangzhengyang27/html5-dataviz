@@ -968,6 +968,6 @@ function createHeatmapContainer(heatmapState: any) {
   heatmapState.containerElement.style.height = `${heatmapState.canvasWidth}px`
   heatmapState.containerElement.style.position = 'absolute'
   heatmapState.containerElement.style.display = 'none'
-  const mapContainer = window.document.getElementById(heatmapState.viewer.container.id)!
+  const mapContainer = window.document.getElementById(heatmapState.viewer.container.id) ?? heatmapState.viewer.container!
   mapContainer.appendChild(heatmapState.containerElement)
 }

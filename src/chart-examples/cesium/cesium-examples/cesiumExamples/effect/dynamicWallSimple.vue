@@ -116,7 +116,7 @@ function onReady(ctx: any) {
                   // 材质参数配置
                   uniforms: {
                       // 围墙颜色设置为橙红色
-                      color: new Cesium.Color.fromCssColorString("rgba(238, 85, 34, 1)"),
+                      color: Cesium.Color.fromCssColorString("rgba(238, 85, 34, 1)"),
                       // 流动效果使用的纹理图片路径
                       image: HOST + "files/images/colors.png",
                       // 动画流动速度

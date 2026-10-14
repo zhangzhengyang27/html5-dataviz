@@ -57,7 +57,7 @@ function onReady(ctx: any) {
       new Cesium.UrlTemplateImageryProvider({
           url: '/external-examples/3d-file-server/map/Gaode/tiles/{z}/{x}/{y}.png',
           maximumLevel: 18,
-          tilingScheme: new AmapMercatorTilingScheme()
+          tilingScheme: new Cesium.WebMercatorTilingScheme() // 原稿依赖 HTML 全局类（转换丢失），高德瓦片即 web 墨卡托切割
       })
   )
   
@@ -115,7 +115,7 @@ function onReady(ctx: any) {
           new Cesium.UrlTemplateImageryProvider({
               url: '/external-examples/3d-file-server/map/Gaode/tiles/{z}/{x}/{y}.png',
               maximumLevel: 18,
-              tilingScheme: value === '纠偏校正' ? new AmapMercatorTilingScheme() : null
+              tilingScheme: value === '纠偏校正' ? new Cesium.WebMercatorTilingScheme() : null // 原稿依赖 HTML 全局类，高德瓦片即 web 墨卡托切割
           })
       )
   });

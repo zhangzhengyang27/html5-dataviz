@@ -106,7 +106,9 @@ function onReady(ctx: any) {
       const { camera, scene } = viewer
   
   // 转换遗留:原 HTML 全局变量
-  let css2dContainer: any
+  let css2dContainer: any = document.createElement('div') // 原 HTML 里的全局容器在 Vue 转换稿中缺失，补建
+  css2dContainer.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;'
+  viewer.container.appendChild(css2dContainer)
       css2dContainer.appendChild(DOM)
   
       const destroy = viewer.scene.postRender.addEventListener(() => {

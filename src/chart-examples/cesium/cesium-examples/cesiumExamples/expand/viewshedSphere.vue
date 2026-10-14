@@ -57,7 +57,7 @@ async function onReady(ctx: any) {
 
   viewer.scene.globe.depthTestAgainstTerrain = true
   
-  const tileset = await Cesium.Cesium3DTileset.fromUrl((globalThis as any).TILESET_URL)
+  const tileset = await Cesium.Cesium3DTileset.fromUrl('/external-examples/3d-file-server/3dtiles/test/tileset.json')
   viewer.scene.primitives.add(tileset)
   await viewer.flyTo(tileset)
   
