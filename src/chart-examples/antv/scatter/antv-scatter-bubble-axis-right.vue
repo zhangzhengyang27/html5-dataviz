@@ -78,12 +78,12 @@ const payload = {
   options: {
     appendPadding: 30,
     data: processData,
-    xField: 'x',
-    seriesField: 'type',
-    yField: 'y',
-    colorField: 'type',
+    xField: 'probability',
+    seriesField: 'numbEmployed',
+    yField: 'education',
+    colorField: 'numbEmployed',
     size: [2, 16],
-    sizeField: 'y',
+    sizeField: 'education',
     shape: 'circle',
     yAxis: {
       nice: false,

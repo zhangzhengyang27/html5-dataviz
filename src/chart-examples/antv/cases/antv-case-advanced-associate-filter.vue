@@ -35,11 +35,11 @@ const data = [
   { x: '六月', y: 18, type: '二类' },
 ]
 const payload = {
-  plotClass: 'Column',
+  plotClass: 'Pie',
   options: {
     data: pieData,
     colorField: 'type',
-    angleField: 'y',
+    angleField: 'value',
     label: { type: 'inner' },
     tooltip: false,
     state: {

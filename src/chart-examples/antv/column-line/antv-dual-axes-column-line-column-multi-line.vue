@@ -39,22 +39,11 @@ const transformData = [
   { time: '2024-05', count: 28, type: 'pv' },
   { time: '2024-06', count: 18, type: 'pv' },
 ]
-const data = [
-  { year: '1991', value: 3, count: 10 },
-  { year: '1992', value: 4, count: 8 },
-  { year: '1993', value: 3.5, count: 12 },
-  { year: '1994', value: 5, count: 9 },
-  { year: '1995', value: 4.9, count: 13 },
-  { year: '1996', value: 6, count: 11 },
-  { year: '1997', value: 7, count: 14 },
-  { year: '1998', value: 9, count: 12 },
-  { year: '1999', value: 13, count: 15 },
-]
 const payload = {
   plotClass: 'DualAxes',
   options: {
     data: [uvData, transformData],
-    xField: 'year',
+    xField: 'time',
     yField: ['value', 'count'],
     geometryOptions: [
       {

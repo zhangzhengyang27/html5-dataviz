@@ -28,22 +28,11 @@ const lineData = [
   { month: '2024-02', value: 25, type: 'uv' },
   { month: '2024-03', value: 30, type: 'uv' },
 ]
-const data = [
-  { year: '1991', value: 3, count: 10 },
-  { year: '1992', value: 4, count: 8 },
-  { year: '1993', value: 3.5, count: 12 },
-  { year: '1994', value: 5, count: 9 },
-  { year: '1995', value: 4.9, count: 13 },
-  { year: '1996', value: 6, count: 11 },
-  { year: '1997', value: 7, count: 14 },
-  { year: '1998', value: 9, count: 12 },
-  { year: '1999', value: 13, count: 15 },
-]
 const payload = {
   plotClass: 'DualAxes',
   options: {
     data: [columnData, lineData],
-    xField: 'year',
+    xField: 'month',
     yField: ['value', 'value'],
     geometryOptions: [
       {

@@ -38,9 +38,9 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data: plotData,
-    xField: 'x',
-    seriesField: 'type',
-    yField: 'y',
+    xField: 'action',
+    seriesField: 'action',
+    yField: 'pv',
     conversionTag: {
       offset: 0,
       spacing: 8,

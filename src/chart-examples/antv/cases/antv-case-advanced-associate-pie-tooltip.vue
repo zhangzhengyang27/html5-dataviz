@@ -43,7 +43,7 @@ const payload = {
         formatter: (v) => `${(v * 100).toFixed(0)}%`,
       },
     },
-    angleField: 'y',
+    angleField: 'value',
     colorField: 'type',
     radius: 0.8,
     legend: false,

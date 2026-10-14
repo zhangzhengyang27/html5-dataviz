@@ -42,14 +42,17 @@ const payload = {
   },
 }
 
-onMounted(() => {
+onMounted(async () => {
   try {
     const PlotClass = G2Plot[payload.plotClass]
     if (!PlotClass) {
       throw new Error('未知的 G2Plot 图表类型: ' + payload.plotClass)
     }
     chart = new PlotClass(chartRef.value, payload.options)
-    chart.render()
+    await chart.render().catch((e) => {
+      console.error('[sunburst-probe] render 异步拒绝:', e?.message ?? e, e?.stack?.slice(0, 200))
+      throw e
+    })
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
     error.value = msg

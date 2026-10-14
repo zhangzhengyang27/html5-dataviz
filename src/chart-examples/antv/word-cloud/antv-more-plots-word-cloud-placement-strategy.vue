@@ -39,10 +39,9 @@ const payload = {
   plotClass: 'WordCloud',
   options: {
     data,
-    wordField: 'name',
+    wordField: 'x',
     weightField: 'value',
-    colorField: 'type',
-    wordStyle: {
+        wordStyle: {
       fontFamily: 'Verdana',
       fontSize: 16,
       rotation: 0,

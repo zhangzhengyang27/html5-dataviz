@@ -31,7 +31,7 @@ const payload = {
   options: {
     data: [data, data],
     xField: 'year',
-    yField: ['consumeTime', 'completeTime'],
+    yField: ['value', 'value'],
     limitInPlot: false,
     padding: [10, 20, 80, 30], // 需要设置底部 padding 值，同 css
     slider: {},

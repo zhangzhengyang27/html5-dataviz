@@ -43,12 +43,12 @@ const plots = [
   {
     type: 'line',
     region: { start: { x: 0, y: 0 }, end: { x: 1, y: 0.5 } },
-    options: { data, xField: 'x', yField: 'y' },
+    options: { data, xField: 'time', yField: 'type' },
   },
   {
     type: 'column',
     region: { start: { x: 0, y: 0.5 }, end: { x: 1, y: 1 } },
-    options: { data, xField: 'x', yField: 'y' },
+    options: { data, xField: 'time', yField: 'type' },
   },
 ]
 const payload = {
@@ -66,7 +66,7 @@ const payload = {
         },
         options: {
           data: data1,
-          angleField: 'y',
+          angleField: 'type',
           colorField: 'type',
           radius: 0.6,
           label: {
@@ -82,7 +82,7 @@ const payload = {
         type: 'pie',
         options: {
           data: data2,
-          angleField: 'y',
+          angleField: 'type',
           colorField: 'type',
           radius: 0.88,
           innerRadius: 0.68,

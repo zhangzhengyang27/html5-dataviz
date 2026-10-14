@@ -16,18 +16,18 @@ const error = ref('')
 let chart = null
 
 const data = [
-  { x: '品类 1', low: 220, q1: 420, median: 560, q3: 680, high: 840 },
-  { x: '品类 2', low: 180, q1: 380, median: 520, q3: 640, high: 790 },
-  { x: '品类 3', low: 260, q1: 450, median: 590, q3: 720, high: 880 },
-  { x: '品类 4', low: 200, q1: 400, median: 540, q3: 660, high: 820 },
-  { x: '品类 5', low: 240, q1: 430, median: 575, q3: 700, high: 860 },
+  { x: '品类 1', low: 220, q1: 420, median: 560, q3: 680, high: 840, Species: '组2' },
+  { x: '品类 2', low: 180, q1: 380, median: 520, q3: 640, high: 790, Species: '组1' },
+  { x: '品类 3', low: 260, q1: 450, median: 590, q3: 720, high: 880, Species: '组2' },
+  { x: '品类 4', low: 200, q1: 400, median: 540, q3: 660, high: 820, Species: '组1' },
+  { x: '品类 5', low: 240, q1: 430, median: 575, q3: 700, high: 860, Species: '组2' },
 ]
 const payload = {
   plotClass: 'Box',
   options: {
     data,
     xField: 'x',
-    yField: 'y',
+    yField: ['low', 'q1', 'median', 'q3', 'high'],
     groupField: 'Species',
   },
 }

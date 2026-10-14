@@ -39,10 +39,9 @@ const payload = {
   plotClass: 'WordCloud',
   options: {
     data,
-    wordField: 'name',
+    wordField: 'x',
     weightField: 'value',
-    colorField: 'type',
-    imageMask:
+        imageMask:
       'https://gw.alipayobjects.com/mdn/rms_2274c3/afts/img/A*07tdTIOmvlYAAAAAAAAAAABkARQnAQ',
     wordStyle: {
       fontFamily: 'Verdana',

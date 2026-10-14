@@ -34,7 +34,7 @@ const payload = {
   options: {
     data: [data, data],
     xField: 'year',
-    yField: ['consumeTime', 'completeTime'],
+    yField: ['value', 'value'],
     meta: {
       consumeTime: {
         alias: '产出耗时',
