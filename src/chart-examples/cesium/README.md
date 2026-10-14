@@ -1,0 +1,78 @@
+# cesium 示例库（迁移自 curio）
+
+本目录是「Cesium」示例库（`/charts/cesium`，独立顶级导航），2026-10-14 从 curio 项目
+cesium-examples 源迁入 **77 条**（registry 78 条减 1 条隐藏调试页 `tools/test`），
+7 个语义分类：基础功能 26 / 图层管理 13 / 视觉特效 7 / 进阶特效 19 / 离线应用 5 /
+工具方法 3 / 综合应用 4（教学序 `cesiumCategoryOrder` 在 `../cesium-manifest.ts`）。
+
+## 引擎加载（与 curio 同模式）
+
+引擎**不经 npm 打包**：共享壳 `CesiumExampleScene.vue` 动态注入
+`<script src="/node_modules/cesium/Build/Cesium/Cesium.js">` 用 `window.Cesium`，
+Build 产物按自身 src 推导 Workers/Assets 基址（无需 CESIUM_BASE_URL）。dev 由 Vite
+直接伺服；prod 由 `scripts/copy-cesium-deps.mjs`（build script 已接）把
+`node_modules/cesium/{Source,Build/package.json}` 按原路径补进 `dist/node_modules/`。
+
+**版本冻结 cesium@1.142.0**：组件里有 `viewer._cesiumWidget._creditContainer` 私有 API
+写法与 `cesium-transform-controls`（其裸 `'cesium'` 导入解析到 npm 包、打包进 cesium-vendor
+懒加载 chunk，仅 `transformControls` 页面加载），升级版本需整库回归。
+
+## 零外链离线化（本站硬前提，壳组件集中补丁）
+
+| 处置 | 条目 | 方式 |
+|---|---|---|
+| ArcGIS 在线底图 | 76 条的背景板 | 壳内把 `ArcGisMapServerImageryProvider.fromUrl` 重定向到本地单张全球影像 `images/offlineLayer/world_img.jpg`（117 处调用一次覆盖，组件零改动） |
+| 天地图 WMTS | 5 条（tiandituLayer/wmts/boundBorder/switchView/cesiumAndThree） | 教学点=在线服务本身。无 `VITE_TDT_TOKEN` 时壳内把 WMTS 构造器替换为透明 1px（data URL 零请求）+ 挂降级提示条 |
+| github.io gz-city tileset | 3 条（cityLight/tilesShader/smartCity） | 改用本地 `3dtiles/test/tileset.json`（CityLight 原版另引用已死链 guangfus:663） |
+| 高德/百度/mars3d/外网IP WMTS | 6 条 | UrlTemplateImageryProvider 换本地离线瓦片（`map/Gaode`、`map/Baidu`） |
+| fire.png 相对路径 | fire | curio 存量 404 缺陷，改绝对路径 |
+| WMS / Cesium Ion 地形 | wms、terrainLayer、cesium_three | **在线增强条目**（共 8 条含天地图组），离线/无 token 降级，sweep 豁免 |
+
+**在线增强豁免集（8 条）三处同步**：`sweep-cesium.mjs` 的 `ONLINE_OK`、
+`audit-webgl-presentation.mjs` 的 `ONLINE_OK`、`cesium-data.test.ts` 第 6 条锁。
+改动清单必须三处 + `cesium.json` 描述文案一起改。
+
+在线增强条目依赖的 `VITE_TDT_TOKEN` 见仓库根 `.env.example`（真实值放 `.env.local`，
+不入库）。
+
+## 布局约定
+
+```
+cesium/
+├── CesiumExampleScene.vue        # 共享壳（动态 script 加载引擎 + 离线补丁 + 泄漏防护）
+├── cesium-manifest.ts            # 库级清单（../cesium-manifest.ts，冻结数据）
+└── cesium-examples/
+    ├── cesiumConstants.ts        # VITE_TDT_TOKEN 读取（源样保留）
+    ├── cesiumHeatmap.ts          # 热力图工具（源样保留）
+    └── cesiumExamples/{分类}/{id}.vue   # 77 个示例组件
+```
+
+- 组件按 `{id}.vue` 落盘（curio 转换稿的 `{PascalCaseId}Example.vue` 命名已按 registry
+  id 全量重命名，详情页解析器 `findLocalModule` 只认 `/{id}.vue`）。
+- 4 条与既有库撞名的 id 加 `cz-` 前缀消歧（webgl 迁移 mg-/g- 先例）：
+  `cz-cssElement`、`cz-flyLine`、`cz-radar`、`cz-cityLight`（SFC 文件名同步）。
+- `@/examples/...` 引用已改写为 `@cesium-examples/...` 别名（vite.config.ts / tsconfig.json）。
+- 组件通过 `props.example.globals` 拿资产根（HOST/FILE_HOST，来自 manifest 条目）。
+
+## 类型检查
+
+`src/chart-examples/cesium` 已加入 tsconfig exclude（同 three/webgl 理由：curio
+转换稿按类型宽松现实写作，逐条修会破坏与上游一致性）。
+
+## 数据维护（迁入即冻结）
+
+cesium.json / cesium-manifest.ts 为冻结数据，条目级增删改直接手改（对齐由
+cesium-data.test.ts 兜底）。无生成器——生成脚本 gen-cesium-data.mjs 是一次性迁移
+工具，用后即删（gen 重跑覆盖手改是 webgl 库的既踩坑，见该库 README）。
+
+```bash
+node scripts/sweep-cesium.mjs                     # 逐条渲染清扫（前置：preview 4173）
+node scripts/audit-webgl-presentation.mjs cesium  # 呈现质量审计（空媒体/破图/死画布）
+```
+
+## 防线
+
+- `cesium-data.test.ts`：cesium.json ↔ manifest ↔ 封面文件三方一致 + 分类结构锁 +
+  在线增强清单同步锁。
+- `charts-data.test.ts`：id↔SFC 守恒、schema（cesium 段已并入 FILES，总数 1941）。
+- sweep-cesium 外链检测（ArcGIS/天地图等域扩容）+ badFetch 拦截兜底资产漏拷。

@@ -62,5 +62,5 @@ node scripts/convert-webgl-thumbs.mjs          # 封面 → webp（640/q78，已
 ## 防线
 
 - `webgl-data.test.ts`：webgl.json ↔ manifest ↔ 封面文件三方一致。
-- `charts-data.test.ts`：id↔SFC 守恒、schema（webgl 段已并入 FILES，总数 2013）。
+- `charts-data.test.ts`：id↔SFC 守恒、schema（webgl 段已并入 FILES，总数 1941 含 cesium 77）。
 - sweep 外链检测 + badFetch 拦截兜底资产漏拷。

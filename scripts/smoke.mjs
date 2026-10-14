@@ -8,6 +8,7 @@ const PAGES = [
   { path: '/charts/antv', name: 'charts-antv' },
   { path: '/charts/three', name: 'charts-three' },
   { path: '/charts/webgl', name: 'charts-webgl' },
+  { path: '/charts/cesium', name: 'charts-cesium' },
   { path: '/bigscreen', name: 'bigscreen-list' },
   { path: '/bigscreen/sales-analysis', name: 'bigscreen-sales' },
   { path: '/bigscreen/business-dashboard', name: 'bigscreen-business' },
@@ -15,10 +16,15 @@ const PAGES = [
   { path: '/charts/echarts/area-simple', name: 'chart-detail' },
   { path: '/charts/three/machineRoom', name: 'chart-three-detail' },
   { path: '/charts/webgl/1-刷底色', name: 'chart-webgl-detail' },
+  // cesium 详情挑纯本地一条（autoRotate：基础功能/自转，无任何在线依赖）
+  { path: '/charts/cesium/autoRotate', name: 'chart-cesium-detail' },
 ]
 
-// 内网/离线部署硬前提：不允许任何运行时外链请求
-const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com/
+// 内网/离线部署硬前提：不允许任何运行时外链请求。
+// cesium 迁移（2026-10-14）扩容：arcgisonline 底图已本地化（出现即回归）、tianditu/
+// 高德/百度/github.io/mars3d/mesonet/Ion 为在线增强域（sweep-cesium 的 ONLINE_OK
+// 豁免集单独管理，smoke 抽查页不含这些条目，故全域禁止）。
+const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com|arcgisonline|tianditu\.gov|autonavi|amap\.com|bdimg\.com|github\.io|mars3d|mesonet\.agron|iastate\.edu|39\.107\.182\.155|guangfus|cesium\.com\/ion|ion\.cesium/
 const externalRequests = []
 
 mkdirSync('smoke-shots', { recursive: true })

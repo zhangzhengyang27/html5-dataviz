@@ -22,7 +22,13 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:4173'
 const PNG_DIR = `/tmp/${LIB}-pres-audit`
 const SETTLE_MS = Number(process.env.SETTLE_MS ?? 5000)
 const CONCURRENCY = Number(process.env.SWEEP_CONCURRENCY ?? 6)
-const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com/
+// 与 smoke.mjs / sweep-cesium.mjs 同口径（cesium 迁移 2026-10-14 扩容）
+const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com|arcgisonline|tianditu\.gov|autonavi|amap\.com|bdimg\.com|github\.io|mars3d|mesonet\.agron|iastate\.edu|39\.107\.182\.155|guangfus|cesium\.com\/ion|ion\.cesium/
+// 在线增强豁免集（与 sweep-cesium.mjs / cesium-data.test.ts 三处一致）：仅放宽外链信号
+const ONLINE_OK = new Set([
+  'tiandituLayer', 'wmts', 'boundBorder', 'switchView',
+  'cesiumAndThree', 'wms', 'terrainLayer', 'cesium_three',
+])
 
 const onlyArg = process.argv.indexOf('--only')
 const only = onlyArg > -1 ? process.argv[onlyArg + 1].split(',') : null
@@ -45,7 +51,7 @@ async function checkEntry(entry) {
   page.on('console', (m) => { if (m.type() === 'error') consoleMsgs.push(m.text().slice(0, 160)) })
   page.on('pageerror', (err) => pageErrors.push(err.message.slice(0, 160)))
   page.on('response', (r) => { if (r.status() >= 400) failedRequests.push(`${r.status()} ${r.url().slice(-100)}`) })
-  page.on('request', (r) => { if (EXTERNAL_HOST.test(r.url())) failedRequests.push(`EXT ${r.url().slice(-100)}`) })
+  page.on('request', (r) => { if (EXTERNAL_HOST.test(r.url()) && !ONLINE_OK.has(entry.id)) failedRequests.push(`EXT ${r.url().slice(-100)}`) })
 
   let signals = { emptyMedia: [], brokenImgs: [], dead2d: [] }
   let canvasCount = 0
