@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'RadialBar',
   options: {
     data,
-    xField: 'year',
-    yField: 'value',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     colorField: 'type',
     isGroup: true,
     maxAngle: 270,

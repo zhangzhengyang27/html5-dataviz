@@ -67,8 +67,9 @@ const payload = {
         geometries: [
           {
             type: 'area',
-            xField: 'time',
-            yField: 'temperature',
+            xField: 'x',
+            seriesField: 'type',
+            yField: 'y',
             mapping: {},
           },
         ],
@@ -93,14 +94,14 @@ const payload = {
         geometries: [
           {
             type: 'line',
-            xField: 'time',
-            yField: 'temperature',
+            xField: 'x',
+            yField: 'y',
             mapping: {},
           },
           {
             type: 'point',
-            xField: 'time',
-            yField: 'temperature',
+            xField: 'x',
+            yField: 'y',
             mapping: {
               shape: 'circle',
               style: {

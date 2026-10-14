@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: 'action',
-    yField: 'pv',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     conversionTag: {},
     xAxis: {
       label: {

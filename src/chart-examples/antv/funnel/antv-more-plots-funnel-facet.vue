@@ -33,9 +33,9 @@ const payload = {
   plotClass: 'Funnel',
   options: {
     data,
-    xField: 'stage',
-    yField: 'number',
-    seriesField: 'company',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     meta: {
       stage: {
         alias: '行为',

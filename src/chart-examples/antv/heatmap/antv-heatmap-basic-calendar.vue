@@ -37,8 +37,9 @@ const payload = {
   options: {
     data,
     autoFit: true,
-    xField: 'week',
-    yField: 'day',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     colorField: 'commits',
     reflect: 'y',
     shape: 'boundary-polygon',

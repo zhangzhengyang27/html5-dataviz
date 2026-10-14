@@ -91,9 +91,9 @@ onMounted(() => {
                 sync: rowIndex === 0 ? false : true,
               },
             },
-            xField: 'cut',
-            yField: 'mean',
-            seriesField: 'cut',
+            xField: 'x',
+            yField: 'y',
+            seriesField: 'type',
             columnStyle: { fillOpacity: 0.85 },
             // 添加动画
             animation: {},

@@ -36,8 +36,9 @@ const payload = {
   plotClass: 'RadialBar',
   options: {
     data,
-    xField: 'term',
-    yField: 'count',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     radius: 1,
     innerRadius: 0.4,
     // 设置坐标系的起始角度和终止角度

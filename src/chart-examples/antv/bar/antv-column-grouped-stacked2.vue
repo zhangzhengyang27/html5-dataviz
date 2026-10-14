@@ -33,8 +33,8 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: 'month',
-    yField: 'value',
+    xField: 'x',
+    yField: 'y',
     isGroup: true,
     isStack: true,
     seriesField: 'type',

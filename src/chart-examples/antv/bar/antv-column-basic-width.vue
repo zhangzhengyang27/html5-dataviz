@@ -34,7 +34,7 @@ const payload = {
   options: {
     data,
     xField: 'type',
-    yField: 'sales',
+    yField: 'y',
     xAxis: {
       label: {
         autoHide: true,

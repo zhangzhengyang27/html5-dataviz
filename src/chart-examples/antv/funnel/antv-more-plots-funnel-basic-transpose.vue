@@ -34,8 +34,9 @@ const payload = {
   plotClass: 'Funnel',
   options: {
     data: data,
-    xField: 'stage',
-    yField: 'number',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     isTransposed: true,
     minSize: 0.3,
     maxSize: 0.8,

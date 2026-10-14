@@ -34,10 +34,10 @@ const payload = {
   options: {
     data,
     xField: 'type',
-    yField: 'value',
+    yField: 'y',
     isStack: true,
     // 当 isStack 为 true 时，该值为必填
-    seriesField: 'user',
+    seriesField: 'type',
     radius: 0.9,
     label: {
       offset: -15,

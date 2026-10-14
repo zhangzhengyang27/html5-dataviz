@@ -34,7 +34,7 @@ const payload = {
   options: {
     data,
     xField: 'type',
-    yField: 'values',
+    yField: 'y',
     isRange: true,
     label: {
       position: 'middle',

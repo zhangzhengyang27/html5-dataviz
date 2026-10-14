@@ -50,7 +50,7 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    yField: 'value',
+    yField: 'y',
     xField: 'type',
     pattern: createPattern(20, 20, '#9c88ff', 45),
     columnStyle: { stroke: '#9c88ff', strokeOpacity: 0.85 },

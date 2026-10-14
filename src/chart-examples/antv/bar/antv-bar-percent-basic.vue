@@ -33,9 +33,9 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data,
-    xField: 'value',
-    yField: 'year',
-    seriesField: 'country',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     isPercent: true,
     isStack: true,
     /** 自定义颜色 */

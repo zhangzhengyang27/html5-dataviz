@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: 'release',
-    yField: 'count',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     meta: {
       count: {
         alias: 'top2000 唱片总量',

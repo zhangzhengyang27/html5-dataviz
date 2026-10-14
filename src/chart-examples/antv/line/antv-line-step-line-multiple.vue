@@ -33,10 +33,10 @@ const payload = {
   plotClass: 'Line',
   options: {
     data,
-    xField: 'month',
-    yField: 'value',
+    xField: 'x',
+    yField: 'y',
     legend: false,
-    seriesField: 'key',
+    seriesField: 'type',
     stepType: 'hvh',
   },
 }

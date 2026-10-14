@@ -37,8 +37,9 @@ const payload = {
   options: {
     autoFit: true,
     data,
-    xField: 'Month of Year',
-    yField: 'District',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     colorField: 'AQHI',
     color: ['#174c83', '#7eb6d4', '#efefeb', '#efa759', '#9b4d16'],
     meta: {

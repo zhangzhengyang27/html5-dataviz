@@ -46,7 +46,7 @@ const payload = {
         padding: [10, 20, 40, 50],
         data: subData,
         xField: 'x',
-        yField: 'price',
+        yField: 'y',
         point: { size: 4 },
       },
       {

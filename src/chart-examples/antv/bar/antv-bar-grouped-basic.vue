@@ -34,8 +34,8 @@ const payload = {
   options: {
     data,
     isGroup: true,
-    xField: 'value',
-    yField: 'label',
+    xField: 'x',
+    yField: 'y',
     /** 自定义颜色 */
     // color: ['#1383ab', '#c52125'],
     seriesField: 'type',

@@ -37,8 +37,9 @@ const payload = {
   options: {
     data,
     padding: 'auto',
-    xField: 'month',
-    yField: 'value',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     meta: {
       value: {
         max: 2000,

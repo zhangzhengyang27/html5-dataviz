@@ -34,7 +34,7 @@ const payload = {
   options: {
     data,
     xField: 'type',
-    yField: 'sales',
+    yField: 'y',
     label: {
       // 可手动配置 label 数据标签位置
       position: 'middle', // 'top', 'bottom', 'middle',

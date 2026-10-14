@@ -78,8 +78,9 @@ const payload = {
   options: {
     appendPadding: 30,
     data: processData,
-    xField: 'probability',
-    yField: 'Average annual wage',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     colorField: 'education',
     size: [2, 16],
     sizeField: 'numbEmployed',

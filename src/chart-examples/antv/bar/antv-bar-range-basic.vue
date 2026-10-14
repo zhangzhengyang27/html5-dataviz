@@ -33,7 +33,8 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data: data.reverse(),
-    xField: 'values',
+    xField: 'x',
+    seriesField: 'type',
     yField: 'type',
     isRange: true,
     label: {

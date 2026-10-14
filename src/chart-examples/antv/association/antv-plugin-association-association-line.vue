@@ -62,7 +62,7 @@ const payload = {
           data: data.line,
           xField: 'time',
           yField: 'value',
-          seriesField: 'area',
+          seriesField: 'type',
           point: { style: { r: 2.5 } },
           meta: {
             time: { range: [0, 1] },
@@ -77,7 +77,7 @@ const payload = {
           data: getDataByArea('华东'),
           xField: 'time',
           yField: 'value',
-          seriesField: 'area',
+          seriesField: 'type',
           interactions: [{ type: 'association-highlight' }],
           point: {
             style: { r: 2.5 },
@@ -114,7 +114,7 @@ const payload = {
           data: getDataByArea('华北'),
           xField: 'time',
           yField: 'value',
-          seriesField: 'area',
+          seriesField: 'type',
           interactions: [{ type: 'association-highlight' }],
           point: { style: { r: 2.5 } },
           meta: {
@@ -134,7 +134,7 @@ const payload = {
           data: getDataByArea('中南'),
           xField: 'time',
           yField: 'value',
-          seriesField: 'area',
+          seriesField: 'type',
           interactions: [{ type: 'association-highlight' }],
           point: { style: { r: 2.5 } },
           meta: {
@@ -154,7 +154,7 @@ const payload = {
           data: getDataByArea('西南'),
           xField: 'time',
           yField: 'value',
-          seriesField: 'area',
+          seriesField: 'type',
           interactions: [{ type: 'association-highlight' }],
           point: { style: { r: 2.5 } },
           meta: {

@@ -50,7 +50,7 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    yField: 'value',
+    yField: 'y',
     xField: 'type',
     pattern: createPattern(20, 20, undefined, 45),
     interactions: [{ type: 'element-active' }],

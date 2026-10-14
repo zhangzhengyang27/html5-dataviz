@@ -33,9 +33,9 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: 'product_box',
-    yField: 'value',
-    seriesField: 'province',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     isGroup: 'true',
     legend: {
       flipPage: true,

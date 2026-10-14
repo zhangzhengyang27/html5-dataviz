@@ -37,8 +37,9 @@ const payload = {
   options: {
     data,
     padding: 'auto',
-    xField: 'Date',
-    yField: 'scales',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     annotations: [
       // 低于中位数颜色变化
       {

@@ -37,8 +37,9 @@ const payload = {
   options: {
     appendPadding: 30,
     data,
-    xField: 'xG conceded',
-    yField: 'Shot conceded',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     shape: 'custom-shape',
     pointStyle: {
       lineWidth: 2,

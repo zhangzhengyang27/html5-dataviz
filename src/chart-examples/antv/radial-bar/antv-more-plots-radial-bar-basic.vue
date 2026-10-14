@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'RadialBar',
   options: {
     data,
-    xField: 'name',
-    yField: 'star',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     // maxAngle: 90, //最大旋转角度,
     radius: 0.8,
     innerRadius: 0.2,

@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: '城市',
-    yField: '销售额',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     xAxis: {
       label: {
         autoRotate: false,

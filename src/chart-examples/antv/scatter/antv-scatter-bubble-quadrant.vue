@@ -38,8 +38,9 @@ const payload = {
   options: {
     appendPadding: 30,
     data,
-    xField: 'change in female rate',
-    yField: 'change in male rate',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     sizeField: 'pop',
     colorField: 'continent',
     color: ['#ffd500', '#82cab2', '#193442', '#d18768', '#7e827a'],

@@ -34,8 +34,9 @@ const payload = {
   plotClass: 'Heatmap',
   options: {
     data,
-    xField: 'name',
-    yField: 'country',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     color: '#8E0C24',
     colorField: 'value',
     pattern,

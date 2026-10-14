@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data,
-    yField: '城市',
-    xField: '销售额',
+    yField: 'y',
+    xField: 'x',
+    seriesField: 'type',
     yAxis: {
       label: {
         autoRotate: false,

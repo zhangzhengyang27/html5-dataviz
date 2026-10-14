@@ -34,8 +34,8 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: 'year',
-    yField: 'value',
+    xField: 'x',
+    yField: 'y',
     seriesField: 'type',
     isPercent: true,
     isStack: true,

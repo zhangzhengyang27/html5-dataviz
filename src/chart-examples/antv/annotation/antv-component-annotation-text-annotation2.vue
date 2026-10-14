@@ -41,7 +41,7 @@ const payload = {
     autoFit: true,
     appendPadding: 0,
     data,
-    yField: 'value',
+    yField: 'y',
     xField: 'type',
     label: false,
     annotations: [

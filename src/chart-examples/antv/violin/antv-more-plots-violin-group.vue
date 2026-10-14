@@ -38,7 +38,7 @@ const payload = {
     data: data,
     xField: 'x',
     yField: 'y',
-    seriesField: 'species',
+    seriesField: 'type',
   },
 }
 

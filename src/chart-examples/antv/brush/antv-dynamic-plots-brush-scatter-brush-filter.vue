@@ -36,8 +36,9 @@ const payload = {
   plotClass: 'Scatter',
   options: {
     data,
-    xField: 'weight',
-    yField: 'height',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     colorField: 'gender',
     size: 5,
     shape: 'circle',

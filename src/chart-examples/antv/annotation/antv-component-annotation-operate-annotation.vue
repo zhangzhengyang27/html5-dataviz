@@ -37,8 +37,9 @@ const payload = {
   options: {
     data,
     padding: 'auto',
-    xField: 'Date',
-    yField: 'scales',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     point: {
       style: {
         fillOpacity: 0,

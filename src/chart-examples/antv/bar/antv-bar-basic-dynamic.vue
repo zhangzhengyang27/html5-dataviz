@@ -37,7 +37,8 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data: newData,
-    xField: 'value',
+    xField: 'x',
+    seriesField: 'type',
     yField: 'type',
     padding: [10, 40, 30, 50],
     legend: false,

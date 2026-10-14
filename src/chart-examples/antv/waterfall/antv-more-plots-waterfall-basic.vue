@@ -34,7 +34,7 @@ const payload = {
   options: {
     data,
     xField: 'type',
-    yField: 'money',
+    yField: 'y',
     appendPadding: [15, 0, 0, 0],
     meta: {
       type: {

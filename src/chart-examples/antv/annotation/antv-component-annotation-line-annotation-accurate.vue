@@ -34,8 +34,9 @@ const payload = {
   options: {
     data,
     padding: 'auto',
-    xField: 'date',
-    yField: 'value',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     meta: {
       date: {
         formatter: (v) => (v.split(' ') ? v.split(' ')[1] : ''),

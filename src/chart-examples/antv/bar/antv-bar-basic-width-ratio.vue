@@ -33,7 +33,8 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data,
-    xField: 'sales',
+    xField: 'x',
+    seriesField: 'type',
     yField: 'type',
     barWidthRatio: 0.8,
     meta: {

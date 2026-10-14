@@ -33,11 +33,11 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: 'product_type',
-    yField: 'order_amt',
+    xField: 'x',
+    yField: 'y',
     isGroup: true,
     isStack: true,
-    seriesField: 'product_sub_type',
+    seriesField: 'type',
     groupField: 'sex',
   },
 }

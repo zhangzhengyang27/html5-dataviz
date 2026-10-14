@@ -36,8 +36,9 @@ const payload = {
   plotClass: 'Line',
   options: {
     data,
-    xField: 'year',
-    yField: 'value',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     label: {},
     point: {
       size: 5,

@@ -34,7 +34,7 @@ const payload = {
   options: {
     data,
     xField: 'type',
-    yField: '_bin',
+    yField: 'y',
     groupField: 'Species',
   },
 }

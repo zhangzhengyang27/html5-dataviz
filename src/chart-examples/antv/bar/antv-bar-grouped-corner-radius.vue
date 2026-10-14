@@ -34,8 +34,8 @@ const payload = {
   options: {
     data,
     isGroup: true,
-    xField: 'value',
-    yField: 'label',
+    xField: 'x',
+    yField: 'y',
     seriesField: 'type',
     marginRatio: 0,
     label: {

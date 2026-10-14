@@ -56,8 +56,9 @@ const payload = {
         type: 'scatter',
         options: {
           data: f.data,
-          xField: 'carat',
-          yField: 'price',
+          xField: 'x',
+          seriesField: 'type',
+          yField: 'y',
           colorField: 'cut',
           shape: 'circle',
           pointStyle: { fillOpacity: 0.3, stroke: null },

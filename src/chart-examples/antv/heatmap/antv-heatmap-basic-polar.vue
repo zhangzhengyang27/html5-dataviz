@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'Heatmap',
   options: {
     data,
-    xField: 'time',
-    yField: 'week',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     colorField: 'value',
     legend: true,
     color: '#BAE7FF-#1890FF-#1028ff',

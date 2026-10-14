@@ -34,8 +34,8 @@ const payload = {
   options: {
     data: data.reverse(),
     isStack: true,
-    xField: 'value',
-    yField: 'year',
+    xField: 'x',
+    yField: 'y',
     seriesField: 'type',
     label: {
       // 可手动配置 label 数据标签位置

@@ -33,9 +33,9 @@ const payload = {
   plotClass: 'Area',
   options: {
     data,
-    xField: 'date',
-    yField: 'value',
-    seriesField: 'country',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
   },
 }
 

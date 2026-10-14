@@ -59,9 +59,9 @@ const payload = {
         type: 'column',
         options: {
           data: f.data,
-          xField: 'age',
-          yField: 'total_percentage',
-          seriesField: 'gender',
+          xField: 'x',
+          yField: 'y',
+          seriesField: 'type',
           color: ['#1890ff', '#f04864'],
         },
       }

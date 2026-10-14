@@ -34,8 +34,9 @@ const payload = {
   options: {
     data,
     padding: 'auto',
-    xField: 'Date',
-    yField: 'rating',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     reflect: 'y',
     xAxis: {
       // because coordinate is reflectY

@@ -36,9 +36,9 @@ const payload = {
   plotClass: 'Radar',
   options: {
     data,
-    xField: 'item',
-    yField: 'score',
-    seriesField: 'user',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     meta: {
       score: {
         alias: '分数',

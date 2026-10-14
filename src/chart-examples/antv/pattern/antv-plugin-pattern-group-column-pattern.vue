@@ -35,9 +35,9 @@ const payload = {
   options: {
     data,
     isGroup: true,
-    xField: '月份',
-    yField: '月均降雨量',
-    seriesField: 'name',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     /** 设置间距 */
     // marginRatio: 0.1,
     label: {

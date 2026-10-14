@@ -37,8 +37,8 @@ const payload = {
   options: {
     data,
     isStack: true,
-    xField: 'year',
-    yField: 'value',
+    xField: 'x',
+    yField: 'y',
     seriesField: 'type',
     label: {
       // 可手动配置 label 数据标签位置

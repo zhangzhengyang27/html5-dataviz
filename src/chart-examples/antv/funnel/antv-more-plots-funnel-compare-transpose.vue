@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'Funnel',
   options: {
     data,
-    xField: 'stage',
-    yField: 'number',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     compareField: 'company',
     isTransposed: true,
     conversionTag: {

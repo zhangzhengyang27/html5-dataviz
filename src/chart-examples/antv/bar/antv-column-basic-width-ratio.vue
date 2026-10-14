@@ -34,7 +34,7 @@ const payload = {
   options: {
     data,
     xField: 'type',
-    yField: 'sales',
+    yField: 'y',
     columnWidthRatio: 0.8,
     xAxis: {
       label: {

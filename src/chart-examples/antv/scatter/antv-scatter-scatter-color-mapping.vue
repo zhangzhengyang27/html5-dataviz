@@ -37,8 +37,9 @@ const payload = {
   options: {
     appendPadding: 10,
     data,
-    xField: 'Revenue (Millions)',
-    yField: 'Rating',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     shape: 'circle',
     colorField: 'Genre',
     size: 4,

@@ -54,7 +54,7 @@ const payload = {
           data: data.bar,
           xField: 'count',
           yField: 'area',
-          seriesField: 'cat',
+          seriesField: 'type',
           isStack: true,
           tooltip: {
             shared: true,
@@ -113,7 +113,7 @@ const payload = {
           data: data.line,
           xField: 'time',
           yField: 'value',
-          seriesField: 'area',
+          seriesField: 'type',
           line: {},
           point: { style: { r: 2.5 } },
           meta: {

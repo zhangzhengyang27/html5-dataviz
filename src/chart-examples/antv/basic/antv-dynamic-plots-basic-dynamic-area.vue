@@ -42,8 +42,9 @@ const payload = {
   plotClass: 'Area',
   options: {
     data: originalData.slice(0, cnt),
-    xField: 'timePeriod',
-    yField: 'value',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     xAxis: {
       range: [0, 1],
     },

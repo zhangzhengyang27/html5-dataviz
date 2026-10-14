@@ -34,9 +34,9 @@ const payload = {
   options: {
     data,
     isGroup: true,
-    xField: '月份',
-    yField: '月均降雨量',
-    seriesField: 'name',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     // 分组柱状图 组内柱子间的间距 (像素级别)
     dodgePadding: 2,
     // 分组柱状图 组间的间距 (像素级别)

@@ -33,9 +33,9 @@ const payload = {
   plotClass: 'Line',
   options: {
     data,
-    xField: 'year',
-    yField: 'gdp',
-    seriesField: 'name',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     yAxis: {
       label: {
         formatter: (v) => `${(v / 10e8).toFixed(1)} B`,

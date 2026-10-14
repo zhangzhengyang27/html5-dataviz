@@ -33,8 +33,9 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data,
-    xField: 'pv',
-    yField: 'action',
+    xField: 'x',
+    seriesField: 'type',
+    yField: 'y',
     conversionTag: {},
   },
 }

@@ -33,9 +33,9 @@ const payload = {
   plotClass: 'Bar',
   options: {
     data,
-    xField: 'value',
-    yField: 'year',
-    seriesField: 'year',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     legend: {
       position: 'top-left',
     },

@@ -37,8 +37,8 @@ const payload = {
   plotClass: 'Column',
   options: {
     data,
-    xField: 'city',
-    yField: 'value',
+    xField: 'x',
+    yField: 'y',
     seriesField: 'type',
     isGroup: 'true',
     legend: {

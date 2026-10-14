@@ -34,9 +34,9 @@ const payload = {
   plotClass: 'Area',
   options: {
     data,
-    xField: 'year',
-    yField: 'value',
-    seriesField: 'country',
+    xField: 'x',
+    yField: 'y',
+    seriesField: 'type',
     color: ['#82d1de', '#cb302d', '#e3ca8c'],
     areaStyle: {
       fillOpacity: 0.7,
