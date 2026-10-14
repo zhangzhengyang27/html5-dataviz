@@ -53,7 +53,6 @@ const payload = {
         geometry: 'column',
         isStack: true,
         isPercent: true,
-        seriesField: 'type',
       },
       {
         geometry: 'line',

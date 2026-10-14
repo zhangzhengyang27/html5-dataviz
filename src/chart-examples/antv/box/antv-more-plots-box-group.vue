@@ -26,7 +26,7 @@ const payload = {
   plotClass: 'Box',
   options: {
     data,
-    xField: 'type',
+    xField: 'x',
     yField: 'y',
     groupField: 'Species',
   },

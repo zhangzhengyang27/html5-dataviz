@@ -52,7 +52,6 @@ const payload = {
       {
         geometry: 'column',
         isGroup: true,
-        seriesField: 'type',
         columnWidthRatio: 0.4,
         label: {},
         color: ['#5B8FF9', '#5D7092'],

@@ -63,7 +63,6 @@ const payload = {
       },
       {
         geometry: 'line',
-        seriesField: 'type',
       },
     ],
   },

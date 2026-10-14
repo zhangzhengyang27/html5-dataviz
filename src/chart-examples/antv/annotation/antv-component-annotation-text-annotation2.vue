@@ -51,7 +51,7 @@ const payload = {
         /** 位置 */
         // ✅ 3. 支持回调设置，转换为百分比例。yScale 有多个，需要获取到具体 y轴字段对应的 scale
         position: (xScale, yScale) => {
-          return [`${xScale.scale('分类三') * 100}%`, `${(1 - yScale.value.scale(19)) * 100}%`]
+          return [`${xScale.scale('三月') * 100}%`, `${(1 - yScale.y.scale(19)) * 100}%`]
         },
         /** 图形样式属性 */
         style: {

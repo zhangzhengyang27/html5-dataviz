@@ -40,7 +40,6 @@ const payload = {
     width,
     height,
     xField: 'x',
-    seriesField: 'type',
     yField: 'y',
     colorField: 'type',
     shape: 'square',

@@ -19,11 +19,11 @@ const width = 600
 const height = 400
 const size = 36
 const data = [
-  { x: '品类 1', low: 220, q1: 420, median: 560, q3: 680, high: 840 },
-  { x: '品类 2', low: 180, q1: 380, median: 520, q3: 640, high: 790 },
-  { x: '品类 3', low: 260, q1: 450, median: 590, q3: 720, high: 880 },
-  { x: '品类 4', low: 200, q1: 400, median: 540, q3: 660, high: 820 },
-  { x: '品类 5', low: 240, q1: 430, median: 575, q3: 700, high: 860 },
+  { x: '品类 1', low: 220, q1: 420, median: 560, q3: 680, high: 840, outliers: [140, 920, 130] },
+  { x: '品类 2', low: 180, q1: 380, median: 520, q3: 640, high: 790, outliers: [110, 880] },
+  { x: '品类 3', low: 260, q1: 450, median: 590, q3: 720, high: 880, outliers: [150, 950, 120] },
+  { x: '品类 4', low: 200, q1: 400, median: 540, q3: 660, high: 820, outliers: [100, 900] },
+  { x: '品类 5', low: 240, q1: 430, median: 575, q3: 700, high: 860, outliers: [135, 910] },
 ]
 const payload = {
   plotClass: 'Box',

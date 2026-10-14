@@ -51,7 +51,6 @@ const payload = {
     geometryOptions: [
       {
         geometry: 'line',
-        seriesField: 'type',
         lineStyle: {
           lineWidth: 3,
           lineDash: [5, 5],

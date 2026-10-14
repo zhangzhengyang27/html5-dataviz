@@ -52,7 +52,6 @@ const payload = {
       {
         geometry: 'column',
         isGroup: true,
-        seriesField: 'type',
       },
       {
         geometry: 'line',

@@ -15,7 +15,7 @@ const loading = ref(true)
 const error = ref('')
 let chart = null
 
-const pattern = { type: 'line', cfg: { stroke: '#9c88ff', lineWidth: 2, spacing: 6 } }
+const pattern = ({ type }, color) => ({ type: 'line', cfg: { stroke: '#9c88ff', lineWidth: 2, spacing: 6 } })
 const data = [
   { x: '一月', y: 38, type: '一类' },
   { x: '二月', y: 52, type: '一类' },

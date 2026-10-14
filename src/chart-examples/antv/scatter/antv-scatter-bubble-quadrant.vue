@@ -41,7 +41,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    sizeField: 'pop',
+    sizeField: 'y',
     colorField: 'type',
     color: ['#ffd500', '#82cab2', '#193442', '#d18768', '#7e827a'],
     size: [4, 30],

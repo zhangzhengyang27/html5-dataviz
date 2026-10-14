@@ -38,7 +38,6 @@ const payload = {
     data,
     type: 'density',
     xField: 'x',
-    seriesField: 'type',
     yField: 'y',
     colorField: 'type',
     color: '#F51D27-#FA541C-#FF8C12-#FFC838-#FAFFA8-#80FF73-#12CCCC-#1890FF-#6E32C2',

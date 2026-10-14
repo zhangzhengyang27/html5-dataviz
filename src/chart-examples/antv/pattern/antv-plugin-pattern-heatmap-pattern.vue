@@ -35,7 +35,6 @@ const payload = {
   options: {
     data,
     xField: 'x',
-    seriesField: 'type',
     yField: 'y',
     color: '#8E0C24',
     colorField: 'type',

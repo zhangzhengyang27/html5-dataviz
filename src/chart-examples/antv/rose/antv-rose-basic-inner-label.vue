@@ -33,7 +33,7 @@ const payload = {
   plotClass: 'Rose',
   options: {
     data,
-    xField: 'type',
+    xField: 'x',
     yField: 'y',
     seriesField: 'type',
     radius: 0.9,

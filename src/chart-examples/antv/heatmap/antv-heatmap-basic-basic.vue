@@ -38,7 +38,6 @@ const payload = {
     autoFit: true,
     data,
     xField: 'x',
-    seriesField: 'type',
     yField: 'y',
     colorField: 'type',
     color: ['#174c83', '#7eb6d4', '#efefeb', '#efa759', '#9b4d16'],

@@ -44,7 +44,7 @@ const payload = {
       'r(0.4, 0.3, 0.7) 0:rgba(255,255,255,0.5) 1:#5B8FF9',
       'r(0.4, 0.4, 0.7) 0:rgba(255,255,255,0.5) 1:#61DDAA',
     ],
-    sizeField: 'size',
+    sizeField: 'y',
     size: [5, 20],
     shape: 'circle',
     yAxis: {

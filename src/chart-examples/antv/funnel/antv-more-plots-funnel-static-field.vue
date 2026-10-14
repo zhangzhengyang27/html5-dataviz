@@ -39,12 +39,12 @@ const payload = {
     legend: false,
     label: {
       formatter: (datum) => {
-        return `${(datum[Funnel.PERCENT_FIELD] * 100).toFixed(2)}%`
+        return `${(datum[G2Plot.Funnel.PERCENT_FIELD] * 100).toFixed(2)}%`
       },
     },
     conversionTag: {
       formatter: (datum) => {
-        return `${((datum[Funnel.CONVERSATION_FIELD][1] / datum[Funnel.CONVERSATION_FIELD][0]) * 100).toFixed(2)}%`
+        return `${((datum[G2Plot.Funnel.CONVERSATION_FIELD][1] / datum[G2Plot.Funnel.CONVERSATION_FIELD][0]) * 100).toFixed(2)}%`
       },
     },
     // 关闭 conversionTag 转化率 展示

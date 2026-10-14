@@ -34,7 +34,6 @@ const payload = {
   options: {
     data,
     xField: 'x',
-    seriesField: 'type',
     yField: 'y',
     colorField: 'type',
     shape: 'circle',

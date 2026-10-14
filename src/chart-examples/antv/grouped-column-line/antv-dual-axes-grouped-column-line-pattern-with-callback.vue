@@ -2,7 +2,7 @@
 const width = 600
 const height = 400
 const size = 36
-const pattern = { type: 'line', cfg: { stroke: '#9c88ff', lineWidth: 2, spacing: 6 } }
+const pattern = ({ type }, color) => ({ type: 'line', cfg: { stroke: '#9c88ff', lineWidth: 2, spacing: 6 } })
 const data = [
   { x: '一月', y: 38, type: '一类' },
   { x: '二月', y: 52, type: '一类' },

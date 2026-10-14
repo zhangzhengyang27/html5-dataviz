@@ -36,7 +36,6 @@ const payload = {
     padding: 'auto',
     appendPadding: [20, 0, 0, 0],
     xField: 'x',
-    seriesField: 'type',
     yField: 'y',
     meta: {
       month: {

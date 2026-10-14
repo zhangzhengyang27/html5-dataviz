@@ -33,7 +33,7 @@ const payload = {
   plotClass: 'Rose',
   options: {
     data,
-    xField: 'type',
+    xField: 'x',
     yField: 'y',
     isStack: true,
     // 当 isStack 为 true 时，该值为必填

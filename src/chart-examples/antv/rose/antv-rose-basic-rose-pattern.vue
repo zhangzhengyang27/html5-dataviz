@@ -2,7 +2,7 @@
 const width = 600
 const height = 400
 const size = 36
-const pattern = { type: 'line', cfg: { stroke: '#9c88ff', lineWidth: 2, spacing: 6 } }
+const pattern = ({ type }, color) => ({ type: 'line', cfg: { stroke: '#9c88ff', lineWidth: 2, spacing: 6 } })
 import { ref, onMounted } from 'vue'
 import { Rose } from '@antv/g2plot'
 
@@ -51,7 +51,7 @@ onMounted(() => {
 
   const chart = new Rose(chartRef.value, {
     data,
-    xField: 'type',
+    xField: 'x',
     yField: 'value',
     seriesField: 'type',
     radius: 0.9,

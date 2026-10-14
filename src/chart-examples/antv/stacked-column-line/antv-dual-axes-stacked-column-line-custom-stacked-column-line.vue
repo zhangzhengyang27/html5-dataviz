@@ -52,7 +52,6 @@ const payload = {
       {
         geometry: 'column',
         isStack: true,
-        seriesField: 'type',
         columnWidthRatio: 0.4,
         label: {},
       },

@@ -58,7 +58,7 @@ const payload = {
         // position: ['42%', '35%'],
         // ✅ 3. 支持回调设置，转换为百分比例。yScale 有多个，需要获取到具体 y轴字段对应的 scale
         position: (xScale, yScale) => {
-          return [`${xScale.scale('分类三') * 100}%`, `${(1 - yScale.value.scale(19)) * 100}%`]
+          return [`${xScale.scale('三月') * 100}%`, `${(1 - yScale.y.scale(19)) * 100}%`]
         },
         // ✅ 4. 支持直接设置 x,y 坐标 (相对于 canvas 坐标，相对起点在左上方) - 需要外部自我感知画布大小，不建议使用
         // x: 180,

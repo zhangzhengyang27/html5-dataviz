@@ -83,7 +83,7 @@ const payload = {
     yField: 'y',
     colorField: 'type',
     size: [2, 16],
-    sizeField: 'numbEmployed',
+    sizeField: 'y',
     shape: 'circle',
     yAxis: {
       nice: false,

@@ -50,7 +50,6 @@ const payload = {
         geometry: 'column',
         isGroup: true,
         isStack: true,
-        seriesField: 'type',
         groupField: 'name',
       },
       {
