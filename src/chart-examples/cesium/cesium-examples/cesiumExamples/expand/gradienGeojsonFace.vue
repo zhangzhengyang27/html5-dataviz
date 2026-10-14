@@ -26,7 +26,7 @@ class CustomMaterialProperty {
   _definitionChanged: any
   _color: any
   _colorSubscription: any
-  color: any
+  declare color: any  // 本站 ES2022 类字段语义下必须 declare：own field 会遮蔽 prototype 上的 createPropertyDescriptor accessor（curio 原版即有此病，构建内核差异触发）
   duration: any
   _time: any
   constructor(options: any = {}) {
@@ -52,7 +52,7 @@ class CustomMaterialProperty {
   }
 
   getValue(time: any, result: any = {}) {
-    result.color = Cesium.Property.getValueOrUndefined(this.color, time)
+    result.color = Cesium.Property.getValueOrUndefined(this._color, time)
     result.time = ((performance.now() - this._time) % this.duration) / this.duration
     return result
   }

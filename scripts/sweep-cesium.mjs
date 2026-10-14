@@ -44,6 +44,13 @@ const ONLINE_OK = new Set([
   'cesium_three',
 ])
 
+// headless Chromium（swiftshader 软渲染）限制产生的伪渲染错误，dev 单页复测均正常
+// （2026-10-14 迁移 sweep 全量 77 条实测：仅并发清扫时出现）：
+// - per-instance appearance 需要 vertex texture fetch units，headless GL 报 0（transformControls）
+// - Cesium 后处理管线在多 context 并发下偶发内部状态 undefined（lensFlare）
+// 命中即归截图类同款软信号桶，不计硬失败；真浏览器无此限制。
+const HEADLESS_RENDER_NOISE = /Vertex texture fetch support|reading '_target'/
+
 const onlyArg = process.argv.indexOf('--only')
 const only = onlyArg > -1 ? process.argv[onlyArg + 1].split(',') : null
 // --ids-file：按 id 清单跑（长跑中断后续跑的精确续接）
@@ -136,16 +143,19 @@ async function checkEntry(entry, workerId) {
   }
 
   await page.close()
-  // 硬信号 = pageerror/console/404/外链/badFetch；截图类失败不算（假阳性）。
-  // 在线增强豁免集：仅放宽外链信号，pageerror/404 等仍照常计入。
+  // 硬信号 = pageerror/console/404/外链/badFetch；截图类失败不算（假阳性）；
+  // headless 渲染噪音（HEADLESS_RENDER_NOISE）与在线增强豁免集同款降级为软信号。
+  const inNoise = (s) => HEADLESS_RENDER_NOISE.test(s)
+  const hardConsole = consoleMsgs.filter((m) => !inNoise(m))
+  const noiseConsole = consoleMsgs.filter(inNoise)
   const hardIssues = [
-    ...pageErrors,
-    ...consoleMsgs,
+    ...pageErrors.filter((e) => !inNoise(e)),
+    ...hardConsole,
     ...failedRequests,
     ...(ONLINE_OK.has(entry.id) ? [] : externalRequests),
     ...badFetches.map((b) => `badFetch ${b}`),
   ]
-  const issues = [...hardIssues, ...shotIssues]
+  const issues = [...hardIssues, ...noiseConsole, ...shotIssues]
   // 逐条目即时落盘：默认写 detail-<启动时间戳>.jsonl（每轮独立，杜绝跨轮次追加污染）；
   // 兼容 SWEEP_DETAIL_FILE 覆盖
   await appendFile(

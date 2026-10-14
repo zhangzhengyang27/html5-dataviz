@@ -3,7 +3,8 @@
 本目录是「WebGL / 图形学」示例库（`/charts/webgl`，独立顶级导航），2026-10-06 从 curio 项目
 四源整体迁入 **325 条**：webgl 134（kaikeba 8 章 + study 4 章教学序列）+ graphics 109（ogl
 渲染栈 + 数据可视化专题）+ mygrapics 80（创作编码专题）+ city-realtime-webgl 2（并入 webgl 源）。
-cesium-examples 78 条**未迁**（76/78 硬编码 arcgisonline 在线底图，内网部署必然降级）。
+cesium-examples 78 条 2026-10-14 已另行迁入（见 `../cesium/README.md`：底图本地化 + 在线增强
+降级，当初 76/78 硬编码 arcgisonline 的顾虑已在壳层补丁解决）。
 
 ## 布局约定
 

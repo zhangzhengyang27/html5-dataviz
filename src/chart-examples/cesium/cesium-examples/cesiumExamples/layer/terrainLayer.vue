@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { ION_TOKEN, ION_HINT_TEXT, mountOnlineServiceHint } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 
 const props = defineProps({
@@ -78,22 +79,19 @@ async function onReady(ctx: any) {
   
   viewer._cesiumWidget._creditContainer.style.display = "none"
   
-  // 加载地形
-  // viewer.terrainProvider = await Cesium.CesiumTerrainProvider.fromIonAssetId(3957, {
-  
-  //     requestWaterMask: true,
-  
-  //     requestVertexNormals: true
-  
-  // })
-  
-  viewer.terrainProvider = await Cesium.createWorldTerrainAsync({
-  
-      requestWaterMask: true,
-  
-      requestVertexNormals: true
-  
-  })
+  // 加载地形（Ion 在线资产：Build 自带默认 token 已过期，无自配 token 时降级椭球面）
+  if (ION_TOKEN) {
+    Cesium.Ion.defaultAccessToken = ION_TOKEN
+    viewer.terrainProvider = await Cesium.createWorldTerrainAsync({
+
+        requestWaterMask: true,
+
+        requestVertexNormals: true
+
+    })
+  } else {
+    mountOnlineServiceHint(ctx.viewer?.container, ION_HINT_TEXT)
+  }
 }
 
 function onBeforeDispose() {

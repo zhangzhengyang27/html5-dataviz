@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { ION_TOKEN, ION_HINT_TEXT, mountOnlineServiceHint } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
@@ -59,10 +60,17 @@ async function onReady(ctx: any) {
   )
   viewer.imageryLayers.add(layer)
 
-  viewer.terrainProvider = await Cesium.createWorldTerrainAsync({
-    requestWaterMask: true,
-    requestVertexNormals: true
-  })
+  // Ion 在线地形只是增强：无自配 token（Build 自带默认 token 已过期）时降级椭球面，
+  // three 双引擎部分不受影响
+  if (ION_TOKEN) {
+    Cesium.Ion.defaultAccessToken = ION_TOKEN
+    viewer.terrainProvider = await Cesium.createWorldTerrainAsync({
+      requestWaterMask: true,
+      requestVertexNormals: true
+    })
+  } else {
+    mountOnlineServiceHint(ctx.viewer?.container, ION_HINT_TEXT)
+  }
 
   const centerCartesian = Cesium.Cartesian3.fromDegrees(CENTER_WGS84[0], CENTER_WGS84[1], 2500)
 

@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
-import { TDT_TOKEN } from '@cesium-examples/cesium-examples/cesiumConstants.js'
+import { TDT_TOKEN, mountOnlineServiceHint, TDT_HINT_TEXT } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 
 const props = defineProps({
@@ -62,6 +62,12 @@ function viewerOptions(Cesium: any) {
 function onReady(ctx: any) {
   Cesium = ctx.cesium
   viewer = ctx.viewer
+
+  // 天地图为在线服务教学点：无 token 时挂降级提示并跳过（零在线请求）
+  if (!TDT_TOKEN) {
+    mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
+    return
+  }
 
   const FILE_HOST = props.example?.globals?.FILE_HOST || "/external-examples/3d-file-server/"
   const HOST = props.example?.globals?.HOST || "/external-examples/three-cesium-examples/"

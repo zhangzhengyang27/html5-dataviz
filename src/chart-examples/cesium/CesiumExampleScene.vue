@@ -7,7 +7,6 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { TDT_TOKEN } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 const props = defineProps({
   /** Cesium Viewer 构造选项（对象或接收 Cesium 的函数） */
@@ -25,52 +24,21 @@ let viewer: any = null
 /**
  * 本站零外链硬前提下的离线补丁（迁移自 curio 时新增，curio 原版无此节）：
  *
- * ① 76 个组件的背景底图硬编码 ArcGIS World_Imagery 在线服务。底图只是背景板而非
- *    教学点，这里把 fromUrl 整体重定向到内置单张全球影像
- *    （/external-examples/3d-file-server/images/offlineLayer/world_img.jpg），
- *    所有调用形态（Viewer baseLayer / imageryLayers.add / GLOBAL_CONFIG.getLayerUrl 传参）
- *    一次覆盖，组件零改动。代价：放大到城市级后模糊（单张 vs 多级瓦片）。
- * ② 5 个组件演示天地图 WMTS 接入（教学点=在线服务本身，无法离线化）。未配置
- *    VITE_TDT_TOKEN 时把 WMTS 构造器替换为透明 1px（data URL，绝不发起在线请求），
- *    页面其余逻辑照常运行，并在首次触发时挂出提示条。
+ * 76 个组件的背景底图硬编码 ArcGIS World_Imagery 在线服务。底图只是背景板而非
+ * 教学点，这里把 fromUrl 整体重定向到内置单张全球影像
+ * （/external-examples/3d-file-server/images/offlineLayer/world_img.jpg），
+ * 所有调用形态（Viewer baseLayer / imageryLayers.add / GLOBAL_CONFIG.getLayerUrl 传参）
+ * 一次覆盖，组件零改动。代价：放大到城市级后模糊（单张 vs 多级瓦片）。
+ *
+ * 天地图 WMTS/WMS/Cesium Ion 等在线服务条目不在此补丁（Build 产物的顶层导出属性
+ * 只读不可配置，替换构造器会抛 TypeError）；它们的降级在各自组件的 onReady 里
+ * 显式 gate（见 cesiumConstants.ts 的 mountTdtHint 与 cesium README 处置表）。
  */
 const LOCAL_BASEMAP_URL = '/external-examples/3d-file-server/images/offlineLayer/world_img.jpg'
-const TRANSPARENT_1PX =
-  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
 
 function applyOfflinePatches(Cesium: any) {
   Cesium.ArcGisMapServerImageryProvider.fromUrl = () =>
     Promise.resolve(new Cesium.SingleTileImageryProvider({ url: LOCAL_BASEMAP_URL }))
-
-  if (TDT_TOKEN) return
-  let warned = false
-  Cesium.WebMapTileServiceImageryProvider = function () {
-    if (!warned) {
-      warned = true
-      console.warn(
-        '[CesiumExampleScene] 未配置 VITE_TDT_TOKEN，天地图 WMTS 图层已降级为透明层（零在线请求）。' +
-          '在 .env.local 配置 token 并重启后可查看完整效果。'
-      )
-      mountOnlineHint()
-    }
-    return new Cesium.SingleTileImageryProvider({ url: TRANSPARENT_1PX })
-  } as any
-}
-
-/** 天地图降级提示条（pointer-events:none，随壳卸载时一并移除） */
-function mountOnlineHint() {
-  const container = containerRef.value
-  if (!container || container.querySelector('.cesium-online-hint')) return
-  const hint = document.createElement('div')
-  hint.className = 'cesium-online-hint'
-  hint.style.cssText =
-    'position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:10;' +
-    'padding:8px 14px;border-radius:6px;background:rgba(20,24,32,.82);color:#dbe2ee;' +
-    'font-size:12px;line-height:1.6;pointer-events:none;max-width:80%;text-align:center;'
-  hint.textContent =
-    '此示例演示天地图在线服务接入：未配置 VITE_TDT_TOKEN，在线图层已降级。配置 token 后可见完整效果。'
-  container.style.position = container.style.position || 'relative'
-  container.appendChild(hint)
 }
 
 /** 壳卸载兜底：释放 viewer 的 WebGL 上下文 + 清理 lil-gui/提示条残留 DOM（16 个 GUI 示例防泄漏） */
@@ -134,6 +102,10 @@ async function init() {
     selectionIndicator: false,
     timeline: false,
     navigationHelpButton: false,
+    // 默认无底图：不传 baseLayer 时 1.142 的 Viewer 会加载 Cesium Ion 在线资产
+    //（内网部署 401 噪音 + 外链硬信号）。10 个未显式传 baseLayer 的组件由壳兜底
+    // 黑球，底图由组件在 onReady 里自己 add；组件传的 baseLayer 在下方覆盖默认值。
+    baseLayer: false,
     ...resolvedOptions,
   })
 

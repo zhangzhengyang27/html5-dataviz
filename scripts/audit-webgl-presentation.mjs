@@ -29,6 +29,8 @@ const ONLINE_OK = new Set([
   'tiandituLayer', 'wmts', 'boundBorder', 'switchView',
   'cesiumAndThree', 'wms', 'terrainLayer', 'cesium_three',
 ])
+// headless Chromium（swiftshader）渲染伪象，dev 单页复测正常（与 sweep-cesium 同口径）
+const HEADLESS_RENDER_NOISE = /Vertex texture fetch support|reading '_target'/
 
 const onlyArg = process.argv.indexOf('--only')
 const only = onlyArg > -1 ? process.argv[onlyArg + 1].split(',') : null
@@ -98,7 +100,8 @@ async function checkEntry(entry) {
     else pageErrors.push(msg)
   }
   await page.close()
-  const hard = [...pageErrors, ...consoleMsgs, ...failedRequests]
+  const noise = (x) => HEADLESS_RENDER_NOISE.test(x)
+  const hard = [...pageErrors.filter((e) => !noise(e)), ...consoleMsgs.filter((m) => !noise(m)), ...failedRequests]
   const pres = []
   if (signals.emptyMedia.length) pres.push(`空媒体: ${signals.emptyMedia.join(',')}`)
   if (signals.brokenImgs.length) pres.push(`破图: ${signals.brokenImgs.join(' | ')}`)

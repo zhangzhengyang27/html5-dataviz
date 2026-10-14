@@ -102,7 +102,7 @@ function onReady(ctx: any) {
       if (!Cesium.defined(result)) {
           result = {} as any;
       }
-      result.color = Cesium.Property.getValueOrClonedDefault(this.color, time, Cesium.Color.WHITE, result.color);
+      result.color = Cesium.Property.getValueOrClonedDefault(this._color, time, Cesium.Color.WHITE, result.color);
       result.time = ((new Date().getTime() - this.time) % this.duration) / this.duration;
       result.count = this.count;
       result.gradient = 1 + 10 * (1 - this.gradient);
@@ -112,7 +112,7 @@ function onReady(ctx: any) {
       const reData =
           this === other ||
           (other instanceof (CircleWaveMaterialProperty as any)
-              && Cesium.Property.equals(this.color, other.color)
+              && Cesium.Property.equals(this._color, other._color)
               && Cesium.Property.equals(this.duration, other.duration)
               && Cesium.Property.equals(this.count, other.count)
               && Cesium.Property.equals(this.gradient, other.gradient));

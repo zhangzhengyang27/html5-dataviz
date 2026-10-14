@@ -9,7 +9,7 @@
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
 import * as THREE from 'three'
-import { TDT_TOKEN } from '@cesium-examples/cesium-examples/cesiumConstants.js'
+import { TDT_TOKEN, mountOnlineServiceHint, TDT_HINT_TEXT } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 const props = defineProps({
   example: {
@@ -44,15 +44,20 @@ function onReady(ctx: any) {
     ElMessage: (msg: any) => console.log('[ElMessage]', msg)
   }
 
-  viewer.imageryLayers.addImageryProvider(
-    new Cesium.WebMapTileServiceImageryProvider({
-      url: `https://t0.tianditu.gov.cn/img_w/wmts?tk=${TDT_TOKEN}`,
-      layer: "img",
-      style: "default",
-      format: "tiles",
-      tileMatrixSetID: "w"
-    })
-  )
+  // 天地图底图为在线服务：无 token 时挂降级提示并跳过该层（three 双引擎部分不受影响）
+  if (TDT_TOKEN) {
+    viewer.imageryLayers.addImageryProvider(
+      new Cesium.WebMapTileServiceImageryProvider({
+        url: `https://t0.tianditu.gov.cn/img_w/wmts?tk=${TDT_TOKEN}`,
+        layer: "img",
+        style: "default",
+        format: "tiles",
+        tileMatrixSetID: "w"
+      })
+    )
+  } else {
+    mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
+  }
 
   viewer.camera.flyTo({
     destination: Cesium.Cartesian3.fromDegrees((minWGS84[0] + maxWGS84[0]) / 2, (minWGS84[1] + maxWGS84[1]) / 2 - 1, 200000),

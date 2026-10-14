@@ -906,7 +906,7 @@
     "library": "cesium",
     "title": "地形",
     "titleEn": "Terrain",
-    "description": "运用了 水面模拟、Cesium Viewer、实体(Entity)、地形(Terrain)、影像图层 技术。本例演示在线地形加载（Cesium Ion 全球地形）：需联网方可见地形起伏，离线时为椭球面。",
+    "description": "运用了 水面模拟、Cesium Viewer、实体(Entity)、地形(Terrain)、影像图层 技术。本例演示在线地形加载（Cesium Ion 全球地形）：需在 .env.local 配置 VITE_CESIUM_ION_TOKEN（Build 自带默认 token 已过期），未配置时降级为椭球面并显示提示。",
     "category": "图层管理",
     "loaderKind": "local",
     "tags": [
@@ -1428,7 +1428,7 @@
     "library": "cesium",
     "title": "cesium深度融合three",
     "titleEn": "Cesium && Three",
-    "description": "运用了 自定义GLSL着色器、粒子/点云、GLTF模型加载、水面模拟、射线拾取交互 等 技术。本例在线地形（Cesium Ion）需联网；离线时地形退化为椭球面，three 双引擎部分不受影响。",
+    "description": "运用了 自定义GLSL着色器、粒子/点云、GLTF模型加载、水面模拟、射线拾取交互 等 技术。本例在线地形（Cesium Ion）需配置 VITE_CESIUM_ION_TOKEN，未配置时降级为椭球面并显示提示；three 双引擎部分离线可用。",
     "category": "进阶特效",
     "loaderKind": "local",
     "tags": [

@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 // 转换遗留:原 HTML 天地图 token 全局变量,改由 env 注入
+import { mountOnlineServiceHint, TDT_HINT_TEXT } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 const TDT_TOKEN = import.meta.env.VITE_TDT_TOKEN || ''
 import { onUnmounted } from 'vue'
 
@@ -46,6 +47,12 @@ function viewerOptions(Cesium: any) {
 async function onReady(ctx: any) {
   Cesium = ctx.cesium
   viewer = ctx.viewer
+
+  // 天地图为在线服务教学点：无 token 时挂降级提示并跳过（零在线请求）
+  if (!TDT_TOKEN) {
+    mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
+    return
+  }
 
   const FILE_HOST = props.example?.globals?.FILE_HOST || "/external-examples/3d-file-server/"
   const HOST = props.example?.globals?.HOST || "/external-examples/three-cesium-examples/"
