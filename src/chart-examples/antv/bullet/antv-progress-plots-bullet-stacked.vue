@@ -16,18 +16,10 @@ const error = ref('')
 let chart = null
 
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+  { x: '营收', measures: [82, 96], ranges: [60, 110], target: 90 },
+  { x: '利润', measures: [55, 72], ranges: [50, 100], target: 68 },
+  { x: '增长率', measures: [30, 48], ranges: [25, 80], target: 42 },
+  { x: '客户满意度', measures: [70, 88], ranges: [65, 105], target: 80 },
 ]
 const payload = {
   plotClass: 'Bullet',

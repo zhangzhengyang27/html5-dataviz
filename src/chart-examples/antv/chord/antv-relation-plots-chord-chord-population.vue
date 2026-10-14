@@ -16,25 +16,13 @@ const error = ref('')
 let chart = null
 
 const DATA = [
+
   { source: 'A', target: 'B', value: 30 },
   { source: 'B', target: 'C', value: 20 },
   { source: 'A', target: 'C', value: 10 },
   { source: 'C', target: 'D', value: 15 },
   { source: 'B', target: 'D', value: 8 },
-]
-const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+
 ]
 const payload = {
   plotClass: 'Chord',

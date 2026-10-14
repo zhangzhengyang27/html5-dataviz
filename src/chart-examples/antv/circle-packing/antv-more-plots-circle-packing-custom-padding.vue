@@ -15,20 +15,25 @@ const loading = ref(true)
 const error = ref('')
 let chart = null
 
-const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
-]
+const data = {
+  name: 'root',
+  children: [
+    { name: '前端', children: [
+      { name: '框架', value: 40 },
+      { name: '工程化', value: 25 },
+      { name: '动画', value: 18 },
+    ]},
+    { name: '可视化', children: [
+      { name: '2D', value: 30 },
+      { name: '3D', value: 22 },
+      { name: '地图', value: 15 },
+    ]},
+    { name: '数据', children: [
+      { name: '清洗', value: 12 },
+      { name: '建模', value: 20 },
+    ]},
+  ],
+}
 const payload = {
   plotClass: 'CirclePacking',
   options: {

@@ -16,18 +16,18 @@ const error = ref('')
 let chart = null
 
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+  { cut: 'Ideal', clarity: 'IF', x: 0.3, y: 950, type: 'IF' },
+  { cut: 'Ideal', clarity: 'VVS1', x: 0.4, y: 1150, type: 'VVS1' },
+  { cut: 'Ideal', clarity: 'VS1', x: 0.5, y: 1400, type: 'VS1' },
+  { cut: 'Premium', clarity: 'IF', x: 0.35, y: 1050, type: 'IF' },
+  { cut: 'Premium', clarity: 'VVS1', x: 0.45, y: 1250, type: 'VVS1' },
+  { cut: 'Premium', clarity: 'VS1', x: 0.55, y: 1500, type: 'VS1' },
+  { cut: 'Very Good', clarity: 'IF', x: 0.32, y: 900, type: 'IF' },
+  { cut: 'Very Good', clarity: 'VVS1', x: 0.42, y: 1100, type: 'VVS1' },
+  { cut: 'Very Good', clarity: 'VS1', x: 0.52, y: 1350, type: 'VS1' },
+  { cut: 'Good', clarity: 'IF', x: 0.38, y: 850, type: 'IF' },
+  { cut: 'Good', clarity: 'VVS1', x: 0.48, y: 1000, type: 'VVS1' },
+  { cut: 'Good', clarity: 'VS1', x: 0.58, y: 1300, type: 'VS1' },
 ]
 const payload = {
   plotClass: 'Facet',

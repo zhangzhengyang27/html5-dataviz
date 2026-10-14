@@ -19,18 +19,18 @@ const width = 600
 const height = 400
 const size = 36
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+  { cut: 'Ideal', clarity: 'IF', carat: 0.3, price: 950 },
+  { cut: 'Ideal', clarity: 'VVS1', carat: 0.4, price: 1150 },
+  { cut: 'Ideal', clarity: 'VS1', carat: 0.5, price: 1400 },
+  { cut: 'Premium', clarity: 'IF', carat: 0.35, price: 1050 },
+  { cut: 'Premium', clarity: 'VVS1', carat: 0.45, price: 1250 },
+  { cut: 'Premium', clarity: 'VS1', carat: 0.55, price: 1500 },
+  { cut: 'Very Good', clarity: 'IF', carat: 0.32, price: 900 },
+  { cut: 'Very Good', clarity: 'VVS1', carat: 0.42, price: 1100 },
+  { cut: 'Very Good', clarity: 'VS1', carat: 0.52, price: 1350 },
+  { cut: 'Good', clarity: 'IF', carat: 0.38, price: 850 },
+  { cut: 'Good', clarity: 'VVS1', carat: 0.48, price: 1000 },
+  { cut: 'Good', clarity: 'VS1', carat: 0.58, price: 1300 },
 ]
 const payload = {
   plotClass: 'Facet',

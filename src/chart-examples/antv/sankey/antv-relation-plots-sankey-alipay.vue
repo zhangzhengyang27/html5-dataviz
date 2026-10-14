@@ -23,18 +23,16 @@ const DATA = [
   { source: 'B', target: 'D', value: 8 },
 ]
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+
+    { source: '一次能源', target: '电力', value: 32.3 },
+    { source: '一次能源', target: '供热', value: 12.5 },
+    { source: '一次能源', target: '交通', value: 8.2 },
+    { source: '一次能源', target: '工业', value: 21.4 },
+    { source: '一次能源', target: '其他', value: 6.1 },
+    { source: '电力', target: '照明', value: 9.4 },
+    { source: '电力', target: '制造', value: 14.2 },
+    { source: '电力', target: '其他', value: 8.7 },
+  
 ]
 const payload = {
   plotClass: 'Sankey',

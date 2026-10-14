@@ -32,8 +32,8 @@ const payload = {
     data,
     padding: 'auto',
     appendPadding: [20, 0, 0, 0],
-    xField: 'quarter',
-    yField: 'value',
+    xField: 'x',
+    yField: 'y',
     meta: {
       quarter: {
         alias: '月份',

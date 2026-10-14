@@ -16,18 +16,16 @@ const error = ref('')
 let chart = null
 
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+  { x: '2018-01', open: 20, close: 24, high: 26, low: 19 },
+  { x: '2018-02', open: 24, close: 22, high: 25, low: 21 },
+  { x: '2018-03', open: 22, close: 27, high: 28, low: 21.5 },
+  { x: '2018-04', open: 27, close: 25, high: 27.5, low: 24 },
+  { x: '2018-05', open: 25, close: 29, high: 30, low: 24.5 },
+  { x: '2018-06', open: 29, close: 31, high: 32, low: 28 },
+  { x: '2018-07', open: 31, close: 28, high: 31.5, low: 27 },
+  { x: '2018-08', open: 28, close: 26, high: 29, low: 25 },
+  { x: '2018-09', open: 26, close: 30, high: 31, low: 25.5 },
+  { x: '2018-10', open: 30, close: 33, high: 34, low: 29 },
 ]
 const payload = {
   plotClass: 'Stock',
