@@ -1,7 +1,4 @@
 <script setup>
-const width = 600
-const height = 400
-const size = 36
 const annotations = [
   { type: 'text', position: ['min', 'max'], content: '总数', style: { textAlign: 'left' } },
 ]
@@ -32,9 +29,7 @@ onMounted(() => {
     },
   ]
   const chart = new RadialBar(chartRef.value, {
-    width: 400,
-    height: 244,
-    autoFit: false,
+    autoFit: true,
     appendPadding: [50, 0, 50, 0],
     data,
     xField: 'name',
