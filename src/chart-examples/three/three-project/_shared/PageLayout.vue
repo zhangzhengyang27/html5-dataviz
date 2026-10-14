@@ -50,7 +50,7 @@
     </div>
 
     <router-link
-      to="/examples"
+      to="/charts/three"
       class="back-link"
     >
       ← 返回示例列表

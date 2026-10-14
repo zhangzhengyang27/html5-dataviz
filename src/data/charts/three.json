@@ -884,7 +884,7 @@
     "library": "three",
     "title": "课程主页",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示主页。运用了 线条/线框、线框模式 技术。",
+    "description": "课程主页：场景、相机与渲染循环的最小骨架。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -901,14 +901,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/1-Home.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "2-GuiDebug",
     "library": "three",
     "title": "控制面板调试",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示控制面板调试。运用了 GUI调试面板、线框模式 技术。",
+    "description": "lil-gui 控制面板实时调参演示。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -925,14 +925,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/2-GuiDebug.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "3-BufferGeometry",
     "library": "three",
     "title": "缓冲几何体",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示缓冲几何体。运用了 GUI调试面板、线框模式 技术。",
+    "description": "BufferGeometry 顶点与索引的直接操作。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -949,14 +949,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/3-BufferGeometry.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "4-VertexGroup",
     "library": "three",
     "title": "顶点组",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示顶点组。运用了 GUI调试面板、线框模式 技术。",
+    "description": "顶点分组与 morph 目标的分段控制。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -973,14 +973,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/4-VertexGroup.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "5-TextureMap",
     "library": "three",
     "title": "纹理贴图",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示纹理贴图。运用了 纹理加载、水面模拟、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
+    "description": "纹理贴图：颜色/法线/粗糙度与水面模拟。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -999,14 +999,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/5-TextureMap.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "6-FogEffect",
     "library": "three",
     "title": "FogEffect",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 GUI调试面板、雾化 技术。",
+    "description": "场景雾效（Fog / FogExp2）参数演示。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1023,14 +1023,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/6-FogEffect.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "7-GltfLoader",
     "library": "three",
-    "title": "GLTF模型模型加载",
+    "title": "GLTF 模型加载",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示GLTF模型模型加载。运用了 GLTF模型加载、Draco压缩、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
+    "description": "GLTF 模型加载与 Draco 压缩解码。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1049,14 +1049,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/7-GltfLoader.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "8-Raycaster",
     "library": "three",
     "title": "Raycaster",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 射线拾取交互、GUI调试面板 技术。",
+    "description": "射线拾取：点击命中与高亮。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1073,14 +1073,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/8-Raycaster.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "9-TweenAnimation",
     "library": "three",
     "title": "Tween 缓动动画",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示动画。运用了 GUI调试面板 技术。",
+    "description": "Tween.js 缓动动画驱动相机与物体。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1096,14 +1096,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/9-TweenAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "10-UVMapping",
     "library": "three",
     "title": "UVMapping",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 纹理加载、GUI调试面板 技术。",
+    "description": "UV 坐标与贴图映射。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1120,38 +1120,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/10-UVMapping.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "11-VertexNormals",
-    "library": "three",
-    "title": "顶点",
-    "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示顶点。运用了 纹理加载、GUI调试面板 技术。",
-    "category": "基础",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "纹理加载",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 23,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/three-project/base/11-VertexNormals.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "12-BoundingBox",
     "library": "three",
     "title": "BoundingBox",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 GLTF模型加载、GUI调试面板、立方体/全景环境、线框模式、环境反射(PBR) 技术。",
+    "description": "包围盒计算与可视化（含合并包围盒）。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1170,63 +1146,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/12-BoundingBox.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "13-MergedBoundingBox",
-    "library": "three",
-    "title": "MergedBoundingBox",
-    "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 GUI调试面板 技术。",
-    "category": "基础",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 25,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/three-project/base/13-MergedBoundingBox.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "14-WireframeGeometry",
-    "library": "three",
-    "title": "线框几何体",
-    "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示几何体。运用了 GLTF模型加载、线条/线框、Draco压缩、GUI调试面板、线框模式 技术。",
-    "category": "基础",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "GLTF模型加载",
-      "线条/线框",
-      "Draco压缩",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 26,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/three-project/base/14-WireframeGeometry.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "15-OrbitControlsLimit",
     "library": "three",
     "title": "轨道控制器限制",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示轨道。运用了 轨道控制、GLTF模型加载、Draco压缩、GUI调试面板、立方体/全景环境 等 技术。",
+    "description": "轨道控制器的角度与距离限制。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1245,14 +1172,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/15-OrbitControlsLimit.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "16-GeometryOverview",
     "library": "three",
     "title": "几何体总览",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示几何体。运用了 射线拾取交互、GUI调试面板、线框模式 技术。",
+    "description": "内置几何体类型一览与线框模式。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1270,14 +1197,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/16-GeometryOverview.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "17-CurvesAndTube",
     "library": "three",
     "title": "CurvesAndTube",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 粒子/点云、线条/线框、GUI调试面板 技术。",
+    "description": "曲线与 TubeGeometry 管道几何。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1295,14 +1222,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/17-CurvesAndTube.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "18-ShapeExtrude",
     "library": "three",
     "title": "ShapeExtrude",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 GUI调试面板 技术。",
+    "description": "Shape 拉伸体（ExtrudeGeometry）。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1318,14 +1245,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/18-ShapeExtrude.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "19-GroupHierarchy",
     "library": "three",
     "title": "组",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示组。运用了 GUI调试面板 技术。",
+    "description": "Group 层级组织与变换继承。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1341,14 +1268,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/19-GroupHierarchy.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "20-MultiViewport",
     "library": "three",
     "title": "MultiViewport",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 线框模式 技术。",
+    "description": "多视口分屏渲染。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1364,14 +1291,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/20-MultiViewport.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "21-SpriteLabel",
     "library": "three",
     "title": "精灵文字标签",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示标签。运用了 GUI调试面板 技术。",
+    "description": "Sprite 精灵文字标签。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1387,14 +1314,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/21-SpriteLabel.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "22-ClippingPlanes",
     "library": "three",
     "title": "裁剪面",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示裁剪。运用了 GUI调试面板 技术。",
+    "description": "裁剪平面（clippingPlanes）。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1410,14 +1337,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/22-ClippingPlanes.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "23-SceneBackground",
     "library": "three",
     "title": "SceneBackground",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例。运用了 GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
+    "description": "场景背景：纯色 / 立方体全景 / 环境反射。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1435,14 +1362,14 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/23-SceneBackground.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "24-Helpers",
     "library": "three",
     "title": "辅助对象一览",
     "titleEn": null,
-    "description": "这是一个基于 Three.js 的示例，演示辅助对象。运用了 GUI调试面板 技术。",
+    "description": "常用辅助对象（AxesHelper / Grid 等）一览。",
     "category": "基础",
     "loaderKind": "local",
     "tags": [
@@ -1458,7 +1385,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/24-Helpers.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
     "id": "1-OrbitControlsAdvanced",

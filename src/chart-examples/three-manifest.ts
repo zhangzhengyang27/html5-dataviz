@@ -258,7 +258,7 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
   },
   {
     id: '7-GltfLoader',
-    title: 'GLTF模型模型加载',
+    title: 'GLTF 模型加载',
     category: '基础',
     tags: ['Three.js', 'Three.js', 'GLTF模型加载', 'Draco压缩', 'GUI调试面板', '立方体/全景环境'],
   },
@@ -281,28 +281,10 @@ export const threeLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Three.js', 'Three.js', '纹理加载', 'GUI调试面板'],
   },
   {
-    id: '11-VertexNormals',
-    title: '顶点',
-    category: '基础',
-    tags: ['Three.js', 'Three.js', '纹理加载', 'GUI调试面板'],
-  },
-  {
     id: '12-BoundingBox',
     title: 'BoundingBox',
     category: '基础',
     tags: ['Three.js', 'Three.js', 'GLTF模型加载', 'GUI调试面板', '立方体/全景环境', '线框模式'],
-  },
-  {
-    id: '13-MergedBoundingBox',
-    title: 'MergedBoundingBox',
-    category: '基础',
-    tags: ['Three.js', 'Three.js', 'GUI调试面板'],
-  },
-  {
-    id: '14-WireframeGeometry',
-    title: '线框几何体',
-    category: '基础',
-    tags: ['Three.js', 'Three.js', 'GLTF模型加载', '线条/线框', 'Draco压缩', 'GUI调试面板'],
   },
   {
     id: '15-OrbitControlsLimit',
