@@ -13,6 +13,11 @@ Build 产物按自身 src 推导 Workers/Assets 基址（无需 CESIUM_BASE_URL�
 直接伺服；prod 由 `scripts/copy-cesium-deps.mjs`（build script 已接）把
 `node_modules/cesium/{Source,Build/package.json}` 按原路径补进 `dist/node_modules/`。
 
+**⚠ 必须同步加载 widgets.css**（壳已处理）：它提供
+`.cesium-widget-cesiumWidgetContainer { height:100% }` 等 widget 容器链样式——缺失时
+Viewer 画布塌到 300×150 默认尺寸整页黑屏，且 DOM/错误信号全绿（canvas 存在、零
+pageerror），sweep 检不出，只有像素级目检能发现（2026-10-14 IAB 实测定位）。
+
 **版本冻结 cesium@1.142.0**：组件里有 `viewer._cesiumWidget._creditContainer` 私有 API
 写法与 `cesium-transform-controls`（其裸 `'cesium'` 导入解析到 npm 包、打包进 cesium-vendor
 懒加载 chunk，仅 `transformControls` 页面加载），升级版本需整库回归。

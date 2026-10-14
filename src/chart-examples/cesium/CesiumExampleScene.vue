@@ -75,6 +75,17 @@ function loadCesiumScript() {
     script.onload = () => resolve(window.Cesium)
     script.onerror = () => reject(new Error('[CesiumExampleScene] failed to load Cesium.js'))
     document.head.appendChild(script)
+    // widgets.css 提供 .cesium-widget-cesiumWidgetContainer { height:100% } 等
+    // widget 容器链样式：缺失时 Viewer 画布塌到 300×150 默认尺寸（整页黑屏，
+    // DOM/错误信号全绿故 sweep 检不出——2026-10-14 浏览器像素级实测定位）。
+    // Build/Cesium/Widgets/ 随 copy-cesium-deps 拷进 dist，dev 由 vite 直接伺服。
+    if (!document.querySelector('link[data-cesium-widgets-css]')) {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = '/node_modules/cesium/Build/Cesium/Widgets/widgets.css'
+      link.setAttribute('data-cesium-widgets-css', '')
+      document.head.appendChild(link)
+    }
   })
 }
 
