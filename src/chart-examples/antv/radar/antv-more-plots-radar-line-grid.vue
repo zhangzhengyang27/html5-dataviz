@@ -36,8 +36,8 @@ const payload = {
   plotClass: 'Radar',
   options: {
     data,
-    xField: 'x',
-    yField: 'y',
+    angleField: 'x',
+    scoreField: 'y',
     seriesField: 'type',
     meta: {
       score: {

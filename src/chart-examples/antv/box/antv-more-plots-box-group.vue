@@ -16,18 +16,11 @@ const error = ref('')
 let chart = null
 
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+  { x: '品类 1', low: 220, q1: 420, median: 560, q3: 680, high: 840 },
+  { x: '品类 2', low: 180, q1: 380, median: 520, q3: 640, high: 790 },
+  { x: '品类 3', low: 260, q1: 450, median: 590, q3: 720, high: 880 },
+  { x: '品类 4', low: 200, q1: 400, median: 540, q3: 660, high: 820 },
+  { x: '品类 5', low: 240, q1: 430, median: 575, q3: 700, high: 860 },
 ]
 const payload = {
   plotClass: 'Box',

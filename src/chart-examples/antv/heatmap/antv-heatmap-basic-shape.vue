@@ -36,7 +36,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    colorField: 'value',
+    colorField: 'type',
     shape: 'circle',
     sizeRatio: 0.5,
     color: ['#0d5fbb', '#7eadfc', '#fd8b6f', '#aa3523'],

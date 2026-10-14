@@ -37,7 +37,7 @@ const payload = {
     data,
     sizeField: 'r',
     // 自定义颜色
-    colorField: 'r',
+    colorField: 'type',
     color: 'rgb(252, 253, 191)-rgb(231, 82, 99)-rgb(183, 55, 121)',
     // 自定义样式
     pointStyle: {

@@ -16,24 +16,21 @@ const error = ref('')
 let chart = null
 
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+  { year: '1991', value: 3, count: 10 },
+  { year: '1992', value: 4, count: 8 },
+  { year: '1993', value: 3.5, count: 12 },
+  { year: '1994', value: 5, count: 9 },
+  { year: '1995', value: 4.9, count: 13 },
+  { year: '1996', value: 6, count: 11 },
+  { year: '1997', value: 7, count: 14 },
+  { year: '1998', value: 9, count: 12 },
+  { year: '1999', value: 13, count: 15 },
 ]
 const payload = {
   plotClass: 'DualAxes',
   options: {
     data: [data, data],
-    xField: 'time',
+    xField: 'year',
     yField: ['value', 'count'],
     geometryOptions: [
       {

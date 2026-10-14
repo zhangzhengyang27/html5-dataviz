@@ -33,7 +33,7 @@ const payload = {
   plotClass: 'Stock',
   options: {
     data,
-    xField: 'trade_date',
+    xField: 'x',
     yField: ['open', 'close', 'high', 'low'],
     tooltip: {
       // 关闭 tooltip 悬浮内容

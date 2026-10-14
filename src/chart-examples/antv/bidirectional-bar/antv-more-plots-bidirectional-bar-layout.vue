@@ -34,7 +34,7 @@ const payload = {
   options: {
     data,
     layout: 'vertical',
-    xField: 'country',
+    xField: 'x',
     yField: ['2016年耕地总面积', '2016年转基因种植面积'],
     yAxis: {
       '2016年耕地总面积': {

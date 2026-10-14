@@ -15,20 +15,24 @@ const loading = ref(true)
 const error = ref('')
 let chart = null
 
-const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
-]
+const data = {
+  name: 'root',
+  children: [
+    { name: '品类 A', children: [
+      { name: '子类 A1', value: 20 },
+      { name: '子类 A2', value: 15 },
+      { name: '子类 A3', value: 10 },
+    ]},
+    { name: '品类 B', children: [
+      { name: '子类 B1', value: 12 },
+      { name: '子类 B2', value: 9 },
+    ]},
+    { name: '品类 C', children: [
+      { name: '子类 C1', value: 18 },
+      { name: '子类 C2', value: 8 },
+    ]},
+  ],
+}
 const payload = {
   plotClass: 'Sunburst',
   options: {

@@ -81,7 +81,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    colorField: 'education',
+    colorField: 'type',
     size: [2, 16],
     sizeField: 'numbEmployed',
     shape: 'circle',

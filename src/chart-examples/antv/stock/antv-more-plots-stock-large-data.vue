@@ -33,7 +33,7 @@ const payload = {
   plotClass: 'Stock',
   options: {
     data,
-    xField: 'date',
+    xField: 'x',
     yField: ['open', 'close', 'high', 'low'],
     slider: {
       start: 0.755,

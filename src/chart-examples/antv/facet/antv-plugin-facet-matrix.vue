@@ -68,7 +68,7 @@ const payload = {
           data: facet.data,
           xField: facet.columnField,
           yField: facet.rowField,
-          colorField: 'Species',
+          colorField: 'type',
           shape: 'circle',
           pointStyle: { fillOpacity: 0.3, stroke: null },
           size: 3,

@@ -33,7 +33,7 @@ const payload = {
   plotClass: 'Stock',
   options: {
     data,
-    xField: 'trade_date',
+    xField: 'x',
     yField: ['open', 'close', 'high', 'low'],
     // 绿涨红跌
     fallingFill: '#ef5350',

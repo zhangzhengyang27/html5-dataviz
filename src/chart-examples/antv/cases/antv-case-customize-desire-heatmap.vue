@@ -42,7 +42,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    colorField: 'count',
+    colorField: 'type',
     shape: 'square',
     sizeRatio: 1,
     color: [

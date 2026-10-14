@@ -36,7 +36,7 @@ const payload = {
     measureField: 'measures',
     rangeField: 'ranges',
     targetField: 'target',
-    xField: 'title',
+    xField: 'x',
     color: {
       range: '#f0efff',
       measure: '#5B8FF9',

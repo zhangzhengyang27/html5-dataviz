@@ -54,7 +54,7 @@ const payload = {
     autoFit: true,
     padding: 0,
     data: getCirclePackingData(),
-    colorField: 'r',
+    colorField: 'type',
     color: 'rgb(252, 253, 191)-rgb(231, 82, 99)-rgb(183, 55, 121)',
     pointStyle: {
       stroke: 'rgb(183, 55, 121)',

@@ -42,7 +42,7 @@ const payload = {
     seriesField: 'type',
     yField: 'y',
     sizeField: 'pop',
-    colorField: 'continent',
+    colorField: 'type',
     color: ['#ffd500', '#82cab2', '#193442', '#d18768', '#7e827a'],
     size: [4, 30],
     shape: 'circle',

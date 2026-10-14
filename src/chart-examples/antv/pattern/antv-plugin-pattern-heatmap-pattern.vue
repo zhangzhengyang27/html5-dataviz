@@ -38,7 +38,7 @@ const payload = {
     seriesField: 'type',
     yField: 'y',
     color: '#8E0C24',
-    colorField: 'value',
+    colorField: 'type',
     pattern,
   },
 }

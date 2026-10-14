@@ -37,7 +37,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    colorField: 'value',
+    colorField: 'type',
     color: '#edaa53',
     shape: 'circle',
     heatmapStyle: {

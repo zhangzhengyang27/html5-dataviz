@@ -39,7 +39,7 @@ const payload = {
   options: {
     data: pieData,
     colorField: 'type',
-    angleField: 'value',
+    angleField: 'y',
     label: { type: 'inner' },
     tooltip: false,
     state: {

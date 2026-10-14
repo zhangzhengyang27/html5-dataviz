@@ -39,7 +39,7 @@ const payload = {
     data,
     xField: 'x',
     yField: 'y',
-    colorField: 'genre',
+    colorField: 'type',
     color: [
       'r(0.4, 0.3, 0.7) 0:rgba(255,255,255,0.5) 1:#5B8FF9',
       'r(0.4, 0.4, 0.7) 0:rgba(255,255,255,0.5) 1:#61DDAA',

@@ -33,7 +33,7 @@ const payload = {
   plotClass: 'Pie',
   options: {
     data,
-    angleField: 'value',
+    angleField: 'y',
     colorField: 'type',
     radius: 0.8,
     innerRadius: 0.7,

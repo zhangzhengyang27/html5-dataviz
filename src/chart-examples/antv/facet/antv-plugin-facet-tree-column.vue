@@ -70,8 +70,8 @@ onMounted(() => {
                   sync: false,
                 },
               },
-              angleField: 'mean',
-              colorField: 'cut',
+              angleField: 'y',
+              colorField: 'type',
               radius: 1,
               pieStyle: { stroke: null },
               // 添加动画

@@ -66,7 +66,7 @@ const payload = {
         },
         options: {
           data: data1,
-          angleField: 'value',
+          angleField: 'y',
           colorField: 'type',
           radius: 0.6,
           label: {
@@ -82,7 +82,7 @@ const payload = {
         type: 'pie',
         options: {
           data: data2,
-          angleField: 'value',
+          angleField: 'y',
           colorField: 'type',
           radius: 0.88,
           innerRadius: 0.68,

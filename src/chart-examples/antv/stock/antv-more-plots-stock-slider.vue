@@ -34,7 +34,7 @@ const payload = {
   options: {
     appendPadding: [0, 10, 0, 0],
     data,
-    xField: 'trade_date',
+    xField: 'x',
     yField: ['open', 'close', 'high', 'low'],
     slider: {},
   },

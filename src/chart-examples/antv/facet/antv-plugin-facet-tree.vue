@@ -61,8 +61,8 @@ const payload = {
         type: 'pie',
         options: {
           data: getData(facet.data),
-          angleField: 'percent',
-          colorField: 'gender',
+          angleField: 'y',
+          colorField: 'type',
           pieStyle: { opacity: 0.85 },
           // 添加动画
           animation: {},

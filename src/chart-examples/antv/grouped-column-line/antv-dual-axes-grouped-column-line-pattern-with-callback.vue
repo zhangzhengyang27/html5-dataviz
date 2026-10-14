@@ -46,7 +46,7 @@ onMounted(() => {
 
   const chart = new DualAxes(chartRef.value, {
     data: [uvBillData, transformData],
-    xField: 'time',
+    xField: 'x',
     yField: ['value', 'count'],
     geometryOptions: [
       {

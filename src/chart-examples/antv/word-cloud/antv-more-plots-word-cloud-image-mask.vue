@@ -16,18 +16,24 @@ const error = ref('')
 let chart = null
 
 const data = [
-  { x: '一月', y: 38, type: '一类' },
-  { x: '二月', y: 52, type: '一类' },
-  { x: '三月', y: 61, type: '一类' },
-  { x: '四月', y: 45, type: '一类' },
-  { x: '五月', y: 48, type: '一类' },
-  { x: '六月', y: 38, type: '一类' },
-  { x: '一月', y: 20, type: '二类' },
-  { x: '二月', y: 32, type: '二类' },
-  { x: '三月', y: 41, type: '二类' },
-  { x: '四月', y: 25, type: '二类' },
-  { x: '五月', y: 28, type: '二类' },
-  { x: '六月', y: 18, type: '二类' },
+  { x: '可视化', value: 128 },
+  { x: '数据', value: 106 },
+  { x: '图表', value: 95 },
+  { x: '分析', value: 82 },
+  { x: '大屏', value: 74 },
+  { x: '前端', value: 66 },
+  { x: '交互', value: 61 },
+  { x: '设计', value: 55 },
+  { x: '动效', value: 48 },
+  { x: '渲染', value: 43 },
+  { x: '引擎', value: 39 },
+  { x: '地图', value: 35 },
+  { x: '三维', value: 31 },
+  { x: '算法', value: 27 },
+  { x: '开源', value: 24 },
+  { x: '社区', value: 21 },
+  { x: '文档', value: 18 },
+  { x: '性能', value: 16 },
 ]
 const payload = {
   plotClass: 'WordCloud',
@@ -35,7 +41,7 @@ const payload = {
     data,
     wordField: 'name',
     weightField: 'value',
-    colorField: 'name',
+    colorField: 'type',
     imageMask:
       'https://gw.alipayobjects.com/mdn/rms_2274c3/afts/img/A*07tdTIOmvlYAAAAAAAAAAABkARQnAQ',
     wordStyle: {

@@ -36,7 +36,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    colorField: 'value',
+    colorField: 'type',
     legend: true,
     color: '#BAE7FF-#1890FF-#1028ff',
     coordinate: {

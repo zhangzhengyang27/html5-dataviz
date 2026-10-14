@@ -34,7 +34,7 @@ const payload = {
   options: {
     appendPadding: 10,
     data,
-    angleField: 'value',
+    angleField: 'y',
     colorField: 'type',
     radius: 1,
     innerRadius: 0.6,

@@ -58,7 +58,7 @@ const payload = {
           xField: 'x',
           seriesField: 'type',
           yField: 'y',
-          colorField: 'clarity',
+          colorField: 'type',
           shape: 'circle',
           pointStyle: { fillOpacity: 0.3, stroke: null },
         },

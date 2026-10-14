@@ -46,7 +46,7 @@ const payload = {
     ),
     padding: 'auto',
     appendPadding: [0, 8, 0, 0],
-    xField: 'date',
+    xField: 'x',
     yField: valueKey,
     seriesField: seriesKey,
     rawFields: ['isRCValue'],

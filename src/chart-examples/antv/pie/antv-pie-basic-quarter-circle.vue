@@ -34,7 +34,7 @@ const payload = {
   options: {
     appendPadding: 10,
     data,
-    angleField: 'value',
+    angleField: 'y',
     colorField: 'type',
     radius: 1,
     // 设置圆弧起始角度

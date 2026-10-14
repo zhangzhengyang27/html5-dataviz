@@ -40,7 +40,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    colorField: 'commits',
+    colorField: 'type',
     reflect: 'y',
     shape: 'boundary-polygon',
     meta: {

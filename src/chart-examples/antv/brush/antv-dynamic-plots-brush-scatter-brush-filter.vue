@@ -39,7 +39,7 @@ const payload = {
     xField: 'x',
     seriesField: 'type',
     yField: 'y',
-    colorField: 'gender',
+    colorField: 'type',
     size: 5,
     shape: 'circle',
     pointStyle: {

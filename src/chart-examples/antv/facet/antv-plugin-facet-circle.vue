@@ -46,8 +46,8 @@ const payload = {
         type: 'pie',
         options: {
           data: f.data,
-          angleField: 'mean',
-          colorField: 'cut',
+          angleField: 'y',
+          colorField: 'type',
           pieStyle: { stroke: null },
         },
       }

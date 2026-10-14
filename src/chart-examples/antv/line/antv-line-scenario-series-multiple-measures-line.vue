@@ -40,7 +40,7 @@ const payload = {
   options: {
     data: processData(data, ['price', 'discount_price'], 'channel', meta),
     padding: 'auto',
-    xField: 'date',
+    xField: 'x',
     yField: valueKey,
     seriesField: seriesKey,
     appendPadding: [0, 8, 0, 0],

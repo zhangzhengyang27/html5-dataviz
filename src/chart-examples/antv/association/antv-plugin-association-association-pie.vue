@@ -53,8 +53,8 @@ const payload = {
         region: { start: { x: 0, y: 0 }, end: { x: 0.45, y: 1 } },
         options: {
           data: data.pie1,
-          angleField: 'bill',
-          colorField: 'area',
+          angleField: 'y',
+          colorField: 'type',
           radius: 0.85,
           tooltip: {
             showMarkers: false,
@@ -73,8 +73,8 @@ const payload = {
         options: {
           data: data.pie2,
           radius: 0.85,
-          angleField: 'value',
-          colorField: 'area',
+          angleField: 'y',
+          colorField: 'type',
           label: { type: 'inner', offset: '-15%' },
           tooltip: {
             showMarkers: false,

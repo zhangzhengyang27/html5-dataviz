@@ -52,8 +52,8 @@ const payload = {
         region: { start: { x: 0, y: 0 }, end: { x: 1, y: 0.45 } },
         options: {
           data: data.pie,
-          angleField: 'bill',
-          colorField: 'area',
+          angleField: 'y',
+          colorField: 'type',
           tooltip: {
             showMarkers: false,
           },

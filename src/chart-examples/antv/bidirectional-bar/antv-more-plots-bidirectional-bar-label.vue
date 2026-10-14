@@ -33,7 +33,7 @@ const payload = {
   plotClass: 'BidirectionalBar',
   options: {
     data,
-    xField: 'country',
+    xField: 'x',
     xAxis: {
       position: 'bottom',
     },

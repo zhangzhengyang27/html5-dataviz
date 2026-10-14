@@ -41,7 +41,7 @@ const payload = {
     seriesField: 'type',
     yField: 'y',
     shape: 'circle',
-    colorField: 'Genre',
+    colorField: 'type',
     size: 4,
     yAxis: {
       nice: true,
