@@ -21,7 +21,6 @@ const size = 36
 const payload = {
   plotClass: 'Mix',
   options: {
-    height: 140,
     appendPadding: [20, 0, 0, 0],
     tooltip: false,
     legend: { position: 'top-left' },

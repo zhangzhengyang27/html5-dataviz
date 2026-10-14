@@ -159,9 +159,7 @@ onMounted(() => {
     },
   ]
   const chart = new Scatter(chartRef.value, {
-    width: 800,
-    height: 400,
-    autoFit: false,
+    autoFit: true,
     appendPadding: 16,
     data,
     xField: '搜索UV',

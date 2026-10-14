@@ -36,8 +36,7 @@ const payload = {
   plotClass: 'Heatmap',
   options: {
     data,
-    height: 400,
-    autoFit: false,
+    autoFit: true,
     xField: 'week',
     yField: 'day',
     colorField: 'commits',

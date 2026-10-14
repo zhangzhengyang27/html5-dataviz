@@ -30,8 +30,6 @@ onMounted(() => {
           attrs: {
             x: 0,
             y: 0,
-            width: 40,
-            height: 50,
             img:
               obj.sex === '男'
                 ? 'https://gw.alipayobjects.com/zos/rmsportal/oeCxrAewtedMBYOETCln.png'

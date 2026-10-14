@@ -35,8 +35,6 @@ const data = [
 const payload = {
   plotClass: 'Box',
   options: {
-    width: 400,
-    height: 500,
     data: data,
     xField: 'x',
     yField: ['low', 'q1', 'median', 'q3', 'high'],

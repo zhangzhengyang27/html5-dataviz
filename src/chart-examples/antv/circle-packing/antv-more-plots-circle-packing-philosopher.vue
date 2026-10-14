@@ -50,8 +50,6 @@ const data = [
 const payload = {
   plotClass: 'CirclePacking',
   options: {
-    width: 600,
-    height: 600,
     appendPadding: 30,
     autoFit: true,
     padding: 0,

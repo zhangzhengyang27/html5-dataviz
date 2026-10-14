@@ -38,9 +38,7 @@ const data = [
 const payload = {
   plotClass: 'Column',
   options: {
-    width: 400,
-    height: 300,
-    autoFit: false,
+    autoFit: true,
     appendPadding: 0,
     data,
     yField: 'value',

@@ -46,8 +46,6 @@ onMounted(() => {
         position: ['50%', '50%'],
         /** 图形样式属性 */
         style: {
-          width: 50,
-          height: 50,
         },
         /** x 方向的偏移量 */
         offsetX: -25,

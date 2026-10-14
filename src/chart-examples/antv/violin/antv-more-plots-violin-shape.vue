@@ -35,7 +35,6 @@ const data = [
 const payload = {
   plotClass: 'Violin',
   options: {
-    height: 500,
     data: data,
     xField: 'x',
     yField: 'y',

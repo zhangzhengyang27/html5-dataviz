@@ -36,9 +36,7 @@ const data = [
 const payload = {
   plotClass: 'Heatmap',
   options: {
-    width: 650,
-    height: 500,
-    autoFit: false,
+    autoFit: true,
     data,
     xField: 'Month of Year',
     yField: 'District',

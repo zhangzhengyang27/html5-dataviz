@@ -27,7 +27,6 @@ onMounted(() => {
   ]
 
   const chart = new Mix(chartRef.value, {
-    height: 500,
     padding: 'auto',
     tooltip: { showMarkers: false },
     views: [

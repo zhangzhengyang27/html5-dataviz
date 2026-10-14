@@ -36,7 +36,7 @@ const payload = {
   plotClass: 'Heatmap',
   options: {
     data,
-    autoFit: false,
+    autoFit: true,
     width,
     height,
     xField: 'row',

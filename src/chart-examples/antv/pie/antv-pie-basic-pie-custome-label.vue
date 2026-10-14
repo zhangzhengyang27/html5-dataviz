@@ -36,8 +36,6 @@ onMounted(() => {
           attrs: {
             x: 0,
             y: 0,
-            width: 40,
-            height: 50,
             r: 5,
             fill: mappingData.color,
           },

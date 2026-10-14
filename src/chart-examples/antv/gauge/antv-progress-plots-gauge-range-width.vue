@@ -13,7 +13,6 @@ onMounted(() => {
     radius: 0.75,
     range: {
       color: '#30BF78',
-      width: 12,
     },
     indicator: {
       pointer: {
