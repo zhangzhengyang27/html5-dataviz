@@ -6,7 +6,8 @@ import { GITHUB_REPO_BASE } from '@/config/siteLinks'
 
 // three/webgl 详情沉浸态：整页即示例——无页头（面包屑/标题/按钮组）、
 // 右下角「查看代码」直链 GitHub 源文件（本地 SFC 精确路径）、左上角悬浮返回。
-// echarts 详情保持现状：按钮组仍在，沉浸控件不渲染。
+// echarts 详情（非沉浸）：2026-10-14 UI 精简后按钮组与「实时预览」标签条已移除，
+// 沉浸控件仍不渲染。
 
 vi.mock('@/components/common/AppIcon.vue', () => ({
   default: { name: 'AppIcon', template: '<i />' },
@@ -20,9 +21,6 @@ vi.mock('@/components/common/AppButton.vue', () => ({
 }))
 vi.mock('@/components/chart-examples/ChartExampleRenderer.vue', () => ({
   default: { name: 'ChartExampleRenderer', template: '<div class="renderer-stub" />' },
-}))
-vi.mock('@/components/chart-examples/SourceCodeModal.vue', () => ({
-  default: { name: 'SourceCodeModal', template: '<div class="scm-stub" />', props: ['open'] },
 }))
 vi.mock('@/components/layout/EmptyState.vue', () => ({
   default: { name: 'EmptyState', template: '<div class="empty-stub" />' },
@@ -110,11 +108,13 @@ describe('ChartExampleDetailPage 沉浸态（three）', () => {
 })
 
 describe('ChartExampleDetailPage 现状保持（echarts）', () => {
-  it('非沉浸库：按钮组/页头仍在，沉浸控件不渲染', async () => {
+  it('非沉浸库：按钮组与「实时预览」标签条已移除，沉浸控件不渲染', async () => {
     const { wrapper } = await mountPageAt('/charts/echarts/demo-pie')
 
     expect(wrapper.find('.detail-header').exists()).toBe(true)
-    expect(wrapper.find('.title-actions').exists()).toBe(true)
+    // 2026-10-14 UI 精简：四按钮组与「实时预览」标签条从非沉浸详情页移除
+    expect(wrapper.find('.title-actions').exists(), '按钮组应已移除').toBe(false)
+    expect(wrapper.find('.chart-panel__head').exists(), '「实时预览」标签条应已移除').toBe(false)
     expect(wrapper.find('a.immersive-code').exists()).toBe(false)
     expect(wrapper.find('button.immersive-back').exists()).toBe(false)
   })

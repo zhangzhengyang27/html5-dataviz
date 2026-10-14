@@ -3,15 +3,12 @@ import {
   ref,
   computed,
   watch,
-  onMounted,
-  onBeforeUnmount,
   onErrorCaptured,
   shallowRef,
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getChartExample } from '@/api/chart-examples'
 import ChartExampleRenderer from '@/components/chart-examples/ChartExampleRenderer.vue'
-import SourceCodeModal from '@/components/chart-examples/SourceCodeModal.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
@@ -38,23 +35,14 @@ const immersive = computed(() => IMMERSIVE_LIBRARIES.has(library.value))
 const example = ref<ChartExample | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
-const rendererRef = ref<InstanceType<typeof ChartExampleRenderer> | null>(null)
 
 // 本地渲染分支（组件对象只做整体替换，用 shallowRef 避免被深度代理）
 const localExample = shallowRef<LocalExample | null>(null)
 const localComp = computed(() => localExample.value?.component ?? null)
-const localSource = computed(() => localExample.value?.source ?? '')
 // 本地 SFC 在仓库内的真实路径（glob key），供「查看代码」直链 GitHub
 const sourceFilePath = computed(() => localExample.value?.path ?? null)
 // 本地组件刷新：递增 key 强制重挂载
 const renderKey = ref(0)
-
-// 全屏
-const chartPanelRef = ref<HTMLElement | null>(null)
-const isFullscreen = ref(false)
-
-// 源代码弹窗
-const sourceModalOpen = ref(false)
 
 // ── 难度元信息 ─────────────────────────────────────────────────────────────
 const DIFFICULTY_META: Record<string, { label: string; tone: string }> = {
@@ -76,24 +64,6 @@ async function tryLoadLocal(id: string): Promise<boolean> {
   example.value = found.example
   return true
 }
-
-const sourceCode = computed<string>(() => {
-  if (localComp.value) return localSource.value
-  if (!example.value) return ''
-  return example.value.componentCode ?? example.value.optionCode ?? example.value.initCode ?? ''
-})
-
-const sourceLanguage = computed<string>(() => {
-  if (localComp.value) return 'vue'
-  if (example.value?.componentCode) return 'vue'
-  return 'javascript'
-})
-
-/** 源码面板标题栏显示的文件名 */
-const sourceFilename = computed<string>(() => {
-  if (!example.value) return 'source'
-  return `${example.value.id}.${sourceLanguage.value === 'vue' ? 'vue' : 'js'}`
-})
 
 /** 「查看代码」跳转地址：本地 SFC 直链源文件；非本地兜底条目链到库数据 JSON */
 const githubHref = computed<string>(() =>
@@ -126,45 +96,6 @@ async function loadExample(id: string) {
 }
 
 // ── 预览操作 ───────────────────────────────────────────────────────────────
-function handlePreviewRefresh() {
-  if (localComp.value) {
-    renderKey.value++
-  } else {
-    rendererRef.value?.refresh()
-  }
-}
-
-function handleDownload() {
-  const code = sourceCode.value
-  if (!code) return
-  const blob = new Blob([code], { type: 'text/plain;charset=utf-8' })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = `${example.value?.id || 'chart'}.vue`
-  document.body.appendChild(a)
-  a.click()
-  document.body.removeChild(a)
-  URL.revokeObjectURL(url)
-}
-
-async function handleFullscreen() {
-  if (!chartPanelRef.value) return
-  try {
-    if (document.fullscreenElement) {
-      await document.exitFullscreen()
-    } else {
-      await chartPanelRef.value.requestFullscreen()
-    }
-  } catch {
-    // 忽略全屏 API 错误（如非用户手势触发）
-  }
-}
-
-function syncFullscreenState() {
-  isFullscreen.value = !!document.fullscreenElement
-}
-
 function goBack() {
   router.push({ name: 'ChartLibrary', params: { library: library.value } })
 }
@@ -186,15 +117,6 @@ onErrorCaptured((err) => {
     error.value = err instanceof Error ? err.message : String(err)
   }
   return false
-})
-
-onMounted(() => {
-  document.addEventListener('fullscreenchange', syncFullscreenState)
-  // 首次加载由上方 watch(route.params.id, { immediate: true }) 负责，这里不重复触发
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('fullscreenchange', syncFullscreenState)
 })
 </script>
 
@@ -281,44 +203,18 @@ onBeforeUnmount(() => {
               </span>
             </div>
           </div>
-
-          <div class="title-actions">
-            <AppButton class="panel-btn" title="查看源代码" @click="sourceModalOpen = true">
-              <AppIcon icon="ms:code" :size="16" />
-            </AppButton>
-            <AppButton class="panel-btn" title="刷新预览" @click="handlePreviewRefresh">
-              <AppIcon icon="ms:refresh" :size="16" />
-            </AppButton>
-            <AppButton class="panel-btn" title="下载源码" @click="handleDownload">
-              <AppIcon icon="ms:download" :size="16" />
-            </AppButton>
-            <AppButton class="panel-btn" title="全屏预览" @click="handleFullscreen">
-              <AppIcon :icon="isFullscreen ? 'ms:fullscreen_exit' : 'ms:fullscreen'" :size="16" />
-            </AppButton>
-          </div>
         </div>
       </header>
 
       <!-- ── Main：单列布局，预览优先 ─────────────────────────────────── -->
       <section class="detail-main">
         <!-- 实时预览（核心内容，全宽） -->
-        <div
-          ref="chartPanelRef"
-          class="chart-panel"
-          :class="{ 'chart-panel--fullscreen': isFullscreen }"
-        >
-          <div v-if="!immersive" class="chart-panel__head">
-            <span class="chart-panel__label">
-              <AppIcon icon="ms:monitoring" :size="14" />
-              实时预览
-            </span>
-          </div>
+        <div class="chart-panel">
           <div class="chart-panel__stage">
             <!-- :example：three 库示例经 props.example.globals 拼资产根路径（echarts/antv 组件不声明该 prop，透传无副作用） -->
             <component :is="localComp" v-if="localComp" :key="renderKey" :example="example" />
             <ChartExampleRenderer
               v-else
-              ref="rendererRef"
               :example="example"
               :show-toolbar="false"
             />
@@ -326,16 +222,6 @@ onBeforeUnmount(() => {
         </div>
       </section>
     </div>
-
-    <!-- 源代码弹窗（只读；沉浸态无入口按钮，不挂载） -->
-    <SourceCodeModal
-      v-if="!immersive"
-      v-model:open="sourceModalOpen"
-      :title="example?.title ?? ''"
-      :code="sourceCode"
-      :language="sourceLanguage"
-      :filename="sourceFilename"
-    />
   </div>
 </template>
 
@@ -449,12 +335,6 @@ onBeforeUnmount(() => {
   opacity: 0.85;
 }
 
-.title-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 /* ── Main：单列，预览优先 ────────────────────────────────────────────────── */
 .detail-main {
   display: flex;
@@ -483,52 +363,6 @@ onBeforeUnmount(() => {
 .chart-panel:hover {
   border-color: rgb(var(--m3-outline-variant-rgb) / 0.8);
   box-shadow: var(--shadow-sm);
-}
-
-.chart-panel__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 12px;
-  height: 44px;
-  flex-shrink: 0;
-  border-bottom: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.4);
-  background: rgb(var(--m3-surface-container-low-rgb));
-}
-
-.chart-panel__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: rgb(var(--color-text-secondary-rgb));
-}
-
-.chart-panel__label :deep(svg) {
-  color: rgb(var(--color-primary-rgb));
-}
-
-.panel-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: rgb(var(--color-text-secondary-rgb));
-  transition: all 0.15s ease;
-}
-
-.panel-btn:hover {
-  background: rgb(var(--m3-surface-container-highest-rgb));
-  color: rgb(var(--color-text-rgb));
-  border-color: rgb(var(--m3-outline-variant-rgb) / 0.6);
 }
 
 .chart-panel__stage {
