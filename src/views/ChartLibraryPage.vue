@@ -16,6 +16,7 @@ import Pagination from '@/components/layout/Pagination.vue'
 import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 import { webglCategoryOrder } from '@/chart-examples/webgl-manifest'
+import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
 
 /** 库元数据：从共享注册表派生（导航下拉与本页单一真源） */
 const LIBRARY_META: Record<
@@ -132,6 +133,14 @@ const CATEGORY_ICONS: Record<string, string> = {
   '2D 图形算法': 'polyline',
   渲染性能优化: 'speed',
   '3D 场景与地球': 'public',
+  // cesium 语义分类
+  基础功能: 'foundation',
+  图层管理: 'layers',
+  视觉特效: 'blur-on',
+  进阶特效: 'auto-awesome',
+  离线应用: 'cloud-off',
+  工具方法: 'construction',
+  综合应用: 'hub',
 }
 
 function getCategoryIcon(name: string): string {
@@ -311,17 +320,21 @@ watch(library, () => {
 })
 
 // ─── 侧边栏数据（TreeSidebar 适配） ───
-// webgl 的分类接口按数量降序返回；语义分类有既定的教学顺序（gen 的
-// NEW_CATEGORIES → webglCategoryOrder），webgl 库按它排序，其余库维持数量降序。
+// webgl/cesium 的分类接口按数量降序返回；语义分类有既定的教学顺序
+// （webglCategoryOrder / cesiumCategoryOrder），这两库按它排序，其余库维持数量降序。
+const LIBRARY_CATEGORY_ORDERS: Record<string, string[]> = {
+  webgl: webglCategoryOrder,
+  cesium: cesiumCategoryOrder,
+}
 const sidebarItems = computed<TreeNode[]>(() => {
-  const cats =
-    library.value === 'webgl'
-      ? [...chartCategories.value].sort((a, b) => {
-          const ia = webglCategoryOrder.indexOf(a.category)
-          const ib = webglCategoryOrder.indexOf(b.category)
-          return (ia === -1 ? webglCategoryOrder.length : ia) - (ib === -1 ? webglCategoryOrder.length : ib)
-        })
-      : chartCategories.value
+  const order = LIBRARY_CATEGORY_ORDERS[library.value]
+  const cats = order
+    ? [...chartCategories.value].sort((a, b) => {
+        const ia = order.indexOf(a.category)
+        const ib = order.indexOf(b.category)
+        return (ia === -1 ? order.length : ia) - (ib === -1 ? order.length : ib)
+      })
+    : chartCategories.value
   return cats.map((c) => ({
     id: c.category,
     label: c.category,

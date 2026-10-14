@@ -54,6 +54,13 @@ export const routes: RouteRecordRaw[] = [
     props: (route) => ({ library: 'webgl', id: String(route.params.id) }),
   },
   {
+    path: '/charts/cesium/:id',
+    name: 'ChartExampleDetailCesium',
+    component: () => import('@/views/ChartExampleDetailPage.vue'),
+    meta: { title: '图表示例详情', hideHeader: true },
+    props: (route) => ({ library: 'cesium', id: String(route.params.id) }),
+  },
+  {
     path: '/charts/:library/:id',
     name: 'ChartExampleDetail',
     component: () => import('@/views/ChartExampleDetailPage.vue'),

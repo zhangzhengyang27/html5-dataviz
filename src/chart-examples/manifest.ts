@@ -3806,6 +3806,10 @@ export { threeLocalManifest, threeLocalIds }
 import { webglLocalManifest, webglLocalIds, webglCategoryOrder } from './webgl-manifest'
 export { webglLocalManifest, webglLocalIds, webglCategoryOrder }
 
+// ── cesium：迁移自 curio（2026-10-14，curio 侧 cesium 源保留——数字地球产品线仍在用）──
+import { cesiumLocalManifest, cesiumLocalIds, cesiumCategoryOrder } from './cesium-manifest'
+export { cesiumLocalManifest, cesiumLocalIds, cesiumCategoryOrder }
+
 export const LOCAL_LIBRARY_MANIFESTS: Record<
   string,
   { manifest: ChartExampleLocalMeta[]; ids: Set<string> }
@@ -3814,4 +3818,5 @@ export const LOCAL_LIBRARY_MANIFESTS: Record<
   antv: { manifest: antvLocalManifest, ids: antvLocalIds },
   three: { manifest: threeLocalManifest, ids: threeLocalIds },
   webgl: { manifest: webglLocalManifest, ids: webglLocalIds },
+  cesium: { manifest: cesiumLocalManifest, ids: cesiumLocalIds },
 }

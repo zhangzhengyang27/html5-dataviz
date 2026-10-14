@@ -36,4 +36,10 @@ export const CHART_LIBRARIES: ChartLibraryDef[] = [
     nav: 'standalone',
     description: '原生 WebGL 与图形学示例集合（迁移自 curio 示例库）：kaikeba/study 教学序列、ogl 渲染栈、创作编码与数据可视化专题。',
   },
+  {
+    id: 'cesium',
+    name: 'Cesium',
+    nav: 'standalone',
+    description: 'Cesium 三维地球示例集合（迁移自 curio 示例库）：影像/地形/WMTS 等图层接入、实体与几何、粒子与后期特效、3D Tiles 城市、离线瓦片应用。',
+  },
 ]

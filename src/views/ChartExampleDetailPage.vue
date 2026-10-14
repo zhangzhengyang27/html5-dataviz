@@ -30,9 +30,9 @@ const router = useRouter()
 
 const library = computed(() => props.library ?? (route.params.library as string) ?? 'echarts')
 
-// 沉浸态（three/webgl）：整页即示例——无页头/按钮组/源码弹窗，右下角「查看代码」
+// 沉浸态（three/webgl/cesium）：整页即示例——无页头/按钮组/源码弹窗，右下角「查看代码」
 // 直链 GitHub 源文件，左上角悬浮返回。echarts/antv 详情保持现状（路由侧已 hideHeader）
-const IMMERSIVE_LIBRARIES = new Set(['three', 'webgl'])
+const IMMERSIVE_LIBRARIES = new Set(['three', 'webgl', 'cesium'])
 const immersive = computed(() => IMMERSIVE_LIBRARIES.has(library.value))
 
 const example = ref<ChartExample | null>(null)
