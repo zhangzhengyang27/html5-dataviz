@@ -188,7 +188,6 @@ onBeforeUnmount(() => {
     <v-chart
       ref="chartRef"
       class="echart-demo__chart"
-      :option="{ xAxis: {}, yAxis: {}, series: [] }"
       manual-update
       autoresize
     />
