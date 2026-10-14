@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5566",
-    "build": "NODE_OPTIONS='--max-old-space-size=8192' vite build",
+    "build": "NODE_OPTIONS='--max-old-space-size=8192' vite build && node scripts/copy-cesium-deps.mjs",
     "build:fast": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
@@ -43,6 +43,8 @@
     "animejs": "^4.5.0",
     "autofit.js": "^3.2.8",
     "cannon-es": "^0.20.0",
+    "cesium": "1.142.0",
+    "cesium-transform-controls": "1.2.8",
     "countup.js": "^2.10.1",
     "d3": "^7.9.0",
     "d3-geo": "^3.1.1",

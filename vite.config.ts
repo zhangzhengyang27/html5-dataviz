@@ -16,6 +16,8 @@ export default defineConfig({
       '@three-examples': resolve(__dirname, 'src/chart-examples/three'),
       // webgl/graphics/mygrapics 示例库（迁移自 curio）同款别名
       '@webgl-examples': resolve(__dirname, 'src/chart-examples/webgl'),
+      // cesium 示例库（迁移自 curio）同款别名：78 个组件经共享壳引用此别名
+      '@cesium-examples': resolve(__dirname, 'src/chart-examples/cesium'),
       // curio 转换稿存在裸 import '/graphics/...'（public ESM，vite 8/Rolldown 容忍、
       // vite 5/rollup 拒绝）——alias 到文件系统路径进 bundle，dev/prod 行为一致
       '/graphics/assets/external/spritejs.esm.js': resolve(__dirname, 'public/graphics/assets/external/spritejs.esm.js'),
@@ -54,6 +56,9 @@ export default defineConfig({
           if (id.includes('/echarts') || id.includes('vue-echarts') || id.includes('@echarts-x'))
             return 'echarts-vendor'
           if (id.includes('@antv')) return 'antv-vendor'
+          // cesium npm 包子集（cesium-transform-controls 的裸 'cesium' 导入，与 curio
+          // 行为一致不经 shim）独立成懒加载 chunk，仅 TransformControlsExample 页面加载
+          if (id.includes('/cesium')) return 'cesium-vendor'
           if (id.includes('/three')) return 'three-vendor'
           // 框架运行时独立成 chunk：此前 Vue 运行时被并进 echarts-vendor，
           // 导致入口 chunk 静态依赖并 modulepreload 了 9.3MB 的 echarts
