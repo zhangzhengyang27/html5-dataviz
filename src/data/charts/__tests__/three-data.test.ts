@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import three from '../three.json'
-import { threeLocalManifest } from '@/chart-examples/manifest'
+import { threeLocalManifest, threeCategoryOrder } from '@/chart-examples/manifest'
 
 // three 库（迁移自 curio）三方一致性。失配的表现是详情页 404 / 列表破图，
 // 构建期零报错——与 bigscreen 双真源一致性测试同思路：
@@ -58,5 +58,22 @@ describe('three 库数据一致性', () => {
   it('category 不得残留源内前缀（threeExamples/）', () => {
     const bad = three.filter((e) => /^threeExamples\//.test(e.category))
     expect(bad.map((b) => b.id)).toEqual([])
+  })
+
+  // 2026-10-14 分类归并（61 源目录名 → 13 语义分类，从简单到难）后的结构锁：
+  // 侧边栏按 threeCategoryOrder 排序、「全部」视图分组条依赖同分类连续成段。
+  it('分类归并：threeCategoryOrder 恰好覆盖全部语义分类且无重复', () => {
+    const jsonCategories = [...new Set(three.map((e) => e.category))].sort()
+    expect(threeCategoryOrder).toHaveLength(new Set(threeCategoryOrder).size)
+    expect([...threeCategoryOrder].sort()).toEqual(jsonCategories)
+  })
+
+  it('分类归并：每个语义分类在数据顺序里连续成段（分组条每分类只出一次头）', () => {
+    const runs: string[] = []
+    for (const e of three) {
+      if (e.category !== runs[runs.length - 1]) runs.push(e.category)
+    }
+    expect(runs).toEqual([...new Set(runs)])
+    expect(runs).toHaveLength(threeCategoryOrder.length)
   })
 })

@@ -17,6 +17,7 @@ import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 import { webglCategoryOrder } from '@/chart-examples/webgl-manifest'
 import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
+import { threeCategoryOrder } from '@/chart-examples/three-manifest'
 
 /** 库元数据：从共享注册表派生（导航下拉与本页单一真源） */
 const LIBRARY_META: Record<
@@ -141,6 +142,20 @@ const CATEGORY_ICONS: Record<string, string> = {
   离线应用: 'cloud-off',
   工具方法: 'construction',
   综合应用: 'hub',
+  // three 语义分类（从简单到难）
+  基础入门: 'foundation',
+  几何与网格: 'deployed_code',
+  材质与纹理: 'texture',
+  灯光与阴影: 'flare',
+  控制与标注: 'control-camera',
+  动画与粒子: 'animation',
+  加载与资源: 'download',
+  着色器与后期: 'gradient',
+  物理与音频: 'sports_martial_arts',
+  '原生 WebGL': 'code',
+  'WebXR 专题': 'vrpano',
+  'WebGPU 专题': 'auto_awesome',
+  实战与性能: 'workspace-premium',
 }
 
 function getCategoryIcon(name: string): string {
@@ -325,6 +340,7 @@ watch(library, () => {
 const LIBRARY_CATEGORY_ORDERS: Record<string, string[]> = {
   webgl: webglCategoryOrder,
   cesium: cesiumCategoryOrder,
+  three: threeCategoryOrder,
 }
 const sidebarItems = computed<TreeNode[]>(() => {
   const order = LIBRARY_CATEGORY_ORDERS[library.value]
