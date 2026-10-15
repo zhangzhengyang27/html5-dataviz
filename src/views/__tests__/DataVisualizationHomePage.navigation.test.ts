@@ -57,7 +57,7 @@ describe('首页模块卡导航', () => {
     }
   })
 
-  it('大屏卡片跳 /bigscreen，图表库卡片跳 /charts/echarts', async () => {
+  it('模块卡与 5 个图表库一一对应，跳转路径正确（大屏 + 5 库）', async () => {
     const { pushSpy, wrapper, router } = await mountHome()
     const cards = wrapper.findAll('.dataviz-home__card')
     const enabled = cards.filter((c) => c.attributes('aria-disabled') !== 'true')
@@ -68,6 +68,14 @@ describe('首页模块卡导航', () => {
       const target = pushSpy.mock.calls.at(-1)?.[0]
       pushedPaths.push(router.resolve(target!).path)
     }
-    expect(pushedPaths).toEqual(['/bigscreen', '/charts/echarts'])
+    // 数据驱动派生：大屏卡 + chartLibraries 全部 5 库（echarts/antv/three/webgl/cesium）
+    expect(pushedPaths).toEqual([
+      '/bigscreen',
+      '/charts/echarts',
+      '/charts/antv',
+      '/charts/three',
+      '/charts/webgl',
+      '/charts/cesium',
+    ])
   })
 })

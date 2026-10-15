@@ -4,6 +4,8 @@ import { useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
 import CategoryChips from '@/components/common/CategoryChips.vue'
 import { bigscreenList } from '@/config/bigscreenData'
+import { CHART_LIBRARIES } from '@/config/chartLibraries'
+import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
 
 interface VisualModule {
   id: string
@@ -18,6 +20,19 @@ interface VisualModule {
   disabled?: boolean
 }
 
+/** 各图表库的首页装饰信息（icon/tags/accent），数据本体在 chartLibraries + manifest。 */
+const LIBRARY_HOME_META: Record<string, { icon: string; tags: string[]; accent: VisualModule['accent'] }> = {
+  echarts: { icon: 'ms:bar_chart', tags: ['ECharts', 'GL/3D', '地理可视化'], accent: 'secondary' },
+  antv: { icon: 'ms:insert_chart', tags: ['AntV', 'G2Plot', '关系图'], accent: 'tertiary' },
+  three: { icon: 'ms:view_in_ar', tags: ['Three.js', 'GLSL', '课程序列'], accent: 'error' },
+  webgl: { icon: 'ms:grid_on', tags: ['原生 WebGL', '图形学', '创作编码'], accent: 'error' },
+  cesium: { icon: 'ms:public', tags: ['Cesium', '三维地球', '3D Tiles'], accent: 'primary' },
+}
+
+/** 库卡片计数从 manifest 派生（manifest 已在首屏 chunk，零额外请求）。 */
+const libraryCount = (id: string) => LOCAL_LIBRARY_MANIFESTS[id]?.manifest.length ?? 0
+
+/** 大屏卡 + 各图表库卡：库列表变化时首页自动联动（单一真源 = chartLibraries.ts）。 */
 const modules: VisualModule[] = [
   {
     id: 'bigscreen',
@@ -29,40 +44,17 @@ const modules: VisualModule[] = [
     tags: ['大屏', '指挥中心', '3D'],
     accent: 'primary',
   },
-  {
-    id: 'charts',
-    title: '图表库',
-    description: 'ECharts、AntV 等主流图表库示例集合。',
-    icon: 'ms:bar_chart',
-    route: '/charts/echarts',
-    stats: '数百个示例',
-    tags: ['ECharts', 'AntV'],
-    accent: 'secondary',
-  },
-  {
-    id: 'maps',
-    title: '地图可视化',
-    description: '基于 Mapbox、Leaflet、ECharts-Geo 的地理信息可视化模板。',
-    icon: 'ms:public',
-    route: '/charts/echarts',
-    stats: '即将上线',
-    tags: ['地图', '地理', 'GeoJSON'],
-    accent: 'tertiary',
-    disabled: true,
-  },
-  {
-    id: 'three-d',
-    title: '3D 与 WebGL',
-    description: 'Three.js、Babylon.js 的 3D 渲染与场景应用示例。',
-    icon: 'ms:view_in_ar',
-    route: '/charts/echarts',
-    stats: '即将上线',
-    tags: ['Three.js', 'WebGL', '3D'],
-    accent: 'error',
-    disabled: true,
-  },
+  ...CHART_LIBRARIES.map((lib) => ({
+    id: `lib-${lib.id}`,
+    title: lib.name,
+    description: lib.description,
+    icon: LIBRARY_HOME_META[lib.id]?.icon ?? 'ms:bar_chart',
+    route: `/charts/${lib.id}`,
+    stats: `${libraryCount(lib.id)} 个示例`,
+    tags: LIBRARY_HOME_META[lib.id]?.tags ?? ['示例集合'],
+    accent: LIBRARY_HOME_META[lib.id]?.accent ?? ('secondary' as const),
+  })),
 ]
-
 const router = useRouter()
 
 function navigateTo(route: string, disabled?: boolean) {
