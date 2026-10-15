@@ -2002,12 +2002,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '案例'],
   },
   {
-    id: 'antv-case-customize-line',
-    title: 'case customize line',
-    category: '案例',
-    tags: ['antv', 'g2plot', '案例'],
-  },
-  {
     id: 'antv-case-interactions-element-selected',
     title: 'case interactions element-selected',
     category: '案例',
@@ -2398,12 +2392,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'animation'],
   },
   {
-    id: 'antv-dynamic-plots-basic-dynamic-area',
-    title: 'dynamic-plots basic dynamic-area',
-    category: 'basic',
-    tags: ['antv', 'g2plot', 'basic'],
-  },
-  {
     id: 'antv-dynamic-plots-basic-dynamic-column',
     title: 'dynamic-plots basic dynamic-column',
     category: 'basic',
@@ -2418,12 +2406,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-dynamic-plots-basic-dynamic-pie',
     title: 'dynamic-plots basic dynamic-pie',
-    category: 'basic',
-    tags: ['antv', 'g2plot', 'basic'],
-  },
-  {
-    id: 'antv-dynamic-plots-basic-dynamic-spline',
-    title: 'dynamic-plots basic dynamic-spline',
     category: 'basic',
     tags: ['antv', 'g2plot', 'basic'],
   },
@@ -2466,12 +2448,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-dynamic-plots-brush-column-brush',
     title: 'dynamic-plots brush column-brush',
-    category: 'brush',
-    tags: ['antv', 'g2plot', 'brush'],
-  },
-  {
-    id: 'antv-dynamic-plots-brush-scatter-brush-filter',
-    title: 'dynamic-plots brush scatter-brush-filter',
     category: 'brush',
     tags: ['antv', 'g2plot', 'brush'],
   },
@@ -2986,24 +2962,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'sunburst'],
   },
   {
-    id: 'antv-more-plots-treemap-basic',
-    title: 'more-plots treemap basic',
-    category: 'treemap',
-    tags: ['antv', 'g2plot', 'treemap'],
-  },
-  {
-    id: 'antv-more-plots-treemap-drill-down',
-    title: 'more-plots treemap drill-down',
-    category: 'treemap',
-    tags: ['antv', 'g2plot', 'treemap'],
-  },
-  {
-    id: 'antv-more-plots-treemap-treemap-nest',
-    title: 'more-plots treemap treemap-nest',
-    category: 'treemap',
-    tags: ['antv', 'g2plot', 'treemap'],
-  },
-  {
     id: 'antv-more-plots-venn-basic',
     title: 'more-plots venn basic',
     category: 'venn',
@@ -3118,26 +3076,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'word-cloud'],
   },
   {
-    id: 'antv-more-plots-word-cloud-color-field',
-    title: 'more-plots word-cloud color-field',
-    category: 'word-cloud',
-    tags: ['antv', 'g2plot', 'word-cloud'],
-  },
-  {
-    id: 'antv-more-plots-word-cloud-douban-2020-movie',
-    title: 'more-plots word-cloud douban-2020-movie',
-    category: 'word-cloud',
-    tags: ['antv', 'g2plot', 'word-cloud'],
-  },
-  {
     id: 'antv-more-plots-word-cloud-image-mask-base64',
     title: 'more-plots word-cloud image-mask-base64',
-    category: 'word-cloud',
-    tags: ['antv', 'g2plot', 'word-cloud'],
-  },
-  {
-    id: 'antv-more-plots-word-cloud-image-mask',
-    title: 'more-plots word-cloud image-mask',
     category: 'word-cloud',
     tags: ['antv', 'g2plot', 'word-cloud'],
   },
@@ -3208,30 +3148,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '饼图'],
   },
   {
-    id: 'antv-plugin-association-association-filter',
-    title: 'plugin association association-filter',
-    category: 'association',
-    tags: ['antv', 'g2plot', 'association'],
-  },
-  {
-    id: 'antv-plugin-association-association-highlight',
-    title: 'plugin association association-highlight',
-    category: 'association',
-    tags: ['antv', 'g2plot', 'association'],
-  },
-  {
-    id: 'antv-plugin-association-association-line',
-    title: 'plugin association association-line',
-    category: 'association',
-    tags: ['antv', 'g2plot', 'association'],
-  },
-  {
-    id: 'antv-plugin-association-association-pie',
-    title: 'plugin association association-pie',
-    category: 'association',
-    tags: ['antv', 'g2plot', 'association'],
-  },
-  {
     id: 'antv-plugin-basic-hill-column',
     title: 'plugin basic hill-column',
     category: 'basic',
@@ -3274,60 +3190,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'custom-shape'],
   },
   {
-    id: 'antv-plugin-facet-circle',
-    title: 'plugin facet circle',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-facet-column',
-    title: 'plugin facet column',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-facet-list',
-    title: 'plugin facet list',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-facet-matrix',
-    title: 'plugin facet matrix',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-facet-mirror',
-    title: 'plugin facet mirror',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-facet-rect',
-    title: 'plugin facet rect',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-facet-tree-column',
-    title: 'plugin facet tree-column',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-facet-tree',
-    title: 'plugin facet tree',
-    category: 'facet',
-    tags: ['antv', 'g2plot', 'facet'],
-  },
-  {
-    id: 'antv-plugin-multi-view-brush-filter-record',
-    title: 'plugin multi-view brush-filter-record',
-    category: 'multi-view',
-    tags: ['antv', 'g2plot', 'multi-view'],
-  },
-  {
     id: 'antv-plugin-multi-view-combo-plot',
     title: 'plugin multi-view combo-plot',
     category: 'multi-view',
@@ -3346,26 +3208,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'multi-view'],
   },
   {
-    id: 'antv-plugin-multi-view-nest-pie',
-    title: 'plugin multi-view nest-pie',
-    category: 'multi-view',
-    tags: ['antv', 'g2plot', 'multi-view'],
-  },
-  {
-    id: 'antv-plugin-multi-view-range-area',
-    title: 'plugin multi-view range-area',
-    category: 'multi-view',
-    tags: ['antv', 'g2plot', 'multi-view'],
-  },
-  {
     id: 'antv-plugin-multi-view-sales-analysis',
     title: 'plugin multi-view sales-analysis',
-    category: 'multi-view',
-    tags: ['antv', 'g2plot', 'multi-view'],
-  },
-  {
-    id: 'antv-plugin-multi-view-series-columns',
-    title: 'plugin multi-view series-columns',
     category: 'multi-view',
     tags: ['antv', 'g2plot', 'multi-view'],
   },
