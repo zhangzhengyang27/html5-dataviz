@@ -27,7 +27,9 @@
     "dist",
     "src/chart-examples/three",
     "src/chart-examples/webgl",
-    "src/chart-examples/cesium"
+    "src/chart-examples/cesium",
+    "src/chart-examples/echarts/fallback",
+    "src/chart-examples/antv/fallback"
   ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

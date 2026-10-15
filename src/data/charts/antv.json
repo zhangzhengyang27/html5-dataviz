@@ -259,7 +259,6 @@
     "titleEn": "area stacked area-large-data",
     "description": "area stacked area-large-data 示例（来自 AntV G2Plot 官方文档）",
     "category": "面积图",
-    "optionCode": "const data = [];\nconst categories = ['Electronics', 'Fashion', 'Grocery'];\nconst start = new Date('2023-01-01').getTime();\nfor (let i = 0; i < 365; i++) {\n  const year = new Date(start + i * 86400000).toISOString().slice(0, 10);\n  categories.forEach((category, ci) => {\n    data.push({ year, value: Math.round(200 + Math.sin(i / 9 + ci) * 120 + (i % 17) * 2), category });\n  });\n}\nreturn { plotClass: 'Area', options: {\n  data,\n  xField: 'year',\n  yField: 'value',\n  seriesField: 'category',\n  color: ['#6897a7', '#8bc0d6', '#60d7a7'],\n  xAxis: { type: 'time', mask: 'YYYY-MM' },\n  yAxis: { label: { formatter: (v) => `${v}`.replace(/\\d{1,3}(?=(\\d{3})+$)/g, (s) => `${s},`) } },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -272,8 +271,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-area-stacked-area-large-data.webp",
     "createdAt": "2026-06-23T11:25:51.114Z",
     "updatedAt": "2026-06-23T16:09:05.823Z"
@@ -814,7 +811,6 @@
     "titleEn": "case customize customize-tooltip",
     "description": "case customize customize-tooltip 示例（来自 AntV G2Plot 官方文档）",
     "category": "案例",
-    "optionCode": "const data = [];\n['中国', '美国', '德国'].forEach((country, ci) => {\n  for (let y = 2018; y <= 2024; y++) {\n    data.push({ year: String(y), value: Math.round(80 + ci * 40 + (y - 2018) * 25 + (y % 3) * 10), country });\n  }\n});\nreturn { plotClass: 'Line', options: {\n  padding: 'auto',\n  appendPadding: [8, 10, 0, 10],\n  data,\n  xField: 'year',\n  yField: 'value',\n  seriesField: 'country',\n  smooth: true,\n  lineStyle: ({ country }) => ({ stroke: country === '中国' ? '#f4664a' : '#5b8ff9', lineWidth: 2 }),\n  tooltip: { showMarkers: false },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -827,8 +823,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-case-customize-customize-tooltip.webp",
     "createdAt": "2026-06-23T11:25:51.311Z",
     "updatedAt": "2026-06-23T16:09:05.848Z"
@@ -1116,7 +1110,6 @@
     "titleEn": "column basic custom-shape",
     "description": "column basic custom-shape 示例（来自 AntV G2Plot 官方文档）",
     "category": "柱状图",
-    "optionCode": "const data = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'].map((type, idx) => ({ type, value: Math.round(40 + Math.sin(idx / 2) * 25 + idx * 2) }));\nreturn { plotClass: 'Column', options: {\n  data,\n  xField: 'type',\n  yField: 'value',\n  // 自定义样式：年末月份高亮（原 demo 为 G2 底层自定义 shape，此处以颜色回调近似）\n  color: ({ type }) => (type === '12月' ? '#f4664a' : '#5b8ff9'),\n  label: { position: 'middle' },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -1129,8 +1122,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-column-basic-custom-shape.webp",
     "createdAt": "2026-06-23T11:25:51.367Z",
     "updatedAt": "2026-06-23T16:09:05.881Z"
@@ -1395,7 +1386,6 @@
     "titleEn": "column grouped tooltip-formatter",
     "description": "column grouped tooltip-formatter 示例（来自 AntV G2Plot 官方文档）",
     "category": "柱状图",
-    "optionCode": "const data = [];\n['家电', '数码', '家具'].forEach((product_type) => {\n  ['子类A', '子类B'].forEach((product_sub_type) => {\n    ['男', '女'].forEach((sex) => {\n      data.push({ product_type, product_sub_type, sex, order_amt: Math.round(100 + Math.random() * 400) });\n    });\n  });\n});\nreturn { plotClass: 'Column', options: {\n  data,\n  xField: 'product_type',\n  yField: 'order_amt',\n  isGroup: true,\n  isStack: true,\n  seriesField: 'product_sub_type',\n  groupField: 'sex',\n  tooltip: {\n    formatter: (datum) => ({\n      name: `${datum.product_sub_type} ${datum.sex === '男' ? '👦' : '👧'}`,\n      value: datum.order_amt,\n    }),\n  },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -1408,8 +1398,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-column-grouped-tooltip-formatter.webp",
     "createdAt": "2026-06-23T11:25:51.412Z",
     "updatedAt": "2026-06-23T16:09:05.930Z"
@@ -1927,7 +1915,6 @@
     "titleEn": "component tooltip html-tooltip",
     "description": "component tooltip html-tooltip 示例（来自 AntV G2Plot 官方文档）",
     "category": "tooltip",
-    "optionCode": "const data = [];\nfor (let d = 1; d <= 30; d++) {\n  const rain = d % 7 === 0;\n  const sunny = d % 5 === 0 && !rain;\n  data.push({\n    date: `2024-07-${String(d).padStart(2, '0')}`,\n    minTemp: 18 + (d % 5),\n    maxTemp: 28 + (d % 6),\n    windDir: d % 2 ? '东南风' : '西北风',\n    windSpeed: 2 + (d % 4),\n    rain,\n    sunny,\n    cloud: !rain && !sunny,\n  });\n}\nreturn { plotClass: 'Mix', options: {\n  meta: {\n    date: { sync: true },\n    minTemp: { min: 0, max: 40 },\n    maxTemp: { min: 0, max: 40 },\n  },\n  tooltip: {\n    showMarkers: false,\n    enterable: true,\n    domStyles: { 'g2-tooltip': { width: '150px', padding: 0 } },\n    customContent: (title, items) => {\n      const row = items[0]?.data || {};\n      const titleDom = `<div class=\"custom-tooltip-title\">${row.date}</div>`;\n      const tempDom = `<div class=\"custom-tooltip-value\"><div class=\"custom-tooltip-temp\"><span>低温</span><span>${row.minTemp}</span></div><div class=\"custom-tooltip-temp\"><span>高温</span><span>${row.maxTemp}</span></div></div>`;\n      const windDom = `<div class=\"custom-tooltip-wind\"><span>风向:${row.windDir}</span><span>风速:${row.windSpeed}</span></div>`;\n      return `<div class=\"background-image\">${titleDom}${tempDom}${windDom}</div>`;\n    },\n  },\n  views: [\n    { type: 'line', options: { data, xField: 'date', yField: 'minTemp', color: '#4aa0f0', point: { size: 3 } } },\n    { type: 'line', options: { data, xField: 'date', yField: 'maxTemp', color: '#f4664a', point: { size: 3 } } },\n  ],\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -1940,8 +1927,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-component-tooltip-html-tooltip.webp",
     "createdAt": "2026-06-23T11:25:51.507Z",
     "updatedAt": "2026-06-23T16:09:06.140Z"
@@ -2735,7 +2720,6 @@
     "titleEn": "general theme custom-theme",
     "description": "general theme custom-theme 示例（来自 AntV G2Plot 官方文档）",
     "category": "通用",
-    "optionCode": "const deepMix = (base, over) => {\n  const out = { ...base };\n  for (const k of Object.keys(over)) {\n    out[k] = over[k] && typeof over[k] === 'object' && !Array.isArray(over[k]) ? deepMix(out[k] ?? {}, over[k]) : over[k];\n  }\n  return out;\n};\nconst theme = {};\nconst data = ['杭州', '广州', '上海', '哈尔滨', '拉萨', '北京'].map((城市, i) => ({ 城市, 销售额: Math.round(120 + i * 90 + (i % 3) * 40) }));\nreturn { plotClass: 'Column', options: {\n  data,\n  xField: '城市',\n  yField: '销售额',\n  xAxis: { label: { autoRotate: false } },\n  appendPadding: 10,\n  theme: deepMix({}, theme, {\n    components: {\n      scrollbar: {\n        default: { style: { trackColor: 'rgba(255,255,255,0.05)', thumbColor: 'rgba(255,255,255,0.25)' } },\n        hover: { style: { thumbColor: 'rgba(255,255,255,0.6)' } },\n      },\n    },\n  }),\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -2748,8 +2732,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-general-theme-custom-theme.webp",
     "createdAt": "2026-06-23T11:25:51.666Z",
     "updatedAt": "2026-06-23T16:09:06.173Z"
@@ -3175,7 +3157,6 @@
     "titleEn": "line multiple line-color",
     "description": "line multiple line-color 示例（来自 AntV G2Plot 官方文档）",
     "category": "折线图",
-    "optionCode": "const data = [];\n['Grains', 'Fruit', 'Vegetables'].forEach((category) => {\n  for (let y = 2015; y <= 2024; y++) {\n    data.push({ year: String(y), value: Math.round(60 + (y - 2015) * 18 + (y % 5) * 12), category });\n  }\n});\nreturn { plotClass: 'Line', options: {\n  data,\n  xField: 'year',\n  yField: 'value',\n  seriesField: 'category',\n  yAxis: { label: { formatter: (v) => `${v}`.replace(/\\d{1,3}(?=(\\d{3})+$)/g, (s) => `${s},`) } },\n  legend: { position: 'top-right' },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -3188,8 +3169,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-line-multiple-line-color.webp",
     "createdAt": "2026-06-23T11:25:51.755Z",
     "updatedAt": "2026-06-23T16:09:06.184Z"
@@ -3201,7 +3180,6 @@
     "titleEn": "年份",
     "description": "年份 示例（来自 AntV G2Plot 官方文档）",
     "category": "折线图",
-    "optionCode": "const data = [];\n['Gas fuel', 'Cement production', 'Oil'].forEach((category, ci) => {\n  for (let y = 1991; y <= 2020; y++) {\n    data.push({ year: String(y), value: Math.round(120 + ci * 60 + (y - 1991) * 4 + (y % 7) * 5), category });\n  }\n});\nreturn { plotClass: 'Line', options: {\n  data: data.slice(data.length - 90).filter((item) => item.category === 'Gas fuel' || item.category === 'Cement production'),\n  xField: 'year',\n  yField: 'value',\n  seriesField: 'category',\n  xAxis: {\n    nice: true,\n    label: { rotate: Math.PI / 6, offset: 10, style: { fill: '#aaa', fontSize: 12 }, formatter: (name) => name },\n    title: { text: '年份', style: { fontSize: 16 } },\n    line: { style: { stroke: '#aaa' } },\n    tickLine: { style: { lineWidth: 2, stroke: '#aaa' }, length: 5 },\n    grid: { line: { style: { stroke: '#ddd', lineDash: [4, 2] } }, alternateColor: 'rgba(0,0,0,0.05)' },\n  },\n  yAxis: {\n    label: {\n      autoRotate: false,\n      style: { fill: '#aaa', fontSize: 12 },\n      formatter: (v) => `${v}`.replace(/\\d{1,3}(?=(\\d{3})+$)/g, (s) => `${s},`),\n    },\n  },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -3214,8 +3192,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-line-multiple-line-grid.webp",
     "createdAt": "2026-06-23T11:25:51.757Z",
     "updatedAt": "2026-06-23T16:09:06.184Z"
@@ -3250,7 +3226,6 @@
     "titleEn": "line multiple line-large-data",
     "description": "line multiple line-large-data 示例（来自 AntV G2Plot 官方文档）",
     "category": "折线图",
-    "optionCode": "const data = [];\nconst start = new Date('2023-01-01').getTime();\nfor (let i = 0; i < 1000; i++) {\n  data.push({\n    year: new Date(start + i * 3600000).toISOString(),\n    value: Math.round(100 + Math.sin(i / 30) * 60 + (i % 23) * 3),\n    category: i % 2 ? 'A' : 'B',\n  });\n}\nreturn { plotClass: 'Line', options: {\n  data,\n  xField: 'year',\n  yField: 'value',\n  seriesField: 'category',\n  xAxis: { type: 'time' },\n  yAxis: { label: { formatter: (v) => `${v}`.replace(/\\d{1,3}(?=(\\d{3})+$)/g, (s) => `${s},`) } },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -3263,8 +3238,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-line-multiple-line-large-data.webp",
     "createdAt": "2026-06-23T11:25:51.763Z",
     "updatedAt": "2026-06-23T16:09:05.840Z"
@@ -3276,7 +3249,6 @@
     "titleEn": "line multiple marker-active",
     "description": "line multiple marker-active 示例（来自 AntV G2Plot 官方文档）",
     "category": "折线图",
-    "optionCode": "const data = [];\n['邮件营销', '联盟广告', '视频广告'].forEach((category, ci) => {\n  for (let m = 1; m <= 12; m++) {\n    data.push({ year: `${m}月`, value: Math.round(60 + ci * 30 + Math.sin(m) * 20 + m * 3), category });\n  }\n});\nreturn { plotClass: 'Line', options: {\n  data,\n  xField: 'year',\n  yField: 'value',\n  seriesField: 'category',\n  yAxis: { label: { formatter: (v) => `${v}`.replace(/\\d{1,3}(?=(\\d{3})+$)/g, (s) => `${s},`) } },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -3289,8 +3261,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-line-multiple-marker-active.webp",
     "createdAt": "2026-06-23T11:25:51.766Z",
     "updatedAt": "2026-06-23T16:09:05.887Z"
@@ -3302,7 +3272,6 @@
     "titleEn": "line multiple style-callback",
     "description": "line multiple style-callback 示例（来自 AntV G2Plot 官方文档）",
     "category": "折线图",
-    "optionCode": "const data = [];\nfor (let i = 1; i <= 30; i++) {\n  data.push({ date: `2024-01-${String(i).padStart(2, '0')}`, value: Math.round(50 + Math.sin(i / 4) * 60 + 80) });\n}\nreturn { plotClass: 'Line', options: {\n  data,\n  xField: 'date',\n  yField: 'value',\n  lineStyle: ({ value }) => ({ stroke: value > 100 ? '#f4664a' : '#5b8ff9', lineWidth: 2 }),\n  yAxis: { label: { formatter: (v) => `${v}`.replace(/\\d{1,3}(?=(\\d{3})+$)/g, (s) => `${s},`) } },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -3315,8 +3284,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-line-multiple-style-callback.webp",
     "createdAt": "2026-06-23T11:25:51.769Z",
     "updatedAt": "2026-06-23T16:09:05.940Z"
@@ -3719,7 +3686,6 @@
     "titleEn": "more-plots circle-packing label",
     "description": "more-plots circle-packing label 示例（来自 AntV G2Plot 官方文档）",
     "category": "circle-packing",
-    "optionCode": "const data = {\n  name: 'root',\n  children: [\n    { name: '前端', children: [{ name: 'Vue', r: 30 }, { name: 'React', r: 26 }, { name: 'Angular', r: 18 }] },\n    { name: '后端', children: [{ name: 'Node', r: 24 }, { name: 'Go', r: 20 }, { name: 'Java', r: 28 }] },\n    { name: '算法', children: [{ name: 'CV', r: 16 }, { name: 'NLP', r: 14 }] },\n  ],\n};\nreturn { plotClass: 'CirclePacking', options: {\n  autoFit: true,\n  padding: 0,\n  data,\n  sizeField: 'r',\n  color: 'rgb(252, 253, 191)-rgb(231, 82, 99)-rgb(183, 55, 121)',\n  label: { formatter: ({ name }) => (name === 'root' ? '' : name) },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -3732,8 +3698,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-more-plots-circle-packing-label.webp",
     "createdAt": "2026-06-23T11:25:51.844Z",
     "updatedAt": "2026-06-23T16:09:05.472Z"
@@ -4734,7 +4698,6 @@
     "titleEn": "more-plots sunburst custom-tooltip-items",
     "description": "more-plots sunburst custom-tooltip-items 示例（来自 AntV G2Plot 官方文档）",
     "category": "sunburst",
-    "optionCode": "const data = {\n  name: 'root',\n  children: [\n    { name: '科技', children: [{ name: '半导体', sum: 120 }, { name: '软件', sum: 80 }, { name: '硬件', sum: 60 }] },\n    { name: '消费', children: [{ name: '食品', sum: 90 }, { name: '服装', sum: 70 }] },\n    { name: '金融', children: [{ name: '银行', sum: 100 }, { name: '保险', sum: 50 }] },\n  ],\n};\nreturn { plotClass: 'Sunburst', options: {\n  data,\n  innerRadius: 0.3,\n  interactions: [{ type: 'element-active' }],\n  hierarchyConfig: { field: 'sum' },\n  tooltip: {\n    customItems: (items) =>\n      items.map((item) => ({\n        ...item,\n        name: String(item.name).length > 16 ? `${String(item.name).slice(0, 8)}…${String(item.name).slice(-6)}` : item.name,\n      })),\n  },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -4747,8 +4710,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-more-plots-sunburst-custom-tooltip-items.webp",
     "createdAt": "2026-06-23T11:25:52.005Z",
     "updatedAt": "2026-06-23T16:09:05.994Z"
@@ -4829,7 +4790,6 @@
     "titleEn": "more-plots sunburst tooltip-fields",
     "description": "more-plots sunburst tooltip-fields 示例（来自 AntV G2Plot 官方文档）",
     "category": "sunburst",
-    "optionCode": "const data = {\n  name: 'root',\n  children: [\n    { name: '亚洲', children: [{ name: '中国', sum: 300, symbol: 'CN' }, { name: '日本', sum: 150, symbol: 'JP' }] },\n    { name: '欧洲', children: [{ name: '德国', sum: 180, symbol: 'DE' }, { name: '法国', sum: 120, symbol: 'FR' }] },\n    { name: '美洲', children: [{ name: '美国', sum: 260, symbol: 'US' }] },\n  ],\n};\nreturn { plotClass: 'Sunburst', options: {\n  data,\n  innerRadius: 0.3,\n  interactions: [{ type: 'element-active' }],\n  rawFields: ['symbol'],\n  meta: { symbol: { alias: '国家' } },\n  hierarchyConfig: { field: 'sum', ignoreParentValue: false },\n  tooltip: {\n    fields: ['path', 'symbol', 'value'],\n    formatter: (datum) => ({\n      name: datum.symbol ? `${datum.symbol} ${datum.path}` : datum.path,\n      value: datum.value,\n    }),\n  },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -4842,8 +4802,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-more-plots-sunburst-tooltip-fields.webp",
     "createdAt": "2026-06-23T11:25:52.021Z",
     "updatedAt": "2026-06-23T16:09:06.223Z"
@@ -4924,7 +4882,6 @@
     "titleEn": "more-plots venn customize",
     "description": "more-plots venn customize 示例（来自 AntV G2Plot 官方文档）",
     "category": "venn",
-    "optionCode": "const sum = 100;\nconst toPercent = (n) => `${Math.round(n * 100)}%`;\nconst data = [\n  { sets: ['A'], label: '前端', size: 40 },\n  { sets: ['B'], label: '设计', size: 35 },\n  { sets: ['C'], label: '产品', size: 30 },\n  { sets: ['A', 'B'], size: 12 },\n  { sets: ['A', 'C'], size: 10 },\n  { sets: ['B', 'C'], size: 8 },\n  { sets: ['A', 'B', 'C'], size: 4 },\n];\nreturn { plotClass: 'Venn', options: {\n  setsField: 'sets',\n  sizeField: 'size',\n  data,\n  pointStyle: { fillOpacity: 0.85 },\n  color: ['#9DF5CA', '#61DDAA', '#42C090'],\n  label: {\n    style: { lineHeight: 18 },\n    formatter: (datum) =>\n      datum.sets.length > 1\n        ? `${datum.sets.join(' ∩ ')}: ${toPercent(datum.size / sum)}`\n        : `${datum.label ?? datum.sets.join('')}: ${datum.size}`,\n  },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -4937,8 +4894,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-more-plots-venn-customize.webp",
     "createdAt": "2026-06-23T11:25:52.058Z",
     "updatedAt": "2026-06-23T16:09:06.229Z"
@@ -5755,7 +5710,6 @@
     "titleEn": "plugin multi-view anomaly-detection-line-chart",
     "description": "plugin multi-view anomaly-detection-line-chart 示例（来自 AntV G2Plot 官方文档）",
     "category": "multi-view",
-    "optionCode": "const lineData = [];\nfor (let i = 0; i < 60; i++) {\n  const anomaly = i === 28 || i === 45;\n  lineData.push({\n    time: `10:${String(i).padStart(2, '0')}`,\n    value: Math.round(anomaly ? 260 + (i % 5) * 10 : 100 + Math.sin(i / 5) * 30 + (i % 7) * 3),\n    type: anomaly ? 'anomaly' : 'actual',\n  });\n}\nreturn { plotClass: 'Mix', options: {\n  appendPadding: 8,\n  syncViewPadding: true,\n  tooltip: { shared: true, showMarkers: false, showCrosshairs: true, offsetY: -50 },\n  legend: { position: 'top-left' },\n  plots: [\n    { type: 'line', options: {\n      data: lineData,\n      xField: 'time',\n      yField: 'value',\n      seriesField: 'type',\n      color: ['#588af1', '#ffa45c', '#f4664a'],\n      point: { size: ({ type }) => (type === 'anomaly' ? 6 : 0) },\n      yAxis: { label: { formatter: (v) => `${v}`.replace(/\\d{1,3}(?=(\\d{3})+$)/g, (s) => `${s},`) } },\n    } },\n  ],\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -5768,8 +5722,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-plugin-multi-view-anomaly-detection-line-chart.webp",
     "createdAt": "2026-06-23T11:25:52.266Z",
     "updatedAt": "2026-06-23T16:17:09.389Z"
@@ -6747,7 +6699,6 @@
     "titleEn": "relation-plots sankey draggable",
     "description": "relation-plots sankey draggable 示例（来自 AntV G2Plot 官方文档）",
     "category": "sankey",
-    "optionCode": "const sankeyData = [\n  { source: '官网', target: '注册', value: 120 },\n  { source: '广告', target: '注册', value: 80 },\n  { source: '注册', target: '试用', value: 140 },\n  { source: '试用', target: '付费', value: 60 },\n  { source: '付费', target: '续费', value: 40 },\n];\nreturn { plotClass: 'Sankey', options: {\n  data: sankeyData,\n  sourceField: 'source',\n  targetField: 'target',\n  weightField: 'value',\n  nodeWidthRatio: 0.01,\n  nodePaddingRatio: 0.03,\n  nodeDraggable: true,\n  tooltip: {\n    fields: ['source', 'target', 'value'],\n    formatter: ({ source, target, value }) => ({ name: `${source} → ${target}`, value }),\n  },\n} };",
     "loaderKind": "antv-config",
     "tags": [
       "antv",
@@ -6760,8 +6711,6 @@
     "status": "published",
     "requiresGl": false,
     "requiresMap": false,
-    "initCode": null,
-    "componentCode": null,
     "thumbnail": "/chart-thumbs/antv-relation-plots-sankey-draggable.webp",
     "createdAt": "2026-06-23T11:25:52.414Z",
     "updatedAt": "2026-06-23T16:09:06.296Z"
