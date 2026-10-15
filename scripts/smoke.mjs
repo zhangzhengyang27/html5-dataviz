@@ -95,8 +95,8 @@ for (const detailPath of ['/charts/three/machineRoom', '/charts/webgl/1-刷底�
 console.log('沉浸详情页（three/webgl）: 导航/页头/按钮组已移除，查看代码链接正常')
 
 // JSON 兜底链路（GL + 运行时取数）：globe 示例必须有 canvas 且无渲染失败
-// （该条目覆盖"api-async 求值 + echarts-gl 预载 + fetch 数据文件"整条兜底通路）
-await page.goto(BASE + '/charts/echarts/gl-lines3d-airline-on-globe', {
+// （该条目覆盖"api-async 求值 + echarts-gl 预载 + $ 垫片取数"整条兜底通路；原 gl-lines3d-airline-on-globe 为 echarts-gl 2.1.0 存量兼容问题，转换前后均坏）
+await page.goto(BASE + '/charts/echarts/gl-animating-contour-on-globe', {
   waitUntil: 'networkidle',
   timeout: 60000,
 })

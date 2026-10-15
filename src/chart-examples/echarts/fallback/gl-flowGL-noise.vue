@@ -23,7 +23,7 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
   }
   var option
   await (async () => {
-    .done(function () {
+    (function () {
         var noise = new SimplexNoise(Math.random);
         var noise2 = new SimplexNoise(Math.random);
         function generateData() {
@@ -132,7 +132,7 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
                 }
             ]
         });
-    });
+    })();
 
   })()
   if (typeof option !== 'undefined' && option !== null && typeof option.then !== 'function') {

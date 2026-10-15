@@ -23,7 +23,7 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
   }
   var option
   await (async () => {
-    .done(function () {
+    (function () {
         var simplex = new SimplexNoise();
         var UPDATE_DURATION = 1000;
         function initVisualizer() {
@@ -209,7 +209,7 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
         setTimeout(function () {
             initVisualizer();
         });
-    });
+    })();
 
   })()
   if (typeof option !== 'undefined' && option !== null && typeof option.then !== 'function') {

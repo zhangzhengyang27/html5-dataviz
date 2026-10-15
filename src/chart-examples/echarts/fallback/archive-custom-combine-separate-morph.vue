@@ -1,6 +1,6 @@
 <template>
   <div class="demo-container">
-    <EChartDemo :on-ready="onReady" :scripts="["/echarts-data/lib/ecStat.min.js", "/echarts-data/lib/ecSimpleTransform.js", "/echarts-data/lib/ecSimpleOptionPlayer.min.js"]" />
+    <EChartDemo :on-ready="onReady" :scripts='["/echarts-data/lib/ecStat.min.js", "/echarts-data/lib/ecSimpleTransform.js", "/echarts-data/lib/ecSimpleOptionPlayer.min.js"]' />
   </div>
 </template>
 

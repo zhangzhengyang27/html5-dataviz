@@ -35,7 +35,7 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
         document.head.appendChild(s);
       });
     }
-    await loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js');
+    await loadScript('/vendor-d3/d3.min.js') // 原 jsdelivr CDN，零外链本地化;
     var config = {
         color: '#c0101a',
         levels: 1,
@@ -101,7 +101,7 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
                     var canvas = document.createElement('canvas');
                     canvas.width = image.width / 8;
                     canvas.height = image.height / 8;
-                    var var context = canvas.getContext('2d');
+                    var context = canvas.getContext('2d');
                     context.drawImage(image, 0, 0, canvas.width, canvas.height);
                     resolve(context.getImageData(0, 0, canvas.width, canvas.height));
                 };
