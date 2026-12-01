@@ -7,6 +7,7 @@
     - 使用 transform scale 实现等比缩放，保持内容比例不变
     - 监听窗口大小和容器尺寸变化，自动更新缩放
     - 支持通过 options 属性传入自定义宽高
+    - 支持 contain / cover / width / height 四种适配策略
 
   工作原理：
     1. 组件挂载时获取容器的实际尺寸或使用 options 中指定的尺寸
@@ -19,6 +20,7 @@
     ref="containerRef"
     class="fixed top-0 left-0 overflow-hidden origin-left-top z-[999] bg-[#050914]"
     :style="containerStyle"
+    :data-fit="activeFit"
   >
     <template v-if="ready">
       <slot></slot>
@@ -27,18 +29,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick, computed, watch } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick, computed, watch, inject } from 'vue'
 import { debounce } from '@/utils/debounce'
+import { BIGSCREEN_FIT_KEY, type BigScreenFitMode } from './fit'
 
 interface ContainerOptions {
   width?: number
   height?: number
   debounceDelay?: number
+  /** 可选适配策略；不传时继承大屏详情页 provide 的全局策略 */
+  fit?: BigScreenFitMode
 }
 
 const props = defineProps<{
   options?: ContainerOptions
 }>()
+
+// 详情页注入的适配策略；独立使用 DatavContainer 时没有 provider，回退到 contain。
+const injectedFit = inject(BIGSCREEN_FIT_KEY, null)
+
+const activeFit = computed<BigScreenFitMode>(
+  () => props.options?.fit ?? injectedFit?.value ?? 'contain'
+)
 
 /** 模板引用：容器 DOM 元素 */
 const containerRef = ref<HTMLElement | null>(null)
@@ -64,6 +76,9 @@ let debouncedResize: (() => void) | null = null
 
 /** 是否正在更新中，防止重复更新 */
 let isUpdating = false
+
+/** 当前待执行的缩放帧；适配模式切换时要取消旧帧，避免应用过期比例 */
+let scaleFrame: number | null = null
 
 /** 获取防抖延迟时间 */
 const getDebounceDelay = (): number => props.options?.debounceDelay ?? 100
@@ -136,7 +151,7 @@ const initSize = async () => {
   height.value = containerSize.height
 }
 
-/** 更新缩放比例：根据当前视口尺寸计算缩放比例并应用 */
+/** 更新缩放比例：根据当前视口尺寸 + 适配策略计算并应用 */
 const updateScale = () => {
   if (!containerRef.value || isUpdating) return
 
@@ -150,22 +165,37 @@ const updateScale = () => {
   if (!isValidSize(realWidth) || !isValidSize(realHeight)) return
   if (!isValidSize(viewport.width) || !isValidSize(viewport.height)) return
 
-  // 计算缩放比例，使用等比缩放避免内容变形
   const widthScale = viewport.width / realWidth
   const heightScale = viewport.height / realHeight
-  const scale = Math.min(widthScale, heightScale)
+
+  // 四种策略只在“取哪个比例”上不同，偏移量统一按缩放后的画布居中计算。
+  const mode = activeFit.value
+  const scale =
+    mode === 'cover'
+      ? Math.max(widthScale, heightScale)
+      : mode === 'width'
+        ? widthScale
+        : mode === 'height'
+          ? heightScale
+          : Math.min(widthScale, heightScale)
 
   // 计算居中偏移量，使缩放后的容器在视口中居中
   const offsetX = (viewport.width - realWidth * scale) / 2
   const offsetY = (viewport.height - realHeight * scale) / 2
 
-  // 应用缩放变换
+  // 切换 fit 时可能已有旧帧在排队；先取消，避免旧比例覆盖新比例。
+  if (scaleFrame !== null) {
+    cancelAnimationFrame(scaleFrame)
+    scaleFrame = null
+  }
+
   isUpdating = true
-  requestAnimationFrame(() => {
+  scaleFrame = requestAnimationFrame(() => {
     if (containerRef.value) {
       containerRef.value.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`
       containerRef.value.style.transformOrigin = 'left top'
     }
+    scaleFrame = null
     isUpdating = false
   })
 }
@@ -214,6 +244,12 @@ const cleanup = () => {
 
   // 移除 ResizeObserver
   removeResizeObserver()
+
+  // 取消尚未执行的缩放帧
+  if (scaleFrame !== null) {
+    cancelAnimationFrame(scaleFrame)
+    scaleFrame = null
+  }
 }
 
 // 监听 options 变化，重新初始化
@@ -227,6 +263,12 @@ watch(
   },
   { deep: true }
 )
+
+// 适配模式切换：等当前帧结束再算，避免 isUpdating 挡住新比例。
+watch(activeFit, () => {
+  if (!ready.value) return
+  requestAnimationFrame(() => updateScale())
+})
 
 /** 组件挂载后初始化 */
 onMounted(async () => {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, onUnmounted, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, watch, ref, provide } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { bigscreenList } from '@/config/bigscreenData'
 import { bigscreenComponentMap as componentMap } from '@/config/bigscreenComponents'
@@ -7,6 +7,12 @@ import EmptyState from '@/components/layout/EmptyState.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import BigScreenLoading from './components/BigScreenLoading.vue'
+import {
+  BIGSCREEN_FIT_KEY,
+  BIGSCREEN_FIT_LABELS,
+  BIGSCREEN_FIT_MODES,
+  type BigScreenFitMode,
+} from '@/components/datav/fit'
 
 defineOptions({
   name: 'BigScreenDetailPage',
@@ -43,6 +49,70 @@ const isValidScreen = computed(() => !!currentScreen.value)
 // report 布局不套 1920×1080 演示画布，交给文档流滚动。
 const isReportLayout = computed(() => currentScreen.value?.layout === 'report')
 
+const FIT_STORAGE_KEY = 'bigscreen-fit-mode'
+const isFitMode = (value: string | null): value is BigScreenFitMode =>
+  !!value && BIGSCREEN_FIT_MODES.includes(value as BigScreenFitMode)
+
+const readStoredFitMode = (): BigScreenFitMode => {
+  try {
+    const saved = localStorage.getItem(FIT_STORAGE_KEY)
+    return isFitMode(saved) ? saved : 'contain'
+  } catch {
+    return 'contain'
+  }
+}
+
+// 适配策略由详情页统一提供，DatavContainer 注入后生效；
+// 不支持切换的模板（自带 ScaleScreen / 响应式布局）在配置里显式关闭。
+const fitMode = ref<BigScreenFitMode>(readStoredFitMode())
+provide(BIGSCREEN_FIT_KEY, fitMode)
+
+const supportsFit = computed(
+  () => !isReportLayout.value && currentScreen.value?.fit !== false
+)
+
+const fitLabel = computed(() => BIGSCREEN_FIT_LABELS[fitMode.value])
+
+function cycleFitMode() {
+  const index = BIGSCREEN_FIT_MODES.indexOf(fitMode.value)
+  fitMode.value = BIGSCREEN_FIT_MODES[(index + 1) % BIGSCREEN_FIT_MODES.length]
+  try {
+    localStorage.setItem(FIT_STORAGE_KEY, fitMode.value)
+  } catch {
+    // 隐私模式下 localStorage 可能不可写；不阻断演示。
+  }
+}
+
+const isFullscreen = ref(false)
+const fullscreenSupported = ref(false)
+// 浏览器退出全屏时也会发 Esc；用短暂抑制避免同一次 Esc 同时退出全屏和返回列表。
+let ignoreEscUntil = 0
+
+function syncFullscreenState() {
+  const wasFullscreen = isFullscreen.value
+  isFullscreen.value = !!document.fullscreenElement
+  fullscreenSupported.value = document.fullscreenEnabled
+
+  // 全屏切换会改变视口尺寸，显式通知缩放容器重算一次。
+  window.dispatchEvent(new Event('resize'))
+
+  if (wasFullscreen && !isFullscreen.value) {
+    ignoreEscUntil = Date.now() + 350
+  }
+}
+
+async function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen()
+    } else {
+      await document.exitFullscreen()
+    }
+  } catch {
+    // 浏览器拒绝全屏（权限/策略）时保持原样，不弹阻塞式错误
+  }
+}
+
 // 路由 meta 只有静态“大屏详情”，按当前大屏补全标题
 watch(
   screenId,
@@ -63,12 +133,36 @@ function goBack() {
 }
 
 // 大屏页会隐藏全局头部；必须自己提供出口。Esc 是演示/全屏场景的通用退出键。
-function handleKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') goBack()
+async function handleKeydown(event: KeyboardEvent) {
+  if (event.key !== 'Escape') return
+
+  // 全屏状态下的第一次 Esc 只退出全屏，不返回列表。
+  if (document.fullscreenElement) {
+    event.preventDefault()
+    try {
+      await document.exitFullscreen()
+    } catch {
+      // 浏览器已经退出全屏时 exitFullscreen 可能 reject，忽略即可
+    }
+    ignoreEscUntil = Date.now() + 350
+    return
+  }
+
+  // 浏览器原生退出全屏也会发 Esc；抑制窗口内不重复触发返回。
+  if (Date.now() < ignoreEscUntil) return
+  goBack()
 }
 
-onMounted(() => window.addEventListener('keydown', handleKeydown))
-onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+  document.addEventListener('fullscreenchange', syncFullscreenState)
+  fullscreenSupported.value = document.fullscreenEnabled
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  document.removeEventListener('fullscreenchange', syncFullscreenState)
+})
 </script>
 
 <template>
@@ -83,10 +177,36 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
     -->
     <Teleport to="body">
       <div class="bigscreen-overlay">
-        <button class="bigscreen-back" type="button" title="返回列表 (Esc)" @click="goBack">
-          <AppIcon icon="ms:arrow_back" :size="16" />
-          返回列表
-        </button>
+        <div class="bigscreen-actions">
+          <button
+            class="bigscreen-control bigscreen-back"
+            type="button"
+            title="返回列表 (Esc)"
+            @click="goBack"
+          >
+            <AppIcon icon="ms:arrow_back" :size="16" />
+            返回列表
+          </button>
+          <button
+            v-if="supportsFit"
+            class="bigscreen-control bigscreen-fit"
+            type="button"
+            :title="`切换适配策略，当前：${fitLabel}`"
+            @click="cycleFitMode"
+          >
+            适配：{{ fitLabel }}
+          </button>
+          <button
+            v-if="fullscreenSupported"
+            class="bigscreen-control bigscreen-fullscreen"
+            type="button"
+            :title="isFullscreen ? '退出全屏' : '进入全屏'"
+            @click="toggleFullscreen"
+          >
+            <AppIcon :icon="isFullscreen ? 'ms:fullscreen-exit' : 'ms:fullscreen'" :size="15" />
+            {{ isFullscreen ? '退出全屏' : '全屏' }}
+          </button>
+        </div>
         <span v-if="isReportLayout" class="bigscreen-mode-hint">长报表模式 · 可滚动</span>
       </div>
     </Teleport>
@@ -131,13 +251,20 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
   pointer-events: none;
 }
 
-.bigscreen-back {
+.bigscreen-actions {
   position: absolute;
   left: 16px;
   bottom: 16px;
-  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.bigscreen-control {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   height: 32px;
   padding: 0 12px;
@@ -147,8 +274,10 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
   backdrop-filter: blur(10px);
   color: rgb(var(--color-text-secondary-rgb));
   font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
-  opacity: 0.55;
+  opacity: 0.6;
   pointer-events: auto;
   transition:
     opacity 0.2s ease,
@@ -157,14 +286,18 @@ onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
     transform 0.15s ease;
 }
 
-.bigscreen-back:hover {
+.bigscreen-control:hover {
   opacity: 1;
   color: rgb(var(--color-text-rgb));
   border-color: rgb(var(--color-primary-rgb) / 0.45);
 }
 
-.bigscreen-back:active {
+.bigscreen-control:active {
   transform: scale(0.97);
+}
+
+.bigscreen-fit {
+  font-variant-numeric: tabular-nums;
 }
 
 .bigscreen-mode-hint {
