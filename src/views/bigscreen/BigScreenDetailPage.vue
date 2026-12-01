@@ -12,6 +12,8 @@ import {
   BIGSCREEN_FIT_KEY,
   BIGSCREEN_FIT_LABELS,
   BIGSCREEN_FIT_MODES,
+  parseBigScreenFitMode,
+  toBigScreenFitQuery,
   type BigScreenFitMode,
 } from '@/components/datav/fit'
 
@@ -54,21 +56,31 @@ const isValidScreen = computed(() => !!currentScreen.value)
 const isReportLayout = computed(() => currentScreen.value?.layout === 'report')
 
 const FIT_STORAGE_KEY = 'bigscreen-fit-mode'
-const isFitMode = (value: string | null): value is BigScreenFitMode =>
-  !!value && BIGSCREEN_FIT_MODES.includes(value as BigScreenFitMode)
 
 const readStoredFitMode = (): BigScreenFitMode => {
   try {
     const saved = localStorage.getItem(FIT_STORAGE_KEY)
-    return isFitMode(saved) ? saved : 'contain'
+    return BIGSCREEN_FIT_MODES.includes(saved as BigScreenFitMode)
+      ? (saved as BigScreenFitMode)
+      : 'contain'
   } catch {
     return 'contain'
   }
 }
 
-// 适配策略由详情页统一提供，DatavContainer 注入后生效；
-// 不支持切换的模板（自带 ScaleScreen / 响应式布局）在配置里显式关闭。
-const fitMode = ref<BigScreenFitMode>(readStoredFitMode())
+const persistFitMode = (mode: BigScreenFitMode) => {
+  try {
+    localStorage.setItem(FIT_STORAGE_KEY, mode)
+  } catch {
+    // 隐私模式下 localStorage 可能不可写；不阻断演示。
+  }
+}
+
+// URL 里的 fit 优先于本地偏好：分享链接应该恢复发送者看到的适配方式。
+// 没有 fit 参数时沿用本人上次选择，保持日常使用连续。
+const initialQueryFitMode = parseBigScreenFitMode(route.query.fit)
+const fitMode = ref<BigScreenFitMode>(initialQueryFitMode ?? readStoredFitMode())
+if (initialQueryFitMode) persistFitMode(initialQueryFitMode)
 provide(BIGSCREEN_FIT_KEY, fitMode)
 
 const supportsFit = computed(
@@ -79,13 +91,30 @@ const fitLabel = computed(() => BIGSCREEN_FIT_LABELS[fitMode.value])
 
 function cycleFitMode() {
   const index = BIGSCREEN_FIT_MODES.indexOf(fitMode.value)
-  fitMode.value = BIGSCREEN_FIT_MODES[(index + 1) % BIGSCREEN_FIT_MODES.length]
-  try {
-    localStorage.setItem(FIT_STORAGE_KEY, fitMode.value)
-  } catch {
-    // 隐私模式下 localStorage 可能不可写；不阻断演示。
-  }
+  const next = BIGSCREEN_FIT_MODES[(index + 1) % BIGSCREEN_FIT_MODES.length]
+  fitMode.value = next
+  persistFitMode(next)
+
+  // 把非默认模式写进 query，复制地址栏即可分享同一观看方式；
+  // 默认 contain 不写参数，避免普通链接被无意义参数污染。
+  const nextQuery = { ...route.query }
+  const queryFit = toBigScreenFitQuery(next)
+  if (queryFit) nextQuery.fit = queryFit
+  else delete nextQuery.fit
+  void router.replace({ query: nextQuery })
 }
+
+// 用户粘贴一个带 fit 的链接、或在同页前进/后退时，让画布跟随 URL。
+// 只处理合法值；非法值不覆盖当前状态，避免坏链接把画布重置。
+watch(
+  () => route.query.fit,
+  (value) => {
+    const next = parseBigScreenFitMode(value)
+    if (!next || next === fitMode.value) return
+    fitMode.value = next
+    persistFitMode(next)
+  }
+)
 
 const isFullscreen = ref(false)
 const fullscreenSupported = ref(false)
@@ -132,6 +161,31 @@ async function toggleFullscreen() {
   } catch {
     // 浏览器拒绝全屏（权限/策略）时保持原样，不弹阻塞式错误
   }
+}
+
+// 分享链接必须带上当前 fit，否则对方打开会落回自己的本地偏好。
+// 只做一次短暂状态提示，不引入 toast 依赖，避免打断大屏演示。
+const shareStatus = ref<'idle' | 'copied' | 'failed'>('idle')
+let shareTimer: number | null = null
+
+async function copyShareLink() {
+  const url = new URL(window.location.href)
+  const queryFit = toBigScreenFitQuery(fitMode.value)
+  if (queryFit) url.searchParams.set('fit', queryFit)
+  else url.searchParams.delete('fit')
+
+  try {
+    await navigator.clipboard.writeText(url.toString())
+    shareStatus.value = 'copied'
+  } catch {
+    shareStatus.value = 'failed'
+  }
+
+  if (shareTimer) window.clearTimeout(shareTimer)
+  shareTimer = window.setTimeout(() => {
+    shareStatus.value = 'idle'
+    shareTimer = null
+  }, 1800)
 }
 
 // 路由 meta 只有静态“大屏详情”，按当前大屏补全标题
@@ -185,6 +239,7 @@ onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
   document.removeEventListener('fullscreenchange', syncFullscreenState)
   rotateQuery?.removeEventListener('change', onRotateChange)
+  if (shareTimer) window.clearTimeout(shareTimer)
 })
 </script>
 
@@ -214,10 +269,20 @@ onUnmounted(() => {
             v-if="supportsFit"
             class="bigscreen-control bigscreen-fit"
             type="button"
-            :title="`切换适配策略，当前：${fitLabel}`"
+            :title="`切换适配策略，当前：${fitLabel}；会同步到链接`"
             @click="cycleFitMode"
           >
             适配：{{ fitLabel }}
+          </button>
+          <button
+            v-if="isValidScreen"
+            class="bigscreen-control bigscreen-share"
+            type="button"
+            :title="shareStatus === 'failed' ? '复制失败，请手动复制地址栏' : '复制带适配模式的链接'"
+            @click="copyShareLink"
+          >
+            <AppIcon icon="ms:link" :size="15" />
+            {{ shareStatus === 'copied' ? '已复制' : shareStatus === 'failed' ? '复制失败' : '链接' }}
           </button>
           <button
             v-if="fullscreenSupported"
@@ -358,5 +423,31 @@ onUnmounted(() => {
   letter-spacing: 0.04em;
   pointer-events: none;
   opacity: 0.7;
+}
+
+/*
+  390px 以下四个控件会贴边甚至溢出（返回/适配/链接/全屏），
+  这里收紧间距和内边距，保证单手横屏前也能完整点到四个入口。
+*/
+@media (max-width: 480px) {
+  .bigscreen-actions {
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    gap: 5px;
+  }
+
+  .bigscreen-control {
+    height: 30px;
+    padding: 0 8px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .bigscreen-rotate-hint {
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    text-align: center;
+  }
 }
 </style>

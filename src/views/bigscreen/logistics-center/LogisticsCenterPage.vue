@@ -6,6 +6,7 @@ import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
 import PieChart from './components/PieChart.vue'
 import GdMapChart from './components/GdMapChart.vue'
 import BarChart from './components/BarChart.vue'
+import DatavChartFrame from '@/components/datav/DatavChartFrame.vue'
 import ChinaMapChart from './components/ChinaMapChart.vue'
 import { cityName, geoCoordMap } from './data/cityData'
 
@@ -698,9 +699,17 @@ onUnmounted(() => {
               <p class="text-[16px] text-[#cdddf7] text-right pr-3">单位：件</p>
 
               <div class="flex-1 min-h-0">
-                <div v-if="tableView === 'chart'" class="w-full h-full">
+                <!--
+                  图表/表格共用同一块 flex 空间。切回图表时父级刚结束 display:none，
+                  直接初始化 ECharts 可能拿到 0 尺寸；ChartFrame 先等真实尺寸再挂载。
+                -->
+                <DatavChartFrame
+                  v-if="tableView === 'chart'"
+                  min-height="120px"
+                  loading-text="派件趋势加载中"
+                >
                   <BarChart :data="barData" :type="barType" />
-                </div>
+                </DatavChartFrame>
                 <div v-else class="w-full h-full overflow-auto">
                   <table
                     v-if="barType === 1"

@@ -20,6 +20,28 @@ export const BIGSCREEN_FIT_LABELS: Record<BigScreenFitMode, string> = {
 
 /**
  * 由 BigScreenDetailPage 提供，DatavContainer 注入。
- * 这样不用给每个模板单独传 prop，也不会把 fit 状态写进 URL 或全局 store。
+ * 这样不用给每个模板单独传 prop；详情页会把非默认值同步到 ?fit= 里，便于分享同一观看方式。
  */
 export const BIGSCREEN_FIT_KEY: InjectionKey<Ref<BigScreenFitMode>> = Symbol('bigscreen-fit')
+
+
+/**
+ * 从 URL query 读取适配模式。
+ * Vue Router 的 query 可能是 string / string[] / null；只接受第一个合法值，
+ * 非法值返回 null，让调用方回退到 localStorage 或默认 contain。
+ */
+export function parseBigScreenFitMode(value: unknown): BigScreenFitMode | null {
+  const raw = Array.isArray(value) ? value[0] : value
+  if (typeof raw !== 'string') return null
+  return BIGSCREEN_FIT_MODES.includes(raw as BigScreenFitMode)
+    ? (raw as BigScreenFitMode)
+    : null
+}
+
+/**
+ * 写回 URL 时省略默认值，保持普通链接干净；
+ * 非默认模式才带 ?fit=cover / width / height。
+ */
+export function toBigScreenFitQuery(mode: BigScreenFitMode): string | undefined {
+  return mode === 'contain' ? undefined : mode
+}
