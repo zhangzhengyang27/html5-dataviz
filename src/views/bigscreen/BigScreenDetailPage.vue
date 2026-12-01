@@ -7,6 +7,7 @@ import EmptyState from '@/components/layout/EmptyState.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import BigScreenLoading from './components/BigScreenLoading.vue'
+import BigScreenLoadError from './components/BigScreenLoadError.vue'
 import {
   BIGSCREEN_FIT_KEY,
   BIGSCREEN_FIT_LABELS,
@@ -33,7 +34,10 @@ function getAsyncComponent(id: string) {
     comp = defineAsyncComponent({
       loader,
       loadingComponent: BigScreenLoading,
+      errorComponent: BigScreenLoadError,
       delay: 0,
+      // chunk 加载不能无限等；15s 后进入失败态，给用户重新加载/返回的出口。
+      timeout: 15_000,
     })
     asyncComponents.set(id, comp)
   }

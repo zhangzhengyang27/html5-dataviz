@@ -53,14 +53,30 @@ const topStats = ref([
 ])
 
 // 最新报警数据
-const alarmData = ref([
-  ['大连市XX医院', '一楼 - 吸烟', '2019-10-11 09:58:58'],
-  ['大连市XX集团', '二楼 - 误报', '2019-10-11 09:58:58'],
-  ['开发区医院', '三楼 - 粉尘', '2019-10-11 09:58:58'],
-  ['时代广场', '四楼 - 误报', '2019-10-11 09:58:58'],
-  ['海昌物业', '四楼 - 误报', '2019-10-11 09:58:58'],
-  ['海昌物业', '四楼 - 误报', '2019-10-11 09:58:58'],
-])
+// 这是模板演示数据，不接真实消防主机；时间按加载时刻倒推生成，避免打开就看到 2019 年的占位记录。
+// 接入真实 API 时，用接口返回的 occurredAt 替换 formatAlarmTime 的结果，不要保留这组假单位名。
+function formatAlarmTime(timestamp: number) {
+  const d = new Date(timestamp)
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+}
+
+const alarmSeed = [
+  ['大连市XX医院', '一楼 - 吸烟'],
+  ['大连市XX集团', '二楼 - 误报'],
+  ['开发区医院', '三楼 - 粉尘'],
+  ['时代广场', '四楼 - 误报'],
+  ['海昌物业', '四楼 - 误报'],
+  ['海昌物业', '四楼 - 误报'],
+]
+const alarmOffsetsMinutes = [3, 9, 16, 24, 35, 47]
+const alarmData = ref(
+  alarmSeed.map(([unit, info], index) => [
+    unit,
+    info,
+    formatAlarmTime(Date.now() - alarmOffsetsMinutes[index] * 60_000),
+  ])
+)
 
 const alarmTableConfig = ref({
   header: ['单位名称', '报警信息', '时间'],
@@ -103,9 +119,16 @@ onUnmounted(() => {
       <!-- 顶部标题 -->
       <BigScreenHeader title="翼兴消防监控" />
 
-      <!-- 当前时间 -->
-      <div class="absolute top-5 right-6 text-[#00d4ff] text-sm font-mono z-10 tracking-wider">
-        {{ currentTime }}
+      <!-- 当前时间与演示数据标识 -->
+      <div
+        class="absolute top-5 right-6 z-10 flex items-center gap-3 text-[#00d4ff] text-sm font-mono tracking-wider"
+      >
+        <span
+          class="rounded-sm border border-white/15 bg-white/5 px-2 py-0.5 font-sans text-[11px] text-white/45 tracking-normal"
+        >
+          演示数据
+        </span>
+        <span>{{ currentTime }}</span>
       </div>
 
       <!-- 主体内容区域 -->
