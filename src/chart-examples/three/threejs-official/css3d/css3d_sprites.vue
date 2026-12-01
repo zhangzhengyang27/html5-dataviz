@@ -4,7 +4,6 @@
     :camera-position="[600, 400, 1500]"
     :camera-look-at="[0, 0, 0]"
     :camera-options="{ fov: 75, near: 1, far: 5000 }"
-    :enable-controls="false"
     @ready="onReady"
   >
     <template #default>

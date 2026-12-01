@@ -32,7 +32,15 @@ function makeExamples(n: number) {
 async function mountPage() {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [{ path: '/charts/:library', name: 'ChartLibrary', component: ChartLibraryPage }],
+    routes: [
+      { path: '/charts/:library', name: 'ChartLibrary', component: ChartLibraryPage },
+      // 列表卡片现在是整项 RouterLink，测试路由必须能解析详情目标
+      {
+        path: '/charts/:library/:id',
+        name: 'ChartExampleDetail',
+        component: { template: '<div />' },
+      },
+    ],
   })
   await router.push('/charts/echarts')
   await router.isReady()
@@ -74,6 +82,16 @@ describe('ChartLibraryPage 分页交互', () => {
     expect(lastCall).toBeDefined()
     expect(lastCall?.limit).toBe(48)
     expect(lastCall?.page).toBe(1)
+    wrapper.unmount()
+  })
+
+  it('整张卡片是 RouterLink：标题可点、可 Tab 聚焦、可新标签打开', async () => {
+    const wrapper = await mountPage()
+    const first = wrapper.find('.chart-item')
+    expect(first.element.tagName).toBe('A')
+    expect(first.attributes('href')).toContain('/charts/echarts/echarts-')
+    expect((first.element as HTMLElement).tabIndex).toBe(0)
+    expect(first.find('.chart-item__title').exists()).toBe(true)
     wrapper.unmount()
   })
 

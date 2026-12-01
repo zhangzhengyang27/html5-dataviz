@@ -5,7 +5,6 @@
     :clear-color="'#000000'"
     :camera-position="[3, 5, 8]"
     :camera-options="{ fov: 25, near: 0.1, far: 100 }"
-    :enable-controls="false"
     @ready="onReady"
   >
     <template #default>

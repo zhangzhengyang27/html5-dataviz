@@ -4,8 +4,7 @@
     antialias
     :camera-position="[700, 50, 1900]"
     :camera-options="{ fov: 23 }"
-    :enable-controls="false"
-    @ready="onReady"
+    @ready="onReady" :enable-controls="false"
   >
     <template #default>
       <div
@@ -38,7 +37,9 @@ function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  // 这些示例原本自己 new FirstPersonControls；迁移时丢了实例化，只有
+  // __stage.controls（OrbitControls）而没有 lookAt，才被误标成 enable-controls=false。
+  const controls = new FirstPersonControls( camera, renderer.domElement )
   
 
   

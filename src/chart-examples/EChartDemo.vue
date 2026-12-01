@@ -9,7 +9,8 @@
  *  4. 加载中 / 渲染失败（可重试）两种运行态的呈现。
  *
  * 契约稳定性：option/onReady/setup/scripts 的语义被 294 个生成 SFC 依赖，
- * 只能收紧不能变更；曾有的 optionCode/code/gl 字符串执行路径已随迁移退役（零消费方）。
+ * 只能收紧不能变更；optionCode/code 字符串执行路径已退役，但 `gl` 属性仍被
+ * 18 个直链 + 41 个 fallback ECharts GL 示例使用，用来在创建实例前完成 echarts-gl 注册。
  */
 import { ref, onMounted, onBeforeUnmount, nextTick, type Ref } from 'vue'
 import VChart from 'vue-echarts'
@@ -17,6 +18,12 @@ import * as echarts from 'echarts'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import { theme } from '@/composables/useTheme'
+import { ECHARTS_DATA_ROOT, installEchartsFallbackShims } from './echarts/fallback-shims'
+import { installEchartsGlCompatLayouts } from './echarts/gl-compat'
+
+// 必须在 v-chart 子组件 init 之前进入 ECharts 的 layout 注册表；
+// 放在 onMounted 里的 registerLayout 对首个 setOption 不生效。
+installEchartsGlCompatLayouts()
 import type VChartType from 'vue-echarts'
 
 export interface ChartContext {
@@ -42,9 +49,128 @@ const props = defineProps<{
   setup?: ChartSetup
   /** 执行前需要预加载的本地脚本（/echarts-data/lib/...） */
   scripts?: string[]
+  /**
+   * 是否在创建图表实例前注册 echarts-gl。
+   * 直链 18 个 + fallback 41 个 GL 示例以 `<EChartDemo ... gl />` 调用；缺这个
+   * 属性时 v-chart 会先用纯 canvas 初始化，随后 setOption 里的 globe/map3D 等
+   * 系列找不到渲染器，冷启动就只剩底色或文字（先打开其它 GL 页反而正常，
+   * 是注册顺序副作用）。
+   */
+  gl?: boolean
 }>()
 
 const emit = defineEmits<{ error: [message: string] }>()
+
+// fallback 里的 geo/series map 是 ECharts 4/5 时代的“内置地图”，ECharts 6 已移除；
+// 按需从本地 echarts-data 注册，且只扫描 option 的 map 声明，不遍历数据数组。
+const MAP_ASSET_NAMES = new Set(['world', 'china'])
+const mapLoads = new Map<string, Promise<void>>()
+
+function collectOptionMapNames(option: unknown): string[] {
+  if (!option || typeof option !== 'object') return []
+  const names = new Set<string>()
+  const add = (value: unknown) => {
+    if (typeof value === 'string' && MAP_ASSET_NAMES.has(value)) names.add(value)
+  }
+  const optionRecord = option as Record<string, unknown>
+  add(optionRecord.map)
+  const visitGeo = (geo: unknown) => {
+    if (Array.isArray(geo)) geo.forEach(visitGeo)
+    else if (geo && typeof geo === 'object') add((geo as Record<string, unknown>).map)
+  }
+  // 官方 GL 示例把地图挂在 geo3D 上，不能只扫 2D geo
+  visitGeo(optionRecord.geo)
+  visitGeo(optionRecord.geo3D)
+  visitGeo(optionRecord.map3D)
+  const series = optionRecord.series
+  if (Array.isArray(series)) {
+    for (const item of series) {
+      if (item && typeof item === 'object') add((item as Record<string, unknown>).map)
+    }
+  }
+  return [...names]
+}
+
+async function ensureOptionMaps(option: unknown): Promise<void> {
+  const names = collectOptionMapNames(option)
+  if (!names.length) return
+  await Promise.all(
+    names.map(async (name) => {
+      try {
+        if (typeof echarts.getMap === 'function' && echarts.getMap(name)) return
+        let load = mapLoads.get(name)
+        if (!load) {
+          load = fetch(`${ECHARTS_DATA_ROOT}/data/asset/geo/${name}.json`)
+            .then((res) => {
+              if (!res.ok) throw new Error(`地图 ${name} HTTP ${res.status}`)
+              return res.json()
+            })
+            .then((geoJson) => {
+              echarts.registerMap(name, geoJson as never)
+            })
+            .catch((err) => {
+              // 注册失败仍然放行 setOption，让示例自己显示错误，避免静默吞掉
+              console.warn('[EChartDemo] register map failed:', name, err)
+              mapLoads.delete(name)
+            })
+          mapLoads.set(name, load)
+        }
+        await load
+      } catch (err) {
+        console.warn('[EChartDemo] ensure map failed:', name, err)
+      }
+    })
+  )
+}
+
+let optionPending = false
+let pendingAppends: unknown[] = []
+
+function flushPendingAppends(): void {
+  // onReady 的 myChart 代理必须落到 ECharts 原始实例；vue-echarts 组件虽然
+  // 暴露了同名方法，但内部 manual-update 下并不会替我们转发，曾导致
+  // 41 个 fallback GL 页实例存在却没有 canvas。
+  const c = resolveInstance()
+  if (!c || typeof c.appendData !== 'function') return
+  for (const payload of pendingAppends) c.appendData(payload as never)
+  pendingAppends = []
+}
+
+function applyOption(option: unknown, opts?: unknown): void {
+  const c = resolveInstance()
+  if (!c || typeof c.setOption !== 'function') return
+  if (props.onReady) {
+    // onReady 是 fallback 脚本路径；地图注册完成后才能安全 setOption。
+    // 对巨大数据也只做 option 级别的 map 扫描，不遍历 data。
+    optionPending = true
+    void ensureOptionMaps(option)
+      .then(() => {
+        c.setOption(option as never, opts as never)
+        optionPending = false
+        flushPendingAppends()
+      })
+      .catch((err) => {
+        // 不能让 GL 系列的 setOption 异常静默消失：生产端也要留下可定位的日志，
+        // 否则页面只剩一个已 init 但无 painter 的空容器。
+        console.error('[EChartDemo] setOption failed', err)
+        optionPending = false
+        flushPendingAppends()
+      })
+    return
+  }
+  c.setOption(option as never, opts as never)
+}
+
+function appendData(payload: unknown): void {
+  const c = resolveInstance()
+  if (!c || optionPending) {
+    // 地图异步注册期间，示例的 XHR 可能先回来；等首个 setOption 完成再 flush，
+    // 否则 appendData 会找不到 series（getSeriesByIndex undefined）。
+    pendingAppends.push(payload)
+    return
+  }
+  if (typeof c.appendData === 'function') c.appendData(payload as never)
+}
 
 type VChartInstance = InstanceType<typeof VChartType>
 const chartRef = ref<VChartInstance | null>(null)
@@ -89,11 +215,9 @@ function buildMyChartProxy(): Record<string, unknown> {
         }
         if (prop === 'setOption') {
           // 走 vue-echarts 实例、默认 merge，不强制 notMerge
-          return (opt: unknown, opts?: unknown) => {
-            const c = chartRef.value
-            if (c && typeof c.setOption === 'function') c.setOption(opt as never, opts as never)
-          }
+          return (opt: unknown, opts?: unknown) => applyOption(opt, opts)
         }
+        if (prop === 'appendData') return (payload: unknown) => appendData(payload)
         if (prop === 'getOption') return () => instance.getOption()
         if (prop === 'resize') return () => instance.resize()
         if (prop === 'on') return (...a: unknown[]) => (instance.on as AnyFn)(...a)
@@ -110,10 +234,7 @@ function buildContext(): ChartContext {
   return {
     echarts,
     myChart: buildMyChartProxy(),
-    setOption: (opt, opts?) => {
-      const c = chartRef.value
-      if (c && typeof c.setOption === 'function') c.setOption(opt, opts as never)
-    },
+    setOption: (opt, opts?) => applyOption(opt, opts),
     registerTransform: (t) => echarts.registerTransform(t as never),
     registerMap: (name, geoJson) => echarts.registerMap(name, geoJson as never),
     loadScript: async (src: string) => {
@@ -145,6 +266,16 @@ async function run() {
   loading.value = true
   error.value = null
   try {
+    // fallback SFC 从官方脚本原样迁移，依赖 ROOT_PATH/SimplexNoise/app 等全局；
+    // 在实例就绪和 onReady 执行前安装，避免首帧就抛 ReferenceError。
+    installEchartsFallbackShims()
+
+    // GL 注册必须先于 waitForInstance：v-chart 的 init 会锁定 canvas 渲染器，
+    // 后注册 echarts-gl 时部分系列（globe/map3D/graphGL）不会重新接管。
+    if (props.gl) {
+      await import('echarts-gl')
+    }
+
     // 全量 echarts 已在模块顶部静态引入（painter 注册时序确定），
     // 此处等待 v-chart 完成挂载与 init
     const instance = await waitForInstance()
@@ -170,6 +301,8 @@ async function run() {
       cleanupFn = (await props.setup(buildContext())) ?? null
     }
   } catch (e) {
+    // 生产界面只展示消息；开发态保留完整堆栈，便于定位 GL/数据脚本的真实失败点
+    if (import.meta.env.DEV) console.error('[EChartDemo] run failed', e)
     error.value = e instanceof Error ? e.message : '渲染失败'
     emit('error', error.value)
   } finally {

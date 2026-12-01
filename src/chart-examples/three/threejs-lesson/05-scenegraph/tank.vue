@@ -210,3 +210,14 @@ onUnmounted(() => {
   gui?.destroy()
 })
 </script>
+
+<style scoped>
+/* 返回键固定在左上 44×44；lil-gui 默认也在左上会盖住它，移到右上 */
+:deep(.lil-root) {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: auto;
+  z-index: 40;
+}
+</style>

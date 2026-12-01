@@ -4,8 +4,7 @@
     antialias
     :camera-position="[-10.25, 4.99, 0.4]"
     :camera-options="{ fov: 60, near: 0.1, far: 1000 }"
-    :enable-controls="false"
-    @ready="onReady"
+    @ready="onReady" :enable-controls="false"
   >
     <template #default>
       <div
@@ -41,7 +40,7 @@ async function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  const controls = new FirstPersonControls( camera, renderer.domElement )
   
 
   

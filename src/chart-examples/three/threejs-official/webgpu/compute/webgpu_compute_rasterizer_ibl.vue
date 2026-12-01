@@ -4,8 +4,7 @@
     custom-render
     :camera-position="[0, 800, 3000]"
     :camera-options="{ fov: 50, near: 0.25, far: 1000000 }"
-    :enable-controls="false"
-    @ready="onReady"
+    @ready="onReady" :enable-controls="false"
   >
     <template #default>
       <div
@@ -49,7 +48,7 @@ async function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  const controls = new FirstPersonControls( camera, renderer.domElement )
   
 
   

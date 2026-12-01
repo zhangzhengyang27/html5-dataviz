@@ -5,9 +5,10 @@
  * Teleport 到 body 的轻量弹窗：遮罩点击 / Escape / 关闭按钮均可关闭。
  * 内部复用 CodeBlock（Shiki 高亮 + 复制 + 折叠），不引入任何编辑器依赖。
  */
-import { onBeforeUnmount, onMounted, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, toRef } from 'vue'
 import CodeBlock from '@/components/common/code/CodeBlock.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
+import { useFocusTrap, useScrollLock } from '@/composables/useOverlay'
 
 const props = defineProps<{
   /** 是否打开（v-model:open） */
@@ -26,6 +27,14 @@ const emit = defineEmits<{
   'update:open': [value: boolean]
 }>()
 
+const panelRef = ref<HTMLElement | null>(null)
+const closeRef = ref<HTMLButtonElement | null>(null)
+
+// 组件以 v-if 挂载、open 恒为 true；用 toRef 让 composable 在挂载时立即生效。
+// 之前只在 watch(open) 里锁 html overflow，因没有 immediate 从未执行。
+useScrollLock(toRef(props, 'open'))
+useFocusTrap(panelRef, toRef(props, 'open'), closeRef)
+
 function close() {
   emit('update:open', false)
 }
@@ -34,18 +43,9 @@ function onKeydown(e: KeyboardEvent) {
   if (e.key === 'Escape') close()
 }
 
-// 打开期间锁定页面滚动并监听 Escape
-watch(
-  () => props.open,
-  (open) => {
-    document.documentElement.style.overflow = open ? 'hidden' : ''
-  }
-)
-
 onMounted(() => document.addEventListener('keydown', onKeydown))
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeydown)
-  document.documentElement.style.overflow = ''
 })
 </script>
 
@@ -54,7 +54,7 @@ onBeforeUnmount(() => {
     <Transition name="scm">
       <div v-if="open" class="scm" role="dialog" aria-modal="true" :aria-label="`${title} 源代码`">
         <div class="scm__backdrop" @click="close" />
-        <div class="scm__panel">
+        <div ref="panelRef" class="scm__panel" tabindex="-1">
           <header class="scm__head">
             <div class="scm__head-text">
               <span class="scm__title">{{ title }}</span>
@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
                 {{ filename }}
               </span>
             </div>
-            <button class="scm__close" type="button" aria-label="关闭" @click="close">
+            <button ref="closeRef" class="scm__close" type="button" aria-label="关闭" @click="close">
               <AppIcon icon="ms:close" :size="18" />
             </button>
           </header>

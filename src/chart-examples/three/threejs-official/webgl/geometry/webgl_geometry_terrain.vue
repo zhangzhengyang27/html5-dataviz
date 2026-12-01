@@ -3,8 +3,7 @@
     camera="perspective"
     :camera-position="[100, 800, -800]"
     :camera-options="{ fov: 60, near: 1, far: 10000 }"
-    :enable-controls="false"
-    @ready="onReady"
+    @ready="onReady" :enable-controls="false"
   >
     <template #default>
       <div
@@ -34,7 +33,7 @@ function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  const controls = new FirstPersonControls( camera, renderer.domElement )
   
 
   

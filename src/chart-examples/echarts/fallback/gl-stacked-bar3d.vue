@@ -1,6 +1,6 @@
 <template>
   <div class="demo-container">
-    <EChartDemo :on-ready="onReady" />
+    <EChartDemo :on-ready="onReady" gl />
   </div>
 </template>
 

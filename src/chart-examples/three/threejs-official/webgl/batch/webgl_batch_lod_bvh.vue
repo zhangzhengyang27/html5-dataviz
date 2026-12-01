@@ -4,9 +4,8 @@
     antialias
     :camera-position="[0, 20, 55]"
     :camera-options="{ fov: 50, near: 0.1, far: 1000 }"
-    :enable-controls="false"
     @ready="onReady"
-    @before-dispose="onBeforeDispose"
+    @before-dispose="onBeforeDispose" :enable-controls="false"
   >
     <template #default>
       <div
@@ -48,7 +47,7 @@ async function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  const controls = new MapControls( camera, renderer.domElement )
   
 
   

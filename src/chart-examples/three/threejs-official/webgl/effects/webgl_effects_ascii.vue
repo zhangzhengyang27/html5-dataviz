@@ -2,8 +2,7 @@
   <ExampleScene
     camera="perspective"
     :camera-options="{ fov: 70, near: 1, far: 1000 }"
-    :enable-controls="false"
-    @ready="onReady"
+    @ready="onReady" :enable-controls="false"
   >
     <template #default>
       <div

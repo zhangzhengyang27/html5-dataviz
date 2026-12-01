@@ -4,8 +4,7 @@
     antialias
     custom-render
     :camera-options="{ fov: 70, near: 1, far: 10000 }"
-    :enable-controls="false"
-    @ready="onReady"
+    @ready="onReady" :enable-controls="false"
   >
     <template #default>
       <div
@@ -35,7 +34,7 @@ function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  const controls = new TrackballControls( camera, renderer.domElement )
   
 
   let gl_Position;

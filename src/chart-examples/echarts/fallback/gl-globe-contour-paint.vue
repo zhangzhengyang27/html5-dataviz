@@ -1,6 +1,6 @@
 <template>
   <div class="demo-container">
-    <EChartDemo :on-ready="onReady" />
+    <EChartDemo :on-ready="onReady" gl />
   </div>
 </template>
 
@@ -11,6 +11,9 @@ import EChartDemo from '../../EChartDemo.vue'
 const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTransform, loadScript }) => {
   // requiresGl：GL 系列注册须先于图表实例创建
   await import('echarts-gl')
+  // 官方示例依赖页面上的 d3 全局；本项目把 demo 放进 ESM 后不再有该脚本，
+  // 按同目录 gl-animating-contour-on-globe 的本地化做法显式加载。
+  await loadScript('/vendor-d3/d3.min.js')
   const $ = {
     // 官方脚本两种形态：$.get(url, cb) 回调 与 $.get(url).done(fn) 链式——统一桥接 fetchJson
     get: (url, cb) => {
@@ -32,7 +35,10 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
     var canvas = document.createElement('canvas');
     canvas.width = 4096;
     canvas.height = 2048;
-    context = canvas.getContext('2d');
+    // 官方脚本在后面的 initCharts 里才给 onupdate 赋值，必须先声明，
+    // 否则首次 redraw 会抛 ReferenceError。
+    var onupdate;
+    var context = canvas.getContext('2d');
     context.lineWidth = 0.4;
     context.strokeStyle = config.color;
     context.fillStyle = config.color;

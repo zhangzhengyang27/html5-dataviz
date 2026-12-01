@@ -1,10 +1,10 @@
 <template>
   <ExampleScene
     camera="perspective"
+    :enable-controls="false"
     antialias
     :camera-position="[0, 25, 0]"
     :camera-options="{ fov: 50, near: 1, far: 10000 }"
-    :enable-controls="false"
     @ready="onReady"
   >
     <template #default>
@@ -37,7 +37,7 @@ function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  const controls = new FirstPersonControls( camera, renderer.domElement )
   const ASSET_HOST = props.example?.globals?.ASSET_HOST || '/threejs-official/'
   
 

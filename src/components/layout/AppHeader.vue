@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
 import GlobalSearch from '@/components/layout/GlobalSearch.vue'
 import { theme, useTheme } from '@/composables/useTheme'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
+import { useFocusTrap, useScrollLock } from '@/composables/useOverlay'
 
 const route = useRoute()
 const router = useRouter()
@@ -18,11 +19,15 @@ const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主�
 
 // ─── 图表库下拉 ─────────────────────────────────────────────────────────────
 const libMenuOpen = ref(false)
+const libTriggerRef = ref<HTMLButtonElement | null>(null)
+const libMenuRef = ref<HTMLElement | null>(null)
 
 // ─── 移动端导航抽屉 ─────────────────────────────────────────────────────────
 // 900px 以下顶部导航横向溢出（390px 实测右边界 758px），改为汉堡菜单；
 // 用 Teleport + 自身样式而不是 el-drawer，避免为一个小面板引入整套 overlay 依赖。
 const mobileNavOpen = ref(false)
+const mobileNavPanel = ref<HTMLElement | null>(null)
+const mobileNavClose = ref<HTMLButtonElement | null>(null)
 
 /** 每个库固定一个图标：移动端列表密度高，逐库配置 icon 收益不大 */
 const LIB_ICONS: Record<string, string> = {
@@ -68,6 +73,48 @@ function isStandaloneActive(id: string): boolean {
 
 function toggleLibMenu() {
   libMenuOpen.value = !libMenuOpen.value
+  if (libMenuOpen.value) void nextTick(() => focusLibItem(0))
+}
+
+function focusLibItem(index: number): void {
+  const items = libMenuRef.value?.querySelectorAll<HTMLButtonElement>('.app-header__lib-item')
+  if (!items?.length) return
+  items[(index + items.length) % items.length]?.focus()
+}
+
+function closeLibMenu(restoreFocus = false): void {
+  libMenuOpen.value = false
+  if (restoreFocus) void nextTick(() => libTriggerRef.value?.focus())
+}
+
+function onLibTriggerKeydown(event: KeyboardEvent): void {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault()
+    libMenuOpen.value = true
+    void nextTick(() => focusLibItem(event.key === 'ArrowUp' ? -1 : 0))
+  } else if (event.key === 'Escape') {
+    closeLibMenu()
+  }
+}
+
+function onLibMenuKeydown(event: KeyboardEvent): void {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    closeLibMenu(true)
+    return
+  }
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+  event.preventDefault()
+  const items = Array.from(
+    libMenuRef.value?.querySelectorAll<HTMLButtonElement>('.app-header__lib-item') ?? []
+  )
+  if (!items.length) return
+  const current = items.indexOf(document.activeElement as HTMLButtonElement)
+  const next =
+    event.key === 'ArrowDown'
+      ? (current + 1 + items.length) % items.length
+      : (current - 1 + items.length) % items.length
+  items[next]?.focus()
 }
 
 function goLibrary(id: string) {
@@ -87,9 +134,14 @@ function onRouteChange() {
   closeMobileNav()
 }
 
-// Esc 关闭移动端抽屉；抽屉打开时锁 body 滚动，卸载/路由切换都要还原
+// Esc 优先关闭最上层的库下拉；移动端抽屉由自身焦点陷阱 + 这里兜底
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') closeMobileNav()
+  if (e.key !== 'Escape') return
+  if (libMenuOpen.value) {
+    closeLibMenu(true)
+    return
+  }
+  closeMobileNav()
 }
 
 // afterEach 的注销函数必须保存并在卸载时调用：AppHeader 随 hideHeader 反复挂载/卸载，
@@ -103,14 +155,14 @@ onMounted(() => {
   unregisterRouteHook = router.afterEach(onRouteChange)
 })
 
-watch(mobileNavOpen, (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
-})
+// 引用计数滚动锁 + 焦点陷阱：移动抽屉打开时 Tab 不会跑到背景首页；
+// 关闭后焦点还给汉堡按钮。useOverlay 内部会在卸载时自动释放。
+useScrollLock(mobileNavOpen)
+useFocusTrap(mobileNavPanel, mobileNavOpen, mobileNavClose)
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', onDocClick)
   document.removeEventListener('keydown', onKeydown)
-  document.body.style.overflow = ''
   unregisterRouteHook?.()
   unregisterRouteHook = null
 })
@@ -137,12 +189,14 @@ onBeforeUnmount(() => {
           <!-- 图表库：下拉切换已开放的图表库 -->
           <div class="app-header__lib-dropdown">
             <button
+              ref="libTriggerRef"
               type="button"
               class="app-header__link app-header__lib-trigger"
               :class="{ 'app-header__link--active': chartsActive }"
               aria-haspopup="menu"
               :aria-expanded="libMenuOpen"
               @click="toggleLibMenu"
+              @keydown="onLibTriggerKeydown"
             >
               <AppIcon icon="ms:bar_chart" :size="16" />
               图表库
@@ -154,7 +208,13 @@ onBeforeUnmount(() => {
               />
             </button>
             <Transition name="lib-menu">
-              <div v-if="libMenuOpen" class="app-header__lib-menu" role="menu">
+              <div
+                ref="libMenuRef"
+                v-if="libMenuOpen"
+                class="app-header__lib-menu"
+                role="menu"
+                @keydown="onLibMenuKeydown"
+              >
                 <button
                   v-for="lib in dropdownLibs"
                   :key="lib.id"
@@ -228,10 +288,12 @@ onBeforeUnmount(() => {
     <Transition name="mobile-nav">
       <div v-if="mobileNavOpen" class="mobile-nav" @click.self="closeMobileNav">
         <aside
+          ref="mobileNavPanel"
           class="mobile-nav__panel"
           role="dialog"
           aria-modal="true"
           aria-label="站点导航"
+          tabindex="-1"
         >
           <div class="mobile-nav__head">
             <RouterLink to="/" class="app-header__brand" @click="closeMobileNav">
@@ -239,6 +301,7 @@ onBeforeUnmount(() => {
               <span class="app-header__brand-sub">Dataviz</span>
             </RouterLink>
             <button
+              ref="mobileNavClose"
               class="mobile-nav__close"
               type="button"
               aria-label="关闭导航"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onActivated, onDeactivated, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, onMounted, onActivated, onDeactivated } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getChartExamples, getChartCategories } from '@/api/chart-examples'
 import type { ChartExample, CategoryStat } from '@/types/chart-examples'
@@ -7,6 +7,7 @@ import type { ListFilterState } from '@/types/ui'
 import { useResourceFetch } from '@/composables/useResourceFetch'
 import { useListFilter } from '@/composables/useListFilter'
 import { usePagination } from '@/composables/usePagination'
+import { useFocusTrap, useScrollLock } from '@/composables/useOverlay'
 import TreeSidebar from '@/components/layout/TreeSidebar.vue'
 import type { TreeNode } from '@/components/layout/TreeSidebar.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
@@ -36,15 +37,13 @@ const DEFAULT_CATEGORY_ICON = 'apps'
 // 移动端分类抽屉：侧栏在 <900px 会挤爆布局（390px 实测视口被撑到 557px），
 // 改为底部 sheet 承载同一个 TreeSidebar，桌面端保持原样。
 const mobileFilterOpen = ref(false)
+const mobileFilterPanel = ref<HTMLElement | null>(null)
+const mobileFilterClose = ref<HTMLButtonElement | null>(null)
 
-// 底部 sheet 打开时锁背景滚动；页面被 keep-alive 切走也要恢复
-watch(mobileFilterOpen, (open) => {
-  document.body.style.overflow = open ? 'hidden' : ''
-})
-
-onBeforeUnmount(() => {
-  document.body.style.overflow = ''
-})
+// 底部 sheet 打开时锁背景滚动并管理焦点；页面被 keep-alive 切走时
+// onDeactivated 会关掉 sheet，useScrollLock 统一释放，避免返回首页后 body 仍锁死。
+useScrollLock(mobileFilterOpen)
+useFocusTrap(mobileFilterPanel, mobileFilterOpen, mobileFilterClose)
 
 const CATEGORY_ICONS: Record<string, string> = {
   折线图: 'show-chart',
@@ -235,11 +234,11 @@ const IMMERSIVE_DETAIL_ROUTES: Record<string, string> = {
   cesium: 'ChartExampleDetailCesium',
 }
 
-function handleChartExampleClick(example: ChartExample) {
-  router.push({
+function getChartExampleRoute(example: ChartExample) {
+  return {
     name: IMMERSIVE_DETAIL_ROUTES[library.value] ?? 'ChartExampleDetail',
     params: { library: library.value, id: example.id },
-  })
+  }
 }
 
 // ─── 分类元数据（侧边栏数据源，独立于示例加载） ───
@@ -277,8 +276,17 @@ const initialPageSize = 24
 const examples = ref<ChartExample[]>([])
 const total = ref(0)
 
+// 已知资源缺口：不发起注定 404 的图片请求，直接显示“示例图待补”。
+// 后续补图时从该集合移除对应 id 即可；运行期其它 404 仍由 @error 进入同一占位态。
+const KNOWN_MISSING_THUMBNAILS = new Set([
+  'gl-bar3d-music-visualization',
+  'gl-graphgl-gpu-layout',
+  'points-lines-index',
+  'webgpu_particles_soft',
+])
+
 // 跟踪缩略图加载失败的示例 id，用于响应式渲染占位符（替代直接 DOM 操作）
-const failedThumbnails = ref<Set<string>>(new Set())
+const failedThumbnails = ref<Set<string>>(new Set(KNOWN_MISSING_THUMBNAILS))
 
 // 页码从 URL 恢复（刷新/分享保留页码；越界页码由 total 变化时的 clamp 二次请求自愈）
 function readInitialPage(): number {
@@ -478,6 +486,34 @@ watch(page, (p) => {
   }
 })
 
+// 搜索面板的“按库查看全部”会 push 同一库 + ?q= 的新 query；keep-alive 下
+// 组件不会重建，这里把 URL 的变化同步回筛选状态，保证入口真的生效。
+// 注意只在 ChartLibrary 路由上同步：进入详情时 route.query 为空，不能把列表筛选清掉。
+watch(
+  () => route.query,
+  (query) => {
+    if (route.name !== 'ChartLibrary' || route.params.library !== library.value) return
+    const nextSearch = typeof query.q === 'string' ? query.q : ''
+    const nextCategory = typeof query.cat === 'string' ? query.cat : ''
+    const nextPage = Number(route.query.page)
+    const normalizedPage = Number.isInteger(nextPage) && nextPage >= 1 ? nextPage : 1
+
+    if (nextSearch !== filters.search) {
+      filters.search = nextSearch
+      // 新关键词重新从第一页开始；page 的 watch 会触发加载
+      if (page.value !== 1) setPage(1)
+    }
+    if (nextCategory !== filters.category) {
+      filters.category = nextCategory
+      if (page.value !== 1) setPage(1)
+    }
+    if (normalizedPage !== page.value) {
+      setPage(normalizedPage)
+    }
+  },
+  { deep: true }
+)
+
 // ─── 生命周期：初始化加载 ───
 onMounted(() => {
   if (!isValidLibrary.value) return
@@ -495,8 +531,12 @@ onActivated(() => {
 })
 
 onDeactivated(() => {
+  // keep-alive 切走不会 unmount：必须主动关掉 Teleport 到 body 的 sheet，
+  // 否则它会留在新页面上方，滚动锁也不会释放。
+  mobileFilterOpen.value = false
   savedScrollPosition = window.scrollY
 })
+
 </script>
 
 <template>
@@ -652,8 +692,12 @@ onDeactivated(() => {
                   <span class="category-section-header__name">{{ row.key }}</span>
                   <span class="category-section-header__count">{{ row.count }} 个示例</span>
                 </div>
-                <div v-else class="chart-item">
-                  <article class="chart-card" @click="handleChartExampleClick(row.example)">
+                <RouterLink
+                  v-else
+                  class="chart-item"
+                  :to="getChartExampleRoute(row.example)"
+                >
+                  <article class="chart-card">
                     <div class="chart-card__preview">
                       <div v-if="failedThumbnails.has(row.example.id)" class="chart-card__placeholder">
                         <AppIcon icon="ms:insert_chart" :size="34" />
@@ -676,7 +720,7 @@ onDeactivated(() => {
                       {{ row.example.description }}
                     </p>
                   </div>
-                </div>
+                </RouterLink>
               </template>
             </div>
 
@@ -699,10 +743,12 @@ onDeactivated(() => {
       <Transition name="mobile-filter">
         <div v-if="mobileFilterOpen" class="mobile-filter" @click.self="mobileFilterOpen = false">
           <aside
+            ref="mobileFilterPanel"
             class="mobile-filter__panel"
             role="dialog"
             aria-modal="true"
             aria-label="图表分类"
+            tabindex="-1"
           >
             <header class="mobile-filter__head">
               <div>
@@ -710,6 +756,7 @@ onDeactivated(() => {
                 <h2 class="mobile-filter__title">图表分类</h2>
               </div>
               <button
+                ref="mobileFilterClose"
                 type="button"
                 class="mobile-filter__close"
                 aria-label="关闭分类"
@@ -1095,6 +1142,19 @@ onDeactivated(() => {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  /* 整项是 RouterLink：标题/标签也在链接内，保留鼠标与键盘可达性 */
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-lg);
+}
+
+.chart-item:focus-visible {
+  outline: none;
+}
+
+.chart-item:focus-visible .chart-card {
+  outline: 2px solid rgb(var(--color-primary-rgb) / 0.75);
+  outline-offset: 3px;
 }
 
 .chart-card {
@@ -1112,7 +1172,8 @@ onDeactivated(() => {
     border-color var(--duration-base) var(--ease-out);
 }
 
-.chart-card:hover {
+.chart-item:hover .chart-card,
+.chart-item:focus-visible .chart-card {
   transform: translateY(-4px);
   box-shadow: var(--shadow-card-hover);
   border-color: rgb(var(--color-primary-rgb) / 0.25);
@@ -1138,7 +1199,8 @@ onDeactivated(() => {
   transition: transform 0.3s ease;
 }
 
-.chart-card:hover .chart-card__thumb {
+.chart-item:hover .chart-card__thumb,
+.chart-item:focus-visible .chart-card__thumb {
   transform: scale(1.05);
 }
 
@@ -1209,6 +1271,7 @@ onDeactivated(() => {
     gap: 16px;
     flex-wrap: wrap;
   }
+
 }
 
 .chart-item__title {
@@ -1227,6 +1290,18 @@ onDeactivated(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  /* 390px 下 24 张 ECharts 卡有 5 个标题溢出；两行截断比单行省略更可读 */
+  .chart-item__title {
+    display: -webkit-box;
+    white-space: normal;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+  }
 }
 
 /* ─── 移动端分类条 / 底部 sheet ───────────────────────────────────────────── */

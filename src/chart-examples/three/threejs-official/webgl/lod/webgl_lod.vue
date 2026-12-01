@@ -3,8 +3,7 @@
     camera="perspective"
     antialias
     :camera-options="{ fov: 45, near: 1, far: 15000 }"
-    :enable-controls="false"
-    @ready="onReady"
+    @ready="onReady" :enable-controls="false"
   >
     <template #default>
       <div
@@ -32,7 +31,7 @@ function onReady(__stage: any) {
   let scene = __stage.scene
   let camera = __stage.camera
   let renderer = __stage.renderer
-  const controls = __stage.controls
+  const controls = new FlyControls( camera, renderer.domElement )
   
 
   

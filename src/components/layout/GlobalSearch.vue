@@ -3,12 +3,14 @@
  * GlobalSearch — 跨 5 个图表库的全局搜索（⌘K / Ctrl+K）。
  *
  * 性能边界：manifest（约 415KB）只在首次打开时动态 import，不进首页入口；
- * 搜索结果最多渲染 30 条，避免一次性挂 1900 个 DOM 节点。
+ * 搜索结果最多渲染 30 条，避免一次性挂 1900 个 DOM 节点。超过 30 条时
+ * 提供“按库查看全部”，把关键词带到对应库列表继续筛选，不会丢结果。
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
+import { useFocusTrap, useScrollLock } from '@/composables/useOverlay'
 
 interface SearchItem {
   id: string
@@ -27,12 +29,15 @@ const IMMERSIVE_ROUTES: Record<string, string> = {
 }
 
 const router = useRouter()
+const route = useRoute()
 const open = ref(false)
 const query = ref('')
 const activeIndex = ref(0)
 const items = ref<SearchItem[]>([])
 const loading = ref(false)
 const inputRef = ref<HTMLInputElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+const listRef = ref<HTMLElement | null>(null)
 let loaded = false
 
 async function ensureLoaded() {
@@ -55,7 +60,7 @@ async function ensureLoaded() {
   }
 }
 
-const results = computed(() => {
+const matched = computed(() => {
   const keyword = query.value.trim().toLowerCase()
   if (!keyword) return []
   return items.value
@@ -75,11 +80,28 @@ const results = computed(() => {
     })
     .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 30)
-    .map((entry) => entry.item)
 })
 
+const matchTotal = computed(() => matched.value.length)
+const results = computed(() => matched.value.slice(0, 30).map((entry) => entry.item))
+const overflow = computed(() => matchTotal.value > results.value.length)
 const total = computed(() => items.value.length)
+
+/** 超量结果按库给出入口：点数字把关键词带到该库列表，能继续翻完全部命中 */
+const libraryBuckets = computed(() => {
+  const counts = new Map<string, number>()
+  for (const { item } of matched.value) {
+    counts.set(item.library, (counts.get(item.library) ?? 0) + 1)
+  }
+  return CHART_LIBRARIES.filter((lib) => counts.has(lib.id)).map((lib) => ({
+    id: lib.id,
+    name: lib.name,
+    count: counts.get(lib.id) ?? 0,
+  }))
+})
+
+useScrollLock(open)
+useFocusTrap(panelRef, open, inputRef)
 
 function show() {
   open.value = true
@@ -91,6 +113,20 @@ function show() {
 
 function close() {
   open.value = false
+}
+
+function scrollActiveIntoView(): void {
+  void nextTick(() => {
+    const active = listRef.value?.querySelector<HTMLElement>('.gsearch__item--active')
+    active?.scrollIntoView({ block: 'nearest' })
+  })
+}
+
+function moveActive(delta: number): void {
+  if (!results.value.length) return
+  activeIndex.value =
+    (activeIndex.value + delta + results.value.length) % results.value.length
+  scrollActiveIntoView()
 }
 
 function go(item: SearchItem) {
@@ -106,22 +142,40 @@ function go(item: SearchItem) {
   }
 }
 
-function onInputKeydown(event: KeyboardEvent) {
+/** 超量结果入口：把当前关键词带到对应库列表，分页查看全部命中 */
+function openInLibrary(library: string) {
+  const keyword = query.value.trim()
+  close()
+  void router.push({
+    name: 'ChartLibrary',
+    params: { library },
+    query: keyword ? { q: keyword } : {},
+  })
+}
+
+function onDialogKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  const isActionControl = !!target?.closest('.gsearch__bucket, .gsearch__esc')
   if (event.key === 'Escape') {
+    event.preventDefault()
     close()
     return
   }
-  if (!results.value.length) return
+  // 库筛选/关闭按钮的 Enter 交给浏览器原生 click，别被结果列表抢走
+  if (isActionControl) return
   if (event.key === 'ArrowDown') {
     event.preventDefault()
-    activeIndex.value = (activeIndex.value + 1) % results.value.length
+    moveActive(1)
   } else if (event.key === 'ArrowUp') {
     event.preventDefault()
-    activeIndex.value = (activeIndex.value - 1 + results.value.length) % results.value.length
+    moveActive(-1)
   } else if (event.key === 'Enter') {
-    event.preventDefault()
+    // 焦点在结果按钮上时浏览器还会触发原生 click；阻止默认避免二次跳转
     const item = results.value[activeIndex.value]
-    if (item) go(item)
+    if (item) {
+      event.preventDefault()
+      go(item)
+    }
   }
 }
 
@@ -137,15 +191,17 @@ watch(query, () => {
   activeIndex.value = 0
 })
 
-watch(open, (value) => {
-  document.body.style.overflow = value ? 'hidden' : ''
-})
+// 点结果或库入口会主动 close；浏览器返回/路由被外部改写时也要收起，
+// 否则搜索面板会覆盖新页面，body 滚动锁也没有释放路径。
+watch(
+  () => route.fullPath,
+  () => {
+    if (open.value) close()
+  }
+)
 
 onMounted(() => document.addEventListener('keydown', onGlobalKeydown))
-onBeforeUnmount(() => {
-  document.removeEventListener('keydown', onGlobalKeydown)
-  document.body.style.overflow = ''
-})
+onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKeydown))
 </script>
 
 <template>
@@ -165,7 +221,12 @@ onBeforeUnmount(() => {
     <Transition name="gsearch">
       <div v-if="open" class="gsearch" role="dialog" aria-modal="true" aria-label="搜索图表示例">
         <div class="gsearch__backdrop" @click="close" />
-        <div class="gsearch__panel">
+        <div
+          ref="panelRef"
+          class="gsearch__panel"
+          tabindex="-1"
+          @keydown="onDialogKeydown"
+        >
           <div class="gsearch__input-row">
             <AppIcon icon="ms:search" :size="20" class="gsearch__search-icon" />
             <input
@@ -178,7 +239,6 @@ onBeforeUnmount(() => {
               "
               autocomplete="off"
               spellcheck="false"
-              @keydown="onInputKeydown"
             />
             <button type="button" class="gsearch__esc" @click="close">Esc</button>
           </div>
@@ -191,13 +251,35 @@ onBeforeUnmount(() => {
             <p v-else-if="!results.length" class="gsearch__hint">
               没有匹配“{{ query.trim() }}”的示例。
             </p>
-            <ul v-else class="gsearch__list">
+            <template v-else>
+              <div class="gsearch__summary">
+                <span>
+                  共 <strong>{{ matchTotal }}</strong> 条
+                  <template v-if="overflow">，显示前 {{ results.length }} 条</template>
+                </span>
+                <span v-if="overflow" class="gsearch__summary-more">
+                  按库查看全部
+                </span>
+              </div>
+              <div v-if="overflow" class="gsearch__buckets" aria-label="按图表库筛选">
+                <button
+                  v-for="bucket in libraryBuckets"
+                  :key="bucket.id"
+                  type="button"
+                  class="gsearch__bucket"
+                  @click="openInLibrary(bucket.id)"
+                >
+                  {{ bucket.name }} <span>{{ bucket.count }}</span>
+                </button>
+              </div>
+              <ul ref="listRef" class="gsearch__list">
               <li v-for="(item, index) in results" :key="`${item.library}-${item.id}`">
                 <button
                   type="button"
                   class="gsearch__item"
                   :class="{ 'gsearch__item--active': index === activeIndex }"
                   @mouseenter="activeIndex = index"
+                  @focus="activeIndex = index"
                   @click="go(item)"
                 >
                   <span class="gsearch__item-icon">
@@ -211,8 +293,9 @@ onBeforeUnmount(() => {
                   </span>
                   <AppIcon icon="ms:chevron_right" :size="16" class="gsearch__item-arrow" />
                 </button>
-              </li>
-            </ul>
+                </li>
+              </ul>
+            </template>
           </div>
 
           <footer class="gsearch__foot">
@@ -343,6 +426,56 @@ onBeforeUnmount(() => {
   font-size: 0.82rem;
   color: rgb(var(--color-text-secondary-rgb) / 0.7);
   text-align: center;
+}
+
+.gsearch__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 4px;
+  font-size: 0.75rem;
+  color: rgb(var(--color-text-secondary-rgb) / 0.8);
+}
+
+.gsearch__summary strong {
+  color: rgb(var(--color-text-rgb));
+  font-weight: 600;
+}
+
+.gsearch__summary-more {
+  color: rgb(var(--color-primary-rgb));
+}
+
+.gsearch__buckets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 8px 8px;
+}
+
+.gsearch__bucket {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid rgb(var(--color-border-glass-rgb) / 0.24);
+  border-radius: 6px;
+  background: rgb(var(--color-surface-container-rgb) / 0.45);
+  color: rgb(var(--color-text-secondary-rgb));
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.gsearch__bucket span {
+  color: rgb(var(--color-text-rgb));
+  font-family: var(--font-mono);
+}
+
+.gsearch__bucket:hover {
+  border-color: rgb(var(--color-primary-rgb) / 0.4);
+  color: rgb(var(--color-primary-rgb));
 }
 
 .gsearch__list {

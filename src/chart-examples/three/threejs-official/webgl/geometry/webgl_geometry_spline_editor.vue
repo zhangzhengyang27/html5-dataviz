@@ -4,7 +4,6 @@
     antialias
     :camera-position="[0, 250, 1000]"
     :camera-options="{ fov: 70, near: 1, far: 10000 }"
-    :enable-controls="false"
     @ready="onReady"
   >
     <template #default>

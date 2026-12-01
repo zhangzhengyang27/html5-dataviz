@@ -17,6 +17,7 @@ import type { ChartExample } from '@/types/chart-examples'
 import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
 import { resolveLocalExample, type LocalExample } from '@/composables/useLocalExample'
 import { theme as colorTheme } from '@/composables/useTheme'
+import { CHART_LIBRARIES } from '@/config/chartLibraries'
 
 // 源码弹窗内含 Shiki（highlighter 约 1.3MB），必须按需加载：
 // 不在详情页静态 import，否则每次打开示例都会拉整包语法高亮。
@@ -33,6 +34,22 @@ const route = useRoute()
 const router = useRouter()
 
 const library = computed(() => props.library ?? (route.params.library as string) ?? 'echarts')
+
+/** 面包屑/返回键显示真实库名，AntV 详情不再只写“图表库” */
+const libraryName = computed(
+  () => CHART_LIBRARIES.find((item) => item.id === library.value)?.name ?? library.value
+)
+
+/**
+ * 列表入口优先用 history.back 的原目标（带上 cat/q/page），
+ * 直接打开详情时退回库根路径。只在来源确实是列表时 back，
+ * 避免用户从首页/搜索结果直接进来后被带回无关页面。
+ */
+function libraryListBackPath(target: string): string | null {
+  const back = typeof window !== 'undefined' ? window.history.state?.back : null
+  if (typeof back !== 'string') return null
+  return back === `/charts/${target}` || back.startsWith(`/charts/${target}?`) ? back : null
+}
 
 // 沉浸态（three/webgl/cesium）：整页即示例——无页头/按钮组/源码弹窗，右下角「查看代码」
 // 直链 GitHub 源文件，左上角悬浮返回。echarts/antv 详情保持现状（路由侧已 hideHeader）
@@ -131,6 +148,12 @@ async function loadExample(id: string) {
 function goBack() {
   // 库本身不存在时不要跳回同一个 404 路由（/charts/d3 → 又 404）
   const target = LOCAL_LIBRARY_MANIFESTS[library.value] ? library.value : 'echarts'
+  // 正常从列表点进来时 history.back 会恢复列表的 cat/q/page；直接打开详情
+  // 则没有可回退的列表，退回库根路径。
+  if (libraryListBackPath(target)) {
+    router.back()
+    return
+  }
   router.push({ name: 'ChartLibrary', params: { library: target } })
 }
 
@@ -223,8 +246,8 @@ onErrorCaptured((err) => {
             <AppIcon icon="ms:query_stats" :size="14" />
             数据可视化
           </el-breadcrumb-item>
-          <el-breadcrumb-item :to="{ name: 'ChartLibrary', params: { library: library } }">
-            {{ library === 'echarts' ? 'ECharts 图表库' : '图表库' }}
+          <el-breadcrumb-item :to="libraryListBackPath(library) ?? { name: 'ChartLibrary', params: { library } }">
+            {{ libraryName }} 图表库
           </el-breadcrumb-item>
           <el-breadcrumb-item>{{ example.title }}</el-breadcrumb-item>
         </el-breadcrumb>
@@ -498,7 +521,8 @@ onErrorCaptured((err) => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  min-height: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.4);
   background: rgb(var(--m3-surface-container-rgb) / 0.72);
@@ -514,7 +538,7 @@ onErrorCaptured((err) => {
 .immersive-back {
   top: 16px;
   left: 16px;
-  width: 36px;
+  width: 44px;
 }
 
 /* 兜底：路由 meta 缺失、全局头部仍渲染时，返回键让到头部下方 */

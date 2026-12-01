@@ -3,7 +3,6 @@
     camera="perspective"
     :camera-position="[200, 200, 200]"
     :camera-options="{ fov: 45, near: 1, far: 1000 }"
-    :enable-controls="false"
     @ready="onReady"
   >
     <template #default>
