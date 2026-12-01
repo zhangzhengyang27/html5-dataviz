@@ -15,6 +15,8 @@ pnpm typecheck    # vue-tsc 类型检查（CI 阻塞项）
 pnpm test         # Vitest 单元测试
 pnpm test:smoke   # Playwright 冒烟（需先起 dev/preview，BASE_URL 指定地址）
 pnpm counts:sync  # 重新统计各图表库示例数，写入 src/config
+SITE_URL=https://your-domain pnpm build  # 生成绝对地址 sitemap.xml（不设则跳过）
+pnpm sitemap     # 单独生成 sitemap；需 SITE_URL
 ```
 
 ## 目录结构
@@ -57,3 +59,5 @@ pnpm counts:sync  # 重新统计各图表库示例数，写入 src/config
 ## 部署
 
 静态站点：`pnpm build` 后将 `dist/` 交由任意静态服务器托管（无后端依赖）。产物含按需 chunk（图表库 JSON、echarts/three/antv vendor、大屏逐屏分包）。完整示例资产约 1.1 GB（GLB/HDR/贴图/JSON 语料），只影响静态托管体积，不计入首页 JS。
+
+SEO：`favicon.ico`、`apple-touch-icon.png`、`og-cover.png` 与 OG/Twitter meta 已内置；`robots.txt` 随构建复制。sitemap 需要部署域名，构建时用 `SITE_URL` 注入，未配置时不会生成假地址。

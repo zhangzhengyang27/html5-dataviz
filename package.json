@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 5566",
-    "build": "NODE_OPTIONS='--max-old-space-size=8192' vite build && node scripts/copy-cesium-deps.mjs",
+    "build": "NODE_OPTIONS='--max-old-space-size=8192' vite build && node scripts/copy-cesium-deps.mjs && tsx scripts/gen-sitemap.ts",
     "build:fast": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "test:smoke": "node scripts/smoke.mjs",
     "icons:subset": "python3 scripts/subset_icons.py",
-    "counts:sync": "node scripts/gen-chart-counts.mjs"
+    "counts:sync": "node scripts/gen-chart-counts.mjs",
+    "sitemap": "tsx scripts/gen-sitemap.ts"
   },
   "dependencies": {
     "3d-tiles-renderer": "^0.5.3",

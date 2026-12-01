@@ -378,6 +378,7 @@
       <li>移动端导航/分类抽屉/分页、沉浸详情返回、深色图表、全局搜索、首页 bento 已落地；单测 89 个全绿，smoke 14 页通过。</li>
       <li>Google Fonts 改为自托管（3 个 Latin 子集共 109 KB），运行时外链为 0；Element Plus 不再整包塞进 vendor（2.0 MB → 1.2 MB）；smoke 改为“任意跨 origin 请求即失败”。</li>
       <li>GL 缩略图从 ECharts 官方示例仓库补齐 14 张、替换 22 张误截的运行时错误图，仅剩 <code>gl-bar3d-music-visualization</code> 一张（官方图本身全黑，保留占位）。</li>
+      <li>补齐 <code>favicon.ico</code>、<code>apple-touch-icon</code>、<code>og-cover.png</code> 与 OG/Twitter 大图卡片；新增 sitemap 生成器，构建时设置 <code>SITE_URL</code> 即输出绝对地址，未配置则不写假域名。</li>
     </ul>
     <p>下面正文是修复前的审计记录，保留用于对照；已修复项以本节和代码为准。</p>
   </section>
