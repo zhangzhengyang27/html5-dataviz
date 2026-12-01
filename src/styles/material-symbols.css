@@ -1,0 +1,36 @@
+/*
+ * Material Symbols 子集（40KB，原包 3.78MB）。
+ * 码点表由 scripts/subset_icons.py 生成；AppIcon 按码点渲染，
+ * 因此这里不再需要 font-feature-settings: "liga"。
+ * font-display: block 而非 swap：图标是 PUA 字符，系统字体没有对应字形，
+ * swap 会先闪一排“豆腐块”；40KB 本地字体的 block 窗口极短。
+ */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url("../assets/fonts/material-symbols-subset.woff2") format("woff2");
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}

@@ -5,17 +5,24 @@ import {
   watch,
   onErrorCaptured,
   shallowRef,
+  defineAsyncComponent,
 } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getChartExample } from '@/api/chart-examples'
+import { getChartExample, ChartExampleNotFoundError } from '@/api/chart-examples'
 import ChartExampleRenderer from '@/components/chart-examples/ChartExampleRenderer.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
 import type { ChartExample } from '@/types/chart-examples'
 import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
-import { githubSourceUrl } from '@/config/siteLinks'
 import { resolveLocalExample, type LocalExample } from '@/composables/useLocalExample'
+import { theme as colorTheme } from '@/composables/useTheme'
+
+// 源码弹窗内含 Shiki（highlighter 约 1.3MB），必须按需加载：
+// 不在详情页静态 import，否则每次打开示例都会拉整包语法高亮。
+const SourceCodeModal = defineAsyncComponent(
+  () => import('@/components/chart-examples/SourceCodeModal.vue')
+)
 // 确保进入示例详情页时 echarts 已加载（<v-chart> 依赖全局 echarts 实例）
 
 const props = defineProps<{
@@ -31,15 +38,20 @@ const library = computed(() => props.library ?? (route.params.library as string)
 // 直链 GitHub 源文件，左上角悬浮返回。echarts/antv 详情保持现状（路由侧已 hideHeader）
 const IMMERSIVE_LIBRARIES = new Set(['three', 'webgl', 'cesium'])
 const immersive = computed(() => IMMERSIVE_LIBRARIES.has(library.value))
+// 正常沉浸态路由会隐藏全局头部；保留这个判断只为兜底历史/手动 push 遗漏 meta 的情况，
+// 让悬浮返回键始终避开 64px 头部，不会“看得见页面、点不到返回”。
+const headerVisible = computed(() => !route.meta.hideHeader)
 
 const example = ref<ChartExample | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
+// 与真正的加载失败分开：404 应显示“未找到”+ 可行动 CTA，而不是红色“加载失败”
+const notFound = ref(false)
 
 // 本地渲染分支（组件对象只做整体替换，用 shallowRef 避免被深度代理）
 const localExample = shallowRef<LocalExample | null>(null)
 const localComp = computed(() => localExample.value?.component ?? null)
-// 本地 SFC 在仓库内的真实路径（glob key），供「查看代码」直链 GitHub
+// 本地 SFC 在仓库内的真实路径（glob key），用于源码弹窗的文件名
 const sourceFilePath = computed(() => localExample.value?.path ?? null)
 // 本地组件刷新：递增 key 强制重挂载
 const renderKey = ref(0)
@@ -65,9 +77,15 @@ async function tryLoadLocal(id: string): Promise<boolean> {
   return true
 }
 
-/** 「查看代码」跳转地址：本地 SFC 直链源文件；非本地兜底条目链到库数据 JSON */
-const githubHref = computed<string>(() =>
-  githubSourceUrl(sourceFilePath.value ?? `src/data/charts/${library.value}.json`)
+// 源码查看：本地 SFC 优先，其次 manifest 里的 componentCode；两者都没有则不显示入口
+const sourceOpen = ref(false)
+const sourceCode = computed(() => localExample.value?.source || example.value?.componentCode || '')
+const hasSource = computed(() => !!sourceCode.value.trim())
+const sourceLanguage = computed(() =>
+  /^\s*<template/.test(sourceCode.value) ? 'vue' : 'javascript'
+)
+const sourceFilename = computed(
+  () => sourceFilePath.value?.split('/').pop() || `${example.value?.id ?? 'example'}.vue`
 )
 
 const notFoundHtml = computed<string>(
@@ -77,27 +95,43 @@ const notFoundHtml = computed<string>(
 async function loadExample(id: string) {
   loading.value = true
   error.value = null
+  notFound.value = false
+  // 切示例时先清空旧数据，否则加载期间会继续显示上一个示例
+  example.value = null
   localExample.value = null
   renderKey.value = 0
   try {
     // 方案 B：本地 .vue 优先，避免依赖后端
     if (!LOCAL_LIBRARY_MANIFESTS[library.value]) {
       // 该图表库已下线（如 d3），直接 404，避免请求后端残留数据
+      notFound.value = true
       error.value = '该图表库不存在'
       return
     }
     if (await tryLoadLocal(id)) return
     example.value = await getChartExample(id, library.value)
   } catch (e) {
-    error.value = e instanceof Error ? e.message : '加载示例失败'
+    if (e instanceof ChartExampleNotFoundError) {
+      notFound.value = true
+    } else {
+      error.value = e instanceof Error ? e.message : '加载示例失败'
+    }
   } finally {
     loading.value = false
+    // 路由守卫只能给出静态“图表示例详情”，这里补上可检索的具体标题
+    document.title = example.value
+      ? `${example.value.title} - DevCanvas Dataviz`
+      : notFound.value
+        ? '示例不存在 - DevCanvas Dataviz'
+        : '加载失败 - DevCanvas Dataviz'
   }
 }
 
 // ── 预览操作 ───────────────────────────────────────────────────────────────
 function goBack() {
-  router.push({ name: 'ChartLibrary', params: { library: library.value } })
+  // 库本身不存在时不要跳回同一个 404 路由（/charts/d3 → 又 404）
+  const target = LOCAL_LIBRARY_MANIFESTS[library.value] ? library.value : 'echarts'
+  router.push({ name: 'ChartLibrary', params: { library: target } })
 }
 
 watch(
@@ -122,43 +156,64 @@ onErrorCaptured((err) => {
 
 <template>
   <div>
+    <!-- 沉浸态返回键提到状态分支之外：加载中也可能停留数秒，期间没有页头，
+         必须始终有一条退路；错误/404 由 EmptyState 自带 CTA，避免出现两个返回。 -->
+    <button
+      v-if="immersive && (loading || example)"
+      class="immersive-back"
+      title="返回列表"
+      @click="goBack"
+    >
+      <AppIcon icon="ms:arrow_back" :size="18" />
+    </button>
+
     <!-- Loading（首次加载，消除白屏） -->
     <EmptyState v-if="loading && !example" type="loading" compact />
 
-    <!-- 404 / Error State -->
+    <!-- 404 / Error State（分开措辞：404 给“未找到”，真实异常才叫加载失败） -->
     <EmptyState
-      v-else-if="!loading && (error || !example)"
-      :type="error ? 'error' : 'not-found'"
-      :title="error ? '加载失败' : '未找到示例'"
-      :description="error || undefined"
-      :description-html="error ? undefined : notFoundHtml"
+      v-else-if="!loading && (error || notFound || !example)"
+      :type="notFound ? 'not-found' : 'error'"
+      :title="
+        notFound
+          ? error === '该图表库不存在'
+            ? '未找到该图表库'
+            : '未找到示例'
+          : '加载失败'
+      "
+      :description="notFound ? undefined : (error ?? undefined)"
+      :description-html="notFound ? notFoundHtml : undefined"
       compact
     >
       <template #action>
         <AppButton variant="primary" @click="goBack">
           <AppIcon icon="ms:arrow_back" :size="16" />
-          返回列表
+          返回图表库
         </AppButton>
       </template>
     </EmptyState>
 
     <!-- Detail Page -->
-    <div v-else-if="example" class="detail-page" :class="{ 'detail-page--immersive': immersive }">
-      <!-- ── 沉浸态悬浮控件（three/webgl）：返回 + 查看代码 ───────────── -->
+    <div
+      v-else-if="example"
+      class="detail-page"
+      :class="{
+        'detail-page--immersive': immersive,
+        'detail-page--header-visible': immersive && headerVisible,
+      }"
+    >
+      <!-- ── 沉浸态悬浮控件（three/webgl）：返回已在状态分支外，这里只留查看源码 ── -->
       <template v-if="immersive">
-        <button class="immersive-back" title="返回列表" @click="goBack">
-          <AppIcon icon="ms:arrow_back" :size="18" />
-        </button>
-        <a
+        <button
+          v-if="hasSource"
           class="immersive-code"
-          :href="githubHref"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="在 GitHub 查看源码"
+          type="button"
+          title="查看示例源码"
+          @click="sourceOpen = true"
         >
           <AppIcon icon="ms:code" :size="16" />
-          查看代码
-        </a>
+          查看源码
+        </button>
       </template>
 
       <!-- ── Header（沉浸态不渲染）────────────────────────────────── -->
@@ -203,6 +258,19 @@ onErrorCaptured((err) => {
               </span>
             </div>
           </div>
+
+          <div class="title-actions">
+            <AppButton
+              v-if="hasSource"
+              variant="glass"
+              size="small"
+              class="source-btn"
+              @click="sourceOpen = true"
+            >
+              <AppIcon icon="ms:code" :size="15" />
+              查看源码
+            </AppButton>
+          </div>
         </div>
       </header>
 
@@ -210,11 +278,18 @@ onErrorCaptured((err) => {
       <section class="detail-main">
         <!-- 实时预览（核心内容，全宽） -->
         <div class="chart-panel">
-          <div class="chart-panel__stage">
+          <div class="chart-panel__stage" :class="`chart-panel__stage--${library}`">
             <!-- :example：three 库示例经 props.example.globals 拼资产根路径（echarts/antv 组件不声明该 prop，透传无副作用） -->
-            <component :is="localComp" v-if="localComp" :key="renderKey" :example="example" />
+            <!-- 主题切换时用 key 强制重建：示例在 onMounted 里 init，实例不会响应 theme prop -->
+            <component
+              :is="localComp"
+              v-if="localComp"
+              :key="`${renderKey}-${colorTheme}`"
+              :example="example"
+            />
             <ChartExampleRenderer
               v-else
+              :key="colorTheme"
               :example="example"
               :show-toolbar="false"
             />
@@ -222,6 +297,16 @@ onErrorCaptured((err) => {
         </div>
       </section>
     </div>
+
+    <!-- 源码弹窗按需加载：highlighter chunk 只有点开时才下载 -->
+    <SourceCodeModal
+      v-if="sourceOpen"
+      v-model:open="sourceOpen"
+      :title="example?.title ?? '示例源码'"
+      :code="sourceCode"
+      :language="sourceLanguage"
+      :filename="sourceFilename"
+    />
   </div>
 </template>
 
@@ -248,6 +333,17 @@ onErrorCaptured((err) => {
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 16px;
+}
+
+.title-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+}
+
+.source-btn {
+  white-space: nowrap;
 }
 
 .back-btn {
@@ -419,7 +515,11 @@ onErrorCaptured((err) => {
   top: 16px;
   left: 16px;
   width: 36px;
-  padding: 0;
+}
+
+/* 兜底：路由 meta 缺失、全局头部仍渲染时，返回键让到头部下方 */
+.detail-page--header-visible .immersive-back {
+  top: calc(var(--header-height, 64px) + 16px);
 }
 
 .immersive-code {
@@ -456,8 +556,19 @@ onErrorCaptured((err) => {
 
 /* ── 响应式 ──────────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
+  /* 移动端面包屑占两行且价值低，让位给标题与源码入口 */
+  .detail-breadcrumb {
+    display: none;
+  }
+
   .title-row {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto 1fr;
+    row-gap: 10px;
+  }
+
+  .title-actions {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 
   .detail-title {

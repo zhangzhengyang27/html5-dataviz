@@ -129,6 +129,30 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
     </aside>
 
     <main class="bigscreen-main">
+      <!-- 移动端分类横滑条：240px 侧栏 + 300px 卡片网格在 390px 必然溢出 -->
+      <div class="bigscreen-mobile-cats" role="tablist" aria-label="大屏分类">
+        <button
+          type="button"
+          class="bigscreen-mobile-cats__item"
+          :class="{ 'bigscreen-mobile-cats__item--active': !filters.category }"
+          @click="filters.category = ''"
+        >
+          全部
+          <span>{{ sidebarAllCount }}</span>
+        </button>
+        <button
+          v-for="cat in sidebarItems"
+          :key="cat.id"
+          type="button"
+          class="bigscreen-mobile-cats__item"
+          :class="{ 'bigscreen-mobile-cats__item--active': filters.category === cat.id }"
+          @click="filters.category = String(cat.id)"
+        >
+          {{ cat.label }}
+          <span>{{ cat.count }}</span>
+        </button>
+      </div>
+
       <div class="bigscreen-page">
         <!-- 大头部仅"全部"展示；选中分类时由子标题条承接（避免每级菜单重复大头部） -->
         <PageHeader
@@ -407,5 +431,87 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
   font-size: 0.8125rem;
   line-height: 1.55;
   color: rgb(var(--color-text-secondary-rgb) / 0.75);
+}
+
+/* ─── 移动端 ─────────────────────────────────────────────────────────────── */
+.bigscreen-mobile-cats {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .bigscreen-sidebar {
+    display: none;
+  }
+
+  .bigscreen-mobile-cats {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.14);
+    background: rgb(var(--color-surface-rgb) / 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .bigscreen-mobile-cats::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bigscreen-mobile-cats__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border: 1px solid rgb(var(--color-border-glass-rgb) / 0.25);
+    border-radius: 999px;
+    background: transparent;
+    color: rgb(var(--color-text-secondary-rgb));
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .bigscreen-mobile-cats__item span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    opacity: 0.7;
+  }
+
+  .bigscreen-mobile-cats__item--active {
+    color: rgb(var(--color-primary-rgb));
+    border-color: rgb(var(--color-primary-rgb) / 0.35);
+    background: rgb(var(--color-primary-rgb) / 0.1);
+  }
+
+  .bigscreen-page {
+    padding: 20px 16px 40px;
+  }
+
+  .bigscreen-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bigscreen-sub-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bigscreen-sub-header__search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .bigscreen-card__body {
+    padding: 14px 16px 16px;
+  }
 }
 </style>

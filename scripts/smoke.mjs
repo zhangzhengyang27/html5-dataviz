@@ -21,17 +21,24 @@ const PAGES = [
 ]
 
 // 内网/离线部署硬前提：不允许任何运行时外链请求。
-// cesium 迁移（2026-10-14）扩容：arcgisonline 底图已本地化（出现即回归）、tianditu/
-// 高德/百度/github.io/mars3d/mesonet/Ion 为在线增强域（sweep-cesium 的 ONLINE_OK
-// 豁免集单独管理，smoke 抽查页不含这些条目，故全域禁止）。
-const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com|arcgisonline|tianditu\.gov|autonavi|amap\.com|bdimg\.com|github\.io|mars3d|mesonet\.agron|iastate\.edu|39\.107\.182\.155|guangfus|cesium\.com\/ion|ion\.cesium/
+// 不维护域名黑名单（曾漏掉 fonts.googleapis.com）：只要请求 origin 与 BASE 不同即失败。
+// 例外仅 data:/blob:，它们不产生网络请求。
+const BASE_ORIGIN = new URL(BASE).origin
+function isExternalRequest(rawUrl) {
+  try {
+    const url = new URL(rawUrl)
+    return /^https?:$/.test(url.protocol) && url.origin !== BASE_ORIGIN
+  } catch {
+    return false
+  }
+}
 const externalRequests = []
 
 mkdirSync('smoke-shots', { recursive: true })
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } })
 page.on('request', (req) => {
-  if (EXTERNAL_HOST.test(req.url())) externalRequests.push(req.url())
+  if (isExternalRequest(req.url())) externalRequests.push(req.url())
 })
 const failures = []
 for (const { path, name } of PAGES) {
@@ -68,31 +75,47 @@ const renderFailCount = await page.getByText('渲染失败').count()
 if (renderFailCount > 0) failures.push('图表详情页出现"渲染失败"文案（图表未成功初始化）')
 console.log(`图表详情 canvas 数: ${detailCanvas}, 渲染失败文案: ${renderFailCount}`)
 
-// 详情页 UI 精简（2026-10-14）：「实时预览」标签条与右上四按钮组（含源代码弹窗入口）
-// 已移除——断言其不再渲染，防回归。
+// 详情页：「实时预览」标签条已移除；右上保留本地源码入口，不再跳占位 GitHub。
 if ((await page.locator('.chart-panel__head').count()) > 0) failures.push('详情页仍渲染「实时预览」标签条（应已移除）')
-if ((await page.locator('.title-actions').count()) > 0) failures.push('详情页仍渲染右上按钮组（应已移除）')
-console.log('详情页精简态（无标签条/按钮组）正常')
+const sourceBtn = page.locator('.title-actions .source-btn')
+if ((await sourceBtn.count()) === 0) {
+  failures.push('详情页缺少本地「查看源码」入口')
+} else {
+  await sourceBtn.first().click()
+  try {
+    await page.locator('.scm').waitFor({ state: 'visible', timeout: 15000 })
+    // 高亮是异步的：弹窗先出现，Shiki grammar 加载完后才有 .shiki 节点
+    await page.locator('.scm .shiki').first().waitFor({ state: 'visible', timeout: 20000 })
+  } catch {
+    failures.push('源码弹窗未渲染 Shiki 高亮结果')
+  }
+  await page.keyboard.press('Escape')
+}
+console.log('详情页精简态 + 本地源码弹窗正常')
 
 // three/webgl 详情沉浸态：整页即示例——顶部导航/页头/按钮组全部移除，
-// 右下角「查看代码」直链仓库内示例源文件（src/chart-examples/...）
+// 右下角「查看源码」打开本地弹窗（不再依赖 GitHub 占位仓库）
 for (const detailPath of ['/charts/three/machineRoom', '/charts/webgl/1-刷底色']) {
   await page.goto(BASE + detailPath, { waitUntil: 'networkidle', timeout: 60000 })
   await page.waitForTimeout(1500)
   if ((await page.locator('header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染顶部导航`)
   if ((await page.locator('.detail-header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染页头`)
   if ((await page.locator('.title-actions').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染按钮组`)
-  const codeLink = page.locator('a.immersive-code')
-  if ((await codeLink.count()) === 0) {
-    failures.push(`${detailPath} 缺少右下角「查看代码」链接`)
+  const codeButton = page.locator('button.immersive-code')
+  if ((await codeButton.count()) === 0) {
+    failures.push(`${detailPath} 缺少右下角「查看源码」按钮`)
   } else {
-    const href = await codeLink.getAttribute('href')
-    if (!href || !href.includes('/blob/main/src/chart-examples/')) {
-      failures.push(`${detailPath} 查看代码 href 未指向示例源文件: ${href}`)
+    await codeButton.click()
+    try {
+      await page.locator('.scm').waitFor({ state: 'visible', timeout: 15000 })
+      await page.locator('.scm .shiki').first().waitFor({ state: 'visible', timeout: 20000 })
+    } catch {
+      failures.push(`${detailPath} 源码弹窗未渲染 Shiki 高亮结果`)
     }
+    await page.keyboard.press('Escape')
   }
 }
-console.log('沉浸详情页（three/webgl）: 导航/页头/按钮组已移除，查看代码链接正常')
+console.log('沉浸详情页（three/webgl）: 导航/页头已移除，本地源码弹窗正常')
 
 // JSON 兜底链路（GL + 运行时取数）：globe 示例必须有 canvas 且无渲染失败
 // （该条目覆盖"api-async 求值 + echarts-gl 预载 + $ 垫片取数"整条兜底通路；原 gl-lines3d-airline-on-globe 为 echarts-gl 2.1.0 存量兼容问题，转换前后均坏）

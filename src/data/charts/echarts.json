@@ -3049,6 +3049,7 @@
   },
   {
     "id": "gl-bar3d-dataset",
+    "thumbnail": "/echarts-thumbs/gl-bar3d-dataset.webp",
     "library": "echarts",
     "title": "使用 dataset 为三维柱状图设置数据",
     "titleEn": "3D Bar with Dataset",
@@ -3075,6 +3076,7 @@
   },
   {
     "id": "gl-bar3d-global-population",
+    "thumbnail": "/echarts-thumbs/gl-bar3d-global-population.webp",
     "library": "echarts",
     "title": "Bar3D - 全球人口分布",
     "titleEn": "Bar3D - Global Population",
@@ -3124,6 +3126,7 @@
   },
   {
     "id": "gl-bar3d-myth",
+    "thumbnail": "/echarts-thumbs/gl-bar3d-myth.webp",
     "library": "echarts",
     "title": "Bar3D - 星云",
     "titleEn": "Bar3D - Myth",
@@ -3311,6 +3314,7 @@
   },
   {
     "id": "gl-global-population-bar3d-on-globe",
+    "thumbnail": "/echarts-thumbs/gl-global-population-bar3d-on-globe.webp",
     "library": "echarts",
     "title": "全球人口分布 - 地球上的 Bar3D",
     "titleEn": "Global Population - Bar3D on Globe",
@@ -3599,6 +3603,7 @@
   },
   {
     "id": "gl-image-surface-sushuang",
+    "thumbnail": "/echarts-thumbs/gl-image-surface-sushuang.webp",
     "library": "echarts",
     "title": "Image Surface Sushuang",
     "titleEn": "Image Surface Sushuang",
@@ -3621,6 +3626,7 @@
   },
   {
     "id": "gl-image-to-bar3d",
+    "thumbnail": "/echarts-thumbs/gl-image-to-bar3d.webp",
     "library": "echarts",
     "title": "图像转三维柱状图",
     "titleEn": "Image to Bar3D",
@@ -3689,6 +3695,7 @@
   },
   {
     "id": "gl-lines3d-airline-on-globe",
+    "thumbnail": "/echarts-thumbs/gl-lines3d-airline-on-globe.webp",
     "library": "echarts",
     "title": "Airline on Globe",
     "titleEn": "Airline on Globe",
@@ -3711,6 +3718,7 @@
   },
   {
     "id": "gl-lines3d-flights-gl",
+    "thumbnail": "/echarts-thumbs/gl-lines3d-flights-gl.webp",
     "library": "echarts",
     "title": "Flights GL",
     "titleEn": "Flights GL",
@@ -3733,6 +3741,7 @@
   },
   {
     "id": "gl-lines3d-flights-on-geo3d",
+    "thumbnail": "/echarts-thumbs/gl-lines3d-flights-on-geo3d.webp",
     "library": "echarts",
     "title": "Flights on Geo3D",
     "titleEn": "Flights on Geo3D",
@@ -3755,6 +3764,7 @@
   },
   {
     "id": "gl-lines3d-flights",
+    "thumbnail": "/echarts-thumbs/gl-lines3d-flights.webp",
     "library": "echarts",
     "title": "Flights",
     "titleEn": "Flights",
@@ -3960,6 +3970,7 @@
   },
   {
     "id": "gl-scatter3D-dataset",
+    "thumbnail": "/echarts-thumbs/gl-scatter3D-dataset.webp",
     "library": "echarts",
     "title": "使用 dataset 为三维散点图设置数据",
     "titleEn": "3D Scatter with Dataset",
@@ -3984,6 +3995,7 @@
   },
   {
     "id": "gl-scatter3d-globe-population",
+    "thumbnail": "/echarts-thumbs/gl-scatter3d-globe-population.webp",
     "library": "echarts",
     "title": "三维散点图 - 全球人口分布",
     "titleEn": "Scatter3D - Global Population",
@@ -4076,6 +4088,7 @@
   },
   {
     "id": "gl-scatter3d",
+    "thumbnail": "/echarts-thumbs/gl-scatter3d.webp",
     "library": "echarts",
     "title": "三维散点图",
     "titleEn": "Scatter3D",
@@ -4122,6 +4135,7 @@
   },
   {
     "id": "gl-scattergl-weibo",
+    "thumbnail": "/echarts-thumbs/gl-scattergl-weibo.webp",
     "library": "echarts",
     "title": "微博签到数据点亮中国",
     "titleEn": "微博签到数据点亮中国",
@@ -4262,6 +4276,7 @@
   },
   {
     "id": "gl-surface-leather",
+    "thumbnail": "/echarts-thumbs/gl-surface-leather.webp",
     "library": "echarts",
     "title": "皮革材质",
     "titleEn": "Leather Material",

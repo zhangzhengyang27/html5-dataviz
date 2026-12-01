@@ -14,6 +14,7 @@ pnpm lint         # ESLint
 pnpm typecheck    # vue-tsc 类型检查（CI 阻塞项）
 pnpm test         # Vitest 单元测试
 pnpm test:smoke   # Playwright 冒烟（需先起 dev/preview，BASE_URL 指定地址）
+pnpm counts:sync  # 重新统计各图表库示例数，写入 src/config
 ```
 
 ## 目录结构
@@ -47,11 +48,12 @@ pnpm test:smoke   # Playwright 冒烟（需先起 dev/preview，BASE_URL 指定�
 
 - **图表渲染双链路**：本地 SFC 优先（`chart-examples/` 直接挂载，EChartDemo 内置 v-chart）；JSON 数据回退到 `ChartExampleRenderer`（optionCode 求值）或 SFC 运行时沙箱编译。
 - **库白名单**：仅 echarts/antv 两个库（页面头部可切换）；apexcharts/chartjs/d3 已于 2026-10 删除（渲染器从未实现、数据残缺，git 历史可找回）。
-- **运行时零外链**：monaco/GeoJSON/图片全部本地化（内网部署硬前提），smoke 会断言外链请求为 0。
+- **运行时零外链**：字体/图标/monaco/GeoJSON/图片全部本地化（内网部署硬前提）；smoke 会断言任意跨 origin 请求为 0。字体为 Inter/Space Grotesk/JetBrains Mono 的 Latin 子集（SIL OFL），位于 `public/fonts/`，许可见 `public/fonts/NOTICE.md` 与 `OFL.txt`。
+- **Element Plus 按需**：统一用 `AppButton`/`AppInput` 等封装，单组件从 `element-plus/es/components/*` 深导入；`vite.config.ts` 不把 element-plus 整包塞进入口 vendor。
 - **大屏缩放**：统一使用 `components/datav/DatavContainer`（1920×1080 基准 transform scale）。
 - **主题**：`useTheme` 提供暗/亮切换（头部按钮），RGB 变量令牌定义在 `assets/main.css`。
 - **迁移存量豁免**：`src/views/bigscreen/**`（除 business/report/dashboard）与 `src/chart-examples/**` 为脚本生成或遗留实现，eslint 豁免、逐步治理中。
 
 ## 部署
 
-静态站点：`pnpm build` 后将 `dist/` 交由任意静态服务器托管（无后端依赖）。产物含按需 chunk（图表库 JSON、echarts/three/antv vendor、大屏逐屏分包）。
+静态站点：`pnpm build` 后将 `dist/` 交由任意静态服务器托管（无后端依赖）。产物含按需 chunk（图表库 JSON、echarts/three/antv vendor、大屏逐屏分包）。完整示例资产约 1.1 GB（GLB/HDR/贴图/JSON 语料），只影响静态托管体积，不计入首页 JS。

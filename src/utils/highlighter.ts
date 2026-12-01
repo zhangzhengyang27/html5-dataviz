@@ -1,27 +1,13 @@
 import { createHighlighterCore, type HighlighterCore } from 'shiki/core'
 import { createOnigurumaEngine } from 'shiki/engine/oniguruma'
-import type { BundledTheme } from 'shiki'
-import { logger } from '@/utils/logger'
-import langHtml from 'shiki/dist/langs/html.mjs'
-import langCss from 'shiki/dist/langs/css.mjs'
-import langJs from 'shiki/dist/langs/javascript.mjs'
-import langTs from 'shiki/dist/langs/typescript.mjs'
-import langJson from 'shiki/dist/langs/json.mjs'
-import langBash from 'shiki/dist/langs/bash.mjs'
-import langMarkdown from 'shiki/dist/langs/markdown.mjs'
-import langPython from 'shiki/dist/langs/python.mjs'
-import langJava from 'shiki/dist/langs/java.mjs'
-import langGo from 'shiki/dist/langs/go.mjs'
-import langSql from 'shiki/dist/langs/sql.mjs'
-import langYaml from 'shiki/dist/langs/yaml.mjs'
-import langJsx from 'shiki/dist/langs/jsx.mjs'
-import langTsx from 'shiki/dist/langs/tsx.mjs'
+import type { BundledTheme, LanguageRegistration } from 'shiki'
 import themeGithubDark from 'shiki/dist/themes/github-dark.mjs'
 import themeGithubLight from 'shiki/dist/themes/github-light.mjs'
+import { logger } from '@/utils/logger'
 
 /**
  * 已注册的 Shiki 语言标识。
- * 新增语言时同步更新此类型与 LANGS 数组。
+ * 新增语言时同步更新此类型与 LANGUAGE_LOADERS。
  */
 export type BundledLanguage =
   | 'html'
@@ -44,22 +30,29 @@ let loadingPromise: Promise<HighlighterCore> | null = null
 
 const SUPPORTED_THEMES: BundledTheme[] = ['github-dark', 'github-light']
 
-const LANGS = [
-  langHtml,
-  langCss,
-  langJs,
-  langTs,
-  langJson,
-  langBash,
-  langMarkdown,
-  langPython,
-  langJava,
-  langGo,
-  langSql,
-  langYaml,
-  langJsx,
-  langTsx,
-]
+/**
+ * 语言语法按需加载：此前 14 个 grammar 静态打进 highlighter chunk（约 1.3MB），
+ * 打开一次源码弹窗就要全量下载。现在只有真正高亮到的语言才拉对应 chunk。
+ */
+const LANGUAGE_LOADERS: Record<BundledLanguage, () => Promise<{ default: LanguageRegistration[] }>> = {
+  html: () => import('shiki/dist/langs/html.mjs'),
+  css: () => import('shiki/dist/langs/css.mjs'),
+  javascript: () => import('shiki/dist/langs/javascript.mjs'),
+  typescript: () => import('shiki/dist/langs/typescript.mjs'),
+  json: () => import('shiki/dist/langs/json.mjs'),
+  bash: () => import('shiki/dist/langs/bash.mjs'),
+  markdown: () => import('shiki/dist/langs/markdown.mjs'),
+  python: () => import('shiki/dist/langs/python.mjs'),
+  java: () => import('shiki/dist/langs/java.mjs'),
+  go: () => import('shiki/dist/langs/go.mjs'),
+  sql: () => import('shiki/dist/langs/sql.mjs'),
+  yaml: () => import('shiki/dist/langs/yaml.mjs'),
+  jsx: () => import('shiki/dist/langs/jsx.mjs'),
+  tsx: () => import('shiki/dist/langs/tsx.mjs'),
+}
+
+const loadedLanguages = new Set<BundledLanguage>()
+const languageLoading = new Map<BundledLanguage, Promise<void>>()
 
 /**
  * 用户传入的语言别名 → Shiki BundledLanguage。
@@ -114,7 +107,8 @@ async function getHighlighter(): Promise<HighlighterCore> {
 
   loadingPromise = createHighlighterCore({
     themes: [themeGithubDark, themeGithubLight],
-    langs: LANGS,
+    // 语法在 ensureLanguage 中按需注册；core 只带主题与 Oniguruma 引擎
+    langs: [],
     engine: createOnigurumaEngine(import('shiki/wasm')),
   })
     .then((hl) => {
@@ -129,6 +123,27 @@ async function getHighlighter(): Promise<HighlighterCore> {
     })
 
   return loadingPromise
+}
+
+/**
+ * 确保语言 grammar 已注册；并发请求同一语言共享同一个加载 Promise。
+ * 加载失败时从缓存移除，下一次打开源码仍可重试。
+ */
+async function ensureLanguage(hl: HighlighterCore, lang: BundledLanguage): Promise<void> {
+  if (loadedLanguages.has(lang)) return
+  let pending = languageLoading.get(lang)
+  if (!pending) {
+    pending = LANGUAGE_LOADERS[lang]()
+      .then(async ({ default: registration }) => {
+        // 语言模块 default 是 LanguageRegistration[]；逐个注册，
+        // 避免把整个数组当成单个 registration 导致语法未加载。
+        for (const item of registration) await hl.loadLanguage(item)
+        loadedLanguages.add(lang)
+      })
+      .finally(() => languageLoading.delete(lang))
+    languageLoading.set(lang, pending)
+  }
+  await pending
 }
 
 /**
@@ -162,6 +177,7 @@ export async function highlightCode(
   }
 
   const hl = await getHighlighter()
+  await ensureLanguage(hl, lang)
 
   if (!SUPPORTED_THEMES.includes(theme)) {
     logger.warn('highlighter', `Theme "${theme}" is not supported, falling back to "github-dark".`)

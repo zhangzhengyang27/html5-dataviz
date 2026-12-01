@@ -3,7 +3,8 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import { VChart } from './utils/v-chart'
-import 'material-symbols/outlined.css'
+import './styles/material-symbols.css'
+import './styles/fonts.css'
 // element-plus 组件样式（组件本体在 SFC 内显式引入；显式 import 会让
 // ElementPlusResolver 不再注入样式，故全局样式必须成对补齐——见
 // element-plus-styles.test.ts 守卫）

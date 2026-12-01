@@ -51,7 +51,7 @@ withDefaults(
 
 .skeleton-card__preview {
   position: relative;
-  height: 158px;
+  height: 132px;
   background: rgb(var(--color-surface-dim-rgb));
   border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.1);
 }
@@ -81,7 +81,7 @@ withDefaults(
 }
 
 .skeleton-card__info {
-  padding: 14px 16px;
+  padding: 12px 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;

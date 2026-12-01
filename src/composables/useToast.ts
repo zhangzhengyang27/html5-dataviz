@@ -1,4 +1,5 @@
-import { ElMessage } from 'element-plus'
+// 深路径导入，避免 element-plus 根入口把整套组件（Table/DatePicker 等）带进 vendor
+import { ElMessage } from 'element-plus/es/components/message/index.mjs'
 import 'element-plus/es/components/message/style/css'
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info'

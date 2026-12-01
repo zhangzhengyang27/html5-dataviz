@@ -5,7 +5,7 @@ import AppIcon from '@/components/common/AppIcon.vue'
 import CategoryChips from '@/components/common/CategoryChips.vue'
 import { bigscreenList } from '@/config/bigscreenData'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
-import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
+import { CHART_LIBRARY_COUNTS } from '@/config/chartLibraryCounts'
 
 interface VisualModule {
   id: string
@@ -29,8 +29,8 @@ const LIBRARY_HOME_META: Record<string, { icon: string; tags: string[]; accent: 
   cesium: { icon: 'ms:public', tags: ['Cesium', '三维地球', '3D Tiles'], accent: 'primary' },
 }
 
-/** 库卡片计数从 manifest 派生（manifest 已在首屏 chunk，零额外请求）。 */
-const libraryCount = (id: string) => LOCAL_LIBRARY_MANIFESTS[id]?.manifest.length ?? 0
+/** 库卡片计数来自生成文件：首页不再为 5 个数字加载 415KB manifest。 */
+const libraryCount = (id: string) => CHART_LIBRARY_COUNTS[id] ?? 0
 
 /** 大屏卡 + 各图表库卡：库列表变化时首页自动联动（单一真源 = chartLibraries.ts）。 */
 const modules: VisualModule[] = [
@@ -57,8 +57,14 @@ const modules: VisualModule[] = [
 ]
 const router = useRouter()
 
-function navigateTo(route: string, disabled?: boolean) {
-  if (disabled) return
+function handleCardClick(event: MouseEvent, route: string, disabled?: boolean) {
+  if (disabled) {
+    event.preventDefault()
+    return
+  }
+  // 保留 ⌘/Ctrl/Shift/中键的系统默认行为，卡片可以用新标签页打开
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+  event.preventDefault()
   router.push(route)
 }
 
@@ -113,18 +119,18 @@ const filteredModules = computed(() => {
       </div>
 
       <div class="dataviz-home__grid">
-        <article
+        <a
           v-for="module in filteredModules"
           :key="module.id"
+          :href="module.disabled ? undefined : module.route"
           :class="[
             'dataviz-home__card',
             `dataviz-home__card--${module.accent}`,
             { 'dataviz-home__card--disabled': module.disabled },
           ]"
-          :role="module.disabled ? undefined : 'button'"
-          :tabindex="module.disabled ? -1 : 0"
+          :tabindex="module.disabled ? -1 : undefined"
           :aria-disabled="module.disabled || undefined"
-          @click="navigateTo(module.route, module.disabled)"
+          @click="handleCardClick($event, module.route, module.disabled)"
           @keydown="handleCardKeydown($event, module.route, module.disabled)"
         >
           <!-- Stitch 风格的浮层彩色发光球 -->
@@ -150,9 +156,16 @@ const filteredModules = computed(() => {
               <AppIcon v-else icon="ms:schedule" :size="14" />
             </div>
           </div>
-        </article>
+        </a>
       </div>
     </main>
+
+    <footer class="dataviz-home__footer">
+      <p class="dataviz-home__footer-brand">DevCanvas Dataviz · 本地化示例库</p>
+      <p class="dataviz-home__footer-note">
+        示例版权归 ECharts、AntV、Three.js、WebGL 与 Cesium 原作者所有，本项目仅用于学习与展示。
+      </p>
+    </footer>
   </div>
 </template>
 
@@ -242,6 +255,8 @@ const filteredModules = computed(() => {
 .dataviz-home__card {
   position: relative;
   display: flex;
+  color: inherit;
+  text-decoration: none;
   gap: 20px;
   padding: 28px 24px 24px 28px;
   border-radius: var(--radius-lg);
@@ -519,5 +534,137 @@ const filteredModules = computed(() => {
 
 .dataviz-home__card:hover .dataviz-home__card-action {
   gap: 12px;
+}
+
+/* ─── 2026-12 Bento 重构 ────────────────────────────────────────────────────
+ * 旧版 6 条通栏长卡 + 4 套强调色，一屏只能看到 3 个模块；改为 2×3 紧凑网格，
+ * 统一主色、去掉左侧色条与大面积光斑，信息密度和品牌一致性优先。
+ */
+.dataviz-home__hero {
+  padding: 48px 32px 32px;
+}
+
+.dataviz-home__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dataviz-home__card {
+  flex-direction: column;
+  gap: 16px;
+  min-height: 232px;
+  padding: 22px;
+  border-radius: 20px;
+  background: rgb(var(--color-surface-rgb) / 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dataviz-home__card-bar,
+.dataviz-home__card-glow {
+  display: none;
+}
+
+.dataviz-home__card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.dataviz-home__card--secondary .dataviz-home__card-icon,
+.dataviz-home__card--tertiary .dataviz-home__card-icon,
+.dataviz-home__card--error .dataviz-home__card-icon {
+  background: rgb(var(--color-primary-rgb) / 0.1);
+  color: rgb(var(--color-primary-rgb));
+}
+
+.dataviz-home__card-meta {
+  margin-bottom: 8px;
+}
+
+.dataviz-home__card-title {
+  font-size: 1.08rem;
+}
+
+.dataviz-home__card-stats {
+  padding: 3px 8px;
+  font-size: 0.65rem;
+}
+
+.dataviz-home__card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.dataviz-home__card-tags {
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.dataviz-home__card-tag {
+  padding: 2px 8px;
+  font-size: 0.62rem;
+}
+
+.dataviz-home__card-action {
+  margin-top: auto;
+  font-size: 0.8rem;
+}
+
+.dataviz-home__card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--color-primary-rgb) / 0.24);
+  background: rgb(var(--color-surface-rgb) / 0.9);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.dataviz-home__footer {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 36px;
+  border-top: 1px solid rgb(var(--color-border-glass-rgb) / 0.12);
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+.dataviz-home__footer-brand {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dataviz-home__footer-note {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+@media (max-width: 900px) {
+  .dataviz-home__hero {
+    padding: 40px 20px 26px;
+  }
+
+  .dataviz-home__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .dataviz-home__card {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .dataviz-home__card-desc {
+    -webkit-line-clamp: 3;
+  }
+
+  .dataviz-home__footer {
+    padding: 20px 20px 28px;
+  }
 }
 </style>

@@ -50,6 +50,11 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Vite 的 preload helper 是虚拟模块（\0vite/preload-helper），不属于任何三方包。
+          // 若放任 Rollup 把它并进 cesium-vendor，入口会为了 import helper 而静态依赖
+          // 整个 cesium 桶，cesium 桶又依赖 three——首屏被迫预加载 5.9MB 根本用不到的代码。
+          // 显式归到 vendor（入口本来就要加载）切断这条链。
+          if (id.includes('vite/preload-helper')) return 'vendor'
           // 仅归组三方依赖；src 代码（含按库懒加载的图表 JSON）不进 vendor 桶
           if (!id.includes('node_modules')) return undefined
           if (id.includes('echarts-gl')) return 'echarts-gl-vendor'
@@ -62,14 +67,15 @@ export default defineConfig({
           if (id.includes('/three')) return 'three-vendor'
           // 框架运行时独立成 chunk：此前 Vue 运行时被并进 echarts-vendor，
           // 导致入口 chunk 静态依赖并 modulepreload 了 9.3MB 的 echarts
+          // 注意：不要把 element-plus 整包塞进 vendor。否则所有懒加载页面用到的
+          // Table/DatePicker 都会被并进入口预加载的 vendor（实测多出 ~1MB）；
+          // 交给 Rollup 按实际引用分到对应路由 chunk，首屏只带当前组件。
           if (
             id.includes('/@vue/') ||
             id.includes('/vue/') ||
             id.includes('vue-router') ||
             id.includes('/pinia/') ||
-            id.includes('@vueuse') ||
-            id.includes('element-plus') ||
-            id.includes('/dayjs/')
+            id.includes('@vueuse')
           )
             return 'vendor'
           return undefined

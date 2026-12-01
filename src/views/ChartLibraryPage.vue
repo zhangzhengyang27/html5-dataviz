@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onActivated, onDeactivated } from 'vue'
+import { ref, computed, watch, onMounted, onActivated, onDeactivated, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { getChartExamples, getChartCategories } from '@/api/chart-examples'
 import type { ChartExample, CategoryStat } from '@/types/chart-examples'
@@ -10,6 +10,7 @@ import { usePagination } from '@/composables/usePagination'
 import TreeSidebar from '@/components/layout/TreeSidebar.vue'
 import type { TreeNode } from '@/components/layout/TreeSidebar.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
+import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
 import SkeletonGrid from '@/components/layout/SkeletonGrid.vue'
 import Pagination from '@/components/layout/Pagination.vue'
@@ -31,6 +32,19 @@ const LIBRARY_META: Record<
   )
 
 const DEFAULT_CATEGORY_ICON = 'apps'
+
+// 移动端分类抽屉：侧栏在 <900px 会挤爆布局（390px 实测视口被撑到 557px），
+// 改为底部 sheet 承载同一个 TreeSidebar，桌面端保持原样。
+const mobileFilterOpen = ref(false)
+
+// 底部 sheet 打开时锁背景滚动；页面被 keep-alive 切走也要恢复
+watch(mobileFilterOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+})
 
 const CATEGORY_ICONS: Record<string, string> = {
   折线图: 'show-chart',
@@ -201,8 +215,31 @@ const meta = computed<{ name: string; title: string; description: string }>(() =
 // 图表库合法性校验：不在注册表中的库直接显示未找到
 const isValidLibrary = computed(() => !!LIBRARY_META[library.value])
 
+// 路由 meta 只能给出静态“图表库”，补上具体库名便于多标签/收藏夹辨识
+watch(
+  meta,
+  (value) => {
+    document.title = LIBRARY_META[library.value]
+      ? `${value.name} 图表库 - DevCanvas Dataviz`
+      : '未找到图表库 - DevCanvas Dataviz'
+  },
+  { immediate: true }
+)
+
+// 沉浸态库必须走各自的命名路由：它们带 meta.hideHeader。
+// 统一 push 'ChartExampleDetail' 会命中通用路由（无 hideHeader），导致从列表进入时
+// 全局头部与沉浸层同时出现，且沉浸态返回键被头部遮住。
+const IMMERSIVE_DETAIL_ROUTES: Record<string, string> = {
+  three: 'ChartExampleDetailThree',
+  webgl: 'ChartExampleDetailWebGL',
+  cesium: 'ChartExampleDetailCesium',
+}
+
 function handleChartExampleClick(example: ChartExample) {
-  router.push({ name: 'ChartExampleDetail', params: { library: library.value, id: example.id } })
+  router.push({
+    name: IMMERSIVE_DETAIL_ROUTES[library.value] ?? 'ChartExampleDetail',
+    params: { library: library.value, id: example.id },
+  })
 }
 
 // ─── 分类元数据（侧边栏数据源，独立于示例加载） ───
@@ -388,6 +425,7 @@ const listRows = computed<ListRow[]>(() => {
 function handleSidebarSelect(id: string) {
   // TreeSidebar 的 "全部" 按钮 emit id = allId（默认 'all'）
   filters.category = id === 'all' ? '' : id
+  mobileFilterOpen.value = false
 }
 
 const sidebarAllCount = computed(() => chartCategories.value.reduce((sum, c) => sum + c.count, 0))
@@ -465,7 +503,13 @@ onDeactivated(() => {
   <div class="chart-library-shell">
     <!-- 图表库不存在（已下线，如 d3） -->
     <div v-if="!isValidLibrary" class="chart-library-invalid">
-      <EmptyState type="not-found" title="未找到该图表库" description="该图表库已被移除" />
+      <EmptyState type="not-found" title="未找到该图表库" description="该图表库已被移除">
+        <template #action>
+          <AppButton variant="primary" @click="router.push('/charts/echarts')">
+            浏览 ECharts 示例
+          </AppButton>
+        </template>
+      </EmptyState>
     </div>
 
     <template v-else>
@@ -494,6 +538,21 @@ onDeactivated(() => {
 
       <!-- Right Content -->
       <main class="chart-library-main">
+        <!-- 移动端分类条：替代被隐藏的左侧栏，保持“当前分类 + 总数”可感知 -->
+        <div class="chart-library-mobile-bar">
+          <button
+            type="button"
+            class="chart-library-mobile-bar__filter"
+            :aria-expanded="mobileFilterOpen"
+            @click="mobileFilterOpen = true"
+          >
+            <AppIcon icon="ms:category" :size="16" />
+            {{ filters.category || '全部分类' }}
+            <AppIcon icon="ms:expand_more" :size="15" />
+          </button>
+          <span class="chart-library-mobile-bar__count">{{ total }} 个示例</span>
+        </div>
+
         <div class="chart-library-page">
           <!-- ─── GSAP 风格 Header：仅"全部分类"展示（选中分类时由 sub-header 承接，避免每级菜单都重复大头部） ─── -->
           <header v-if="!filters.category" class="chart-library-header">
@@ -597,7 +656,8 @@ onDeactivated(() => {
                   <article class="chart-card" @click="handleChartExampleClick(row.example)">
                     <div class="chart-card__preview">
                       <div v-if="failedThumbnails.has(row.example.id)" class="chart-card__placeholder">
-                        📊
+                        <AppIcon icon="ms:insert_chart" :size="34" />
+                        <span>示例图待补</span>
                       </div>
                       <img
                         v-else
@@ -633,6 +693,47 @@ onDeactivated(() => {
         </div>
       </main>
     </template>
+
+    <!-- 移动端分类底部 sheet：桌面侧栏 <900px 隐藏后，这里提供同一棵分类树 -->
+    <Teleport to="body">
+      <Transition name="mobile-filter">
+        <div v-if="mobileFilterOpen" class="mobile-filter" @click.self="mobileFilterOpen = false">
+          <aside
+            class="mobile-filter__panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label="图表分类"
+          >
+            <header class="mobile-filter__head">
+              <div>
+                <p class="mobile-filter__eyebrow">{{ meta.name }}</p>
+                <h2 class="mobile-filter__title">图表分类</h2>
+              </div>
+              <button
+                type="button"
+                class="mobile-filter__close"
+                aria-label="关闭分类"
+                @click="mobileFilterOpen = false"
+              >
+                <AppIcon icon="ms:close" :size="20" />
+              </button>
+            </header>
+            <TreeSidebar
+              class="mobile-filter__tree"
+              :items="sidebarItems"
+              :active-id="activeSidebarId"
+              mode="flat"
+              :show-all="true"
+              all-id="all"
+              all-label="全部"
+              :all-icon="`ms:${DEFAULT_CATEGORY_ICON}`"
+              :all-count="sidebarAllCount"
+              @select="handleSidebarSelect"
+            />
+          </aside>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
@@ -1043,13 +1144,23 @@ onDeactivated(() => {
 
 .chart-card__placeholder {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   width: 100%;
   height: 100%;
-  font-size: 2.5rem;
-  background: rgb(var(--color-surface-bright-rgb));
-  color: rgb(var(--color-text-secondary-rgb) / 0.5);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  background:
+    radial-gradient(circle at 50% 30%, rgb(var(--color-primary-rgb) / 0.08), transparent 60%),
+    rgb(var(--color-surface-bright-rgb));
+  color: rgb(var(--color-text-secondary-rgb) / 0.55);
+}
+
+/* 暗色下缩略图多是白底截图，轻微压亮度，避免整片网格刺眼 */
+:global(.dark) .chart-card__thumb {
+  filter: brightness(0.9);
 }
 
 .chart-item__meta {
@@ -1116,5 +1227,178 @@ onDeactivated(() => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ─── 移动端分类条 / 底部 sheet ───────────────────────────────────────────── */
+.chart-library-mobile-bar {
+  display: none;
+}
+
+.mobile-filter {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(0 0 0 / 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.mobile-filter__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: min(84dvh, 720px);
+  max-height: 84dvh;
+  padding: 8px 8px calc(12px + env(safe-area-inset-bottom));
+  background: rgb(var(--color-surface-rgb));
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -24px 60px rgb(var(--color-shadow-rgb) / 0.24);
+}
+
+.mobile-filter__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.14);
+}
+
+.mobile-filter__eyebrow {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  color: rgb(var(--color-text-secondary-rgb) / 0.7);
+}
+
+.mobile-filter__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgb(var(--color-text-rgb));
+}
+
+.mobile-filter__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: rgb(var(--color-border-glass-rgb) / 0.08);
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
+}
+
+/* 复用桌面 TreeSidebar，但去掉侧栏固定宽度/边框/滚动，交给 sheet 控制 */
+.mobile-filter__tree {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mobile-filter__tree :deep(.tree-sidebar) {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  border-right: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.mobile-filter-enter-active,
+.mobile-filter-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.mobile-filter-enter-active .mobile-filter__panel,
+.mobile-filter-leave-active .mobile-filter__panel {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-filter-enter-from,
+.mobile-filter-leave-to {
+  opacity: 0;
+}
+
+.mobile-filter-enter-from .mobile-filter__panel,
+.mobile-filter-leave-to .mobile-filter__panel {
+  transform: translateY(100%);
+}
+
+@media (max-width: 900px) {
+  .chart-library-sidebar {
+    display: none;
+  }
+
+  .chart-library-mobile-bar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px var(--page-padding-x);
+    border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.14);
+    background: rgb(var(--color-surface-rgb) / 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .chart-library-mobile-bar__filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 62vw;
+    padding: 8px 12px;
+    border: 1px solid rgb(var(--color-border-glass-rgb) / 0.3);
+    border-radius: 999px;
+    background: rgb(var(--color-surface-container-rgb) / 0.7);
+    color: rgb(var(--color-text-rgb));
+    font-family: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chart-library-mobile-bar__count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: rgb(var(--color-text-secondary-rgb));
+    white-space: nowrap;
+  }
+
+  .chart-library-page {
+    padding: 20px 16px 40px;
+  }
+
+  .chart-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-filter-enter-active,
+  .mobile-filter-leave-active,
+  .mobile-filter-enter-active .mobile-filter__panel,
+  .mobile-filter-leave-active .mobile-filter__panel {
+    transition: none;
+  }
 }
 </style>

@@ -3,13 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>数据可视化 - DevCanvas Dataviz</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="DevCanvas Dataviz：ECharts、AntV、Three.js、WebGL / 图形学、Cesium 与大屏模板的本地化示例库。"
     />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#fafafd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DevCanvas Dataviz" />
+    <meta property="og:title" content="数据可视化 - DevCanvas Dataviz" />
+    <meta
+      property="og:description"
+      content="ECharts、AntV、Three.js、WebGL / 图形学、Cesium 与大屏模板的本地化示例库，1912 个示例离线可用。"
+    />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="数据可视化 - DevCanvas Dataviz" />
+    <meta
+      name="twitter:description"
+      content="ECharts、AntV、Three.js、WebGL / 图形学、Cesium 与大屏模板的本地化示例库，1912 个示例离线可用。"
+    />
+    <title>数据可视化 - DevCanvas Dataviz</title>
+    <script>
+      // 主题首帧：在 CSS/应用挂载前就挂好 class，避免浅色用户看到一帧深色。
+      // 逻辑必须与 src/composables/useTheme.ts 保持一致（key / class / data-theme）。
+      ;(function () {
+        try {
+          var raw = localStorage.getItem('devcanvas-theme')
+          var stored = raw ? String(raw).replace(/^"|"$/g, '') : 'system'
+          var dark =
+            stored === 'dark' ||
+            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var root = document.documentElement
+          root.classList.add(dark ? 'dark' : 'light')
+          root.setAttribute('data-theme', dark ? 'dark' : 'light')
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

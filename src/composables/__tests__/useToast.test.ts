@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 
 const { elMessageMock } = vi.hoisted(() => ({ elMessageMock: vi.fn() }))
-vi.mock('element-plus', () => ({ ElMessage: elMessageMock }))
+vi.mock('element-plus/es/components/message/index.mjs', () => ({ ElMessage: elMessageMock }))
 
 import { toast, useToast } from '../useToast'
 

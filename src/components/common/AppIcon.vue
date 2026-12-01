@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { HTMLAttributes } from 'vue'
+import { ICON_CODEPOINTS } from './icon-codepoints'
 
 interface Props {
   /** Material Symbols 图标名。支持的前缀：
@@ -41,6 +42,16 @@ const iconName = computed(() => {
   // Material Symbols 字体 ligature 使用下划线命名
   return name.replace(/-/g, '_')
 })
+
+// 子集字体按码点渲染（保留 ligature 会让 GSUB 闭包把全量 6000+ 图标带回来）。
+// 未知名称回退 help，胜过把 `some_icon` 原样显示成一串字母。
+const iconChar = computed(() => {
+  const char = ICON_CODEPOINTS[iconName.value]
+  if (!char && import.meta.env.DEV) {
+    console.warn(`[AppIcon] 未收录的图标 "${props.icon}"，请重跑 npm run icons:subset`)
+  }
+  return char ?? ICON_CODEPOINTS.help
+})
 </script>
 
 <template>
@@ -48,7 +59,8 @@ const iconName = computed(() => {
     class="material-symbols-outlined"
     :class="$props.class"
     :style="{ fontSize: `${sizeValue}px` }"
+    :data-icon="iconName"
     aria-hidden="true"
-    >{{ iconName }}</span
+    >{{ iconChar }}</span
   >
 </template>

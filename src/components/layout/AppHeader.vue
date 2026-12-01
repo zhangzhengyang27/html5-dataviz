@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
+import GlobalSearch from '@/components/layout/GlobalSearch.vue'
 import { theme, useTheme } from '@/composables/useTheme'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 
@@ -17,6 +18,32 @@ const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主�
 
 // ─── 图表库下拉 ─────────────────────────────────────────────────────────────
 const libMenuOpen = ref(false)
+
+// ─── 移动端导航抽屉 ─────────────────────────────────────────────────────────
+// 900px 以下顶部导航横向溢出（390px 实测右边界 758px），改为汉堡菜单；
+// 用 Teleport + 自身样式而不是 el-drawer，避免为一个小面板引入整套 overlay 依赖。
+const mobileNavOpen = ref(false)
+
+/** 每个库固定一个图标：移动端列表密度高，逐库配置 icon 收益不大 */
+const LIB_ICONS: Record<string, string> = {
+  echarts: 'ms:bar_chart',
+  antv: 'ms:pie_chart',
+  three: 'ms:view_in_ar',
+  webgl: 'ms:grid_on',
+  cesium: 'ms:public',
+}
+
+function libIcon(id: string): string {
+  return LIB_ICONS[id] ?? 'ms:bar_chart'
+}
+
+function toggleMobileNav() {
+  mobileNavOpen.value = !mobileNavOpen.value
+}
+
+function closeMobileNav() {
+  mobileNavOpen.value = false
+}
 
 /** 库按导航形态分组：下拉组收进"图表库"，standalone 组渲染为顶级导航项（如 Three.js） */
 const dropdownLibs = CHART_LIBRARIES.filter((l) => l.nav !== 'standalone')
@@ -57,6 +84,12 @@ function onDocClick(e: MouseEvent) {
 
 function onRouteChange() {
   libMenuOpen.value = false
+  closeMobileNav()
+}
+
+// Esc 关闭移动端抽屉；抽屉打开时锁 body 滚动，卸载/路由切换都要还原
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') closeMobileNav()
 }
 
 // afterEach 的注销函数必须保存并在卸载时调用：AppHeader 随 hideHeader 反复挂载/卸载，
@@ -65,12 +98,19 @@ let unregisterRouteHook: (() => void) | null = null
 
 onMounted(() => {
   document.addEventListener('click', onDocClick)
+  document.addEventListener('keydown', onKeydown)
   // 路由变化（含切库/进详情）时收起下拉
   unregisterRouteHook = router.afterEach(onRouteChange)
 })
 
+watch(mobileNavOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
 onBeforeUnmount(() => {
   document.removeEventListener('click', onDocClick)
+  document.removeEventListener('keydown', onKeydown)
+  document.body.style.overflow = ''
   unregisterRouteHook?.()
   unregisterRouteHook = null
 })
@@ -158,6 +198,7 @@ onBeforeUnmount(() => {
             大屏
           </RouterLink>
         </nav>
+        <GlobalSearch />
         <span class="app-header__divider" aria-hidden="true" />
         <button
           class="app-header__theme-btn"
@@ -168,9 +209,89 @@ onBeforeUnmount(() => {
         >
           <AppIcon :icon="themeIcon" :size="18" />
         </button>
+        <button
+          class="app-header__menu-btn"
+          type="button"
+          title="打开导航"
+          aria-label="打开导航"
+          :aria-expanded="mobileNavOpen"
+          @click="toggleMobileNav"
+        >
+          <AppIcon :icon="mobileNavOpen ? 'ms:close' : 'ms:menu'" :size="20" />
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- 移动端导航：900px 以下顶部 nav 隐藏，改由该抽屉承载全部入口 -->
+  <Teleport to="body">
+    <Transition name="mobile-nav">
+      <div v-if="mobileNavOpen" class="mobile-nav" @click.self="closeMobileNav">
+        <aside
+          class="mobile-nav__panel"
+          role="dialog"
+          aria-modal="true"
+          aria-label="站点导航"
+        >
+          <div class="mobile-nav__head">
+            <RouterLink to="/" class="app-header__brand" @click="closeMobileNav">
+              <span class="app-header__brand-text">DevCanvas</span>
+              <span class="app-header__brand-sub">Dataviz</span>
+            </RouterLink>
+            <button
+              class="mobile-nav__close"
+              type="button"
+              aria-label="关闭导航"
+              @click="closeMobileNav"
+            >
+              <AppIcon icon="ms:close" :size="20" />
+            </button>
+          </div>
+
+          <nav class="mobile-nav__list">
+            <RouterLink
+              to="/"
+              class="mobile-nav__item"
+              :class="{ 'mobile-nav__item--active': route.path === '/' }"
+              @click="closeMobileNav"
+            >
+              <AppIcon icon="ms:home" :size="20" />
+              首页
+            </RouterLink>
+
+            <p class="mobile-nav__label">图表库</p>
+            <RouterLink
+              v-for="lib in CHART_LIBRARIES"
+              :key="lib.id"
+              :to="`/charts/${lib.id}`"
+              class="mobile-nav__item"
+              :class="{ 'mobile-nav__item--active': route.path.startsWith(`/charts/${lib.id}`) }"
+              @click="closeMobileNav"
+            >
+              <AppIcon :icon="libIcon(lib.id)" :size="20" />
+              {{ lib.name }}
+            </RouterLink>
+
+            <p class="mobile-nav__label">更多</p>
+            <RouterLink
+              to="/bigscreen"
+              class="mobile-nav__item"
+              :class="{ 'mobile-nav__item--active': route.path.startsWith('/bigscreen') }"
+              @click="closeMobileNav"
+            >
+              <AppIcon icon="ms:monitor" :size="20" />
+              大屏模板
+            </RouterLink>
+          </nav>
+
+          <div class="mobile-nav__foot">
+            <AppIcon icon="ms:science" :size="16" />
+            <span>本地化示例，离线可用</span>
+          </div>
+        </aside>
+      </div>
+    </Transition>
+  </Teleport>
 </template>
 
 <style scoped>
@@ -367,6 +488,188 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .lib-menu-enter-active,
   .lib-menu-leave-active {
+    transition: none;
+  }
+}
+
+/* ── 移动端导航 ──────────────────────────────────────────────────────────── */
+.app-header__theme-btn,
+.app-header__menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
+}
+
+/* 主题切换在所有断点都保留（桌面此前没有可见按钮样式，只剩一个裸图标） */
+.app-header__theme-btn {
+  display: inline-flex;
+}
+
+.app-header__theme-btn:hover,
+.app-header__menu-btn:hover {
+  background: rgb(var(--color-border-glass-rgb) / 0.08);
+  color: rgb(var(--color-text-rgb));
+}
+
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  background: rgb(0 0 0 / 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.mobile-nav__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 86vw);
+  height: 100%;
+  height: 100dvh;
+  padding: calc(20px + env(safe-area-inset-top)) 20px
+    calc(20px + env(safe-area-inset-bottom));
+  background: rgb(var(--color-surface-rgb));
+  border-left: 1px solid rgb(var(--color-border-glass-rgb) / 0.2);
+  box-shadow: -24px 0 60px rgb(var(--color-shadow-rgb) / 0.24);
+  overflow-y: auto;
+}
+
+.mobile-nav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 18px;
+  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.14);
+}
+
+.mobile-nav__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: rgb(var(--color-border-glass-rgb) / 0.08);
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
+}
+
+.mobile-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 0;
+}
+
+.mobile-nav__label {
+  margin: 16px 0 6px;
+  padding: 0 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--color-text-secondary-rgb) / 0.65);
+}
+
+.mobile-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: rgb(var(--color-text-secondary-rgb));
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.mobile-nav__item:hover {
+  color: rgb(var(--color-text-rgb));
+  background: rgb(var(--color-border-glass-rgb) / 0.08);
+}
+
+.mobile-nav__item--active {
+  color: rgb(var(--color-primary-rgb));
+  background: rgb(var(--color-primary-rgb) / 0.1);
+}
+
+.mobile-nav__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 16px 12px 0;
+  border-top: 1px solid rgb(var(--color-border-glass-rgb) / 0.14);
+  font-size: 0.78rem;
+  color: rgb(var(--color-text-secondary-rgb) / 0.7);
+}
+
+.mobile-nav-enter-active,
+.mobile-nav-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.mobile-nav-enter-active .mobile-nav__panel,
+.mobile-nav-leave-active .mobile-nav__panel {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-nav-enter-from,
+.mobile-nav-leave-to {
+  opacity: 0;
+}
+
+.mobile-nav-enter-from .mobile-nav__panel,
+.mobile-nav-leave-to .mobile-nav__panel {
+  transform: translateX(100%);
+}
+
+@media (max-width: 900px) {
+  .app-header__inner {
+    padding: 0 var(--space-4);
+  }
+
+  .app-header__nav,
+  .app-header__divider {
+    display: none;
+  }
+
+  .app-header__menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header__brand-text {
+    font-size: 1rem;
+  }
+
+  .app-header__brand-sub {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-enter-active,
+  .mobile-nav-leave-active,
+  .mobile-nav-enter-active .mobile-nav__panel,
+  .mobile-nav-leave-active .mobile-nav__panel {
     transition: none;
   }
 }

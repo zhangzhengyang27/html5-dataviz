@@ -157,5 +157,22 @@ function handleSizeChange(size: number) {
     text-align: center;
     margin-bottom: 4px;
   }
+
+  /* 390px 下 7 个页码 + jumper + sizes 把布局视口撑到 448px；
+     移动端保留翻页本身，隐藏低频的跳页/每页条数（仍可通过 URL/桌面端调整）。 */
+  .pagination-bar :deep(.el-pagination__jump),
+  .pagination-bar :deep(.el-pagination__sizes) {
+    display: none;
+  }
+
+  .pagination-bar :deep(.el-pagination) {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .pagination-bar :deep(.el-pager li) {
+    min-width: 26px;
+  }
 }
 </style>

@@ -4,6 +4,7 @@ import type { ChartExample } from '@/types/chart-examples'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import VueSfcRenderer from './VueSfcRenderer.vue'
+import { theme as colorTheme } from '@/composables/useTheme'
 
 const props = withDefaults(
   defineProps<{
@@ -84,7 +85,8 @@ async function renderEchartsOption(gen: number) {
       }
     }
   }
-  const chart = echarts.init(container)
+  // 跟随站点主题初始化：ECharts 内置 dark 主题会同时调整坐标轴/标题/图例对比度
+  const chart = echarts.init(container, colorTheme.value === 'dark' ? 'dark' : undefined)
   if (gen !== renderSeq) {
     // 已被更新一轮渲染顶替：销毁本实例，避免同容器重复 init 与实例泄漏
     chart.dispose()
@@ -191,7 +193,11 @@ async function renderAntvConfig(gen: number) {
     | undefined
   if (!PlotClass) throw new Error(`未知的 G2Plot 类型: ${payload.plotClass}`)
   if (!payload.options) throw new Error(`antv-config 条目 ${payload.plotClass} 缺少 options 配置`)
-  antvPlotInstance = new PlotClass(container, payload.options)
+  const plotOptions =
+    colorTheme.value === 'dark'
+      ? { ...payload.options, theme: 'dark' }
+      : payload.options
+  antvPlotInstance = new PlotClass(container, plotOptions)
   ;(antvPlotInstance as { render(): void }).render()
 }
 

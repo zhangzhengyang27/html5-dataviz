@@ -16,6 +16,7 @@ import VChart from 'vue-echarts'
 import * as echarts from 'echarts'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
+import { theme } from '@/composables/useTheme'
 import type VChartType from 'vue-echarts'
 
 export interface ChartContext {
@@ -188,6 +189,7 @@ onBeforeUnmount(() => {
     <v-chart
       ref="chartRef"
       class="echart-demo__chart"
+      :theme="theme"
       manual-update
       autoresize
     />

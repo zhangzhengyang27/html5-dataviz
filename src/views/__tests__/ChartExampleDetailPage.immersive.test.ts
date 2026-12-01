@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter, type Router } from 'vue-router'
 import { routes } from '@/router/routes'
-import { GITHUB_REPO_BASE } from '@/config/siteLinks'
 
 // three/webgl 详情沉浸态：整页即示例——无页头（面包屑/标题/按钮组）、
 // 右下角「查看代码」直链 GitHub 源文件（本地 SFC 精确路径）、左上角悬浮返回。
@@ -92,11 +91,10 @@ describe('ChartExampleDetailPage 沉浸态（three）', () => {
     expect(wrapper.find('.title-actions').exists(), '沉浸态不得渲染下载/刷新/全屏按钮组').toBe(false)
     expect(wrapper.find('.chart-panel__head').exists(), '沉浸态不得渲染「实时预览」标签条').toBe(false)
 
-    const codeLink = wrapper.find('a.immersive-code')
-    expect(codeLink.exists(), '右下角应渲染「查看代码」链接').toBe(true)
-    expect(codeLink.text()).toContain('查看代码')
-    expect(codeLink.attributes('href')).toBe(`${GITHUB_REPO_BASE}/blob/main${MACHINE_ROOM_STUB_PATH}`)
-    expect(codeLink.attributes('target')).toBe('_blank')
+    // 源码入口不再依赖占位 GitHub 仓库：直接打开本地源码弹窗
+    const codeButton = wrapper.find('button.immersive-code')
+    expect(codeButton.exists(), '右下角应渲染「查看源码」').toBe(true)
+    expect(codeButton.text()).toContain('查看源码')
 
     const backButton = wrapper.find('button.immersive-back')
     expect(backButton.exists(), '左上角应渲染悬浮返回钮').toBe(true)
@@ -108,12 +106,12 @@ describe('ChartExampleDetailPage 沉浸态（three）', () => {
 })
 
 describe('ChartExampleDetailPage 现状保持（echarts）', () => {
-  it('非沉浸库：按钮组与「实时预览」标签条已移除，沉浸控件不渲染', async () => {
+  it('非沉浸库：保留源码入口，但不渲染沉浸控件与「实时预览」标签条', async () => {
     const { wrapper } = await mountPageAt('/charts/echarts/demo-pie')
 
     expect(wrapper.find('.detail-header').exists()).toBe(true)
-    // 2026-10-14 UI 精简：四按钮组与「实时预览」标签条从非沉浸详情页移除
-    expect(wrapper.find('.title-actions').exists(), '按钮组应已移除').toBe(false)
+    // 2026-12：四按钮组仍保持精简，只新增按需加载的「查看源码」
+    expect(wrapper.find('.title-actions').text()).toContain('查看源码')
     expect(wrapper.find('.chart-panel__head').exists(), '「实时预览」标签条应已移除').toBe(false)
     expect(wrapper.find('a.immersive-code').exists()).toBe(false)
     expect(wrapper.find('button.immersive-back').exists()).toBe(false)

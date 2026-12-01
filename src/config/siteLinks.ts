@@ -7,6 +7,16 @@
  */
 export const GITHUB_REPO_BASE = 'https://github.com/your-name/html5-dataviz'
 
+/**
+ * 仓库地址是否仍是模板占位（your-name）。
+ * 未配置时详情页不渲染「查看代码」——指向 404 的按钮比没有按钮更伤害可信度。
+ */
+export function isPlaceholderRepoBase(base: string): boolean {
+  return /^https:\/\/github\.com\/your-name\//.test(base)
+}
+
+export const isGithubRepoConfigured = !isPlaceholderRepoBase(GITHUB_REPO_BASE)
+
 export function githubSourceUrl(filePath: string): string {
   return `${GITHUB_REPO_BASE}/blob/main/${filePath.replace(/^\//, '')}`
 }
