@@ -6,7 +6,14 @@
   动画: gsap 入场动画，依赖 mapPlayComplete 触发
 -->
 <template>
-  <div class="panel-root">
+  <div
+    v-if="isCompact"
+    class="absolute left-1/2 top-1/2 z-[110] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-white/20 bg-black/45 px-5 py-3 text-center backdrop-blur-md pointer-events-none"
+  >
+    <p class="text-sm text-white/70">3D 场景可拖动查看</p>
+    <p class="mt-1 text-xs text-white/40">数据面板建议桌面端 1920×1080 打开</p>
+  </div>
+  <div v-else class="panel-root">
     <!-- SVG 标题头 (对齐源 headder.tsx) -->
     <div ref="headerRef" class="header-area">
       <svg fill="none" viewBox="0 0 1920 85" width="100%" height="100%" preserveAspectRatio="none">
@@ -100,6 +107,7 @@
 <script setup lang="ts">
 // @ts-nocheck
 import { ref, shallowRef, onMounted, onUnmounted } from 'vue'
+import { useCompactBigScreen } from '../../composables/useCompactBigScreen'
 import { gsap } from 'gsap'
 import CardFrame from './CardFrame.vue'
 import Chart1Content from './Chart1Content.vue'
@@ -108,6 +116,8 @@ import Chart3Content from './Chart3Content.vue'
 import Chart4Content from './Chart4Content.vue'
 import Chart5Content from './Chart5Content.vue'
 import Chart6Content from './Chart6Content.vue'
+
+const isCompact = useCompactBigScreen()
 
 // 弹入动画的 DOM 引用
 const headerRef = shallowRef<HTMLElement | null>(null)

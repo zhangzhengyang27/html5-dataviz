@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { watch } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useCompactBigScreen } from '../../composables/useCompactBigScreen'
 import { useMoveTo } from '../composables/useMoveTo'
 import { useDemo1Store } from '../stores/demo1Store'
 import AutoFit from './AutoFit.vue'
@@ -14,6 +15,7 @@ import Chart5 from './Chart5.vue'
 import Chart6 from './Chart6.vue'
 
 const store = useDemo1Store()
+const isCompact = useCompactBigScreen()
 const { mapPlayComplete, mode } = storeToRefs(store)
 
 const topBox = useMoveTo('toBottom', 0.6)
@@ -61,7 +63,14 @@ watch(mode, (v) => {
 </script>
 
 <template>
-  <AutoFit>
+  <div
+    v-if="isCompact"
+    class="absolute left-1/2 top-1/2 z-[110] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-white/20 bg-black/45 px-5 py-3 text-center backdrop-blur-md pointer-events-none"
+  >
+    <p class="text-sm text-white/70">3D 场景可拖动查看</p>
+    <p class="mt-1 text-xs text-white/40">数据面板建议桌面端 1920×1080 打开</p>
+  </div>
+  <AutoFit v-else>
     <div ref="topBox.ref" class="sc-panel__header-wrap">
       <Header />
     </div>
