@@ -16,12 +16,40 @@
     <!-- Three.js 场景容器 -->
     <div ref="containerRef" class="absolute inset-0 w-full h-full"></div>
 
-    <!-- 加载提示 -->
+    <!-- 加载提示：35MB 模型必须让用户看到进度，否则只能盯着黑屏猜 -->
     <div
       v-if="loading"
-      class="absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm z-10"
+      class="absolute inset-0 flex items-center justify-center bg-black/55 backdrop-blur-sm z-10"
     >
-      <div class="text-white text-xl">加载模型中...</div>
+      <div
+        v-if="loadError"
+        class="w-[320px] rounded-xl border border-red-300/30 bg-black/60 p-6 text-center"
+      >
+        <p class="text-white text-lg">3D 模型加载失败</p>
+        <p class="mt-2 text-xs leading-5 text-white/60">{{ loadError }}</p>
+        <button
+          class="mt-4 rounded-full border border-white/25 px-4 py-1.5 text-xs text-white/80 hover:bg-white/10"
+          type="button"
+          @click="retryLoad"
+        >
+          重试加载
+        </button>
+      </div>
+      <div v-else class="w-[320px] rounded-xl border border-white/15 bg-black/45 p-6">
+        <p class="text-center text-lg text-white">正在加载 3D 模型</p>
+        <p class="mt-1 text-center text-xs text-white/50">
+          {{ modelProgress }}% · {{ formatBytes(modelLoadedBytes) }} / 1.3MB
+        </p>
+        <div class="mt-4 h-1 overflow-hidden rounded-full bg-white/15">
+          <div
+            class="h-full rounded-full bg-gradient-to-r from-[#00d4ff] to-[#257dff] transition-[width] duration-200"
+            :style="{ width: `${modelProgress}%` }"
+          />
+        </div>
+        <p class="mt-3 text-center text-[11px] leading-5 text-white/35">
+          模型较大，首次加载会慢一些；完成后会自动进入场景
+        </p>
+      </div>
     </div>
 
     <!-- 信息面板 -->
@@ -76,6 +104,18 @@ import { gsap } from 'gsap'
 const loading = ref(true)
 const isDisassembled = ref(false)
 const fps = ref(0)
+const modelProgress = ref(0)
+const modelLoadedBytes = ref(0)
+const loadError = ref('')
+
+const MODEL_URL = '/sc-datav/model/turbine.glb'
+// 仅用于服务端未返回 Content-Length 时估算进度，和文件实际体积保持一致。
+const MODEL_BYTES = 1_300_000
+
+const formatBytes = (bytes: number) => {
+  if (!bytes) return '0MB'
+  return `${(bytes / 1024 / 1024).toFixed(1)}MB`
+}
 
 // Three.js 场景
 const containerRef = shallowRef<HTMLDivElement | null>(null)
@@ -232,35 +272,63 @@ const loadEnvironment = async () => {
 }
 
 // 加载模型
-const loadModel = async () => {
-  try {
+// 不用 loadAsync 的原因：它拿不到下载进度，35MB 文件在弱网下会像卡死。
+const loadModel = () =>
+  new Promise<void>((resolve) => {
     const gltfLoader = new GLTFLoader()
     const dracoLoader = new DRACOLoader()
-    dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/')
+    // 使用项目内解码器，避免 gstatic 外链在离线/内网环境失败。
+    dracoLoader.setDecoderPath('/vendor-draco/')
     gltfLoader.setDRACOLoader(dracoLoader)
-    const gltf = await gltfLoader.loadAsync('/sc-datav/model/turbine.glb')
 
-    model = gltf.scene
-    model.traverse((child) => {
-      const mesh = child as THREE.Mesh
-      if (mesh.isMesh) {
-        mesh.castShadow = true
-        mesh.receiveShadow = true
+    gltfLoader.load(
+      MODEL_URL,
+      (gltf) => {
+        model = gltf.scene
+        model.traverse((child) => {
+          const mesh = child as THREE.Mesh
+          if (mesh.isMesh) {
+            mesh.castShadow = true
+            mesh.receiveShadow = true
+          }
+        })
+
+        // 调整模型位置和大小（与源项目一致：scale=2, position-z=-1）
+        model.position.set(0, 0, -1)
+        model.scale.set(2, 2, 2)
+
+        // 查找叶片对象（未找到时静默处理，不影响后续渲染）
+        blade = model.getObjectByName('defaultMaterial_45') ?? null
+
+        scene.add(model)
+        modelProgress.value = 100
+        loading.value = false
+        resolve()
+      },
+      (event) => {
+        if (!event.lengthComputable && !event.total) {
+          // 本地 dev server 有时不带 Content-Length；按已知文件体积估算，最多到 99%。
+          modelLoadedBytes.value = event.loaded
+          modelProgress.value = Math.min(99, Math.round((event.loaded / MODEL_BYTES) * 100))
+          return
+        }
+        modelLoadedBytes.value = event.loaded
+        modelProgress.value = Math.min(99, Math.round((event.loaded / event.total) * 100))
+      },
+      (error) => {
+        console.warn('3D 模型加载失败:', error)
+        loadError.value = '请检查网络后重试；如果反复失败，可能是模型资源未正确发布。'
+        resolve()
       }
-    })
+    )
+  })
 
-    // 调整模型位置和大小（与源项目一致：scale=2, position-z=-1）
-    model.position.set(0, 0, -1)
-    model.scale.set(2, 2, 2)
-
-    // 查找叶片对象（未找到时静默处理，不影响后续渲染）
-    blade = model.getObjectByName('defaultMaterial_45') ?? null
-
-    scene.add(model)
-    loading.value = false
-  } catch {
-    loading.value = false
-  }
+const retryLoad = async () => {
+  loadError.value = ''
+  modelProgress.value = 0
+  modelLoadedBytes.value = 0
+  loading.value = true
+  await loadModel()
 }
 
 // 拆解/还原切换

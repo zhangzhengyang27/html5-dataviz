@@ -4,6 +4,12 @@ export interface BigScreenConfig {
   description: string
   category: string
   thumbnail: string
+  /**
+   * 大屏运行时布局。
+   * screen：1920×1080 演示画布，由模板自己负责缩放；
+   * report：长报表文档流，允许页面纵向滚动，不能塞进 1080 壳。
+   */
+  layout?: 'screen' | 'report'
 }
 
 export const bigscreenList: BigScreenConfig[] = [
@@ -20,6 +26,8 @@ export const bigscreenList: BigScreenConfig[] = [
     description: '报表数据大屏，包含销售额分析、关键词搜索、分类排行、地图分布等模块。',
     category: '数据仪表盘',
     thumbnail: '/bigscreen-thumbnails/report-dashboard.webp',
+    // 报表页内容高度超过 1080，不能装进大屏画布；由详情页切换为文档流布局。
+    layout: 'report',
   },
   {
     id: 'dashboard',

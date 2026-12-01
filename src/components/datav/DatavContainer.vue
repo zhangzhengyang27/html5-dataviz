@@ -5,14 +5,14 @@
     - 支持自定义宽高或自动获取容器尺寸
     - 自动根据视口尺寸进行缩放适配
     - 使用 transform scale 实现等比缩放，保持内容比例不变
-    - 监听窗口大小变化和 DOM 属性变化，自动更新缩放
+    - 监听窗口大小和容器尺寸变化，自动更新缩放
     - 支持通过 options 属性传入自定义宽高
 
   工作原理：
     1. 组件挂载时获取容器的实际尺寸或使用 options 中指定的尺寸
     2. 根据当前视口尺寸计算缩放比例（宽高分别计算）
     3. 使用 CSS transform scale 进行缩放
-    4. 监听窗口大小变化和 DOM 属性变化，自动更新缩放比例
+    4. 监听窗口大小和容器尺寸变化，自动更新缩放比例
 -->
 <template>
   <div
@@ -56,8 +56,8 @@ const originalHeight = ref(0)
 /** 是否准备就绪 */
 const ready = ref(false)
 
-/** MutationObserver 实例 */
-let observer: MutationObserver | null = null
+/** ResizeObserver 实例：只监听真实尺寸变化，不监听 transform 写入 */
+let observer: ResizeObserver | null = null
 
 /** 防抖后的 resize 处理函数 */
 let debouncedResize: (() => void) | null = null
@@ -176,30 +176,28 @@ const onResize = async () => {
   updateScale()
 }
 
-/** 初始化 MutationObserver：监听 DOM 属性变化 */
-const initMutationObserver = () => {
-  if (!containerRef.value) return
+/**
+ * 初始化 ResizeObserver：监听容器的真实布局尺寸。
+ *
+ * 这里刻意不再监听 style/class：updateScale() 会写 style.transform，
+ * MutationObserver 会因此再次触发 resize，形成“写样式 → observer → 再缩放”的自触发链。
+ * ResizeObserver 不会因 transform 变化而触发，尺寸契约更准确。
+ */
+const initResizeObserver = () => {
+  if (!containerRef.value || typeof ResizeObserver === 'undefined') return
 
-  const MutationObserver = window.MutationObserver
-
-  if (!MutationObserver) return
-
-  observer = new MutationObserver(() => {
-    // 使用防抖避免频繁触发
+  observer = new ResizeObserver(() => {
+    // 使用防抖避免布局抖动期间重复计算
     if (debouncedResize) {
       debouncedResize()
     }
   })
 
-  observer.observe(containerRef.value, {
-    attributes: true,
-    attributeFilter: ['style', 'class'],
-    attributeOldValue: false,
-  })
+  observer.observe(containerRef.value)
 }
 
-/** 移除 MutationObserver */
-const removeMutationObserver = () => {
+/** 移除 ResizeObserver */
+const removeResizeObserver = () => {
   if (observer) {
     observer.disconnect()
     observer = null
@@ -214,8 +212,8 @@ const cleanup = () => {
     debouncedResize = null
   }
 
-  // 移除 MutationObserver
-  removeMutationObserver()
+  // 移除 ResizeObserver
+  removeResizeObserver()
 }
 
 // 监听 options 变化，重新初始化
@@ -246,8 +244,8 @@ onMounted(async () => {
   // 监听窗口大小变化
   window.addEventListener('resize', debouncedResize, { passive: true })
 
-  // 初始化 MutationObserver
-  initMutationObserver()
+  // 初始化 ResizeObserver
+  initResizeObserver()
 
   ready.value = true
 })

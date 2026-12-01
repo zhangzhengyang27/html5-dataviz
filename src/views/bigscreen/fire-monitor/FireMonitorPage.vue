@@ -242,9 +242,14 @@ onUnmounted(() => {
         </div>
 
         <!-- 右侧面板 -->
-        <div class="w-[30%] flex flex-col gap-3">
+        <!--
+          这里必须用 grid 行轨道，而不是三个 flex-1 子项：
+          红外报警是固定内容，燃气/水报警是弹性图表；flex 会把两个图表压到 0 高，
+          ECharts 初始化时拿到 0×0 容器，最终静默空白。minmax(200px,1fr) 保证图表有最小画布。
+        -->
+        <div class="w-[30%] grid grid-rows-[minmax(200px,1fr)_auto_minmax(200px,1fr)] gap-3">
           <!-- 燃气报警 -->
-          <DatavPanel title="燃气报警" :border-box="DatavBorderBox" class="flex-1 min-h-0">
+          <DatavPanel title="燃气报警" :border-box="DatavBorderBox" class="min-h-0">
             <div class="h-full flex flex-col">
               <div class="h-[45%] min-h-0">
                 <div class="h-full">
@@ -312,7 +317,7 @@ onUnmounted(() => {
           </DatavPanel>
 
           <!-- 水报警 -->
-          <DatavPanel title="水报警" :border-box="DatavBorderBox" class="flex-1 min-h-0">
+          <DatavPanel title="水报警" :border-box="DatavBorderBox" class="min-h-0">
             <div class="h-full">
               <WaterAlarmChart />
             </div>
