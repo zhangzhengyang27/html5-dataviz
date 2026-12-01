@@ -85,6 +85,23 @@ function cycleFitMode() {
 
 const isFullscreen = ref(false)
 const fullscreenSupported = ref(false)
+const rotateQuery =
+  typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+    ? window.matchMedia('(orientation: portrait) and (max-width: 768px)')
+    : null
+const isPortrait = ref(rotateQuery?.matches ?? false)
+
+// 移动端大屏画布会缩得很小；提示横屏，但响应式移动大屏本身不需要。
+const showRotateHint = computed(
+  () =>
+    isPortrait.value &&
+    !isReportLayout.value &&
+    screenId.value !== 'mobile-sales-dashboard'
+)
+
+function onRotateChange(event: MediaQueryListEvent) {
+  isPortrait.value = event.matches
+}
 // 浏览器退出全屏时也会发 Esc；用短暂抑制避免同一次 Esc 同时退出全屏和返回列表。
 let ignoreEscUntil = 0
 
@@ -157,11 +174,13 @@ onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
   document.addEventListener('fullscreenchange', syncFullscreenState)
   fullscreenSupported.value = document.fullscreenEnabled
+  rotateQuery?.addEventListener('change', onRotateChange)
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
   document.removeEventListener('fullscreenchange', syncFullscreenState)
+  rotateQuery?.removeEventListener('change', onRotateChange)
 })
 </script>
 
@@ -206,6 +225,9 @@ onUnmounted(() => {
             <AppIcon :icon="isFullscreen ? 'ms:fullscreen-exit' : 'ms:fullscreen'" :size="15" />
             {{ isFullscreen ? '退出全屏' : '全屏' }}
           </button>
+        </div>
+        <div v-if="showRotateHint" class="bigscreen-rotate-hint">
+          建议横屏观看 · 大屏为 16:9 画布
         </div>
         <span v-if="isReportLayout" class="bigscreen-mode-hint">长报表模式 · 可滚动</span>
       </div>
@@ -298,6 +320,24 @@ onUnmounted(() => {
 
 .bigscreen-fit {
   font-variant-numeric: tabular-nums;
+}
+
+.bigscreen-rotate-hint {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.4);
+  background: rgb(var(--m3-surface-container-rgb) / 0.72);
+  backdrop-filter: blur(8px);
+  color: rgb(var(--color-text-secondary-rgb));
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.8;
 }
 
 .bigscreen-mode-hint {

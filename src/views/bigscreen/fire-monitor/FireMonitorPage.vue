@@ -6,6 +6,7 @@ import DatavPanel from '@/components/datav/DatavPanel.vue'
 import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
 import DatavCountTo from '@/components/datav/DatavCountTo.vue'
 import DatavScrollTable from '@/components/datav/DatavScrollTable.vue'
+import DatavChartFrame from '@/components/datav/DatavChartFrame.vue'
 import AlarmBarChart from './components/AlarmBarChart.vue'
 import AlarmPieChart from './components/AlarmPieChart.vue'
 import AlarmLineChart from './components/AlarmLineChart.vue'
@@ -252,9 +253,9 @@ onUnmounted(() => {
           <DatavPanel title="燃气报警" :border-box="DatavBorderBox" class="min-h-0">
             <div class="h-full flex flex-col">
               <div class="h-[45%] min-h-0">
-                <div class="h-full">
+                <DatavChartFrame min-height="80px" loading-text="燃气趋势加载中">
                   <GasAlarmChart />
-                </div>
+                </DatavChartFrame>
               </div>
               <div class="flex-1 min-h-0 flex flex-col">
                 <div class="flex items-center justify-center gap-2 my-2">
@@ -318,9 +319,9 @@ onUnmounted(() => {
 
           <!-- 水报警 -->
           <DatavPanel title="水报警" :border-box="DatavBorderBox" class="min-h-0">
-            <div class="h-full">
+            <DatavChartFrame min-height="120px" loading-text="水报警趋势加载中">
               <WaterAlarmChart />
-            </div>
+            </DatavChartFrame>
           </DatavPanel>
         </div>
       </main>
