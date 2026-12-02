@@ -21,7 +21,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/05-scenegraph/tank.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "universe",
@@ -44,7 +45,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/05-scenegraph/universe.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "granary-3d",
@@ -94,7 +96,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/1-Home.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "2-GuiDebug",
@@ -118,7 +121,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/2-GuiDebug.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "3-BufferGeometry",
@@ -142,7 +146,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/3-BufferGeometry.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "4-VertexGroup",
@@ -166,7 +171,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/4-VertexGroup.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "5-TextureMap",
@@ -192,7 +198,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/5-TextureMap.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "6-FogEffect",
@@ -216,7 +223,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/6-FogEffect.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "7-GltfLoader",
@@ -242,7 +250,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/7-GltfLoader.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "8-Raycaster",
@@ -266,7 +275,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/8-Raycaster.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "9-TweenAnimation",
@@ -289,7 +299,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/9-TweenAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "10-UVMapping",
@@ -313,7 +324,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/10-UVMapping.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "12-BoundingBox",
@@ -339,7 +351,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/12-BoundingBox.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "15-OrbitControlsLimit",
@@ -365,7 +378,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/15-OrbitControlsLimit.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "16-GeometryOverview",
@@ -390,7 +404,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/16-GeometryOverview.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "17-CurvesAndTube",
@@ -415,7 +430,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/17-CurvesAndTube.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "18-ShapeExtrude",
@@ -438,7 +454,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/18-ShapeExtrude.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "19-GroupHierarchy",
@@ -461,7 +478,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/19-GroupHierarchy.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "20-MultiViewport",
@@ -484,7 +502,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/20-MultiViewport.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "21-SpriteLabel",
@@ -507,7 +526,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/21-SpriteLabel.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "22-ClippingPlanes",
@@ -530,7 +550,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/22-ClippingPlanes.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "23-SceneBackground",
@@ -555,7 +576,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/23-SceneBackground.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "24-Helpers",
@@ -578,7 +600,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/base/24-Helpers.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
+    "updatedAt": "2026-10-14T00:00:00.000Z",
+    "section": "course"
   },
   {
     "id": "areaMap",
@@ -1104,33 +1127,6 @@
     }
   },
   {
-    "id": "扩散圈",
-    "library": "three",
-    "title": "扩散圈",
-    "titleEn": "Diffusion circle",
-    "description": "基础专题",
-    "category": "基础入门",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 43,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/扩散圈.png",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "changeMaterial",
     "library": "three",
     "title": "材质修改动画",
@@ -1243,33 +1239,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/modelAnimates.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "gsapAnimate",
-    "library": "three",
-    "title": "GSAP动画",
-    "titleEn": "GSAP Animate",
-    "description": "基础专题",
-    "category": "基础入门",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 48,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/basic/gsapAnimate.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -1973,32 +1942,6 @@
     }
   },
   {
-    "id": "misc_uv_tests",
-    "library": "three",
-    "title": "UV 映射测试场",
-    "titleEn": "three.js - uv mapping tests",
-    "description": "这是一个基于 three.js 的杂项示例。运用了 粒子/点云 技术。",
-    "category": "基础入门",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "杂项",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 74,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_uv_tests.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgl_math_obb",
     "library": "three",
     "title": "three.js webgl - math - OBB",
@@ -2074,7 +2017,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/03-basics/dpr.jpg",
     "createdAt": "2026-10-06T14:05:22.069Z",
-    "updatedAt": "2026-10-06T14:05:22.069Z"
+    "updatedAt": "2026-10-06T14:05:22.069Z",
+    "section": "course"
   },
   {
     "id": "sceneBasics",
@@ -2123,7 +2067,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/08-quaternion/rotate01.jpg",
     "createdAt": "2026-10-06T14:05:22.069Z",
-    "updatedAt": "2026-10-06T14:05:22.069Z"
+    "updatedAt": "2026-10-06T14:05:22.069Z",
+    "section": "course"
   },
   {
     "id": "basicGeometry",
@@ -2193,7 +2138,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/04-geometry/customGeo.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "geo2D",
@@ -2217,7 +2163,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/04-geometry/geo2D.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "geo3D",
@@ -2241,7 +2188,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/04-geometry/geo3D.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "svg_lines",
@@ -2264,33 +2212,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/svg_lines.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "svg_sandbox",
-    "library": "three",
-    "title": "SVG：沙盒",
-    "titleEn": "three.js svg - sandbox",
-    "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 轨道控制、SVG矢量渲染 技术。",
-    "category": "几何与网格",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "SVG矢量渲染"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 86,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/svg_sandbox.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -3090,35 +3011,6 @@
     }
   },
   {
-    "id": "webgl_geometry_spline_editor",
-    "library": "three",
-    "title": "几何体：几何体样条",
-    "titleEn": "three.js webgl - geometry - catmull spline editor",
-    "description": "这是一个基于 three.js 的几何体示例，演示几何体样条。运用了 轨道控制、变换控制(Gizmo)、粒子/点云、线条/线框、射线拾取交互 等 技术。",
-    "category": "几何与网格",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "几何体",
-      "轨道控制",
-      "变换控制(Gizmo)",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 116,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_geometry_spline_editor.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgl_geometry_teapot",
     "library": "three",
     "title": "几何体：犹他茶壶",
@@ -3562,7 +3454,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/alpha.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "blendTest",
@@ -3588,7 +3481,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/blendTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "meshBasicMaterialTest",
@@ -3614,7 +3508,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/meshBasicMaterialTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "meshPhysicalMaterialTest",
@@ -3638,7 +3533,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/meshPhysicalMaterialTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "meshStandardMaterialTest",
@@ -3661,7 +3557,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/meshStandardMaterialTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "shaderMaterialTest",
@@ -3686,7 +3583,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/shaderMaterialTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "vertextColors",
@@ -3708,7 +3606,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/06-materials/vertextColors.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "1-MatcapMaterial",
@@ -3733,7 +3632,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/1-MatcapMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-LambertPhongMaterial",
@@ -3759,7 +3659,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/2-LambertPhongMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-PhongGlassEffect",
@@ -3785,7 +3686,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/3-PhongGlassEffect.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-StandardMaterial",
@@ -3811,7 +3713,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/4-StandardMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-PhysicalMaterial",
@@ -3837,7 +3740,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/5-PhysicalMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "6-ParticleGalaxy",
@@ -3863,7 +3767,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/6-ParticleGalaxy.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "7-NormalBumpMaterial",
@@ -3888,7 +3793,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/7-NormalBumpMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "8-EnvReflectionRefraction",
@@ -3913,7 +3819,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/8-EnvReflectionRefraction.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "9-ToonMaterial",
@@ -3936,7 +3843,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/9-ToonMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "10-WireframePointsMaterial",
@@ -3962,7 +3870,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/10-WireframePointsMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "11-SideMaterial",
@@ -3985,7 +3894,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/11-SideMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "12-ShaderMaterialAdvanced",
@@ -4009,7 +3919,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/material/12-ShaderMaterialAdvanced.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "1-TextureTransform",
@@ -4033,7 +3944,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/1-TextureTransform.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-TextureFlipAlpha",
@@ -4057,7 +3969,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/2-TextureFlipAlpha.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-Mipmap",
@@ -4081,7 +3994,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/3-Mipmap.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-PBRTextures",
@@ -4104,7 +4018,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/4-PBRTextures.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-EnvironmentMap",
@@ -4129,7 +4044,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/5-EnvironmentMap.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "6-NormalBumpComparison",
@@ -4152,7 +4068,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/6-NormalBumpComparison.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "7-CanvasTexture",
@@ -4175,7 +4092,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/7-CanvasTexture.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "8-TextureCompression",
@@ -4198,7 +4116,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/texture/8-TextureCompression.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "webgl_materials_alphahash",
@@ -4711,33 +4630,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_materials_matcap.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_materials_modified",
-    "library": "three",
-    "title": "材质：在线修改材质",
-    "titleEn": "three.js webgl - materials - modified",
-    "description": "材质专题",
-    "category": "材质与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "材质",
-      "轨道控制",
-      "GLTF模型加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 177,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_materials_modified.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -5265,7 +5157,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/directionalLightShadowTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "lensflareTest",
@@ -5288,7 +5181,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/lensflareTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "light",
@@ -5311,7 +5205,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/light.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "lightProbeTest",
@@ -5336,7 +5231,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/lightProbeTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "pointLightShadowTest",
@@ -5359,7 +5255,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/pointLightShadowTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "spotLightTest",
@@ -5382,7 +5279,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/07-light/spotLightTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "1-GsapAnimation",
@@ -5404,7 +5302,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/1-GsapAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-LightAndShadow",
@@ -5428,7 +5327,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/2-LightAndShadow.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-DirectionalLightShadowDetail",
@@ -5454,7 +5354,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/3-DirectionalLightShadowDetail.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-SpotLight",
@@ -5478,7 +5379,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/4-SpotLight.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-PointLight",
@@ -5502,7 +5404,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/5-PointLight.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "6-CSMCascadedShadow",
@@ -5528,7 +5431,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/6-CSMCascadedShadow.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "7-HemisphereLight",
@@ -5551,7 +5455,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/7-HemisphereLight.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "8-RectAreaLight",
@@ -5575,7 +5480,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/8-RectAreaLight.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "9-LightIntensity",
@@ -5599,7 +5505,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/9-LightIntensity.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "10-MultiLightScene",
@@ -5623,7 +5530,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/10-MultiLightScene.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "11-LightAnimation",
@@ -5647,7 +5555,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/11-LightAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "12-ShadowOptimization",
@@ -5671,7 +5580,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/light/12-ShadowOptimization.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "webgl_lights_hemisphere",
@@ -5899,35 +5809,6 @@
     }
   },
   {
-    "id": "webgl_shadowmap_performance",
-    "library": "three",
-    "title": "阴影：性能",
-    "titleEn": "three.js webgl - shadow map",
-    "description": "这是一个基于 three.js 的阴影示例，演示性能。运用了 第一人称控制、GLTF模型加载、3D文字、雾化、实时阴影 技术。",
-    "category": "灯光与阴影",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "阴影",
-      "第一人称控制",
-      "GLTF模型加载",
-      "3D文字",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 222,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_shadowmap_performance.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgl_shadowmap_pointlight",
     "library": "three",
     "title": "阴影：点光源阴影",
@@ -5977,33 +5858,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_shadowmap_progressive.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_shadowmap_viewer",
-    "library": "three",
-    "title": "阴影：阴影调试查看器",
-    "titleEn": "three.js webgl - ShadowMapViewer example",
-    "description": "这是一个基于 three.js 的阴影示例。运用了 轨道控制、实时阴影 技术。",
-    "category": "灯光与阴影",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "阴影",
-      "轨道控制",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 225,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_shadowmap_viewer.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -6061,7 +5915,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/controls/1-OrbitControlsAdvanced.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-PointerLockControls",
@@ -6087,7 +5942,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/controls/2-PointerLockControls.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-DragControls",
@@ -6112,7 +5968,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/controls/3-DragControls.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-TransformControls",
@@ -6138,7 +5995,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/controls/4-TransformControls.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-FlyControls",
@@ -6164,7 +6022,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/controls/5-FlyControls.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "css2d_label",
@@ -6274,35 +6133,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/css3d_periodictable.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "css3d_sandbox",
-    "library": "three",
-    "title": "CSS3D：沙盒",
-    "titleEn": "three.js css3d - sandbox",
-    "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 轨迹球控制、GUI调试面板、CSS3D渲染、线框模式 技术。",
-    "category": "控制与标注",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨迹球控制",
-      "GUI调试面板",
-      "CSS3D渲染",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 236,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/css3d_sandbox.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -6725,33 +6555,6 @@
     }
   },
   {
-    "id": "webgl_multiple_scenes_comparison",
-    "library": "three",
-    "title": "多视图：多场景对比",
-    "titleEn": "three.js webgl - scene - multiple - compare",
-    "description": "这是一个基于 three.js 的多视图示例。运用了 轨道控制、线框模式 技术。",
-    "category": "控制与标注",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "多视图",
-      "轨道控制",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 252,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_multiple_scenes_comparison.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgl_multiple_views",
     "library": "three",
     "title": "多视图：单画布多视口",
@@ -6828,7 +6631,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/1-Animation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-KeyframeAnimation",
@@ -6854,7 +6658,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/2-KeyframeAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-QuaternionRotation",
@@ -6880,7 +6685,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/3-QuaternionRotation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-BooleanAnimation",
@@ -6906,7 +6712,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/4-BooleanAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-ColorAnimation",
@@ -6932,7 +6739,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/5-ColorAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "6-NumberAnimation",
@@ -6958,7 +6766,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/6-NumberAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "7-MixerControl",
@@ -6984,7 +6793,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/7-MixerControl.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "8-AnimationCrossFade",
@@ -7010,7 +6820,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/8-AnimationCrossFade.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "9-MorphAnimation",
@@ -7034,7 +6845,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/9-MorphAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "10-SkeletalAnimation",
@@ -7060,7 +6872,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/10-SkeletalAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "11-CameraPathAnimation",
@@ -7086,7 +6899,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/11-CameraPathAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "12-ParticleSystem",
@@ -7111,7 +6925,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/12-ParticleSystem.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "13-SceneTransition",
@@ -7134,7 +6949,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/animation/13-SceneTransition.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "WaterWaveSprite",
@@ -7156,7 +6972,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/particle/WaterWaveSprite.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "z2586300277Particle",
@@ -7270,34 +7087,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/particle/particleScattered.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "downSnow",
-    "library": "three",
-    "title": "下雪",
-    "titleEn": "Snow",
-    "description": "粒子专题",
-    "category": "动画与粒子",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "粒子/点云",
-      "混合模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 273,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/particle/downSnow.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -7485,36 +7274,6 @@
     }
   },
   {
-    "id": "particleFire",
-    "library": "three",
-    "title": "粒子烟花",
-    "titleEn": "Fire",
-    "description": "粒子专题",
-    "category": "动画与粒子",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器",
-      "粒子/点云",
-      "纹理加载",
-      "混合模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 280,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/particle/particleFire.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "starrySky",
     "library": "three",
     "title": "粒子星空",
@@ -7603,33 +7362,6 @@
     }
   },
   {
-    "id": "snowParticle",
-    "library": "three",
-    "title": "雪花",
-    "titleEn": "Snow",
-    "description": "粒子专题",
-    "category": "动画与粒子",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 284,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/particle/snowParticle.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "imgParticle",
     "library": "three",
     "title": "图片粒子",
@@ -7651,32 +7383,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/particle/imgParticle.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "fireParticles",
-    "library": "three",
-    "title": "粒子火焰",
-    "titleEn": "Fire Particles",
-    "description": "粒子专题",
-    "category": "动画与粒子",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 286,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/particle/fireParticles.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -7892,33 +7598,6 @@
     }
   },
   {
-    "id": "gsapBasic",
-    "library": "three",
-    "title": "gsap使用",
-    "titleEn": "GSAP Basic",
-    "description": "这是一个基于 Three.js / Cesium 的示例。运用了 GUI调试面板 技术。",
-    "category": "动画与粒子",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 294,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/three-cesium-examples/threeExamples/animation/gsapBasic.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "Theatrejs",
     "library": "three",
     "title": "Theatre.js 动画编排",
@@ -7969,34 +7648,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/animation/clipAnimation.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "personAnimation",
-    "library": "three",
-    "title": "点击第三人称移动",
-    "titleEn": "Person Move",
-    "description": "这是一个基于 Three.js / Cesium 的示例。运用了 GLTF模型加载、射线拾取交互 技术。",
-    "category": "动画与粒子",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "GLTF模型加载",
-      "射线拾取交互"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 297,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/animation/personAnimation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -8873,7 +8524,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/09-cleanup/memory01.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "memory02",
@@ -8897,7 +8549,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/09-cleanup/memory02.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "useEffectTest",
@@ -8919,293 +8572,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/09-cleanup/useEffectTest.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
-  },
-  {
-    "id": "misc_exporter_draco",
-    "library": "three",
-    "title": "导出器：Draco 压缩导出",
-    "titleEn": "three.js webgl - exporter - draco",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、雾化、实时阴影 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "GUI调试面板",
-      "雾化",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 331,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_draco.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_exr",
-    "library": "three",
-    "title": "导出器：EXR 图像导出",
-    "titleEn": "three.js webgl - exporter - exr",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "GUI调试面板",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 332,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_exr.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_gcode",
-    "library": "three",
-    "title": "导出器：G-code 路径导出",
-    "titleEn": "three.js webgl - exporter - GCode",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、WebXR沉浸 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "GUI调试面板",
-      "WebXR沉浸"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 333,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_gcode.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_gltf",
-    "library": "three",
-    "title": "导出器：GLTF 模型导出",
-    "titleEn": "three.js webgl - exporter - gltf",
-    "description": "这是一个基于 three.js 的导出器示例，演示GLTF模型。运用了 粒子/点云、实例化(Instancing)、GLTF模型加载、纹理加载、线条/线框 等 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "粒子/点云",
-      "实例化(Instancing)",
-      "GLTF模型加载",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 334,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_gltf.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_gltf_normals",
-    "library": "three",
-    "title": "导出器：GLTF 法线导出",
-    "titleEn": "three.js webgl - exporter - gltf - normals",
-    "description": "这是一个基于 three.js 的导出器示例，演示GLTF模型。运用了 轨道控制、纹理加载 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 335,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_gltf_normals.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_ktx2",
-    "library": "three",
-    "title": "导出器：KTX2 纹理压缩导出",
-    "titleEn": "three.js webgl - exporter - ktx2",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "GUI调试面板",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 336,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_ktx2.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_obj",
-    "library": "three",
-    "title": "导出器：OBJ 模型导出",
-    "titleEn": "three.js webgl - exporter - obj",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、粒子/点云、GUI调试面板 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "粒子/点云",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 337,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_obj.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_ply",
-    "library": "three",
-    "title": "导出器：PLY 点云导出",
-    "titleEn": "three.js webgl - exporter - ply",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、雾化、实时阴影 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "GUI调试面板",
-      "雾化",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 338,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_ply.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_stl",
-    "library": "three",
-    "title": "导出器：STL 模型导出",
-    "titleEn": "three.js webgl - exporter - stl",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GUI调试面板、雾化、实时阴影 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "GUI调试面板",
-      "雾化",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 339,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_stl.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "misc_exporter_usdz",
-    "library": "three",
-    "title": "导出器：USDZ 模型导出",
-    "titleEn": "three.js webgl - USDZ exporter",
-    "description": "这是一个基于 three.js 的导出器示例。运用了 轨道控制、GLTF模型加载、纹理加载、Draco压缩、GUI调试面板 等 技术。",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "导出器",
-      "轨道控制",
-      "GLTF模型加载",
-      "纹理加载",
-      "Draco压缩"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 340,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/misc_exporter_usdz.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
+    "section": "course"
   },
   {
     "id": "webgl_loader_3dm",
@@ -10712,7 +10080,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/postprocessing/1-EffectComposer.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-BloomEffect",
@@ -10738,7 +10107,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/postprocessing/2-BloomEffect.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-SSAOEffect",
@@ -10764,7 +10134,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/postprocessing/3-SSAOEffect.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-DOFEffect",
@@ -10790,7 +10161,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/postprocessing/4-DOFEffect.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-FXAA",
@@ -10816,7 +10188,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/postprocessing/5-FXAA.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "6-ToneMapping",
@@ -10842,7 +10215,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/postprocessing/6-ToneMapping.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "7-CinematicPostProcessing",
@@ -10868,7 +10242,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/postprocessing/7-CinematicPostProcessing.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "cityEffect",
@@ -11037,63 +10412,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/chinaFlag.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "circleWave",
-    "library": "three",
-    "title": "圆波扫光",
-    "titleEn": "Circle Wave",
-    "description": "着色器专题",
-    "category": "着色器与后期",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器",
-      "纹理加载",
-      "GUI调试面板",
-      "混合模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 408,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/circleWave.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "fenceWall",
-    "library": "three",
-    "title": "围墙着色器",
-    "titleEn": "Fence Wall",
-    "description": "着色器专题",
-    "category": "着色器与后期",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 409,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/fenceWall.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -11563,60 +10881,6 @@
     }
   },
   {
-    "id": "wallShader",
-    "library": "three",
-    "title": "扩散圆墙",
-    "titleEn": "Wall Shader",
-    "description": "着色器专题",
-    "category": "着色器与后期",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 426,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/wallShader.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "radarShader",
-    "library": "three",
-    "title": "雷达着色器",
-    "titleEn": "Radar Shader",
-    "description": "着色器专题",
-    "category": "着色器与后期",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 427,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/radarShader.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "candleShader",
     "library": "three",
     "title": "蜡烛",
@@ -11695,32 +10959,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/smokeCircle.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "radarScanShader",
-    "library": "three",
-    "title": "雷达扫描（着色器版）",
-    "titleEn": "Radar Scan",
-    "description": "着色器专题",
-    "category": "着色器与后期",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 431,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/radarScan.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -12194,35 +11432,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/shader/waveShader.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "dissolve",
-    "library": "three",
-    "title": "溶解",
-    "titleEn": "Dissolve",
-    "description": "着色器专题",
-    "category": "着色器与后期",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器",
-      "纹理加载",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 449,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/three-cesium-examples/threeExamples/shader/dissolve.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -14457,7 +13666,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/physics/1-CannonWithFloor.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-CannonCollisionMaterial",
@@ -14482,7 +13692,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/physics/2-CannonCollisionMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-PhysicsConstraints",
@@ -14508,7 +13719,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/physics/3-PhysicsConstraints.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-ClothSimulation",
@@ -14534,7 +13746,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/physics/4-ClothSimulation.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "zmdIndex",
@@ -14588,34 +13801,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/game/characterBlur.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "zmdFence",
-    "library": "three",
-    "title": "终末地-据点围栏",
-    "titleEn": "EndField Fence",
-    "description": "这是一个基于 Three.js / Cesium 的示例。运用了 自定义GLSL着色器、GUI调试面板 技术。",
-    "category": "物理与音频",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 533,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/game/zmdFence.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -15140,35 +14325,6 @@
     }
   },
   {
-    "id": "webaudio_sandbox",
-    "library": "three",
-    "title": "Web Audio：沙盒",
-    "titleEn": "three.js webaudio - sandbox",
-    "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 第一人称控制、GUI调试面板、空间音频(WebAudio)、雾化 技术。",
-    "category": "物理与音频",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "第一人称控制",
-      "GUI调试面板",
-      "空间音频(WebAudio)",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 552,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webaudio_sandbox.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webaudio_timing",
     "library": "three",
     "title": "Web Audio：节奏时序",
@@ -15244,7 +14400,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/1-BasicTriangle.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-ShaderBasic",
@@ -15267,7 +14424,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/2-ShaderBasic.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-ShaderExternal",
@@ -15290,7 +14448,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/3-ShaderExternal.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-RawShaderMaterial",
@@ -15314,7 +14473,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/4-RawShaderMaterial.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-DeepShader",
@@ -15339,7 +14499,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/5-DeepShader.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "6-ShaderGallery",
@@ -15363,7 +14524,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/6-ShaderGallery.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "7-FlyingLights",
@@ -15389,7 +14551,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/7-FlyingLights.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "8-WaterSmoke",
@@ -15414,7 +14577,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/8-WaterSmoke.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "9-Water",
@@ -15436,7 +14600,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/9-Water.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "10-ParticleGalaxy",
@@ -15462,7 +14627,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/10-ParticleGalaxy.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "11-NewYearScene",
@@ -15488,7 +14654,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/webgl/11-NewYearScene.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "webgl_batch_lod_bvh",
@@ -15857,33 +15024,6 @@
     }
   },
   {
-    "id": "webgl_furnace_test",
-    "library": "three",
-    "title": "白炉测试",
-    "titleEn": "three.js white furnace test",
-    "description": "这是一个基于 three.js 的示例，演示炉测试。运用了 GUI调试面板、环境反射(PBR) 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "GUI调试面板",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 579,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_furnace_test.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgl_gpgpu_birds",
     "library": "three",
     "title": "GPGPU鸟群",
@@ -16078,34 +15218,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_instancing_morph.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_instancing_performance",
-    "library": "three",
-    "title": "实例化：万级渲染性能",
-    "titleEn": "three.js webgl - instancing - performance",
-    "description": "这是一个基于 three.js 的示例，演示实例化性能。运用了 轨道控制、实例化(Instancing)、GUI调试面板 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "实例化(Instancing)",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 587,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_instancing_performance.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -16681,34 +15793,6 @@
     }
   },
   {
-    "id": "webgl_performance",
-    "library": "three",
-    "title": "性能：静态场景渲染",
-    "titleEn": "three.js webgl - GLTFloader",
-    "description": "这是一个基于 three.js 的示例，演示性能。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 608,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_performance.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgl_pmrem_cubemap",
     "library": "three",
     "title": "PMREM：立方体贴图预过滤",
@@ -16759,35 +15843,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_pmrem_equirectangular.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_pmrem_test",
-    "library": "three",
-    "title": "PMREM：白炉测试",
-    "titleEn": "three.js PMREM directional light test",
-    "description": "这是一个基于 three.js 的示例，演示PMREM。运用了 轨道控制、GUI调试面板、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GUI调试面板",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 611,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_pmrem_test.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -17143,84 +16198,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_simple_gi.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_test_memory",
-    "library": "three",
-    "title": "测试：内存回收 I",
-    "titleEn": "three.js - webgl memory test I",
-    "description": "这是一个基于 three.js 的示例。运用了 线框模式 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 625,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_test_memory.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_test_memory2",
-    "library": "three",
-    "title": "测试：内存回收 II",
-    "titleEn": "three.js - webgl memory test II",
-    "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "自定义GLSL着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 626,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_test_memory2.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_test_wide_gamut",
-    "library": "three",
-    "title": "测试：广色域显示",
-    "titleEn": "three.js webgl - test - wide gamut",
-    "description": "这是一个基于 three.js 的示例。运用了 纹理加载 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 627,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_test_wide_gamut.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -17698,7 +16675,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_ar_cones",
@@ -17724,7 +16702,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_ar_hittest",
@@ -17750,7 +16729,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_ar_lighting",
@@ -17777,7 +16757,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_ar_plane_detection",
@@ -17803,7 +16784,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_handinput",
@@ -17832,7 +16814,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_handinput_cubes",
@@ -17861,7 +16844,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_handinput_pointerclick",
@@ -17889,7 +16873,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_handinput_pointerdrag",
@@ -17917,7 +16902,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_handinput_pressbutton",
@@ -17945,7 +16931,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_handinput_profiles",
@@ -17974,7 +16961,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_layers",
@@ -18003,7 +16991,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_panorama",
@@ -18029,7 +17018,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_panorama_depth",
@@ -18056,7 +17046,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_rollercoaster",
@@ -18082,7 +17073,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_sandbox",
@@ -18111,7 +17103,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_teleport",
@@ -18140,7 +17133,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_vr_video",
@@ -18167,7 +17161,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_ballshooter",
@@ -18196,7 +17191,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_controls_transform",
@@ -18225,7 +17221,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_cubes",
@@ -18254,7 +17251,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_dragging",
@@ -18283,7 +17281,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_dragging_custom_depth",
@@ -18312,7 +17311,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_haptics",
@@ -18341,7 +17341,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_marchingcubes",
@@ -18370,7 +17371,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webxr_xr_paint",
@@ -18397,7 +17399,8 @@
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
-    }
+    },
+    "section": "xr"
   },
   {
     "id": "webgpu_animation_retargeting",
@@ -18543,85 +17546,6 @@
     }
   },
   {
-    "id": "webgpu_camera",
-    "library": "three",
-    "title": "相机：透视与正交切换（WebGPU 版）",
-    "titleEn": "three.js webgpu - cameras",
-    "description": "这是一个基于 three.js 的示例，演示相机。运用了 粒子/点云、线框模式 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "粒子/点云",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 675,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_camera.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_camera_array",
-    "library": "three",
-    "title": "相机：阵列相机（WebGPU 版）",
-    "titleEn": "three.js webgpu - arraycamera",
-    "description": "这是一个基于 three.js 的示例，演示相机。运用了 实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 676,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_camera_array.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_camera_logarithmicdepthbuffer",
-    "library": "three",
-    "title": "相机：对数深度缓冲（WebGPU 版）",
-    "titleEn": "three.js webgpu - logarithmic depth buffer",
-    "description": "这是一个基于 three.js 的示例，演示相机。运用了 3D文字 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "3D文字"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 677,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_camera_logarithmicdepthbuffer.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_caustics",
     "library": "three",
     "title": "焦散：焦散效果",
@@ -18671,62 +17595,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_centroid_sampling.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_clearcoat",
-    "library": "three",
-    "title": "TSL：清漆涂层（WebGPU 版）",
-    "titleEn": "three.js webgpu - materials - clearcoat",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、纹理加载、水面模拟、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "水面模拟",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 680,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_clearcoat.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_clipping",
-    "library": "three",
-    "title": "裁剪：基础裁剪面（WebGPU 版）",
-    "titleEn": "three.js webgpu - clipping planes",
-    "description": "这是一个基于 three.js 的示例，演示裁剪。运用了 轨道控制、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 681,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_clipping.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -19415,33 +18283,6 @@
     }
   },
   {
-    "id": "webgpu_depth_texture",
-    "library": "three",
-    "title": "景深纹理（WebGPU 版）",
-    "titleEn": "three.js webgpu - depth texture",
-    "description": "这是一个基于 three.js 的示例，演示景深纹理。运用了 轨道控制、TSL节点着色器 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 706,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_depth_texture.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_display_stereo",
     "library": "three",
     "title": "特效：左右双目立体（WebGPU 版）",
@@ -19522,33 +18363,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_fog_height.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_furnace_test",
-    "library": "three",
-    "title": "白炉测试（WebGPU 版）",
-    "titleEn": "three.js webgpu - white furnace test",
-    "description": "这是一个基于 three.js 的示例，演示炉测试。运用了 GUI调试面板、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "GUI调试面板",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 710,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_furnace_test.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -19810,35 +18624,6 @@
     }
   },
   {
-    "id": "webgpu_instancing_morph",
-    "library": "three",
-    "title": "实例化：形变目标动画（WebGPU 版）",
-    "titleEn": "three.js webgpu - instancing morph target animations",
-    "description": "这是一个基于 three.js 的示例，演示实例化形变。运用了 实例化(Instancing)、GLTF模型加载、雾化、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "实例化(Instancing)",
-      "GLTF模型加载",
-      "雾化",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 720,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_instancing_morph.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_layers",
     "library": "three",
     "title": "WebGPU：图层分层",
@@ -19859,92 +18644,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_layers.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_lensflares",
-    "library": "three",
-    "title": "镜头光晕（WebGPU 版）",
-    "titleEn": "three.js webgpu - lens flares",
-    "description": "这是一个基于 three.js 的示例，演示镜头光晕。运用了 飞行控制、纹理加载、雾化 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "飞行控制",
-      "纹理加载",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 722,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lensflares.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_lightprobe",
-    "library": "three",
-    "title": "光照探针：环境光探针（WebGPU 版）",
-    "titleEn": "three.js webgpu - light probe",
-    "description": "这是一个基于 three.js 的示例，演示光照探针。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 723,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lightprobe.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_lightprobe_cubecamera",
-    "library": "three",
-    "title": "光照探针：立方体相机采样（WebGPU 版）",
-    "titleEn": "three.js webgpu - light probe from cube camera",
-    "description": "这是一个基于 three.js 的示例，演示光照探针立方体相机。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 724,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lightprobe_cubecamera.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -20091,34 +18790,6 @@
     }
   },
   {
-    "id": "webgpu_lights_physical",
-    "library": "three",
-    "title": "光照：物理光照（WebGPU 版）",
-    "titleEn": "three.js webgpu - physical lights",
-    "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、纹理加载、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 730,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lights_physical.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_lights_pointlights",
     "library": "three",
     "title": "光照：追逐点光源",
@@ -20177,33 +18848,6 @@
     }
   },
   {
-    "id": "webgpu_lights_rectarealight",
-    "library": "three",
-    "title": "光照：矩形面光源（WebGPU 版）",
-    "titleEn": "three.js webgpu - rect area light",
-    "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、TSL节点着色器 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 733,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lights_rectarealight.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_lights_selective",
     "library": "three",
     "title": "光照：选择性光照",
@@ -20226,320 +18870,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_lights_selective.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_lights_spotlight",
-    "library": "three",
-    "title": "光照：聚光灯（WebGPU 版）",
-    "titleEn": "three.js webgpu - spotlight",
-    "description": "这是一个基于 three.js 的示例，演示光照。运用了 轨道控制、纹理加载、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 735,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lights_spotlight.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_lines_fat",
-    "library": "three",
-    "title": "线条：粗线 Line2（WebGPU 版）",
-    "titleEn": "three.js webgpu - fat lines",
-    "description": "这是一个基于 three.js 的示例，演示线条。运用了 轨道控制、TSL节点着色器、粒子/点云、线条/线框、GUI调试面板 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "粒子/点云",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 736,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lines_fat.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_lines_fat_raycasting",
-    "library": "three",
-    "title": "线条：粗线射线拾取（WebGPU 版）",
-    "titleEn": "three.js webgpu - fat lines",
-    "description": "这是一个基于 three.js 的示例，演示线条射线拾取。运用了 轨道控制、粒子/点云、线条/线框、射线拾取交互 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "粒子/点云",
-      "线条/线框",
-      "射线拾取交互"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 737,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lines_fat_raycasting.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_lines_fat_wireframe",
-    "library": "three",
-    "title": "线条：粗线线框（WebGPU 版）",
-    "titleEn": "three.js webgpu - fat wireframe",
-    "description": "这是一个基于 three.js 的示例，演示线条。运用了 轨道控制、TSL节点着色器、线条/线框、线框模式 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "线条/线框",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 738,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_lines_fat_wireframe.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_loader_gltf",
-    "library": "three",
-    "title": "加载器：GLTF 模型（WebGPU 版）",
-    "titleEn": "three.js webgpu - gltf loader",
-    "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 739,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_gltf.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_loader_gltf_anisotropy",
-    "library": "three",
-    "title": "加载器：GLTF 各向异性过滤（WebGPU 版）",
-    "titleEn": "three.js webgpu - glTF + anisotropy",
-    "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 740,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_gltf_anisotropy.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_loader_gltf_compressed",
-    "library": "three",
-    "title": "加载器：GLTF 压缩纹理（WebGPU 版）",
-    "titleEn": "three.js webgpu - glTF + compressed",
-    "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、纹理加载、Meshopt优化 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "纹理加载",
-      "Meshopt优化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 741,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_gltf_compressed.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_loader_gltf_dispersion",
-    "library": "three",
-    "title": "加载器：GLTF 色散材质（WebGPU 版）",
-    "titleEn": "three.js webgpu - glTF + dispersion",
-    "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 742,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_gltf_dispersion.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_loader_gltf_iridescence",
-    "library": "three",
-    "title": "加载器：GLTF 虹彩薄膜（WebGPU 版）",
-    "titleEn": "three.js webgpu - glTF + iridescence",
-    "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 743,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_gltf_iridescence.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_loader_gltf_sheen",
-    "library": "three",
-    "title": "加载器：GLTF 光泽织物（WebGPU 版）",
-    "titleEn": "three.js webgpu - sheen",
-    "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 744,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_gltf_sheen.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_loader_gltf_transmission",
-    "library": "three",
-    "title": "加载器：GLTF 透射材质（WebGPU 版）",
-    "titleEn": "three.js webgpu - glTF + transmission",
-    "description": "这是一个基于 three.js 的示例，演示模型加载GLTF模型。运用了 轨道控制、GLTF模型加载、Draco压缩、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "Draco压缩",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 745,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_gltf_transmission.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -20576,32 +18906,6 @@
     }
   },
   {
-    "id": "webgpu_loader_texture_ktx2",
-    "library": "three",
-    "title": "加载器：KTX2 压缩纹理（WebGPU 版）",
-    "titleEn": "three.js WebGPU - KTX2 texture loader",
-    "description": "这是一个基于 three.js 的示例，演示模型加载纹理。运用了 纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 747,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_loader_texture_ktx2.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_materials",
     "library": "three",
     "title": "WebGPU：材质总览",
@@ -20622,35 +18926,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_materials.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_materials_alphahash",
-    "library": "three",
-    "title": "材质：Alpha 哈希透明（WebGPU 版）",
-    "titleEn": "three.js webgpu - alpha hash",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、WebGPU后处理、实例化(Instancing)、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "WebGPU后处理",
-      "实例化(Instancing)",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 749,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_alphahash.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -20713,93 +18988,6 @@
     }
   },
   {
-    "id": "webgpu_materials_cubemap_mipmaps",
-    "library": "three",
-    "title": "材质：立方体贴图 Mipmap（WebGPU 版）",
-    "titleEn": "three.js webgpu - cubemap mipmaps",
-    "description": "这是一个基于 three.js 的示例，演示立方体贴图。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 752,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_cubemap_mipmaps.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_materials_displacementmap",
-    "library": "three",
-    "title": "材质：位移贴图（WebGPU 版）",
-    "titleEn": "three.js webgpu - displacement map",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、OBJ模型加载、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "OBJ模型加载",
-      "纹理加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 753,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_displacementmap.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_materials_envmaps",
-    "library": "three",
-    "title": "材质：环境映射（WebGPU 版）",
-    "titleEn": "three.js webgpu - environment maps",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 754,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_envmaps.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_materials_envmaps_bpcem",
     "library": "three",
     "title": "WebGPU：BPCEM 环境映射",
@@ -20829,35 +19017,6 @@
     }
   },
   {
-    "id": "webgpu_materials_envmaps_groundprojected",
-    "library": "three",
-    "title": "材质：地面投影环境映射（WebGPU 版）",
-    "titleEn": "threejs webgpu - materials - ground projected environment mapping",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、纹理加载、Draco压缩 等 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "GLTF模型加载",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 756,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_envmaps_groundprojected.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_materials_lightmap",
     "library": "three",
     "title": "WebGPU：光照贴图",
@@ -20879,35 +19038,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_materials_lightmap.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_materials_matcap",
-    "library": "three",
-    "title": "材质：Matcap 材质捕获（WebGPU 版）",
-    "titleEn": "three.js webgpu - matcap material",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、GLTF模型加载、HDR环境贴图、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "HDR环境贴图",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 758,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_matcap.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -20970,62 +19100,6 @@
     }
   },
   {
-    "id": "webgpu_materials_texture_manualmipmap",
-    "library": "three",
-    "title": "材质：手动 Mipmap（WebGPU 版）",
-    "titleEn": "three.js webgpu - manual mipmaping",
-    "description": "这是一个基于 three.js 的示例，演示纹理。运用了 纹理加载、雾化 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "纹理加载",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 761,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_texture_manualmipmap.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_materials_toon",
-    "library": "three",
-    "title": "材质：卡通着色（WebGPU 版）",
-    "titleEn": "three.js webgpu - toon material",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、描边高亮、TSL节点着色器、3D文字 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "描边高亮",
-      "TSL节点着色器",
-      "3D文字"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 762,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_toon.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_materials_transmission",
     "library": "three",
     "title": "材质：透射玻璃（WebGPU 版）",
@@ -21047,32 +19121,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_materials_transmission.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_materials_video",
-    "library": "three",
-    "title": "材质：视频纹理（WebGPU 版）",
-    "titleEn": "three.js webgpu - video material",
-    "description": "这是一个基于 three.js 的示例，演示视频。运用了 视频纹理 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "视频纹理"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 764,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_materials_video.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -21102,145 +19150,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_materialx_noise.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_mesh_batch",
-    "library": "three",
-    "title": "网格：批处理 BatchedMesh（WebGPU 版）",
-    "titleEn": "three.js webgpu - batch mesh",
-    "description": "这是一个基于 three.js 的示例，演示网格批处理。运用了 轨道控制、TSL节点着色器 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 766,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_mesh_batch.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_mirror",
-    "library": "three",
-    "title": "镜面：平面反射（WebGPU 版）",
-    "titleEn": "three.js webgpu - mirror",
-    "description": "这是一个基于 three.js 的示例，演示镜像。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 767,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_mirror.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_modifier_curve",
-    "library": "three",
-    "title": "修改器：曲线变形（WebGPU 版）",
-    "titleEn": "three.js webgpu - curve modifier",
-    "description": "这是一个基于 three.js 的示例，演示修改器曲线。运用了 变换控制(Gizmo)、粒子/点云、3D文字、线条/线框、射线拾取交互 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "变换控制(Gizmo)",
-      "粒子/点云",
-      "3D文字",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 768,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_modifier_curve.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_morphtargets",
-    "library": "three",
-    "title": "形变目标：基础（WebGPU 版）",
-    "titleEn": "three.js webgpu - morph targets",
-    "description": "这是一个基于 three.js 的示例，演示形变目标。运用了 轨道控制 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 769,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_morphtargets.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_morphtargets_face",
-    "library": "three",
-    "title": "形变目标：人脸（WebGPU 版）",
-    "titleEn": "three.js webgpu - morph face targets",
-    "description": "这是一个基于 three.js 的示例，演示形变目标。运用了 轨道控制、GLTF模型加载、纹理加载、Meshopt优化、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "纹理加载",
-      "Meshopt优化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 770,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_morphtargets_face.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -21333,61 +19242,6 @@
     }
   },
   {
-    "id": "webgpu_multiple_elements",
-    "library": "three",
-    "title": "多视图：HTML 内嵌多画布（WebGPU 版）",
-    "titleEn": "three.js webgpu - multiple elements",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 774,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_multiple_elements.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_multiple_rendertargets",
-    "library": "three",
-    "title": "多视图：多渲染目标 MRT（WebGPU 版）",
-    "titleEn": "three.js webgpu - multiple render targets",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 775,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_multiple_rendertargets.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_multiple_rendertargets_readback",
     "library": "three",
     "title": "WebGPU：MRT 回读",
@@ -21409,34 +19263,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_multiple_rendertargets_readback.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_multisampled_renderbuffers",
-    "library": "three",
-    "title": "渲染：多重采样渲染缓冲（WebGPU 版）",
-    "titleEn": "three.js webgpu - multisampled renderbuffers",
-    "description": "这是一个基于 three.js 的示例，演示多重采样渲染缓冲。运用了 TSL节点着色器、实例化(Instancing)、线框模式 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "实例化(Instancing)",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 777,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_multisampled_renderbuffers.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -21587,120 +19413,6 @@
     }
   },
   {
-    "id": "webgpu_performance",
-    "library": "three",
-    "title": "性能：静态场景渲染（WebGPU 版）",
-    "titleEn": "three.js webgpu - performance",
-    "description": "这是一个基于 three.js 的示例，演示性能。运用了 轨道控制、GLTF模型加载、Draco压缩、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "Draco压缩",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 783,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_performance.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_performance_renderbundle",
-    "library": "three",
-    "title": "性能",
-    "titleEn": "three.js webgpu - Render Bundle",
-    "description": "这是一个基于 three.js 的示例，演示性能。运用了 轨道控制、实例化(Instancing) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "实例化(Instancing)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 784,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_performance_renderbundle.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_pmrem_cubemap",
-    "library": "three",
-    "title": "PMREM：立方体贴图预过滤（WebGPU 版）",
-    "titleEn": "three.js webgpu - pmrem cubemap",
-    "description": "这是一个基于 three.js 的示例，演示PMREM立方体贴图。运用了 轨道控制、TSL节点着色器、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "纹理加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 785,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_pmrem_cubemap.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_pmrem_equirectangular",
-    "library": "three",
-    "title": "PMREM：全景图预过滤（WebGPU 版）",
-    "titleEn": "three.js webgpu - pmrem equirectangular",
-    "description": "这是一个基于 three.js 的示例，演示PMREM全景。运用了 轨道控制、TSL节点着色器、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 786,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_pmrem_equirectangular.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_pmrem_scene",
     "library": "three",
     "title": "PMREM：场景预过滤",
@@ -21723,149 +19435,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_pmrem_scene.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_pmrem_test",
-    "library": "three",
-    "title": "PMREM：白炉测试（WebGPU 版）",
-    "titleEn": "three.js webgpu - PMREM directional light test",
-    "description": "这是一个基于 three.js 的示例，演示PMREM。运用了 轨道控制、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 788,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_pmrem_test.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_portal",
-    "library": "three",
-    "title": "渲染：传送门（双相机嵌套）（WebGPU 版）",
-    "titleEn": "three.js webgpu - portal",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、GLTF模型加载、线框模式 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "GLTF模型加载",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 789,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_portal.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing",
-    "library": "three",
-    "title": "后期处理：基础合成器（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、WebGPU后处理、雾化 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "WebGPU后处理",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 790,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_3dlut",
-    "library": "three",
-    "title": "后期处理：3D LUT 调色（WebGPU 版）",
-    "titleEn": "three.js webgpu - 3d luts",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、输出合成、TSL节点着色器、GLTF模型加载、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "输出合成",
-      "TSL节点着色器",
-      "GLTF模型加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 791,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_3dlut.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_afterimage",
-    "library": "three",
-    "title": "后期处理：残影（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing afterimage",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、WebGPU后处理、纹理加载、混合模式 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "WebGPU后处理",
-      "纹理加载",
-      "混合模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 792,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_afterimage.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -22074,35 +19643,6 @@
     }
   },
   {
-    "id": "webgpu_postprocessing_dof",
-    "library": "three",
-    "title": "后期处理：景深模糊（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing dof",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、实例化(Instancing)、纹理加载、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "实例化(Instancing)",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 800,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_dof.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_postprocessing_dof_basic",
     "library": "three",
     "title": "后处理基础",
@@ -22125,63 +19665,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_dof_basic.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_fxaa",
-    "library": "three",
-    "title": "后期处理：FXAA 抗锯齿（WebGPU 版）",
-    "titleEn": "three.js webgpu - FXAA",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 输出合成、TSL节点着色器、实例化(Instancing) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "输出合成",
-      "TSL节点着色器",
-      "实例化(Instancing)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 802,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_fxaa.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_godrays",
-    "library": "three",
-    "title": "后期处理：上帝之光（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing - godrays",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、GLTF模型加载、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "GLTF模型加载",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 803,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_godrays.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -22218,33 +19701,6 @@
     }
   },
   {
-    "id": "webgpu_postprocessing_masking",
-    "library": "three",
-    "title": "后期处理：模板遮罩（WebGPU 版）",
-    "titleEn": "three.js webgpu - masking",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 805,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_masking.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_postprocessing_motion_blur",
     "library": "three",
     "title": "后处理：运动模糊",
@@ -22267,64 +19723,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_motion_blur.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_outline",
-    "library": "three",
-    "title": "后期处理：描边（WebGPU 版）",
-    "titleEn": "three.js webgpu - post processing - Outline Pass",
-    "description": "这是一个基于 three.js 的示例，演示后处理描边。运用了 轨道控制、描边高亮、TSL节点着色器、WebGPU后处理、OBJ模型加载 等 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "描边高亮",
-      "TSL节点着色器",
-      "WebGPU后处理"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 807,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_outline.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_pixel",
-    "library": "three",
-    "title": "后期处理：像素化（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing pixel",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、纹理加载、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "纹理加载",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 808,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_pixel.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -22388,90 +19786,6 @@
     }
   },
   {
-    "id": "webgpu_postprocessing_smaa",
-    "library": "three",
-    "title": "后期处理：SMAA 抗锯齿（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing smaa",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 TSL节点着色器、纹理加载、线框模式 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "纹理加载",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 811,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_smaa.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_sobel",
-    "library": "three",
-    "title": "后期处理：Sobel 边缘检测（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing sobel",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、WebGPU后处理、GLTF模型加载、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "WebGPU后处理",
-      "GLTF模型加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 812,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_sobel.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_ssaa",
-    "library": "three",
-    "title": "后期处理：SSAA 超采样（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing ssaa",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 WebGPU后处理、实例化(Instancing) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "WebGPU后处理",
-      "实例化(Instancing)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 813,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_ssaa.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_postprocessing_ssgi",
     "library": "three",
     "title": "后处理：SSGI 全局光照",
@@ -22523,35 +19837,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_ssgi_ballpool.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_ssr",
-    "library": "three",
-    "title": "后期处理：SSR 屏幕空间反射（WebGPU 版）",
-    "titleEn": "three.js webgpu - postprocessing - Screen Space Reflections (SSR)",
-    "description": "这是一个基于 three.js 的示例，演示后处理。运用了 轨道控制、TSL节点着色器、GLTF模型加载、Draco压缩、环境反射(PBR) 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "GLTF模型加载",
-      "Draco压缩"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 816,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_ssr.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -22639,34 +19924,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_traa.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_postprocessing_transition",
-    "library": "three",
-    "title": "后期处理：场景过渡（WebGPU 版）",
-    "titleEn": "three.js webgpu - scenes transition",
-    "description": "这是一个基于 three.js 的示例，演示后处理过渡。运用了 TSL节点着色器、实例化(Instancing)、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "实例化(Instancing)",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 820,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_postprocessing_transition.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -22787,34 +20044,6 @@
     }
   },
   {
-    "id": "webgpu_refraction",
-    "library": "three",
-    "title": "折射：环境折射（WebGPU 版）",
-    "titleEn": "three.js webgpu - refraction",
-    "description": "这是一个基于 three.js 的示例，演示折射。运用了 轨道控制、TSL节点着色器、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 825,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_refraction.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_rendertarget_2d-array_3d",
     "library": "three",
     "title": "WebGPU：渲染目标数组与 3D 纹理",
@@ -22842,88 +20071,6 @@
     }
   },
   {
-    "id": "webgpu_reversed_depth_buffer",
-    "library": "three",
-    "title": "渲染：反转深度缓冲（WebGPU 版）",
-    "titleEn": "three.js webgpu - reverse depth buffer",
-    "description": "这是一个基于 three.js 的示例，演示景深缓冲。运用了 TSL节点着色器、WebGPU渲染 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "WebGPU渲染"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 827,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_reversed_depth_buffer.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_rtt",
-    "library": "three",
-    "title": "渲染：渲染到纹理（WebGPU 版）",
-    "titleEn": "three.js webgpu - rtt",
-    "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 828,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_rtt.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_sandbox",
-    "library": "three",
-    "title": "沙盒",
-    "titleEn": "three.js webgpu - sandbox",
-    "description": "这是一个基于 three.js 的示例，演示沙盒。运用了 TSL节点着色器、粒子/点云、纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "粒子/点云",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 829,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_sandbox.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_shadertoy",
     "library": "three",
     "title": "WebGPU：Shadertoy 移植",
@@ -22943,63 +20090,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_shadertoy.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_shadow_contact",
-    "library": "three",
-    "title": "阴影：接触阴影（WebGPU 版）",
-    "titleEn": "three.js webgpu - contact shadows",
-    "description": "这是一个基于 three.js 的示例，演示阴影。运用了 轨道控制、TSL节点着色器、线框模式 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "线框模式"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 831,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_shadow_contact.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_shadowmap",
-    "library": "three",
-    "title": "TSL：阴影贴图（WebGPU 版）",
-    "titleEn": "three.js webgpu - shadow map",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、TSL节点着色器、雾化、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "雾化",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 832,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_shadowmap.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -23036,33 +20126,6 @@
     }
   },
   {
-    "id": "webgpu_shadowmap_csm",
-    "library": "three",
-    "title": "阴影：级联阴影 CSM（WebGPU 版）",
-    "titleEn": "three.js webgpu - cascaded shadow maps",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 834,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_shadowmap_csm.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_shadowmap_opacity",
     "library": "three",
     "title": "WebGPU：阴影与透明度",
@@ -23085,117 +20148,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_shadowmap_opacity.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_shadowmap_pointlight",
-    "library": "three",
-    "title": "阴影：点光源阴影（WebGPU 版）",
-    "titleEn": "three.js webgpu - point light shadow-map",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 836,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_shadowmap_pointlight.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_shadowmap_progressive",
-    "library": "three",
-    "title": "阴影：渐进式光照贴图（WebGPU 版）",
-    "titleEn": "three.js webgpu - progressive lightmap accumulation",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、变换控制(Gizmo)、GLTF模型加载、雾化、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "变换控制(Gizmo)",
-      "GLTF模型加载",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 837,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_shadowmap_progressive.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_shadowmap_vsm",
-    "library": "three",
-    "title": "阴影：VSM 方差阴影（WebGPU 版）",
-    "titleEn": "three.js webgpu - vsm shadows example",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、雾化、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "雾化",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 838,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_shadowmap_vsm.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_skinning",
-    "library": "three",
-    "title": "TSL：蒙皮（WebGPU 版）",
-    "titleEn": "three.js webgpu - skinning",
-    "description": "这是一个基于 three.js 的示例，演示蒙皮。运用了 TSL节点着色器、GLTF模型加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "GLTF模型加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 839,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_skinning.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -23316,34 +20268,6 @@
     }
   },
   {
-    "id": "webgpu_sprites",
-    "library": "three",
-    "title": "精灵：Sprite 标注（WebGPU 版）",
-    "titleEn": "three.js webgpu - sprites",
-    "description": "这是一个基于 three.js 的示例，演示精灵。运用了 TSL节点着色器、纹理加载、雾化 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "纹理加载",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 844,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_sprites.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_storage_buffer",
     "library": "three",
     "title": "缓冲：存储缓冲 Storage",
@@ -23390,34 +20314,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_struct_drawindirect.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_test_memory",
-    "library": "three",
-    "title": "测试：内存回收 I（WebGPU 版）",
-    "titleEn": "three.js webgpu - memory test I",
-    "description": "这是一个基于 three.js 的示例。运用了 TSL节点着色器、WebGPU后处理、实时阴影 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "TSL节点着色器",
-      "WebGPU后处理",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 847,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_test_memory.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -23524,88 +20420,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_textures_2d-array_compressed.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_textures_anisotropy",
-    "library": "three",
-    "title": "材质：各向异性纹理过滤（WebGPU 版）",
-    "titleEn": "three.js webgpu - anisotropic texture filtering",
-    "description": "这是一个基于 three.js 的示例。运用了 纹理加载、雾化 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "纹理加载",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 852,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_textures_anisotropy.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_textures_partialupdate",
-    "library": "three",
-    "title": "材质：纹理局部更新（WebGPU 版）",
-    "titleEn": "three.js webgl - webgpu partial texture update",
-    "description": "这是一个基于 three.js 的示例。运用了 纹理加载 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 853,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_textures_partialupdate.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_tonemapping",
-    "library": "three",
-    "title": "色调映射：ACES vs 线性（WebGPU 版）",
-    "titleEn": "three.js webgpu - tone mapping",
-    "description": "这是一个基于 three.js 的示例。运用了 轨道控制、GLTF模型加载、Draco压缩、立方体/全景环境 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "GLTF模型加载",
-      "Draco压缩",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 854,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_tonemapping.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -24123,34 +20937,6 @@
     }
   },
   {
-    "id": "webgpu_volume_cloud",
-    "library": "three",
-    "title": "体积：体积云（WebGPU 版）",
-    "titleEn": "three.js webgpu - volumetric cloud",
-    "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、TSL节点着色器、天空盒 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器",
-      "天空盒"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 873,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_volume_cloud.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
     "id": "webgpu_volume_fire",
     "library": "three",
     "title": "体积火焰",
@@ -24260,33 +21046,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgpu_volume_lighting_traa.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgpu_volume_perlin",
-    "library": "three",
-    "title": "体积：Perlin 噪声体积（WebGPU 版）",
-    "titleEn": "three.js webgpu - volumetric perlin",
-    "description": "这是一个基于 three.js 的示例，演示体积。运用了 轨道控制、TSL节点着色器 技术。",
-    "category": "WebGPU 专题",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "TSL节点着色器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 878,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgpu_volume_perlin.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -24429,7 +21188,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/threejs-lesson/02-machineroom/machineRoom.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "1-HomeSceneEditor",
@@ -24455,7 +21215,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/examples/1-HomeSceneEditor.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-ScrollScene",
@@ -24480,7 +21241,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/examples/2-ScrollScene.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-RaycasterAdvanced",
@@ -24506,7 +21268,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/examples/3-RaycasterAdvanced.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-CSS2D3DLabels",
@@ -24532,7 +21295,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/examples/4-CSS2D3DLabels.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-ModelShowcase",
@@ -24558,7 +21322,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/examples/5-ModelShowcase.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "1-InstancedMesh",
@@ -24582,7 +21347,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/performance/1-InstancedMesh.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2-MergedGeometry",
@@ -24606,7 +21372,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/performance/2-MergedGeometry.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "3-LODSystem",
@@ -24629,7 +21396,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/performance/3-LODSystem.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "4-FrustumCulling",
@@ -24653,7 +21421,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/performance/4-FrustumCulling.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "5-PerformanceMonitor",
@@ -24677,7 +21446,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/performance/5-PerformanceMonitor.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "CityRealtime",
@@ -24700,7 +21470,8 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/three-project/city-realtime/CityRealtime.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z"
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "section": "course"
   },
   {
     "id": "2025Year",
@@ -24907,33 +21678,6 @@
     }
   },
   {
-    "id": "flowLine",
-    "library": "three",
-    "title": "贴图飞线",
-    "titleEn": "Flow Line",
-    "description": "应用级案例专题",
-    "category": "实战与性能",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 902,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/flowLine.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "flyLine",
     "library": "three",
     "title": "飞线效果",
@@ -25071,36 +21815,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/spriteText.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "diffuseLine",
-    "library": "three",
-    "title": "发散飞线",
-    "titleEn": "Diffuse Line",
-    "description": "应用级案例专题",
-    "category": "实战与性能",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "自定义GLSL着色器",
-      "粒子/点云",
-      "纹理加载",
-      "射线拾取交互"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 908,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/diffuseLine.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -25703,35 +22417,6 @@
     }
   },
   {
-    "id": "sportFence",
-    "library": "three",
-    "title": "流动围栏",
-    "titleEn": "Sport Fence",
-    "description": "应用级案例专题",
-    "category": "实战与性能",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "粒子/点云",
-      "纹理加载",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 930,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/sportFence.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
     "id": "isoline",
     "library": "three",
     "title": "等值线",
@@ -25804,35 +22489,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/videoEffect.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "drawFence",
-    "library": "three",
-    "title": "绘制围栏",
-    "titleEn": "Draw Fence",
-    "description": "应用级案例专题",
-    "category": "实战与性能",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "粒子/点云",
-      "纹理加载",
-      "射线拾取交互"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 934,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/drawFence.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -26145,33 +22801,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/measurement.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "HOST": "/external-examples/three-cesium-examples/",
-      "FILE_HOST": "/external-examples/3d-file-server/"
-    }
-  },
-  {
-    "id": "gsapTimeLine",
-    "library": "three",
-    "title": "时间轴动画",
-    "titleEn": "Gsap TimeLine",
-    "description": "应用级案例专题",
-    "category": "实战与性能",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js+Cesium",
-      "实时阴影"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 946,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/threeExamples/application/gsapTimeLine.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {

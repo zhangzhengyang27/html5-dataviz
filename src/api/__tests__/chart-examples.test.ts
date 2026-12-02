@@ -71,6 +71,25 @@ describe('静态图表访问层', () => {
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 
+  it('three 按 section 过滤：主库 690 / 课程 129 / XR 26', async () => {
+    const main = await getChartExamples({ library: 'three', section: 'example', page: 1, limit: 1 })
+    const course = await getChartExamples({
+      library: 'three',
+      section: 'course',
+      page: 1,
+      limit: 1,
+    })
+    const xr = await getChartExamples({ library: 'three', section: 'xr', page: 1, limit: 1 })
+    expect(main.pagination.total).toBe(690)
+    expect(course.pagination.total).toBe(129)
+    expect(xr.pagination.total).toBe(26)
+
+    const { data: courseCats } = await getChartCategories('three', 'course')
+    expect(courseCats.reduce((sum, c) => sum + c.count, 0)).toBe(129)
+    const all = await getChartExamples({ library: 'three', page: 1, limit: 1 })
+    expect(all.pagination.total).toBe(845)
+  })
+
   it('page/limit 钳制与原后端一致（page≥1，limit≤200）', async () => {
     const page1 = await getChartExamples({ library: 'echarts', page: 1, limit: 200 })
     const page0 = await getChartExamples({ library: 'echarts', page: 0, limit: 200 })

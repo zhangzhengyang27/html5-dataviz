@@ -46,6 +46,9 @@ export async function getChartExamples(
   const library = await loadLibrary(query.library)
   const keyword = query.search?.trim().toLowerCase() ?? ''
   const filtered = library.filter((item) => {
+    // three 库的课程 / XR 与主库分开展示；缺省 section 视为 example，
+    // 保证 echarts/antv/webgl/cesium 等没有该字段的库行为不变。
+    if (query.section && (item.section ?? 'example') !== query.section) return false
     if (query.category && item.category !== query.category) return false
     if (keyword) {
       const haystack =
@@ -87,9 +90,13 @@ export async function getChartExample(id: string, library?: string): Promise<Cha
   throw new ChartExampleNotFoundError(id)
 }
 
-export async function getChartCategories(library: string): Promise<{ data: CategoryStat[] }> {
+export async function getChartCategories(
+  library: string,
+  section?: 'example' | 'course' | 'xr'
+): Promise<{ data: CategoryStat[] }> {
   const counter = new Map<string, number>()
   for (const item of await loadLibrary(library)) {
+    if (section && (item.section ?? 'example') !== section) continue
     counter.set(item.category, (counter.get(item.category) ?? 0) + 1)
   }
   return {

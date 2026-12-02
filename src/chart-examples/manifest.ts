@@ -6,6 +6,8 @@ export interface ChartExampleLocalMeta {
   title: string
   category: string
   tags: string[]
+  /** three 库专用：列表分区；缺省视为 example（主库） */
+  section?: 'example' | 'course' | 'xr'
   /** three 库专用：资产根路径注入（ASSET_HOST/FILE_HOST/HOST），详情页挂载时透传给示例组件 */
   globals?: Record<string, string>
 }

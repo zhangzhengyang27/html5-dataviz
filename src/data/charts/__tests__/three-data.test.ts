@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import three from '../three.json'
 import { threeLocalManifest, threeCategoryOrder } from '@/chart-examples/manifest'
+import { CHART_LIBRARY_COUNTS } from '@/config/chartLibraryCounts'
 
 // three 库（迁移自 curio）三方一致性。失配的表现是详情页 404 / 列表破图，
 // 构建期零报错——与 bigscreen 双真源一致性测试同思路：
@@ -16,7 +17,7 @@ describe('three 库数据一致性', () => {
     expect(jsonIds).toEqual(manifestIds)
   })
 
-  it('manifest 元信息与 three.json 一致（title/category/tags/globals）', () => {
+  it('manifest 元信息与 three.json 一致（title/category/tags/globals/section）', () => {
     const byId = new Map(three.map((e) => [e.id, e]))
     for (const m of threeLocalManifest) {
       const e = byId.get(m.id)
@@ -24,9 +25,33 @@ describe('three 库数据一致性', () => {
       expect(e!.title).toBe(m.title)
       expect(e!.category).toBe(m.category)
       expect(e!.tags).toEqual(m.tags)
+      // 缺省即主库：两侧都用 'example' 兜底，避免 undefined 与显式 example 漂移
+      expect(e!.section ?? 'example').toBe(m.section ?? 'example')
       // globals 是详情页给组件注入资产根路径的唯一通道，两侧漂移 = 运行时 undefined 拼路径
       expect(e!.globals ?? undefined).toEqual(m.globals ?? undefined)
     }
+  })
+
+  it('分区计数：主库 690 / 课程 129 / XR 26（总数 845）', () => {
+    const count = (section: string) =>
+      three.filter((e) => (e.section ?? 'example') === section).length
+    expect(count('example')).toBe(690)
+    expect(count('course')).toBe(129)
+    expect(count('xr')).toBe(26)
+    expect(three).toHaveLength(845)
+  })
+
+  it('首页计数配置与数据分区一致', () => {
+    expect(CHART_LIBRARY_COUNTS.three).toBe(690)
+    expect(CHART_LIBRARY_COUNTS.threeCourse).toBe(129)
+    expect(CHART_LIBRARY_COUNTS.threeXr).toBe(26)
+  })
+
+  it('section 只允许 course / xr，主库保持省略', () => {
+    const bad = three.filter(
+      (e) => e.section !== undefined && e.section !== 'course' && e.section !== 'xr'
+    )
+    expect(bad.map((e) => e.id)).toEqual([])
   })
 
   // curio 上游 threejs-official 的 webgpu_particles_soft 本就无截图（thumbnail 为空），

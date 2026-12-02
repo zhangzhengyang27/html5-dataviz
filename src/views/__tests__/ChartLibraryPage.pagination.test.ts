@@ -29,7 +29,7 @@ function makeExamples(n: number) {
   }))
 }
 
-async function mountPage() {
+async function mountPage(library = 'echarts') {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -40,9 +40,25 @@ async function mountPage() {
         name: 'ChartExampleDetail',
         component: { template: '<div />' },
       },
+      // three/webgl/cesium 用沉浸式详情路由名，列表页 RouterLink 需要能解析
+      {
+        path: '/charts/three/:id',
+        name: 'ChartExampleDetailThree',
+        component: { template: '<div />' },
+      },
+      {
+        path: '/charts/webgl/:id',
+        name: 'ChartExampleDetailWebGL',
+        component: { template: '<div />' },
+      },
+      {
+        path: '/charts/cesium/:id',
+        name: 'ChartExampleDetailCesium',
+        component: { template: '<div />' },
+      },
     ],
   })
-  await router.push('/charts/echarts')
+  await router.push(`/charts/${library}`)
   await router.isReady()
   const wrapper = mount(ChartLibraryPage, { global: { plugins: [router] } })
   await flushPromises()
@@ -113,6 +129,27 @@ describe('ChartLibraryPage 分页交互', () => {
     await flushPromises()
 
     expect(vi.mocked(getChartExamples).mock.calls[0]?.[0].page).toBe(3)
+    wrapper.unmount()
+  })
+
+  it('three 分区 tab：切到课程会带 section=course 并写入 URL', async () => {
+    window.history.replaceState(null, '', '/charts/three')
+    const wrapper = await mountPage('three')
+    const tabs = wrapper.findAll('.chart-library-sections__tab')
+    expect(tabs).toHaveLength(3)
+    expect(tabs.map((t) => t.find('span').text())).toEqual(['示例', '课程', 'XR'])
+    expect(tabs.map((t) => t.find('.chart-library-sections__count').text())).toEqual([
+      '690',
+      '129',
+      '26',
+    ])
+
+    await tabs[1]!.trigger('click')
+    await flushPromises()
+
+    const lastCall = vi.mocked(getChartExamples).mock.calls.at(-1)?.[0]
+    expect(lastCall?.section).toBe('course')
+    expect(window.location.search).toContain('section=course')
     wrapper.unmount()
   })
 })

@@ -2,6 +2,26 @@
 
 本目录是 Three.js 三维示例库，2026-10-04 起从 curio 项目（Desktop/curio，本机仓库，无 remote）分批迁入，作为站点第三个图表库（`/charts/three`）。
 
+## 2026-12-02 瘦身：971 → 845（主库 690 + 课程 129 + XR 26）
+
+对 971 条做了四层重复审计（id/标题、组件代码精确 md5、行集合 Jaccard ≥ 0.72、封面 md5），结论是**没有大规模复制粘贴**：id/标题无重复，971 条都有 `.vue`，代码精确重复 0 组。最终按编辑取舍下架 106 条、合并 20 条：
+
+- **A1 · 78 条 WebGPU 镜像**：`webgpu_*` 与同名 `webgl_*` 是同一场景的双版本，保留 WebGL 版；WebGPU 独有的 135 条（compute/TSL 等）全部保留。
+- **A2 · 28 条工具/自测/导出/沙盒**：exporter、furnace/pmrem/memory 自测、performance、sandbox 等，不属于“示例”。
+- **B · 20 条同题材合并**：snow/fence/radar/gsap/fire 等同题材多稿，保留信息量最大的一版（这批代码并不重复，是编辑取舍）。
+- **C · 155 条单独分区**：课程 129（`three-project` 105 + `threejs-lesson` 24）与 WebXR 26 保留，数据上加 `section: 'course' | 'xr'`，列表页用「示例 / 课程 / XR」三个 tab 分开。
+
+数据侧只改 `three.json` 与 `three-manifest.ts`；物理清理只删“按 id 一对一”的文件：**125 个下架组件 + 214 张 per-id 缩略图/截图（约 4.8 MB）**，`webaudio_sandbox.vue` 因有用户未提交修改而保留。共享贴图、模型、HDR、字体与 `3d-file-server` 未动（可能被保留示例跨条目引用，需运行时请求画像才能安全裁剪）。清单与逐条理由见 `docs/THREE-PRUNE-LIST-2026-12-02.html` / `.csv`，执行脚本：
+
+```bash
+node scripts/prune-three-library.mjs --dry-run   # 按已确认 CSV 预演，带口径断言
+node scripts/prune-three-library.mjs             # 写入 three.json + manifest
+node scripts/prune-three-files.mjs --dry-run     # 预演组件/图片物理删除
+node scripts/prune-three-files.mjs --apply       # 已执行：125 组件 + 214 图片
+```
+
+清理后验证：`vue-tsc --noEmit`、ESLint、107 个单测（32 个文件）与生产构建全部通过；构建 JS chunk 4051 → 3801，`three-vendor` 5401.84 → 5237.62 kB。抽样巡检 31 条（10 个合并目标 + 12 个主库分类代表 + 5 门课程 + 5 条 XR）硬失败 0；`svg_lines` 是 SVG 示例、`webgl_batch_lod_bvh` 仅截图超时，二者 pageerror/console/failed request 均干净。全量 sweep 脚本保留在 `scripts/sweep-three.mjs`，耗时较长未跑完。
+
 ## 布局约定
 
 ```
@@ -48,7 +68,7 @@ three/
 
 ## 类型检查
 
-`src/chart-examples/three` 已加入 tsconfig exclude：974 个示例按 curio 的
+`src/chart-examples/three` 已加入 tsconfig exclude：盘上 846 个示例按 curio 的
 "three 类型不可见"现实写作（curio 的 vendored three 无类型声明，代码大量依赖 any 逃逸），
 接入 npm three 的严格 @types 后会产生 2500+ 误报，且逐条修会破坏与上游的一致性。
 壳层 stage/*.ts 在目录内同样豁免；站点自有代码保持 strict 不变。

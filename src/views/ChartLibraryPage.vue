@@ -17,6 +17,7 @@ import SkeletonGrid from '@/components/layout/SkeletonGrid.vue'
 import Pagination from '@/components/layout/Pagination.vue'
 import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
+import { CHART_LIBRARY_COUNTS } from '@/config/chartLibraryCounts'
 import { webglCategoryOrder } from '@/chart-examples/webgl-manifest'
 import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
 import { threeCategoryOrder } from '@/chart-examples/three-manifest'
@@ -201,6 +202,27 @@ const library = computed<string>(() => {
   return typeof lib === 'string' && lib ? lib : 'echarts'
 })
 
+// ─── three 库分区（示例 / 课程 / XR）───
+// 课程与 XR 仍保留在 three.json 中，只靠 section 字段与主库分开；
+// 其他库没有 section，sectionForQuery 返回 undefined，API 行为不变。
+type ThreeSection = 'example' | 'course' | 'xr'
+function readThreeSection(): ThreeSection {
+  if (typeof window === 'undefined') return 'example'
+  // 只有 three 库的 URL 才认 section，避免别的库带着残留参数进入时误开课程/XR
+  if (!window.location.pathname.startsWith('/charts/three')) return 'example'
+  const raw = new URLSearchParams(window.location.search).get('section')
+  return raw === 'course' || raw === 'xr' ? raw : 'example'
+}
+const threeSection = ref<ThreeSection>(readThreeSection())
+const sectionForQuery = computed<ThreeSection | undefined>(() =>
+  library.value === 'three' ? threeSection.value : undefined
+)
+const threeSectionTabs = computed(() => [
+  { id: 'example' as const, label: '示例', count: CHART_LIBRARY_COUNTS.three ?? 0 },
+  { id: 'course' as const, label: '课程', count: CHART_LIBRARY_COUNTS.threeCourse ?? 0 },
+  { id: 'xr' as const, label: 'XR', count: CHART_LIBRARY_COUNTS.threeXr ?? 0 },
+])
+
 const meta = computed<{ name: string; title: string; description: string }>(() => {
   return (
     LIBRARY_META[library.value] ?? {
@@ -235,8 +257,14 @@ const IMMERSIVE_DETAIL_ROUTES: Record<string, string> = {
 }
 
 function getChartExampleRoute(example: ChartExample) {
+  const immersiveName = IMMERSIVE_DETAIL_ROUTES[library.value]
+  // 沉浸式路由是 /charts/<library>/:id 的静态段，没有 :library 参数；
+  // 再传 library 会被 vue-router 判为无效参数并告警。
+  if (immersiveName) {
+    return { name: immersiveName, params: { id: example.id } }
+  }
   return {
-    name: IMMERSIVE_DETAIL_ROUTES[library.value] ?? 'ChartExampleDetail',
+    name: 'ChartExampleDetail',
     params: { library: library.value, id: example.id },
   }
 }
@@ -250,7 +278,7 @@ async function loadCategories() {
     return
   }
   try {
-    const response = await getChartCategories(library.value)
+    const response = await getChartCategories(library.value, sectionForQuery.value)
     chartCategories.value = response.data
   } catch {
     // 分类加载失败时保持当前状态
@@ -319,6 +347,7 @@ const {
       limit: pageSize.value,
       category: filters.category || undefined,
       search: debouncedFilters.value.search.trim() || undefined,
+      section: sectionForQuery.value,
     })
     return {
       examples: response.data,
@@ -369,9 +398,41 @@ watch(
 watch(library, () => {
   filters.search = ''
   filters.category = ''
+  // 离开 three 时把分区复位，避免下次进入时停留在课程/XR 却没有 URL 标记
+  if (library.value !== 'three' && threeSection.value !== 'example') {
+    threeSection.value = 'example'
+  }
   if (!isValidLibrary.value) return
   void loadCategories()
   // page 重置若触发 useResourceFetch watch 会自动加载；否则显式刷新
+  if (page.value !== 1) {
+    setPage(1)
+  } else {
+    void refreshExamples()
+  }
+})
+
+// three 分区切换：清空搜索/分类、回第一页，并把 section 写进 URL（刷新可恢复）。
+// 不依赖 route.query：useListFilter 用 history.replaceState 写 q/cat，router 不会感知；
+// 这里同样用 replaceState，避免在浏览器历史里堆积每次 tab 点击。
+watch(threeSection, (section) => {
+  if (library.value !== 'three') return
+  const params = new URLSearchParams(window.location.search)
+  if (section === 'example') {
+    params.delete('section')
+  } else {
+    params.set('section', section)
+  }
+  const qs = params.toString()
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
+  )
+
+  if (filters.search) filters.search = ''
+  if (filters.category) filters.category = ''
+  void loadCategories()
   if (page.value !== 1) {
     setPage(1)
   } else {
@@ -578,6 +639,28 @@ onDeactivated(() => {
 
       <!-- Right Content -->
       <main class="chart-library-main">
+        <!-- three 库分区：示例 / 课程 / XR；其他库不显示 -->
+        <div
+          v-if="library === 'three'"
+          class="chart-library-sections"
+          role="tablist"
+          aria-label="Three.js 内容分区"
+        >
+          <button
+            v-for="tab in threeSectionTabs"
+            :key="tab.id"
+            type="button"
+            role="tab"
+            class="chart-library-sections__tab"
+            :class="{ 'is-active': threeSection === tab.id }"
+            :aria-selected="threeSection === tab.id"
+            @click="threeSection = tab.id"
+          >
+            <span>{{ tab.label }}</span>
+            <span class="chart-library-sections__count">{{ tab.count }}</span>
+          </button>
+        </div>
+
         <!-- 移动端分类条：替代被隐藏的左侧栏，保持“当前分类 + 总数”可感知 -->
         <div class="chart-library-mobile-bar">
           <button
@@ -845,6 +928,58 @@ onDeactivated(() => {
   min-width: 0;
   display: flex;
   flex-direction: column;
+}
+
+/* three 分区胶囊：与页面 Apple 风圆角/毛玻璃保持一致 */
+.chart-library-sections {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin: 18px var(--page-padding-x) 0;
+  padding: 4px;
+  border: 1px solid rgb(var(--color-border-glass-rgb) / 0.16);
+  border-radius: 999px;
+  background: rgb(var(--color-surface-rgb) / 0.72);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(14px);
+}
+
+.chart-library-sections__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--color-text-secondary-rgb) / 0.78);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.chart-library-sections__tab:hover {
+  color: rgb(var(--color-text-rgb));
+  background: rgb(var(--color-surface-variant-rgb) / 0.6);
+}
+
+.chart-library-sections__tab.is-active {
+  color: rgb(var(--color-primary-rgb));
+  background: rgb(var(--color-primary-rgb) / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(var(--color-primary-rgb) / 0.28);
+}
+
+.chart-library-sections__count {
+  font-size: 0.66rem;
+  font-weight: 500;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
 }
 
 .chart-library-page {
@@ -1253,6 +1388,14 @@ onDeactivated(() => {
 }
 
 @media (max-width: 480px) {
+  .chart-library-sections {
+    margin-top: 14px;
+  }
+
+  .chart-library-sections__tab {
+    padding: 6px 11px;
+  }
+
   .chart-library-header {
     padding: 18px 0;
   }
