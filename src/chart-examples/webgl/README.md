@@ -40,7 +40,7 @@ webgl/
 - 2026-10-07 分类归并：57 个源目录名归并为 11 个语义分类（数据按分类全局排序，
   顺序表 webglCategoryOrder 在 webgl-manifest.ts）。
 - 2026-10-08 空壳下架：mg-test（画布）与 index-demos（SpriteJS）为 curio 侧空脚手架，
-  325→323 条盘面（本库现役 191，其余为迁移后各轮治理下架，见数据文件与提交历史）。
+  325→323 条盘面（本库现役 150，其余为迁移后各轮治理下架，见数据文件与提交历史）。
 
 ## 类型检查
 
@@ -63,5 +63,5 @@ node scripts/convert-webgl-thumbs.mjs          # 封面 → webp（640/q78，已
 ## 防线
 
 - `webgl-data.test.ts`：webgl.json ↔ manifest ↔ 封面文件三方一致。
-- `charts-data.test.ts`：id↔SFC 守恒、schema（webgl 段已并入 FILES，总数 1941 含 cesium 77）。
+- `charts-data.test.ts`：id↔SFC 守恒、schema（webgl 段已并入 FILES，总数 1332 含 cesium 60）。
 - sweep 外链检测 + badFetch 拦截兜底资产漏拷。

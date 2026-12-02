@@ -4,17 +4,17 @@ import { getChartCategories, getChartExample, getChartExamples } from '../chart-
 describe('静态图表访问层', () => {
   it('getChartExamples 按 library 过滤并分页', async () => {
     const result = await getChartExamples({ library: 'echarts', page: 1, limit: 20 })
-    expect(result.pagination.total).toBe(348)
+    expect(result.pagination.total).toBe(257)
     expect(result.data).toHaveLength(20)
     expect(result.data.every((item) => item.library === 'echarts')).toBe(true)
-    expect(result.pagination.totalPages).toBe(18)
+    expect(result.pagination.totalPages).toBe(13)
   })
 
   it('getChartExamples 支持翻页（末页余量正确）', async () => {
     const page1 = await getChartExamples({ library: 'echarts', page: 1, limit: 20 })
-    const page18 = await getChartExamples({ library: 'echarts', page: 18, limit: 20 })
-    expect(page18.data).toHaveLength(348 - 20 * 17)
-    expect(page1.data[0]!.id).not.toBe(page18.data[0]!.id)
+    const page13 = await getChartExamples({ library: 'echarts', page: 13, limit: 20 })
+    expect(page13.data).toHaveLength(257 - 20 * 12)
+    expect(page1.data[0]!.id).not.toBe(page13.data[0]!.id)
   })
 
   it('category 为精确匹配', async () => {
@@ -28,6 +28,17 @@ describe('静态图表访问层', () => {
     })
     expect(byCat.pagination.total).toBeGreaterThan(0)
     expect(byCat.data.every((item) => item.category === sample)).toBe(true)
+  })
+
+  it('categories 集合过滤（四库分区展开）', async () => {
+    const hit = await getChartExamples({
+      library: 'webgl',
+      categories: ['生成艺术'],
+      page: 1,
+      limit: 200,
+    })
+    expect(hit.pagination.total).toBe(27)
+    expect(hit.data.every((item) => item.category === '生成艺术')).toBe(true)
   })
 
   it('search 不区分大小写匹配 title 与 description', async () => {
@@ -67,7 +78,7 @@ describe('静态图表访问层', () => {
   it('getChartCategories 返回分类计数且与明细一致', async () => {
     const { data: cats } = await getChartCategories('echarts')
     const total = cats.reduce((sum, c) => sum + c.count, 0)
-    expect(total).toBe(348)
+    expect(total).toBe(257)
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 

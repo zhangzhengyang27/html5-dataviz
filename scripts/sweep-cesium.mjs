@@ -32,13 +32,12 @@ const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com|
 
 // 在线增强豁免集（与 src/data/charts/__tests__/cesium-data.test.ts 第 6 条锁一致）：
 // 教学点=在线服务本身（天地图 WMTS/WMS/Cesium Ion 地形），无 token/离线时组件已降级，
-// 这 8 条放宽外链信号；其余 69 条命中外链即硬失败。
+// 这 7 条放宽外链信号；其余 53 条命中外链即硬失败。
 const ONLINE_OK = new Set([
   'tiandituLayer',
   'wmts',
   'boundBorder',
   'switchView',
-  'cesiumAndThree',
   'wms',
   'terrainLayer',
   'cesium_three',

@@ -35,6 +35,8 @@ export interface FindChartExamplesQuery {
   page?: number
   limit?: number
   category?: string
+  /** 非 three 库的分区：按分类集合过滤（由 UI 的 group 展开） */
+  categories?: string[]
   search?: string
   /** three 库专用：example（缺省）/ course / xr */
   section?: 'example' | 'webgpu' | 'course' | 'xr'

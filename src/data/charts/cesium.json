@@ -98,31 +98,6 @@
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
-    "id": "cz-cssElement",
-    "library": "cesium",
-    "title": "css2D元素",
-    "titleEn": "CSS2D Element",
-    "description": "运用了 Cesium Viewer、实体(Entity)、影像图层、相机飞行 技术。",
-    "category": "基础功能",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "Cesium Viewer",
-      "实体(Entity)",
-      "影像图层",
-      "相机飞行"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 5,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/basic/cssElement.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
     "id": "clickEvent",
     "library": "cesium",
     "title": "点击事件",
@@ -397,56 +372,6 @@
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
-    "id": "keyboardRoam",
-    "library": "cesium",
-    "title": "键盘控制相机",
-    "titleEn": "KeyboardRoam",
-    "description": "运用了 GUI调试面板、Cesium Viewer、实体(Entity)、地形(Terrain)、影像图层 技术。",
-    "category": "基础功能",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "GUI调试面板",
-      "Cesium Viewer",
-      "实体(Entity)",
-      "地形(Terrain)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 17,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/basic/keyboardRoam.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "officialPointCluster",
-    "library": "cesium",
-    "title": "官方点聚合",
-    "titleEn": "Official Points Cluster",
-    "description": "运用了 粒子/点云、实体(Entity)、影像图层、KML、GeoJSON 技术。",
-    "category": "基础功能",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "粒子/点云",
-      "实体(Entity)",
-      "影像图层",
-      "KML"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 18,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/basic/officialPointCluster.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
     "id": "drawDivElement",
     "library": "cesium",
     "title": "div元素绘制",
@@ -522,31 +447,6 @@
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
-    "id": "smartCity",
-    "library": "cesium",
-    "title": "智慧城市光",
-    "titleEn": "City Light",
-    "description": "运用了 Cesium Viewer、实体(Entity)、3D Tiles、影像图层、图元(Primitive) 技术。",
-    "category": "基础功能",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "Cesium Viewer",
-      "实体(Entity)",
-      "3D Tiles",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 22,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/basic/smartCity.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
     "id": "cz-flyLine",
     "library": "cesium",
     "title": "流动飞线运动",
@@ -568,31 +468,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/basic/flyLine.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "curvePipe",
-    "library": "cesium",
-    "title": "曲线管道",
-    "titleEn": "Curve Pipe",
-    "description": "运用了 粒子/点云、实体(Entity)、影像图层、相机飞行、矢量几何 技术。",
-    "category": "基础功能",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "粒子/点云",
-      "实体(Entity)",
-      "影像图层",
-      "相机飞行"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 24,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/basic/curvePipe.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
@@ -688,76 +563,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/cesium-examples/cesiumExamples/layer/coordLayer.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "baiduLayer",
-    "library": "cesium",
-    "title": "百度图层",
-    "titleEn": "Baidu Layer",
-    "description": "运用了 Cesium Viewer、实体(Entity)、影像图层 技术。",
-    "category": "图层管理",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "Cesium Viewer",
-      "实体(Entity)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 29,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/layer/baiduLayer.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "arcgisLayer",
-    "library": "cesium",
-    "title": "arcgis图层",
-    "titleEn": "ArcGIS Layer",
-    "description": "运用了 实体(Entity)、影像图层 技术。",
-    "category": "图层管理",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "实体(Entity)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 30,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/layer/arcgisLayer.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "gaodeLayer",
-    "library": "cesium",
-    "title": "高德图层",
-    "titleEn": "Gaode Layer",
-    "description": "运用了 实体(Entity)、影像图层 技术。",
-    "category": "图层管理",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "实体(Entity)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 31,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/layer/gaodeLayer.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
@@ -977,31 +782,6 @@
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
-    "id": "radarEmission",
-    "library": "cesium",
-    "title": "雷达探测",
-    "titleEn": "Radar Emission",
-    "description": "运用了 实体(Entity)、影像图层、相机飞行、图元(Primitive) 技术。",
-    "category": "视觉特效",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "实体(Entity)",
-      "影像图层",
-      "相机飞行",
-      "图元(Primitive)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 41,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/effect/radarEmission.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
     "id": "dynamicWall",
     "library": "cesium",
     "title": "动态围墙",
@@ -1048,31 +828,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/effect/smokeEffect.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "dynamicWallSimple",
-    "library": "cesium",
-    "title": "动态围墙(简易版)",
-    "titleEn": "dynamicWall Simple",
-    "description": "运用了 Cesium Viewer、实体(Entity)、地形(Terrain)、影像图层、图元(Primitive) 技术。",
-    "category": "视觉特效",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "Cesium Viewer",
-      "实体(Entity)",
-      "地形(Terrain)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 44,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/effect/dynamicWallSimple.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
@@ -1350,31 +1105,6 @@
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
-    "id": "dynamicWater",
-    "library": "cesium",
-    "title": "cesium动态体积水",
-    "titleEn": "dynamicWater",
-    "description": "运用了 粒子/点云、水面模拟、GUI调试面板、Cesium Viewer、实体(Entity) 等 技术。",
-    "category": "进阶特效",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "粒子/点云",
-      "水面模拟",
-      "GUI调试面板",
-      "Cesium Viewer"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 56,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/expand/dynamicWater.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
     "id": "gradienGeojsonFace",
     "library": "cesium",
     "title": "渐变行政区",
@@ -1396,30 +1126,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/expand/gradienGeojsonFace.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "cesiumAndThree",
-    "library": "cesium",
-    "title": "cesium融合three",
-    "titleEn": "Cesium+Three",
-    "description": "运用了 实体(Entity)、影像图层、相机飞行 技术。本例天地图底图需配置 VITE_TDT_TOKEN，未配置时该底图降级（其余双引擎功能离线可用）。",
-    "category": "进阶特效",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "实体(Entity)",
-      "影像图层",
-      "相机飞行"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 58,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/expand/cesiumAndThree.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
@@ -1449,31 +1155,6 @@
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
   {
-    "id": "cesiumSwitch",
-    "library": "cesium",
-    "title": "Cesium Three切换",
-    "titleEn": "Cesium Switch",
-    "description": "运用了 轨道控制、GLTF模型加载、GUI调试面板、Cesium Viewer、实体(Entity) 等 技术。",
-    "category": "进阶特效",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "轨道控制",
-      "GLTF模型加载",
-      "GUI调试面板",
-      "Cesium Viewer"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 60,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/expand/cesiumSwitch.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
     "id": "echartsFlyLine",
     "library": "cesium",
     "title": "echarts飞线",
@@ -1494,30 +1175,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/cesium-examples/cesiumExamples/expand/echartsFlyLine.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "heatMap",
-    "library": "cesium",
-    "title": "热力图",
-    "titleEn": "Heat Map",
-    "description": "运用了 粒子/点云、实体(Entity)、影像图层 技术。",
-    "category": "进阶特效",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "粒子/点云",
-      "实体(Entity)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 62,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/cesium-examples/cesiumExamples/expand/heatMap.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
@@ -1593,29 +1250,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/expand/viewshedSphere.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "day",
-    "library": "cesium",
-    "title": "夜间",
-    "titleEn": "Night Map",
-    "description": "运用了 实体(Entity)、影像图层 技术。",
-    "category": "离线应用",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "实体(Entity)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 66,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/offline/day.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
@@ -1708,31 +1342,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/offline/gaode.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "computerNewPoint",
-    "library": "cesium",
-    "title": "计算新坐标",
-    "titleEn": "computerNewPoint",
-    "description": "运用了 GUI调试面板、Cesium Viewer、实体(Entity)、影像图层、相机飞行 技术。",
-    "category": "工具方法",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "GUI调试面板",
-      "Cesium Viewer",
-      "实体(Entity)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 71,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/tools/computerNewPoint.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },
@@ -1833,31 +1442,6 @@
     "requiresGl": true,
     "requiresMap": false,
     "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/application/globeMap.jpg",
-    "createdAt": "2026-10-14T00:00:00.000Z",
-    "updatedAt": "2026-10-14T00:00:00.000Z"
-  },
-  {
-    "id": "controlModel",
-    "library": "cesium",
-    "title": "键盘控制飞行",
-    "titleEn": "controlModel",
-    "description": "运用了 GUI调试面板、Cesium Viewer、实体(Entity)、影像图层、相机飞行 等 技术。",
-    "category": "综合应用",
-    "loaderKind": "local",
-    "tags": [
-      "Cesium",
-      "GUI调试面板",
-      "Cesium Viewer",
-      "实体(Entity)",
-      "影像图层"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 76,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/external-examples/three-cesium-examples/cesiumExamples/application/controlModel.jpg",
     "createdAt": "2026-10-14T00:00:00.000Z",
     "updatedAt": "2026-10-14T00:00:00.000Z"
   },

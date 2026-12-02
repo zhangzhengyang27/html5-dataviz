@@ -46,18 +46,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['WebGL', '粒子/点云'],
   },
   {
-    id: '10-异步绘图',
-    title: '异步绘图',
-    category: 'WebGL 入门与绘制',
-    tags: ['WebGL', '粒子/点云'],
-  },
-  {
-    id: '11-多边形模块化',
-    title: '多边形模块化',
-    category: 'WebGL 入门与绘制',
-    tags: ['WebGL', '粒子/点云'],
-  },
-  {
     id: '12-鼠标绘制线条',
     title: '鼠标绘制线条',
     category: 'WebGL 入门与绘制',
@@ -80,12 +68,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     title: '绘制单个点',
     category: 'WebGL 入门与绘制',
     tags: ['WebGL', '粒子/点云'],
-  },
-  {
-    id: '15-使用框架实现时钟',
-    title: '使用框架实现时钟',
-    category: 'WebGL 入门与绘制',
-    tags: ['WebGL'],
   },
   {
     id: '8-贪吃蛇案例',
@@ -112,22 +94,10 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['WebGL'],
   },
   {
-    id: '13-矩阵库',
-    title: '矩阵库',
-    category: '矩阵变换与三维世界',
-    tags: ['WebGL'],
-  },
-  {
     id: '12-风起',
     title: '风起',
     category: '矩阵变换与三维世界',
     tags: ['WebGL', '粒子/点云'],
-  },
-  {
-    id: '2-先移动后旋转',
-    title: '先移动后旋转',
-    category: '矩阵变换与三维世界',
-    tags: ['WebGL'],
   },
   {
     id: '5-综合变换',
@@ -190,20 +160,8 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['WebGL'],
   },
   {
-    id: '单节点绘制',
-    title: '单节点绘制',
-    category: '矩阵变换与三维世界',
-    tags: ['WebGL'],
-  },
-  {
     id: '多节点绘制',
     title: '多节点绘制',
-    category: '矩阵变换与三维世界',
-    tags: ['WebGL'],
-  },
-  {
-    id: 'matrix-transform-composite',
-    title: '矩阵变换综合（平移/旋转/缩放）',
     category: '矩阵变换与三维世界',
     tags: ['WebGL'],
   },
@@ -220,20 +178,8 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics', 'GUI调试面板'],
   },
   {
-    id: '04-彩色三角形',
-    title: '彩色三角形',
-    category: '纹理与像素处理',
-    tags: ['WebGL', '粒子/点云'],
-  },
-  {
     id: '12-魔方',
     title: '魔方',
-    category: '纹理与像素处理',
-    tags: ['WebGL'],
-  },
-  {
-    id: '14-正片叠底',
-    title: '正片叠底',
     category: '纹理与像素处理',
     tags: ['WebGL'],
   },
@@ -258,12 +204,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: '2-多重纹理',
     title: '多重纹理',
-    category: '纹理与像素处理',
-    tags: ['WebGL', '雾化'],
-  },
-  {
-    id: '多重纹理雾气效果draweelemnts',
-    title: '多重纹理雾气效果drawEelemnts',
     category: '纹理与像素处理',
     tags: ['WebGL', '雾化'],
   },
@@ -298,26 +238,8 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics'],
   },
   {
-    id: '01-打印向量',
-    title: '打印向量',
-    category: 'GLSL 着色器语言',
-    tags: ['WebGL', '粒子/点云'],
-  },
-  {
-    id: '09-struct',
-    title: 'struct',
-    category: 'GLSL 着色器语言',
-    tags: ['WebGL', '粒子/点云'],
-  },
-  {
     id: '12-函数',
     title: '函数',
-    category: 'GLSL 着色器语言',
-    tags: ['WebGL', '粒子/点云'],
-  },
-  {
-    id: '13-限定词',
-    title: '限定词',
     category: 'GLSL 着色器语言',
     tags: ['WebGL', '粒子/点云'],
   },
@@ -394,26 +316,8 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics', '粒子/点云'],
   },
   {
-    id: 'random',
-    title: '随机网格 I',
-    category: '生成艺术',
-    tags: ['Graphics', '粒子/点云'],
-  },
-  {
     id: 'color-cubehelix',
     title: '立方螺旋色环',
-    category: '生成艺术',
-    tags: ['MyGrapics'],
-  },
-  {
-    id: 'color-hints-hsl',
-    title: 'HSL 颜色提示',
-    category: '生成艺术',
-    tags: ['MyGrapics'],
-  },
-  {
-    id: 'color-hints-rgb',
-    title: 'RGB 颜色提示',
     category: '生成艺术',
     tags: ['MyGrapics'],
   },
@@ -520,18 +424,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics', '粒子/点云'],
   },
   {
-    id: 'rose2',
-    title: '玫瑰线 II',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
-    id: 'basic-shaping-functions',
-    title: '造型函数基础',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
     id: 'circle-shaping-functions',
     title: '圆形造型',
     category: '生成艺术',
@@ -550,32 +442,14 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics', '粒子/点云'],
   },
   {
-    id: 'line-mouse',
-    title: '随鼠标线条',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
     id: 'mg-line',
     title: '线条造型',
     category: '生成艺术',
     tags: ['MyGrapics', '粒子/点云'],
   },
   {
-    id: 'lineseg-mouse',
-    title: '鼠标线段跟踪',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
     id: 'progress',
     title: '进度造型',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
-    id: 'triangles',
-    title: '三角形造型',
     category: '生成艺术',
     tags: ['MyGrapics', '粒子/点云'],
   },
@@ -610,12 +484,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics', '粒子/点云'],
   },
   {
-    id: 'fragment-rotation-animator',
-    title: '片元旋转动画',
-    category: '动画与交互',
-    tags: ['Graphics', '粒子/点云'],
-  },
-  {
     id: 'frame-animate',
     title: '逐帧动画序列',
     category: '动画与交互',
@@ -634,12 +502,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics', '粒子/点云'],
   },
   {
-    id: 'vertex-move-animator',
-    title: '顶点位移动画',
-    category: '动画与交互',
-    tags: ['Graphics', '粒子/点云'],
-  },
-  {
     id: 'vertex-move-easing',
     title: '顶点位移缓动',
     category: '动画与交互',
@@ -648,12 +510,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'vertex-rotation',
     title: '顶点旋转动画',
-    category: '动画与交互',
-    tags: ['Graphics', '粒子/点云'],
-  },
-  {
-    id: 'vertex-rotation-animator',
-    title: '顶点旋转缓动',
     category: '动画与交互',
     tags: ['Graphics', '粒子/点云'],
   },
@@ -672,12 +528,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'animator',
     title: '动画控制器',
-    category: '动画与交互',
-    tags: ['MyGrapics'],
-  },
-  {
-    id: 'lerp-bezier-css',
-    title: 'CSS 贝塞尔缓动',
     category: '动画与交互',
     tags: ['MyGrapics'],
   },
@@ -718,12 +568,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics', '粒子/点云', '矢量几何'],
   },
   {
-    id: 'd3-dom',
-    title: 'd3 + DOM 混合渲染',
-    category: '数据可视化应用',
-    tags: ['Graphics'],
-  },
-  {
     id: 'd3-spritejs',
     title: 'd3 + SpriteJS 混合渲染',
     category: '数据可视化应用',
@@ -748,12 +592,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics', '粒子/点云', '矢量几何'],
   },
   {
-    id: 'charts2',
-    title: '人流看板：性别饼图',
-    category: '数据可视化应用',
-    tags: ['Graphics', '矢量几何'],
-  },
-  {
     id: 'charts3',
     title: '人流看板：分布与地图',
     category: '数据可视化应用',
@@ -776,18 +614,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     title: 'CSS 面积图',
     category: '数据可视化应用',
     tags: ['Graphics', '矢量几何'],
-  },
-  {
-    id: 'bargraph-data-graph-css',
-    title: 'CSS 柱状图',
-    category: '数据可视化应用',
-    tags: ['Graphics'],
-  },
-  {
-    id: 'linegraph',
-    title: 'CSS 折线图',
-    category: '数据可视化应用',
-    tags: ['Graphics'],
   },
   {
     id: 'piegraph',
@@ -856,12 +682,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics', 'GUI调试面板'],
   },
   {
-    id: 'g-cube',
-    title: '法线贴图立方体',
-    category: '光照与后处理',
-    tags: ['Graphics'],
-  },
-  {
     id: 'rock',
     title: 'Normal maps',
     category: '光照与后处理',
@@ -886,18 +706,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics', '粒子/点云'],
   },
   {
-    id: 'ogl-lights',
-    title: 'Ogl 光照模型',
-    category: '光照与后处理',
-    tags: ['Graphics'],
-  },
-  {
-    id: 'path-intersection-record',
-    title: 'Path 相交记录',
-    category: '2D 图形算法',
-    tags: ['Graphics', '粒子/点云'],
-  },
-  {
     id: 'video',
     title: '视频',
     category: '2D 图形算法',
@@ -908,12 +716,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     title: 'Canvas2D填充',
     category: '2D 图形算法',
     tags: ['Graphics', '矢量几何'],
-  },
-  {
-    id: 'canvas2d',
-    title: 'Polyline & curve',
-    category: '2D 图形算法',
-    tags: ['Graphics', '粒子/点云', '矢量几何'],
   },
   {
     id: 'webgl-lines-extrude',
@@ -964,12 +766,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics'],
   },
   {
-    id: 'index-parametric2',
-    title: '参数方程曲面',
-    category: '2D 图形算法',
-    tags: ['MyGrapics'],
-  },
-  {
     id: 'polygon2d-collision',
     title: '三角剖分碰撞检测',
     category: '2D 图形算法',
@@ -978,12 +774,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'polygon2d',
     title: '多边形三角剖分',
-    category: '2D 图形算法',
-    tags: ['MyGrapics'],
-  },
-  {
-    id: 'trianglu-polygon',
-    title: '三角剖分填充',
     category: '2D 图形算法',
     tags: ['MyGrapics'],
   },
@@ -1048,24 +838,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics'],
   },
   {
-    id: 'spots-points-batch',
-    title: '点批处理',
-    category: '渲染性能优化',
-    tags: ['Graphics', '粒子/点云'],
-  },
-  {
-    id: 'random-shapes-1',
-    title: '随机多边形 I',
-    category: '渲染性能优化',
-    tags: ['Graphics'],
-  },
-  {
-    id: 'random-triangles-1',
-    title: '随机三角形 I',
-    category: '渲染性能优化',
-    tags: ['Graphics'],
-  },
-  {
     id: 'random-shapes-perf',
     title: '随机图形渲染性能',
     category: '渲染性能优化',
@@ -1096,12 +868,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics'],
   },
   {
-    id: 'g-test',
-    title: '文档',
-    category: '3D 场景与地球',
-    tags: ['Graphics'],
-  },
-  {
     id: 'with-texture',
     title: '贴图地球',
     category: '3D 场景与地球',
@@ -1126,20 +892,8 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics', '粒子/点云'],
   },
   {
-    id: 'ogl-basic',
-    title: 'Ogl 起手示例',
-    category: '3D 场景与地球',
-    tags: ['MyGrapics'],
-  },
-  {
     id: 'index-basic',
     title: '基础示例 I',
-    category: '3D 场景与地球',
-    tags: ['MyGrapics'],
-  },
-  {
-    id: 'index-basic-2',
-    title: '基础示例 II',
     category: '3D 场景与地球',
     tags: ['MyGrapics'],
   },

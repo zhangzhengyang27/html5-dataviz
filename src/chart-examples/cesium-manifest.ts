@@ -33,13 +33,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: "cz-cssElement",
-    title: "css2D元素",
-    category: "基础功能",
-    tags: ["Cesium","Cesium Viewer","实体(Entity)","影像图层","相机飞行"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: "clickEvent",
     title: "点击事件",
     category: "基础功能",
@@ -117,20 +110,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: "keyboardRoam",
-    title: "键盘控制相机",
-    category: "基础功能",
-    tags: ["Cesium","GUI调试面板","Cesium Viewer","实体(Entity)","地形(Terrain)"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "officialPointCluster",
-    title: "官方点聚合",
-    category: "基础功能",
-    tags: ["Cesium","粒子/点云","实体(Entity)","影像图层","KML"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: "drawDivElement",
     title: "div元素绘制",
     category: "基础功能",
@@ -152,22 +131,8 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: "smartCity",
-    title: "智慧城市光",
-    category: "基础功能",
-    tags: ["Cesium","Cesium Viewer","实体(Entity)","3D Tiles","影像图层"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: "cz-flyLine",
     title: "流动飞线运动",
-    category: "基础功能",
-    tags: ["Cesium","粒子/点云","实体(Entity)","影像图层","相机飞行"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "curvePipe",
-    title: "曲线管道",
     category: "基础功能",
     tags: ["Cesium","粒子/点云","实体(Entity)","影像图层","相机飞行"],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
@@ -198,27 +163,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     title: "坐标参考",
     category: "图层管理",
     tags: ["Cesium","影像图层"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "baiduLayer",
-    title: "百度图层",
-    category: "图层管理",
-    tags: ["Cesium","Cesium Viewer","实体(Entity)","影像图层"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "arcgisLayer",
-    title: "arcgis图层",
-    category: "图层管理",
-    tags: ["Cesium","实体(Entity)","影像图层"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "gaodeLayer",
-    title: "高德图层",
-    category: "图层管理",
-    tags: ["Cesium","实体(Entity)","影像图层"],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
@@ -285,13 +229,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: "radarEmission",
-    title: "雷达探测",
-    category: "视觉特效",
-    tags: ["Cesium","实体(Entity)","影像图层","相机飞行","图元(Primitive)"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: "dynamicWall",
     title: "动态围墙",
     category: "视觉特效",
@@ -301,13 +238,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: "smokeEffect",
     title: "烟雾效果",
-    category: "视觉特效",
-    tags: ["Cesium","Cesium Viewer","实体(Entity)","地形(Terrain)","影像图层"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "dynamicWallSimple",
-    title: "动态围墙(简易版)",
     category: "视觉特效",
     tags: ["Cesium","Cesium Viewer","实体(Entity)","地形(Terrain)","影像图层"],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
@@ -390,24 +320,10 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: "dynamicWater",
-    title: "cesium动态体积水",
-    category: "进阶特效",
-    tags: ["Cesium","粒子/点云","水面模拟","GUI调试面板","Cesium Viewer"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: "gradienGeojsonFace",
     title: "渐变行政区",
     category: "进阶特效",
     tags: ["Cesium","实体(Entity)","影像图层","相机飞行","GeoJSON"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "cesiumAndThree",
-    title: "cesium融合three",
-    category: "进阶特效",
-    tags: ["Cesium","实体(Entity)","影像图层","相机飞行"],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
@@ -418,24 +334,10 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: "cesiumSwitch",
-    title: "Cesium Three切换",
-    category: "进阶特效",
-    tags: ["Cesium","轨道控制","GLTF模型加载","GUI调试面板","Cesium Viewer"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: "echartsFlyLine",
     title: "echarts飞线",
     category: "进阶特效",
     tags: ["Cesium","实体(Entity)","影像图层","相机飞行"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "heatMap",
-    title: "热力图",
-    category: "进阶特效",
-    tags: ["Cesium","粒子/点云","实体(Entity)","影像图层"],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
@@ -457,13 +359,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     title: "可视域分析-球面",
     category: "进阶特效",
     tags: ["Cesium","GUI调试面板","Cesium Viewer","实体(Entity)","3D Tiles"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "day",
-    title: "夜间",
-    category: "离线应用",
-    tags: ["Cesium","实体(Entity)","影像图层"],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
@@ -495,13 +390,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {
-    id: "computerNewPoint",
-    title: "计算新坐标",
-    category: "工具方法",
-    tags: ["Cesium","GUI调试面板","Cesium Viewer","实体(Entity)","影像图层"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
     id: "computerAngle",
     title: "计算方位角",
     category: "工具方法",
@@ -527,13 +415,6 @@ export const cesiumLocalManifest: ChartExampleLocalMeta[] = [
     title: "地球贴图",
     category: "综合应用",
     tags: ["Cesium","Cesium Viewer","实体(Entity)","影像图层","图元(Primitive)"],
-    globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
-  },
-  {
-    id: "controlModel",
-    title: "键盘控制飞行",
-    category: "综合应用",
-    tags: ["Cesium","GUI调试面板","Cesium Viewer","实体(Entity)","影像图层"],
     globals: {"HOST":"/external-examples/three-cesium-examples/","FILE_HOST":"/external-examples/3d-file-server/"},
   },
   {

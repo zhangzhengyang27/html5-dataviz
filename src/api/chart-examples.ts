@@ -50,6 +50,9 @@ export async function getChartExamples(
     // 保证 echarts/antv/webgl/cesium 等没有该字段的库行为不变。
     if (query.section && (item.section ?? 'example') !== query.section) return false
     if (query.category && item.category !== query.category) return false
+    // 非 three 库的分区是“分类集合”而不是条目字段：UI 只把 group 写进 URL，
+    // 请求时展开成 categories 传给 API，避免为每个库再造一套 section 字段。
+    if (query.categories?.length && !query.categories.includes(item.category)) return false
     if (keyword) {
       const haystack =
         `${item.title} ${item.titleEn ?? ''} ${item.description ?? ''} ${(item.tags ?? []).join(' ')}`.toLowerCase()

@@ -1,9 +1,10 @@
 # cesium 示例库（迁移自 curio）
 
 本目录是「Cesium」示例库（`/charts/cesium`，独立顶级导航），2026-10-14 从 curio 项目
-cesium-examples 源迁入 **77 条**（registry 78 条减 1 条隐藏调试页 `tools/test`），
-7 个语义分类：基础功能 26 / 图层管理 13 / 视觉特效 7 / 进阶特效 19 / 离线应用 5 /
-工具方法 3 / 综合应用 4（教学序 `cesiumCategoryOrder` 在 `../cesium-manifest.ts`）。
+cesium-examples 源迁入后经 2026-12-02 精简，现役 **60 条**（迁移时 registry 78 条减 1 条
+隐藏调试页 `tools/test`，再下架 17 条重复/低价值项），7 个语义分类：
+基础功能 21 / 图层管理 10 / 视觉特效 5 / 进阶特效 15 / 离线应用 4 / 工具方法 2 /
+综合应用 3（教学序 `cesiumCategoryOrder` 在 `../cesium-manifest.ts`）。
 
 ## 引擎加载（与 curio 同模式）
 
@@ -27,13 +28,13 @@ pageerror），sweep 检不出，只有像素级目检能发现（2026-10-14 IAB
 | 处置 | 条目 | 方式 |
 |---|---|---|
 | ArcGIS 在线底图 | 76 条的背景板 | 壳内把 `ArcGisMapServerImageryProvider.fromUrl` 重定向到本地单张全球影像 `images/offlineLayer/world_img.jpg`（117 处调用一次覆盖，组件零改动） |
-| 天地图 WMTS | 5 条（tiandituLayer/wmts/boundBorder/switchView/cesiumAndThree） | 教学点=在线服务本身。无 `VITE_TDT_TOKEN` 时壳内把 WMTS 构造器替换为透明 1px（data URL 零请求）+ 挂降级提示条 |
+| 天地图 WMTS | 4 条（tiandituLayer/wmts/boundBorder/switchView） | 教学点=在线服务本身。无 `VITE_TDT_TOKEN` 时壳内把 WMTS 构造器替换为透明 1px（data URL 零请求）+ 挂降级提示条 |
 | github.io gz-city tileset | 3 条（cityLight/tilesShader/smartCity） | 改用本地 `3dtiles/test/tileset.json`（CityLight 原版另引用已死链 guangfus:663） |
 | 高德/百度/mars3d/外网IP WMTS | 6 条 | UrlTemplateImageryProvider 换本地离线瓦片（`map/Gaode`、`map/Baidu`） |
 | fire.png 相对路径 | fire | curio 存量 404 缺陷，改绝对路径 |
-| WMS / Cesium Ion 地形 | wms、terrainLayer、cesium_three | **在线增强条目**（共 8 条含天地图组），离线/无 token 降级，sweep 豁免 |
+| WMS / Cesium Ion 地形 | wms、terrainLayer、cesium_three | **在线增强条目**（共 7 条含天地图组），离线/无 token 降级，sweep 豁免 |
 
-**在线增强豁免集（8 条）三处同步**：`sweep-cesium.mjs` 的 `ONLINE_OK`、
+**在线增强豁免集（7 条）三处同步**：`sweep-cesium.mjs` 的 `ONLINE_OK`、
 `audit-webgl-presentation.mjs` 的 `ONLINE_OK`、`cesium-data.test.ts` 第 6 条锁。
 改动清单必须三处 + `cesium.json` 描述文案一起改。
 
@@ -49,7 +50,7 @@ cesium/
 └── cesium-examples/
     ├── cesiumConstants.ts        # VITE_TDT_TOKEN 读取（源样保留）
     ├── cesiumHeatmap.ts          # 热力图工具（源样保留）
-    └── cesiumExamples/{分类}/{id}.vue   # 77 个示例组件
+    └── cesiumExamples/{分类}/{id}.vue   # 60 个示例组件
 ```
 
 - 组件按 `{id}.vue` 落盘（curio 转换稿的 `{PascalCaseId}Example.vue` 命名已按 registry

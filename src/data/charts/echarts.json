@@ -1,155 +1,5 @@
 [
   {
-    "id": "archive-custom-aggregate-scatter-bar",
-    "library": "echarts",
-    "title": "聚合分割形变（散点图 - 柱状图）",
-    "titleEn": "Aggregate Morphing Between Scatter and Bar",
-    "description": "Aggregate Morphing Between Scatter and Bar - 难度 9 - 异步数据",
-    "category": "自定义系列",
-    "loaderKind": "api-async",
-    "tags": [
-      "自定义系列",
-      "提示框",
-      "视觉映射",
-      "动画",
-      "数据集",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=archive-custom-aggregate-scatter-bar",
-    "sortOrder": 0,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/archive-custom-aggregate-scatter-bar.webp",
-    "createdAt": "2026-06-21T21:01:49.319Z",
-    "updatedAt": "2026-06-23T15:17:38.692Z"
-  },
-  {
-    "id": "archive-custom-aggregate-scatter-cluster",
-    "library": "echarts",
-    "title": "聚合分割形变（散点图聚类）",
-    "titleEn": "Aggregate Morphing Between Scatter Clustering",
-    "description": "Aggregate Morphing Between Scatter Clustering - 难度 10 - 异步数据",
-    "category": "自定义系列",
-    "loaderKind": "api-async",
-    "tags": [
-      "自定义系列",
-      "提示框",
-      "动画",
-      "数据集",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=archive-custom-aggregate-scatter-cluster",
-    "sortOrder": 1,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/archive-custom-aggregate-scatter-cluster.webp",
-    "createdAt": "2026-06-21T21:01:49.321Z",
-    "updatedAt": "2026-06-23T15:17:38.695Z"
-  },
-  {
-    "id": "archive-custom-aggregate-scatter-pie",
-    "library": "echarts",
-    "title": "聚合分割形变（散点图 - 饼图）",
-    "titleEn": "Aggregate Morphing Between Scatter and Pie",
-    "description": "Aggregate Morphing Between Scatter and Pie - 难度 9 - 异步数据",
-    "category": "自定义系列",
-    "loaderKind": "api-async",
-    "tags": [
-      "自定义系列",
-      "提示框",
-      "视觉映射",
-      "动画",
-      "数据集",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=archive-custom-aggregate-scatter-pie",
-    "sortOrder": 2,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/archive-custom-aggregate-scatter-pie.webp",
-    "createdAt": "2026-06-21T21:01:49.323Z",
-    "updatedAt": "2026-06-23T15:17:38.714Z"
-  },
-  {
-    "id": "archive-custom-combine-separate-morph",
-    "library": "echarts",
-    "title": "聚合分割形变",
-    "titleEn": "Combine-Separate Morphing",
-    "description": "Combine-Separate Morphing - 难度 11 - 异步数据",
-    "category": "自定义系列",
-    "loaderKind": "api-async",
-    "tags": [
-      "自定义系列",
-      "提示框",
-      "动画",
-      "数据集",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=archive-custom-combine-separate-morph",
-    "sortOrder": 3,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/archive-custom-combine-separate-morph.webp",
-    "createdAt": "2026-06-21T21:01:49.324Z",
-    "updatedAt": "2026-06-23T15:17:38.724Z"
-  },
-  {
-    "id": "archive-custom-one-to-one-morph",
-    "library": "echarts",
-    "title": "一对一映射形变",
-    "titleEn": "One-to-one Morphing",
-    "description": "One-to-one Morphing - 难度 11 - 异步数据",
-    "category": "自定义系列",
-    "loaderKind": "api-async",
-    "tags": [
-      "自定义系列",
-      "动画",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=archive-custom-one-to-one-morph",
-    "sortOrder": 4,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/archive-custom-one-to-one-morph.webp",
-    "createdAt": "2026-06-21T21:01:49.326Z",
-    "updatedAt": "2026-06-23T15:17:38.727Z"
-  },
-  {
-    "id": "archive-custom-story-transition",
-    "library": "echarts",
-    "title": "极简场景变换示例",
-    "titleEn": "Simple Story Transition",
-    "description": "Simple Story Transition - 难度 11 - 异步数据",
-    "category": "自定义系列",
-    "loaderKind": "api-async",
-    "tags": [
-      "自定义系列",
-      "提示框",
-      "动画",
-      "数据集",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=archive-custom-story-transition",
-    "sortOrder": 5,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/archive-custom-story-transition.webp",
-    "createdAt": "2026-06-21T21:01:49.327Z",
-    "updatedAt": "2026-06-23T15:17:38.734Z"
-  },
-  {
     "id": "area-basic",
     "library": "echarts",
     "title": "基础面积图",
@@ -169,56 +19,6 @@
     "thumbnail": "/echarts-thumbs/area-basic.webp",
     "createdAt": "2026-06-21T21:01:49.329Z",
     "updatedAt": "2026-06-23T15:17:38.736Z"
-  },
-  {
-    "id": "area-pieces",
-    "library": "echarts",
-    "title": "折线图区域高亮",
-    "titleEn": "Area Pieces",
-    "description": "Area Pieces - 难度 3",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "视觉映射",
-      "标记线"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=area-pieces",
-    "sortOrder": 7,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/area-pieces.webp",
-    "createdAt": "2026-06-21T21:01:49.330Z",
-    "updatedAt": "2026-06-23T15:17:38.747Z"
-  },
-  {
-    "id": "area-rainfall",
-    "library": "echarts",
-    "title": "雨量流量关系图",
-    "titleEn": "Rainfall",
-    "description": "Rainfall - 难度 5",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "数据缩放",
-      "提示框",
-      "图例",
-      "工具箱",
-      "动画",
-      "标记区域"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=area-rainfall",
-    "sortOrder": 8,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/area-rainfall.webp",
-    "createdAt": "2026-06-21T21:01:49.332Z",
-    "updatedAt": "2026-06-23T15:17:38.750Z"
   },
   {
     "id": "area-simple",
@@ -344,52 +144,6 @@
     "updatedAt": "2026-06-23T15:17:38.788Z"
   },
   {
-    "id": "bar-background",
-    "library": "echarts",
-    "title": "带背景色的柱状图",
-    "titleEn": "Bar with Background",
-    "description": "Bar with Background - 难度 1",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-background",
-    "sortOrder": 14,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-background.webp",
-    "createdAt": "2026-06-21T21:01:49.341Z",
-    "updatedAt": "2026-06-23T15:17:38.790Z"
-  },
-  {
-    "id": "bar-breaks-brush",
-    "library": "echarts",
-    "title": "断轴上的柱状图（可刷选）",
-    "titleEn": "Bar Chart with Axis Breaks (Brush-enabled)",
-    "description": "Bar Chart with Axis Breaks (Brush-enabled) - 难度 8 - 异步数据",
-    "category": "柱状图",
-    "loaderKind": "api-async",
-    "tags": [
-      "柱状图",
-      "提示框",
-      "图例",
-      "动画",
-      "图形组件"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-breaks-brush",
-    "sortOrder": 15,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-breaks-brush.webp",
-    "createdAt": "2026-06-21T21:01:49.342Z",
-    "updatedAt": "2026-06-23T15:17:38.807Z"
-  },
-  {
     "id": "bar-breaks-simple",
     "library": "echarts",
     "title": "断轴上的柱状图",
@@ -438,27 +192,6 @@
     "updatedAt": "2026-06-23T15:17:38.815Z"
   },
   {
-    "id": "bar-data-color",
-    "library": "echarts",
-    "title": "自定义单个柱子颜色",
-    "titleEn": "Set Style of Single Bar.",
-    "description": "Set Style of Single Bar. - 难度 1",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-data-color",
-    "sortOrder": 18,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-data-color.webp",
-    "createdAt": "2026-06-21T21:01:49.345Z",
-    "updatedAt": "2026-06-23T15:17:38.817Z"
-  },
-  {
     "id": "bar-drilldown",
     "library": "echarts",
     "title": "柱状图下钻动画",
@@ -480,29 +213,6 @@
     "thumbnail": "/echarts-thumbs/bar-drilldown.webp",
     "createdAt": "2026-06-21T21:01:49.345Z",
     "updatedAt": "2026-06-23T15:17:38.819Z"
-  },
-  {
-    "id": "bar-gradient",
-    "library": "echarts",
-    "title": "特性示例：渐变色 阴影 点击缩放",
-    "titleEn": "Clickable Column Chart with Gradient",
-    "description": "Clickable Column Chart with Gradient - 难度 3",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图",
-      "数据缩放",
-      "图形组件"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-gradient",
-    "sortOrder": 20,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-gradient.webp",
-    "createdAt": "2026-06-21T21:01:49.346Z",
-    "updatedAt": "2026-06-23T15:17:38.823Z"
   },
   {
     "id": "bar-histogram",
@@ -528,30 +238,6 @@
     "updatedAt": "2026-06-23T15:17:38.828Z"
   },
   {
-    "id": "bar-label-rotation",
-    "library": "echarts",
-    "title": "柱状图标签旋转",
-    "titleEn": "Bar Label Rotation",
-    "description": "Bar Label Rotation - 难度 3 - 异步数据",
-    "category": "柱状图",
-    "loaderKind": "api-async",
-    "tags": [
-      "柱状图",
-      "提示框",
-      "图例",
-      "工具箱"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-label-rotation",
-    "sortOrder": 22,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-label-rotation.webp",
-    "createdAt": "2026-06-21T21:01:49.347Z",
-    "updatedAt": "2026-06-23T15:17:38.835Z"
-  },
-  {
     "id": "bar-large",
     "library": "echarts",
     "title": "大数据量柱图",
@@ -574,29 +260,6 @@
     "thumbnail": "/echarts-thumbs/bar-large.webp",
     "createdAt": "2026-06-21T21:01:49.348Z",
     "updatedAt": "2026-06-23T15:17:38.851Z"
-  },
-  {
-    "id": "bar-multi-drilldown",
-    "library": "echarts",
-    "title": "柱状图多层下钻动画",
-    "titleEn": "Bar Chart Multi-level Drilldown Animation",
-    "description": "Bar Chart Multi-level Drilldown Animation - 难度 6 - 异步数据",
-    "category": "柱状图",
-    "loaderKind": "api-async",
-    "tags": [
-      "柱状图",
-      "动画",
-      "图形组件"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-multi-drilldown",
-    "sortOrder": 24,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-multi-drilldown.webp",
-    "createdAt": "2026-06-21T21:01:49.350Z",
-    "updatedAt": "2026-06-23T15:17:38.706Z"
   },
   {
     "id": "bar-negative",
@@ -666,29 +329,6 @@
     "thumbnail": "/echarts-thumbs/bar-polar-label-radial.webp",
     "createdAt": "2026-06-21T21:01:49.354Z",
     "updatedAt": "2026-06-23T15:17:38.866Z"
-  },
-  {
-    "id": "bar-polar-label-tangential",
-    "library": "echarts",
-    "title": "极坐标柱状图标签",
-    "titleEn": "Tangential Polar Bar Label Position",
-    "description": "Tangential Polar Bar Label Position - 难度 2",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图",
-      "提示框",
-      "极坐标"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-polar-label-tangential",
-    "sortOrder": 28,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-polar-label-tangential.webp",
-    "createdAt": "2026-06-21T21:01:49.355Z",
-    "updatedAt": "2026-06-23T15:17:38.868Z"
   },
   {
     "id": "bar-polar-real-estate",
@@ -876,29 +516,6 @@
     "updatedAt": "2026-06-23T15:17:38.913Z"
   },
   {
-    "id": "bar-stack-normalization-and-variation",
-    "library": "echarts",
-    "title": "堆叠柱状图的归一化和变化",
-    "titleEn": "Stacked Bar Normalization and Variation",
-    "description": "Stacked Bar Normalization and Variation - 难度 3",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图",
-      "图例",
-      "图形组件"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-stack-normalization-and-variation",
-    "sortOrder": 37,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-stack-normalization-and-variation.webp",
-    "createdAt": "2026-06-21T21:01:49.363Z",
-    "updatedAt": "2026-06-23T15:17:38.915Z"
-  },
-  {
     "id": "bar-stack-normalization",
     "library": "echarts",
     "title": "堆叠柱状图的归一化",
@@ -945,28 +562,6 @@
     "updatedAt": "2026-06-23T15:17:38.918Z"
   },
   {
-    "id": "bar-tick-align",
-    "library": "echarts",
-    "title": "坐标轴刻度与标签对齐",
-    "titleEn": "Axis Align with Tick",
-    "description": "Axis Align with Tick - 难度 0",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图",
-      "提示框"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-tick-align",
-    "sortOrder": 40,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-tick-align.webp",
-    "createdAt": "2026-06-21T21:01:49.364Z",
-    "updatedAt": "2026-06-23T15:17:38.920Z"
-  },
-  {
     "id": "bar-waterfall",
     "library": "echarts",
     "title": "瀑布图（柱状图模拟）",
@@ -987,29 +582,6 @@
     "thumbnail": "/echarts-thumbs/bar-waterfall.webp",
     "createdAt": "2026-06-21T21:01:49.365Z",
     "updatedAt": "2026-06-23T15:17:38.922Z"
-  },
-  {
-    "id": "bar-waterfall2",
-    "library": "echarts",
-    "title": "阶梯瀑布图（柱状图模拟）",
-    "titleEn": "Waterfall Chart",
-    "description": "Waterfall Chart - 难度 3",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图",
-      "提示框",
-      "图例"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-waterfall2",
-    "sortOrder": 42,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/bar-waterfall2.webp",
-    "createdAt": "2026-06-21T21:01:49.365Z",
-    "updatedAt": "2026-06-23T15:17:38.923Z"
   },
   {
     "id": "bar-y-category-stack",
@@ -1105,29 +677,6 @@
     "thumbnail": "/echarts-thumbs/boxplot-light-velocity.webp",
     "createdAt": "2026-06-21T21:01:49.368Z",
     "updatedAt": "2026-06-23T15:17:38.929Z"
-  },
-  {
-    "id": "boxplot-light-velocity2",
-    "library": "echarts",
-    "title": "垂直方向盒须图",
-    "titleEn": "Boxplot Light Velocity2",
-    "description": "Boxplot Light Velocity2",
-    "category": "盒须图",
-    "loaderKind": "option",
-    "tags": [
-      "盒须图",
-      "提示框",
-      "数据集"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=boxplot-light-velocity2",
-    "sortOrder": 47,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/boxplot-light-velocity2.webp",
-    "createdAt": "2026-06-21T21:01:49.368Z",
-    "updatedAt": "2026-06-23T15:17:38.931Z"
   },
   {
     "id": "boxplot-multi",
@@ -1297,30 +846,6 @@
     "updatedAt": "2026-06-23T15:17:38.944Z"
   },
   {
-    "id": "calendar-horizontal",
-    "library": "echarts",
-    "title": "横向日历图",
-    "titleEn": "Calendar Heatmap Horizontal",
-    "description": "Calendar Heatmap Horizontal - 难度 2",
-    "category": "日历坐标",
-    "loaderKind": "option",
-    "tags": [
-      "日历坐标",
-      "提示框",
-      "视觉映射",
-      "日历"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=calendar-horizontal",
-    "sortOrder": 55,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/calendar-horizontal.webp",
-    "createdAt": "2026-06-21T21:01:49.373Z",
-    "updatedAt": "2026-06-23T15:17:38.946Z"
-  },
-  {
     "id": "calendar-lunar",
     "library": "echarts",
     "title": "农历日历图",
@@ -1343,30 +868,6 @@
     "thumbnail": "/echarts-thumbs/calendar-lunar.webp",
     "createdAt": "2026-06-21T21:01:49.374Z",
     "updatedAt": "2026-06-23T15:17:38.948Z"
-  },
-  {
-    "id": "calendar-pie",
-    "library": "echarts",
-    "title": "日历饼图",
-    "titleEn": "Calendar Pie",
-    "description": "Calendar Pie - 难度 6",
-    "category": "日历坐标",
-    "loaderKind": "option",
-    "tags": [
-      "日历坐标",
-      "提示框",
-      "图例",
-      "日历"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=calendar-pie",
-    "sortOrder": 57,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/calendar-pie.webp",
-    "createdAt": "2026-06-21T21:01:49.375Z",
-    "updatedAt": "2026-06-23T15:17:38.950Z"
   },
   {
     "id": "calendar-simple",
@@ -1470,31 +971,6 @@
     "updatedAt": "2026-06-23T15:17:38.954Z"
   },
   {
-    "id": "candlestick-sh-2015",
-    "library": "echarts",
-    "title": "2015 年上证指数",
-    "titleEn": "ShangHai Index, 2015",
-    "description": "ShangHai Index, 2015",
-    "category": "K线图",
-    "loaderKind": "option",
-    "tags": [
-      "K线图",
-      "数据缩放",
-      "提示框",
-      "图例",
-      "动画"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-sh-2015",
-    "sortOrder": 62,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/candlestick-sh-2015.webp",
-    "createdAt": "2026-06-21T21:01:49.379Z",
-    "updatedAt": "2026-06-23T15:17:38.956Z"
-  },
-  {
     "id": "candlestick-sh",
     "library": "echarts",
     "title": "上证指数",
@@ -1568,29 +1044,6 @@
     "updatedAt": "2026-06-23T15:17:38.960Z"
   },
   {
-    "id": "chord-lineStyle-color",
-    "library": "echarts",
-    "title": "和弦图边的颜色",
-    "titleEn": "Chord lineStyle.color",
-    "description": "Chord lineStyle.color - 难度 3",
-    "category": "和弦图",
-    "loaderKind": "option",
-    "tags": [
-      "和弦图",
-      "提示框",
-      "图例"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=chord-lineStyle-color",
-    "sortOrder": 66,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/chord-lineStyle-color.webp",
-    "createdAt": "2026-06-21T21:01:49.387Z",
-    "updatedAt": "2026-06-23T15:17:38.962Z"
-  },
-  {
     "id": "chord-minAngle",
     "library": "echarts",
     "title": "和弦图 minAngle",
@@ -1658,31 +1111,6 @@
     "thumbnail": "/echarts-thumbs/chord-style.webp",
     "createdAt": "2026-06-21T21:01:49.389Z",
     "updatedAt": "2026-06-23T15:17:38.966Z"
-  },
-  {
-    "id": "circle-packing-with-d3",
-    "library": "echarts",
-    "title": "基于 d3 的圆形包络图",
-    "titleEn": "Circle Packing with d3",
-    "description": "Circle Packing with d3 - 难度 11 - 异步数据",
-    "category": "自定义系列",
-    "loaderKind": "api-async",
-    "tags": [
-      "自定义系列",
-      "提示框",
-      "视觉映射",
-      "数据集",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=circle-packing-with-d3",
-    "sortOrder": 70,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/circle-packing-with-d3.webp",
-    "createdAt": "2026-06-21T21:01:49.389Z",
-    "updatedAt": "2026-06-23T15:17:38.967Z"
   },
   {
     "id": "confidence-band",
@@ -1960,30 +1388,6 @@
     "updatedAt": "2026-06-23T15:17:38.927Z"
   },
   {
-    "id": "custom-profile",
-    "library": "echarts",
-    "title": "性能分析图",
-    "titleEn": "Profile",
-    "description": "Profile - 难度 3",
-    "category": "自定义系列",
-    "loaderKind": "option",
-    "tags": [
-      "自定义系列",
-      "数据缩放",
-      "提示框",
-      "图形组件"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=custom-profile",
-    "sortOrder": 82,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/custom-profile.webp",
-    "createdAt": "2026-06-21T21:01:49.402Z",
-    "updatedAt": "2026-06-23T15:17:38.987Z"
-  },
-  {
     "id": "custom-profit",
     "library": "echarts",
     "title": "利润分布直方图",
@@ -2215,32 +1619,6 @@
     "updatedAt": "2026-06-23T15:17:39.003Z"
   },
   {
-    "id": "dataset-encode1",
-    "library": "echarts",
-    "title": "指定数据到坐标轴的映射",
-    "titleEn": "Encode and Matrix",
-    "description": "Encode and Matrix - 难度 3 - 异步数据",
-    "category": "数据集",
-    "loaderKind": "api-async",
-    "tags": [
-      "数据集",
-      "数据缩放",
-      "提示框",
-      "图例",
-      "工具箱",
-      "异步数据"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=dataset-encode1",
-    "sortOrder": 93,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/dataset-encode1.webp",
-    "createdAt": "2026-06-21T21:01:49.409Z",
-    "updatedAt": "2026-06-23T15:17:39.004Z"
-  },
-  {
     "id": "dataset-link",
     "library": "echarts",
     "title": "联动和共享数据集",
@@ -2262,29 +1640,6 @@
     "thumbnail": "/echarts-thumbs/dataset-link.webp",
     "createdAt": "2026-06-21T21:01:49.409Z",
     "updatedAt": "2026-06-23T15:17:39.007Z"
-  },
-  {
-    "id": "dataset-series-layout-by",
-    "library": "echarts",
-    "title": "系列按行和按列排布",
-    "titleEn": "Series Layout By Column or Row",
-    "description": "Series Layout By Column or Row - 难度 5",
-    "category": "数据集",
-    "loaderKind": "option",
-    "tags": [
-      "数据集",
-      "提示框",
-      "图例"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=dataset-series-layout-by",
-    "sortOrder": 95,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/dataset-series-layout-by.webp",
-    "createdAt": "2026-06-21T21:01:49.410Z",
-    "updatedAt": "2026-06-23T15:17:39.009Z"
   },
   {
     "id": "dataset-simple0",
@@ -2452,30 +1807,6 @@
     "updatedAt": "2026-06-23T15:17:38.765Z"
   },
   {
-    "id": "funnel-customize",
-    "library": "echarts",
-    "title": "漏斗图",
-    "titleEn": "Customized Funnel",
-    "description": "Customized Funnel",
-    "category": "漏斗图",
-    "loaderKind": "option",
-    "tags": [
-      "漏斗图",
-      "提示框",
-      "图例",
-      "工具箱"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=funnel-customize",
-    "sortOrder": 103,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/funnel-customize.webp",
-    "createdAt": "2026-06-21T21:01:49.416Z",
-    "updatedAt": "2026-06-23T15:17:39.016Z"
-  },
-  {
     "id": "funnel-mutiple",
     "library": "echarts",
     "title": "多漏斗图",
@@ -2568,28 +1899,6 @@
     "updatedAt": "2026-06-23T15:17:38.773Z"
   },
   {
-    "id": "gauge-clock",
-    "library": "echarts",
-    "title": "时钟仪表盘",
-    "titleEn": "Clock",
-    "description": "Clock - 难度 7 - 异步数据",
-    "category": "仪表盘",
-    "loaderKind": "api-async",
-    "tags": [
-      "仪表盘",
-      "动画"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gauge-clock",
-    "sortOrder": 108,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gauge-clock.webp",
-    "createdAt": "2026-06-21T21:01:49.420Z",
-    "updatedAt": "2026-06-23T15:17:39.027Z"
-  },
-  {
     "id": "gauge-grade",
     "library": "echarts",
     "title": "等级仪表盘",
@@ -2609,27 +1918,6 @@
     "thumbnail": "/echarts-thumbs/gauge-grade.webp",
     "createdAt": "2026-06-21T21:01:49.421Z",
     "updatedAt": "2026-06-23T15:17:39.029Z"
-  },
-  {
-    "id": "gauge-multi-title",
-    "library": "echarts",
-    "title": "多标题仪表盘",
-    "titleEn": "Multi Title Gauge",
-    "description": "Multi Title Gauge - 难度 4 - 异步数据",
-    "category": "仪表盘",
-    "loaderKind": "api-async",
-    "tags": [
-      "仪表盘"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gauge-multi-title",
-    "sortOrder": 110,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gauge-multi-title.webp",
-    "createdAt": "2026-06-21T21:01:49.422Z",
-    "updatedAt": "2026-06-23T15:17:39.030Z"
   },
   {
     "id": "gauge-progress",
@@ -2717,27 +2005,6 @@
     "updatedAt": "2026-06-23T15:17:39.037Z"
   },
   {
-    "id": "gauge-stage",
-    "library": "echarts",
-    "title": "阶段速度仪表盘",
-    "titleEn": "Stage Speed Gauge",
-    "description": "Stage Speed Gauge - 难度 3 - 异步数据",
-    "category": "仪表盘",
-    "loaderKind": "api-async",
-    "tags": [
-      "仪表盘"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gauge-stage",
-    "sortOrder": 115,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gauge-stage.webp",
-    "createdAt": "2026-06-21T21:01:49.425Z",
-    "updatedAt": "2026-06-23T15:17:39.039Z"
-  },
-  {
     "id": "gauge-temperature",
     "library": "echarts",
     "title": "气温仪表盘",
@@ -2779,31 +2046,6 @@
     "thumbnail": "/echarts-thumbs/gauge.webp",
     "createdAt": "2026-06-21T21:01:49.426Z",
     "updatedAt": "2026-06-23T15:17:39.043Z"
-  },
-  {
-    "id": "geo-beef-cuts",
-    "library": "echarts",
-    "title": "庖丁解牛",
-    "titleEn": "GEO Beef Cuts",
-    "description": "GEO Beef Cuts - 异步数据",
-    "category": "地图",
-    "loaderKind": "api-async",
-    "tags": [
-      "地图",
-      "提示框",
-      "视觉映射",
-      "地图注册",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-beef-cuts",
-    "sortOrder": 118,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/geo-beef-cuts.webp",
-    "createdAt": "2026-06-21T21:01:49.427Z",
-    "updatedAt": "2026-06-23T15:17:39.047Z"
   },
   {
     "id": "geo-choropleth-scatter",
@@ -2853,54 +2095,6 @@
     "thumbnail": "/echarts-thumbs/geo-graph.webp",
     "createdAt": "2026-06-21T21:01:49.428Z",
     "updatedAt": "2026-06-23T15:17:39.051Z"
-  },
-  {
-    "id": "geo-organ",
-    "library": "echarts",
-    "title": "内脏数据（SVG）",
-    "titleEn": "Organ Data with SVG",
-    "description": "Organ Data with SVG - 异步数据",
-    "category": "地图",
-    "loaderKind": "api-async",
-    "tags": [
-      "地图",
-      "提示框",
-      "地图注册",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-organ",
-    "sortOrder": 121,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/geo-organ.webp",
-    "createdAt": "2026-06-21T21:01:49.429Z",
-    "updatedAt": "2026-06-23T15:17:39.053Z"
-  },
-  {
-    "id": "geo-seatmap-flight",
-    "library": "echarts",
-    "title": "航班选座（SVG）",
-    "titleEn": "Flight Seatmap with SVG",
-    "description": "Flight Seatmap with SVG - 异步数据",
-    "category": "地图",
-    "loaderKind": "api-async",
-    "tags": [
-      "地图",
-      "提示框",
-      "地图注册",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-seatmap-flight",
-    "sortOrder": 122,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/geo-seatmap-flight.webp",
-    "createdAt": "2026-06-21T21:01:49.430Z",
-    "updatedAt": "2026-06-23T15:17:39.054Z"
   },
   {
     "id": "geo-svg-custom-effect",
@@ -2977,30 +2171,6 @@
     "updatedAt": "2026-06-23T15:17:39.062Z"
   },
   {
-    "id": "geo-svg-scatter-simple",
-    "library": "echarts",
-    "title": "散点图（SVG）",
-    "titleEn": "GEO SVG Scatter",
-    "description": "GEO SVG Scatter - 异步数据",
-    "category": "地图",
-    "loaderKind": "api-async",
-    "tags": [
-      "地图",
-      "提示框",
-      "地图注册",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-svg-scatter-simple",
-    "sortOrder": 126,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/geo-svg-scatter-simple.webp",
-    "createdAt": "2026-06-21T21:01:49.433Z",
-    "updatedAt": "2026-06-23T15:17:39.063Z"
-  },
-  {
     "id": "geo-svg-traffic",
     "library": "echarts",
     "title": "交通（SVG）",
@@ -3070,7 +2240,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-bar3d-dataset.webp",
     "createdAt": "2026-06-21T21:01:49.436Z",
     "updatedAt": "2026-06-23T15:17:39.065Z"
   },
@@ -3095,7 +2264,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/gl-bar3d-global-population.webp",
     "createdAt": "2026-06-21T21:01:49.436Z",
     "updatedAt": "2026-06-23T15:17:38.702Z"
   },
@@ -3123,81 +2291,6 @@
     "thumbnail": "/echarts-thumbs/gl-bar3d-music-visualization.webp",
     "createdAt": "2026-06-21T21:01:49.438Z",
     "updatedAt": "2026-06-23T15:17:38.779Z"
-  },
-  {
-    "id": "gl-bar3d-myth",
-    "thumbnail": "/echarts-thumbs/gl-bar3d-myth.webp",
-    "library": "echarts",
-    "title": "Bar3D - 星云",
-    "titleEn": "Bar3D - Myth",
-    "description": "Bar3D - Myth - 异步数据",
-    "category": "3D 柱状图",
-    "loaderKind": "api-async",
-    "tags": [
-      "3D 柱状图",
-      "提示框",
-      "3D"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-bar3d-myth",
-    "sortOrder": 133,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-bar3d-myth.webp",
-    "createdAt": "2026-06-21T21:01:49.438Z",
-    "updatedAt": "2026-06-23T15:17:38.704Z"
-  },
-  {
-    "id": "gl-bar3d-noise-modified-from-marpi-demo",
-    "library": "echarts",
-    "title": "基于 marpi 示例修改的噪声效果",
-    "titleEn": "Noise modified from marpi's demo",
-    "description": "Noise modified from marpi's demo - 异步数据",
-    "category": "3D 柱状图",
-    "loaderKind": "api-async",
-    "tags": [
-      "3D 柱状图",
-      "提示框",
-      "工具箱",
-      "视觉映射",
-      "动画",
-      "3D"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-bar3d-noise-modified-from-marpi-demo",
-    "sortOrder": 134,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-bar3d-noise-modified-from-marpi-demo.webp",
-    "createdAt": "2026-06-21T21:01:49.447Z",
-    "updatedAt": "2026-06-23T15:17:38.781Z"
-  },
-  {
-    "id": "gl-bar3d-punch-card",
-    "library": "echarts",
-    "title": "Bar3D - 打卡统计柱状图",
-    "titleEn": "Bar3D - Punch Card",
-    "description": "Bar3D - Punch Card",
-    "category": "3D 柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "3D 柱状图",
-      "提示框",
-      "视觉映射",
-      "图形组件",
-      "3D"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-bar3d-punch-card",
-    "sortOrder": 136,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-bar3d-punch-card.webp",
-    "createdAt": "2026-06-21T21:01:49.449Z",
-    "updatedAt": "2026-06-23T15:17:38.783Z"
   },
   {
     "id": "gl-bar3d-simplex-noise",
@@ -3333,33 +2426,8 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-global-population-bar3d-on-globe.webp",
     "createdAt": "2026-06-21T21:01:49.469Z",
     "updatedAt": "2026-06-23T15:17:39.072Z"
-  },
-  {
-    "id": "gl-global-wind-visualization-2",
-    "library": "echarts",
-    "title": "Global Wind Visualization 2",
-    "titleEn": "Global Wind Visualization 2",
-    "description": "异步数据",
-    "category": "粒子流图",
-    "loaderKind": "api-async",
-    "tags": [
-      "bmap",
-      "粒子流图",
-      "视觉映射",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-global-wind-visualization-2",
-    "sortOrder": 144,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/gl-global-wind-visualization-2.webp",
-    "createdAt": "2026-06-21T21:01:49.470Z",
-    "updatedAt": "2026-06-23T15:17:39.074Z"
   },
   {
     "id": "gl-global-wind-visualization",
@@ -3430,49 +2498,6 @@
     "updatedAt": "2026-06-23T15:17:39.079Z"
   },
   {
-    "id": "gl-globe-country-carousel",
-    "library": "echarts",
-    "title": "Country Carousel",
-    "titleEn": "Country Carousel",
-    "description": "异步数据",
-    "category": "地球仪",
-    "loaderKind": "api-async",
-    "tags": [
-      "地球仪",
-      "动画"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-globe-country-carousel",
-    "sortOrder": 148,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/gl-globe-country-carousel.webp",
-    "createdAt": "2026-06-21T21:01:49.473Z",
-    "updatedAt": "2026-06-23T15:17:39.080Z"
-  },
-  {
-    "id": "gl-globe-displacement",
-    "library": "echarts",
-    "title": "地形位移",
-    "titleEn": "Globe Displacement",
-    "description": "Globe Displacement",
-    "category": "地球仪",
-    "loaderKind": "option",
-    "tags": [
-      "地球仪"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-globe-displacement",
-    "sortOrder": 149,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-globe-displacement.webp",
-    "createdAt": "2026-06-21T21:01:49.473Z",
-    "updatedAt": "2026-06-23T15:17:39.056Z"
-  },
-  {
     "id": "gl-globe-echarts-gl-hello-world",
     "library": "echarts",
     "title": "ECharts GL 入门",
@@ -3513,27 +2538,6 @@
     "thumbnail": "/echarts-thumbs/gl-globe-layers.webp",
     "createdAt": "2026-06-21T21:01:49.475Z",
     "updatedAt": "2026-06-23T15:17:39.082Z"
-  },
-  {
-    "id": "gl-globe-moon",
-    "library": "echarts",
-    "title": "月球",
-    "titleEn": "Moon",
-    "description": "Moon",
-    "category": "地球仪",
-    "loaderKind": "option",
-    "tags": [
-      "地球仪"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-globe-moon",
-    "sortOrder": 152,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-globe-moon.webp",
-    "createdAt": "2026-06-21T21:01:49.476Z",
-    "updatedAt": "2026-06-23T15:17:39.085Z"
   },
   {
     "id": "gl-globe-with-echarts-surface",
@@ -3602,29 +2606,6 @@
     "updatedAt": "2026-06-23T15:17:39.089Z"
   },
   {
-    "id": "gl-image-surface-sushuang",
-    "thumbnail": "/echarts-thumbs/gl-image-surface-sushuang.webp",
-    "library": "echarts",
-    "title": "Image Surface Sushuang",
-    "titleEn": "Image Surface Sushuang",
-    "description": "异步数据",
-    "category": "3D 曲面图",
-    "loaderKind": "api-async",
-    "tags": [
-      "3D 曲面图",
-      "提示框"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-image-surface-sushuang",
-    "sortOrder": 156,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-image-surface-sushuang.webp",
-    "createdAt": "2026-06-21T21:01:49.479Z",
-    "updatedAt": "2026-06-23T15:17:39.091Z"
-  },
-  {
     "id": "gl-image-to-bar3d",
     "thumbnail": "/echarts-thumbs/gl-image-to-bar3d.webp",
     "library": "echarts",
@@ -3644,7 +2625,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-image-to-bar3d.webp",
     "createdAt": "2026-06-21T21:01:49.486Z",
     "updatedAt": "2026-06-23T15:17:39.094Z"
   },
@@ -3712,32 +2692,8 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-lines3d-airline-on-globe.webp",
     "createdAt": "2026-06-21T21:01:49.495Z",
     "updatedAt": "2026-06-23T15:17:39.099Z"
-  },
-  {
-    "id": "gl-lines3d-flights-gl",
-    "thumbnail": "/echarts-thumbs/gl-lines3d-flights-gl.webp",
-    "library": "echarts",
-    "title": "Flights GL",
-    "titleEn": "Flights GL",
-    "description": "异步数据",
-    "category": "3D 路径图",
-    "loaderKind": "api-async",
-    "tags": [
-      "3D 路径图",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-lines3d-flights-gl",
-    "sortOrder": 162,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-lines3d-flights-gl.webp",
-    "createdAt": "2026-06-21T21:01:49.496Z",
-    "updatedAt": "2026-06-23T15:17:39.101Z"
   },
   {
     "id": "gl-lines3d-flights-on-geo3d",
@@ -3758,7 +2714,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-lines3d-flights-on-geo3d.webp",
     "createdAt": "2026-06-21T21:01:49.497Z",
     "updatedAt": "2026-06-23T15:17:39.103Z"
   },
@@ -3782,7 +2737,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-lines3d-flights.webp",
     "createdAt": "2026-06-21T21:01:49.497Z",
     "updatedAt": "2026-06-23T15:17:38.792Z"
   },
@@ -3878,28 +2832,6 @@
     "updatedAt": "2026-06-23T15:17:38.795Z"
   },
   {
-    "id": "gl-map3d-wood-map",
-    "library": "echarts",
-    "title": "木质世界地图",
-    "titleEn": "木质世界地图",
-    "description": "异步数据",
-    "category": "3D 地图",
-    "loaderKind": "api-async",
-    "tags": [
-      "3D 地图",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-map3d-wood-map",
-    "sortOrder": 174,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/gl-map3d-wood-map.webp",
-    "createdAt": "2026-06-21T21:01:49.504Z",
-    "updatedAt": "2026-06-23T15:17:38.797Z"
-  },
-  {
     "id": "gl-metal-bar3d",
     "library": "echarts",
     "title": "三维柱状图 - 金属质感",
@@ -3989,7 +2921,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-scatter3D-dataset.webp",
     "createdAt": "2026-06-21T21:01:49.507Z",
     "updatedAt": "2026-06-23T15:17:39.116Z"
   },
@@ -4013,32 +2944,8 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-scatter3d-globe-population.webp",
     "createdAt": "2026-06-21T21:01:49.508Z",
     "updatedAt": "2026-06-23T15:17:39.117Z"
-  },
-  {
-    "id": "gl-scatter3d-orthographic",
-    "library": "echarts",
-    "title": "三维散点图 - 正交投影",
-    "titleEn": "Scatter3D - Orthographic",
-    "description": "Scatter3D - Orthographic - 异步数据",
-    "category": "3D 散点图",
-    "loaderKind": "api-async",
-    "tags": [
-      "3D 散点图",
-      "视觉映射",
-      "图形组件"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-scatter3d-orthographic",
-    "sortOrder": 180,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-scatter3d-orthographic.webp",
-    "createdAt": "2026-06-21T21:01:49.508Z",
-    "updatedAt": "2026-06-23T15:17:39.119Z"
   },
   {
     "id": "gl-scatter3d-scatter",
@@ -4065,28 +2972,6 @@
     "updatedAt": "2026-06-23T15:17:39.121Z"
   },
   {
-    "id": "gl-scatter3d-simplex-noise",
-    "library": "echarts",
-    "title": "三维散点图 - 单纯形噪声",
-    "titleEn": "Scatter3D - Simplex Noise",
-    "description": "Scatter3D - Simplex Noise - 异步数据",
-    "category": "3D 散点图",
-    "loaderKind": "api-async",
-    "tags": [
-      "3D 散点图",
-      "视觉映射"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-scatter3d-simplex-noise",
-    "sortOrder": 183,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-scatter3d-simplex-noise.webp",
-    "createdAt": "2026-06-21T21:01:49.512Z",
-    "updatedAt": "2026-06-23T15:17:39.122Z"
-  },
-  {
     "id": "gl-scatter3d",
     "thumbnail": "/echarts-thumbs/gl-scatter3d.webp",
     "library": "echarts",
@@ -4108,7 +2993,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-scatter3d.webp",
     "createdAt": "2026-06-21T21:01:49.513Z",
     "updatedAt": "2026-06-23T15:17:39.124Z"
   },
@@ -4154,7 +3038,6 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/gl-scattergl-weibo.webp",
     "createdAt": "2026-06-21T21:01:49.515Z",
     "updatedAt": "2026-06-23T15:17:39.126Z"
   },
@@ -4228,53 +3111,6 @@
     "updatedAt": "2026-06-23T15:17:39.134Z"
   },
   {
-    "id": "gl-surface-breather",
-    "library": "echarts",
-    "title": "Breather",
-    "titleEn": "Breather",
-    "description": "",
-    "category": "3D 曲面图",
-    "loaderKind": "option",
-    "tags": [
-      "3D 曲面图",
-      "提示框",
-      "工具箱",
-      "视觉映射"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-surface-breather",
-    "sortOrder": 191,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-surface-breather.webp",
-    "createdAt": "2026-06-21T21:01:49.517Z",
-    "updatedAt": "2026-06-23T15:17:39.135Z"
-  },
-  {
-    "id": "gl-surface-golden-rose",
-    "library": "echarts",
-    "title": "Golden Rose",
-    "titleEn": "Golden Rose",
-    "description": "",
-    "category": "3D 曲面图",
-    "loaderKind": "option",
-    "tags": [
-      "3D 曲面图",
-      "工具箱",
-      "图形组件"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-surface-golden-rose",
-    "sortOrder": 192,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-surface-golden-rose.webp",
-    "createdAt": "2026-06-21T21:01:49.517Z",
-    "updatedAt": "2026-06-23T15:17:39.139Z"
-  },
-  {
     "id": "gl-surface-leather",
     "thumbnail": "/echarts-thumbs/gl-surface-leather.webp",
     "library": "echarts",
@@ -4293,32 +3129,8 @@
     "status": "published",
     "requiresGl": true,
     "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-surface-leather.webp",
     "createdAt": "2026-06-21T21:01:49.518Z",
     "updatedAt": "2026-06-23T15:17:39.142Z"
-  },
-  {
-    "id": "gl-surface-mollusc-shell",
-    "library": "echarts",
-    "title": "Mollusc Shell",
-    "titleEn": "Mollusc Shell",
-    "description": "",
-    "category": "3D 曲面图",
-    "loaderKind": "option",
-    "tags": [
-      "3D 曲面图",
-      "提示框",
-      "视觉映射"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-surface-mollusc-shell",
-    "sortOrder": 194,
-    "status": "published",
-    "requiresGl": true,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/gl-surface-mollusc-shell.webp",
-    "createdAt": "2026-06-21T21:01:49.519Z",
-    "updatedAt": "2026-06-23T15:17:39.145Z"
   },
   {
     "id": "gl-surface-theme-roses",
@@ -4463,50 +3275,6 @@
     "updatedAt": "2026-06-23T15:17:39.159Z"
   },
   {
-    "id": "graph-force2",
-    "library": "echarts",
-    "title": "力引导布局",
-    "titleEn": "Force Layout",
-    "description": "Force Layout - 难度 1",
-    "category": "关系图",
-    "loaderKind": "option",
-    "tags": [
-      "关系图",
-      "动画"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-force2",
-    "sortOrder": 201,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/graph-force2.webp",
-    "createdAt": "2026-06-21T21:01:49.526Z",
-    "updatedAt": "2026-06-23T15:17:39.162Z"
-  },
-  {
-    "id": "graph-grid",
-    "library": "echarts",
-    "title": "笛卡尔坐标系上的 Graph",
-    "titleEn": "Graph on Cartesian",
-    "description": "Graph on Cartesian - 难度 2",
-    "category": "关系图",
-    "loaderKind": "option",
-    "tags": [
-      "关系图",
-      "提示框"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-grid",
-    "sortOrder": 202,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/graph-grid.webp",
-    "createdAt": "2026-06-21T21:01:49.527Z",
-    "updatedAt": "2026-06-23T15:17:39.164Z"
-  },
-  {
     "id": "graph-label-overlap",
     "library": "echarts",
     "title": "关系图自动隐藏重叠标签",
@@ -4529,33 +3297,6 @@
     "thumbnail": "/echarts-thumbs/graph-label-overlap.webp",
     "createdAt": "2026-06-21T21:01:49.527Z",
     "updatedAt": "2026-06-23T15:17:39.166Z"
-  },
-  {
-    "id": "graph-life-expectancy",
-    "library": "echarts",
-    "title": "预期寿命",
-    "titleEn": "Graph Life Expectancy",
-    "description": "Graph Life Expectancy - 难度 7 - 异步数据",
-    "category": "关系图",
-    "loaderKind": "api-async",
-    "tags": [
-      "关系图",
-      "数据缩放",
-      "图例",
-      "工具箱",
-      "视觉映射",
-      "动画",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graph-life-expectancy",
-    "sortOrder": 204,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/graph-life-expectancy.webp",
-    "createdAt": "2026-06-21T21:01:49.528Z",
-    "updatedAt": "2026-06-23T15:17:39.167Z"
   },
   {
     "id": "graph-npm",
@@ -4653,27 +3394,6 @@
     "updatedAt": "2026-06-23T15:17:39.177Z"
   },
   {
-    "id": "graphic-loading",
-    "library": "echarts",
-    "title": "加载动画",
-    "titleEn": "Customized Loading Animation",
-    "description": "Customized Loading Animation - 难度 6",
-    "category": "图形组件",
-    "loaderKind": "option",
-    "tags": [
-      "图形组件"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=graphic-loading",
-    "sortOrder": 209,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/graphic-loading.webp",
-    "createdAt": "2026-06-21T21:01:49.530Z",
-    "updatedAt": "2026-06-23T15:17:39.178Z"
-  },
-  {
     "id": "graphic-stroke-animation",
     "library": "echarts",
     "title": "关键帧描边动画",
@@ -4765,30 +3485,6 @@
     "updatedAt": "2026-06-23T15:17:39.186Z"
   },
   {
-    "id": "heatmap-large-piecewise",
-    "library": "echarts",
-    "title": "热力图 - 颜色的离散映射",
-    "titleEn": "Heatmap - Discrete Mapping of Color",
-    "description": "Heatmap - Discrete Mapping of Color - 难度 2",
-    "category": "热力图",
-    "loaderKind": "option",
-    "tags": [
-      "热力图",
-      "提示框",
-      "视觉映射",
-      "动画"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=heatmap-large-piecewise",
-    "sortOrder": 214,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/heatmap-large-piecewise.webp",
-    "createdAt": "2026-06-21T21:01:49.539Z",
-    "updatedAt": "2026-06-23T15:17:39.188Z"
-  },
-  {
     "id": "heatmap-large",
     "library": "echarts",
     "title": "热力图 - 2w 数据",
@@ -4834,29 +3530,6 @@
     "thumbnail": "/echarts-thumbs/intraday-breaks-1.webp",
     "createdAt": "2026-06-21T21:01:49.541Z",
     "updatedAt": "2026-06-23T15:17:38.830Z"
-  },
-  {
-    "id": "intraday-breaks-2",
-    "library": "echarts",
-    "title": "断轴上的日内走势图 (II)",
-    "titleEn": "Intraday Chart with Breaks (II)",
-    "description": "Intraday Chart with Breaks (II) - 难度 4",
-    "category": "K线图",
-    "loaderKind": "option",
-    "tags": [
-      "K线图",
-      "数据缩放",
-      "提示框"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=intraday-breaks-2",
-    "sortOrder": 217,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/intraday-breaks-2.webp",
-    "createdAt": "2026-06-21T21:01:49.542Z",
-    "updatedAt": "2026-06-23T15:17:39.191Z"
   },
   {
     "id": "line-aqi",
@@ -4910,53 +3583,6 @@
     "updatedAt": "2026-06-23T15:17:39.193Z"
   },
   {
-    "id": "line-easing",
-    "library": "echarts",
-    "title": "缓动函数可视化",
-    "titleEn": "Line Easing Visualizing",
-    "description": "Line Easing Visualizing - 难度 8",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "动画"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-easing",
-    "sortOrder": 220,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/line-easing.webp",
-    "createdAt": "2026-06-21T21:01:49.544Z",
-    "updatedAt": "2026-06-23T15:17:39.195Z"
-  },
-  {
-    "id": "line-fisheye-lens",
-    "library": "echarts",
-    "title": "折线图鱼眼放大",
-    "titleEn": "Fisheye Lens on Line Chart",
-    "description": "Fisheye Lens on Line Chart - 难度 8 - 异步数据",
-    "category": "折线图",
-    "loaderKind": "api-async",
-    "tags": [
-      "折线图",
-      "提示框",
-      "图例",
-      "动画",
-      "图形组件"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-fisheye-lens",
-    "sortOrder": 221,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/line-fisheye-lens.webp",
-    "createdAt": "2026-06-21T21:01:49.545Z",
-    "updatedAt": "2026-06-23T15:17:39.197Z"
-  },
-  {
     "id": "line-function",
     "library": "echarts",
     "title": "函数绘图",
@@ -5001,30 +3627,6 @@
     "thumbnail": "/echarts-thumbs/line-gradient.webp",
     "createdAt": "2026-06-21T21:01:49.546Z",
     "updatedAt": "2026-06-23T15:17:39.200Z"
-  },
-  {
-    "id": "line-graphic",
-    "library": "echarts",
-    "title": "自定义图形组件",
-    "titleEn": "Custom Graphic Component",
-    "description": "Custom Graphic Component - 难度 9",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "提示框",
-      "图例",
-      "图形组件"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-graphic",
-    "sortOrder": 224,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/line-graphic.webp",
-    "createdAt": "2026-06-21T21:01:49.547Z",
-    "updatedAt": "2026-06-23T15:17:39.202Z"
   },
   {
     "id": "line-in-cartesian-coordinate-system",
@@ -5167,31 +3769,6 @@
     "updatedAt": "2026-06-23T15:17:39.209Z"
   },
   {
-    "id": "line-polar2",
-    "library": "echarts",
-    "title": "极坐标双数值轴",
-    "titleEn": "Two Value-Axes in Polar",
-    "description": "Two Value-Axes in Polar - 难度 10",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "提示框",
-      "图例",
-      "动画",
-      "极坐标"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-polar2",
-    "sortOrder": 231,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/line-polar2.webp",
-    "createdAt": "2026-06-21T21:01:49.551Z",
-    "updatedAt": "2026-06-23T15:17:39.171Z"
-  },
-  {
     "id": "line-race",
     "library": "echarts",
     "title": "动态排序折线图",
@@ -5215,31 +3792,6 @@
     "thumbnail": "/echarts-thumbs/line-race.webp",
     "createdAt": "2026-06-21T21:01:49.551Z",
     "updatedAt": "2026-06-23T15:17:39.211Z"
-  },
-  {
-    "id": "line-sections",
-    "library": "echarts",
-    "title": "一天用电量分布",
-    "titleEn": "Distribution of Electricity",
-    "description": "Distribution of Electricity - 难度 3",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "提示框",
-      "工具箱",
-      "视觉映射",
-      "标记区域"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-sections",
-    "sortOrder": 233,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/line-sections.webp",
-    "createdAt": "2026-06-21T21:01:49.552Z",
-    "updatedAt": "2026-06-23T15:17:39.213Z"
   },
   {
     "id": "line-simple",
@@ -5351,55 +3903,6 @@
     "thumbnail": "/echarts-thumbs/line-style.webp",
     "createdAt": "2026-06-21T21:01:49.554Z",
     "updatedAt": "2026-06-23T15:17:39.220Z"
-  },
-  {
-    "id": "line-tooltip-touch",
-    "library": "echarts",
-    "title": "移动端上的 dataZoom 和 tooltip",
-    "titleEn": "Tooltip and DataZoom on Mobile",
-    "description": "Tooltip and DataZoom on Mobile - 难度 10",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "数据缩放",
-      "提示框",
-      "图例",
-      "工具箱",
-      "图形组件"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-tooltip-touch",
-    "sortOrder": 239,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/line-tooltip-touch.webp",
-    "createdAt": "2026-06-21T21:01:49.555Z",
-    "updatedAt": "2026-06-23T15:17:39.221Z"
-  },
-  {
-    "id": "line-y-category",
-    "library": "echarts",
-    "title": "垂直折线图（Y轴为类目轴）",
-    "titleEn": "Line Y Category",
-    "description": "Line Y Category - 难度 8",
-    "category": "折线图",
-    "loaderKind": "option",
-    "tags": [
-      "折线图",
-      "提示框",
-      "图例"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=line-y-category",
-    "sortOrder": 240,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/line-y-category.webp",
-    "createdAt": "2026-06-21T21:01:49.555Z",
-    "updatedAt": "2026-06-23T15:17:39.185Z"
   },
   {
     "id": "lines-airline",
@@ -5621,51 +4124,6 @@
     "updatedAt": "2026-06-23T15:17:39.233Z"
   },
   {
-    "id": "matrix-correlation-scatter",
-    "library": "echarts",
-    "title": "相关矩阵（散点图）",
-    "titleEn": "Correlation Matrix (Scatter)",
-    "description": "Correlation Matrix (Scatter) - 难度 2",
-    "category": "矩阵图",
-    "loaderKind": "option",
-    "tags": [
-      "矩阵图",
-      "视觉映射"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=matrix-correlation-scatter",
-    "sortOrder": 250,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/matrix-correlation-scatter.webp",
-    "createdAt": "2026-06-21T21:01:49.561Z",
-    "updatedAt": "2026-06-23T15:17:39.234Z"
-  },
-  {
-    "id": "matrix-covariance",
-    "library": "echarts",
-    "title": "协方差矩阵",
-    "titleEn": "Covariance Matrix",
-    "description": "Covariance Matrix - 难度 2",
-    "category": "矩阵图",
-    "loaderKind": "option",
-    "tags": [
-      "矩阵图",
-      "提示框",
-      "视觉映射"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=matrix-covariance",
-    "sortOrder": 251,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/matrix-covariance.webp",
-    "createdAt": "2026-06-21T21:01:49.562Z",
-    "updatedAt": "2026-06-23T15:17:39.235Z"
-  },
-  {
     "id": "matrix-graph",
     "library": "echarts",
     "title": "矩阵布局下的关系图",
@@ -5686,28 +4144,6 @@
     "thumbnail": "/echarts-thumbs/matrix-graph.webp",
     "createdAt": "2026-06-21T21:01:49.562Z",
     "updatedAt": "2026-06-23T15:17:39.237Z"
-  },
-  {
-    "id": "matrix-grid-layout",
-    "library": "echarts",
-    "title": "矩阵中响应式网格布局",
-    "titleEn": "Responsive grid layout based on matrix",
-    "description": "Responsive grid layout based on matrix - 难度 3 - 异步数据",
-    "category": "矩阵图",
-    "loaderKind": "api-async",
-    "tags": [
-      "矩阵图",
-      "提示框"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=matrix-grid-layout",
-    "sortOrder": 253,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/matrix-grid-layout.webp",
-    "createdAt": "2026-06-21T21:01:49.563Z",
-    "updatedAt": "2026-06-23T15:17:39.238Z"
   },
   {
     "id": "matrix-mbti",
@@ -5826,29 +4262,6 @@
     "thumbnail": "/echarts-thumbs/matrix-simple.webp",
     "createdAt": "2026-06-21T21:01:49.568Z",
     "updatedAt": "2026-06-23T15:17:38.872Z"
-  },
-  {
-    "id": "matrix-sparkline",
-    "library": "echarts",
-    "title": "矩阵中的微型折线图",
-    "titleEn": "Mini Line Charts (Sparkline) in Matrix",
-    "description": "Mini Line Charts (Sparkline) in Matrix - 难度 5",
-    "category": "矩阵图",
-    "loaderKind": "option",
-    "tags": [
-      "矩阵图",
-      "数据缩放",
-      "提示框"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=matrix-sparkline",
-    "sortOrder": 259,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/matrix-sparkline.webp",
-    "createdAt": "2026-06-21T21:01:49.569Z",
-    "updatedAt": "2026-06-23T15:17:38.876Z"
   },
   {
     "id": "matrix-stock",
@@ -6020,31 +4433,6 @@
     "updatedAt": "2026-06-23T15:17:39.253Z"
   },
   {
-    "id": "parallel-nutrients",
-    "library": "echarts",
-    "title": "营养结构（平行坐标）",
-    "titleEn": "Parallel Nutrients",
-    "description": "Parallel Nutrients - 难度 4 - 异步数据",
-    "category": "平行坐标",
-    "loaderKind": "api-async",
-    "tags": [
-      "平行坐标",
-      "提示框",
-      "视觉映射",
-      "动画",
-      "异步数据"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=parallel-nutrients",
-    "sortOrder": 267,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/parallel-nutrients.webp",
-    "createdAt": "2026-06-21T21:01:49.579Z",
-    "updatedAt": "2026-06-23T15:17:39.254Z"
-  },
-  {
     "id": "parallel-simple",
     "library": "echarts",
     "title": "基础平行坐标",
@@ -6064,30 +4452,6 @@
     "thumbnail": "/echarts-thumbs/parallel-simple.webp",
     "createdAt": "2026-06-21T21:01:49.580Z",
     "updatedAt": "2026-06-23T15:17:39.255Z"
-  },
-  {
-    "id": "pictorialBar-bar-transition",
-    "library": "echarts",
-    "title": "象形主图变形为柱状图",
-    "titleEn": "Transition between pictorialBar and bar",
-    "description": "Transition between pictorialBar and bar - 难度 4 - 异步数据",
-    "category": "象形柱图",
-    "loaderKind": "api-async",
-    "tags": [
-      "象形柱图",
-      "提示框",
-      "图例",
-      "动画"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-bar-transition",
-    "sortOrder": 269,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/pictorialBar-bar-transition.webp",
-    "createdAt": "2026-06-21T21:01:49.580Z",
-    "updatedAt": "2026-06-23T15:17:39.257Z"
   },
   {
     "id": "pictorialBar-body-fill",
@@ -6159,31 +4523,6 @@
     "thumbnail": "/echarts-thumbs/pictorialBar-forest.webp",
     "createdAt": "2026-06-21T21:01:49.584Z",
     "updatedAt": "2026-06-23T15:17:39.261Z"
-  },
-  {
-    "id": "pictorialBar-hill",
-    "library": "echarts",
-    "title": "圣诞愿望清单和山峰高度",
-    "titleEn": "Wish List and Mountain Height",
-    "description": "Wish List and Mountain Height",
-    "category": "象形柱图",
-    "loaderKind": "option",
-    "tags": [
-      "象形柱图",
-      "提示框",
-      "图例",
-      "动画",
-      "标记线"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pictorialBar-hill",
-    "sortOrder": 273,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/pictorialBar-hill.webp",
-    "createdAt": "2026-06-21T21:01:49.584Z",
-    "updatedAt": "2026-06-23T15:17:38.881Z"
   },
   {
     "id": "pictorialBar-spirit",
@@ -6274,29 +4613,6 @@
     "thumbnail": "/echarts-thumbs/pie-alignTo.webp",
     "createdAt": "2026-06-21T21:01:49.590Z",
     "updatedAt": "2026-06-23T15:17:39.264Z"
-  },
-  {
-    "id": "pie-borderRadius",
-    "library": "echarts",
-    "title": "圆角环形图",
-    "titleEn": "Doughnut Chart with Rounded Corner",
-    "description": "Doughnut Chart with Rounded Corner - 难度 1",
-    "category": "饼图",
-    "loaderKind": "option",
-    "tags": [
-      "饼图",
-      "提示框",
-      "图例"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pie-borderRadius",
-    "sortOrder": 278,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/pie-borderRadius.webp",
-    "createdAt": "2026-06-21T21:01:49.591Z",
-    "updatedAt": "2026-06-23T15:17:39.265Z"
   },
   {
     "id": "pie-custom",
@@ -6436,29 +4752,6 @@
     "updatedAt": "2026-06-23T15:17:39.273Z"
   },
   {
-    "id": "pie-padAngle",
-    "library": "echarts",
-    "title": "饼图扇区间隙",
-    "titleEn": "Pie with padAngle",
-    "description": "Pie with padAngle - 难度 1",
-    "category": "饼图",
-    "loaderKind": "option",
-    "tags": [
-      "饼图",
-      "提示框",
-      "图例"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pie-padAngle",
-    "sortOrder": 285,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/pie-padAngle.webp",
-    "createdAt": "2026-06-21T21:01:49.596Z",
-    "updatedAt": "2026-06-23T15:17:39.274Z"
-  },
-  {
     "id": "pie-parliament-transition",
     "library": "echarts",
     "title": "自定义议会图与饼图过渡动画",
@@ -6524,29 +4817,6 @@
     "thumbnail": "/echarts-thumbs/pie-rich-text.webp",
     "createdAt": "2026-06-21T21:01:49.603Z",
     "updatedAt": "2026-06-23T15:17:39.278Z"
-  },
-  {
-    "id": "pie-roseType-simple",
-    "library": "echarts",
-    "title": "基础南丁格尔玫瑰图",
-    "titleEn": "Nightingale Chart",
-    "description": "Nightingale Chart - 难度 2",
-    "category": "饼图",
-    "loaderKind": "option",
-    "tags": [
-      "饼图",
-      "图例",
-      "工具箱"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=pie-roseType-simple",
-    "sortOrder": 289,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/pie-roseType-simple.webp",
-    "createdAt": "2026-06-21T21:01:49.603Z",
-    "updatedAt": "2026-06-23T15:17:39.223Z"
   },
   {
     "id": "pie-roseType",
@@ -6732,30 +5002,6 @@
     "updatedAt": "2026-06-23T15:17:39.286Z"
   },
   {
-    "id": "radar2",
-    "library": "echarts",
-    "title": "浏览器占比变化",
-    "titleEn": "Proportion of Browsers",
-    "description": "Proportion of Browsers - 难度 3",
-    "category": "雷达图",
-    "loaderKind": "option",
-    "tags": [
-      "雷达图",
-      "提示框",
-      "图例",
-      "视觉映射"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=radar2",
-    "sortOrder": 298,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/radar2.webp",
-    "createdAt": "2026-06-21T21:01:49.608Z",
-    "updatedAt": "2026-06-23T15:17:39.287Z"
-  },
-  {
     "id": "sankey-energy",
     "library": "echarts",
     "title": "桑基图渐变色边",
@@ -6824,53 +5070,6 @@
     "updatedAt": "2026-06-23T15:17:39.291Z"
   },
   {
-    "id": "sankey-nodeAlign-left",
-    "library": "echarts",
-    "title": "桑基图左对齐布局",
-    "titleEn": "Node Align Left in Sankey",
-    "description": "Node Align Left in Sankey - 难度 3 - 异步数据",
-    "category": "桑基图",
-    "loaderKind": "api-async",
-    "tags": [
-      "桑基图",
-      "提示框",
-      "异步数据"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-nodeAlign-left",
-    "sortOrder": 302,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/sankey-nodeAlign-left.webp",
-    "createdAt": "2026-06-21T21:01:49.612Z",
-    "updatedAt": "2026-06-23T15:17:39.292Z"
-  },
-  {
-    "id": "sankey-nodeAlign-right",
-    "library": "echarts",
-    "title": "桑基图右对齐布局",
-    "titleEn": "Node Align Right in Sankey",
-    "description": "Node Align Right in Sankey - 难度 3 - 异步数据",
-    "category": "桑基图",
-    "loaderKind": "api-async",
-    "tags": [
-      "桑基图",
-      "提示框",
-      "动画",
-      "异步数据"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sankey-nodeAlign-right",
-    "sortOrder": 303,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/sankey-nodeAlign-right.webp",
-    "createdAt": "2026-06-21T21:01:49.612Z",
-    "updatedAt": "2026-06-23T15:17:39.293Z"
-  },
-  {
     "id": "sankey-simple",
     "library": "echarts",
     "title": "基础桑基图",
@@ -6913,27 +5112,6 @@
     "thumbnail": "/echarts-thumbs/sankey-vertical.webp",
     "createdAt": "2026-06-21T21:01:49.613Z",
     "updatedAt": "2026-06-23T15:17:39.296Z"
-  },
-  {
-    "id": "scatter-aggregate-bar",
-    "library": "echarts",
-    "title": "散点图聚合为柱状图动画",
-    "titleEn": "Aggregate Scatter to Bar",
-    "description": "Aggregate Scatter to Bar - 难度 4 - 异步数据",
-    "category": "散点图",
-    "loaderKind": "api-async",
-    "tags": [
-      "散点图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-aggregate-bar",
-    "sortOrder": 306,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-aggregate-bar.webp",
-    "createdAt": "2026-06-21T21:01:49.614Z",
-    "updatedAt": "2026-06-23T15:17:39.297Z"
   },
   {
     "id": "scatter-anscombe-quartet",
@@ -6984,30 +5162,6 @@
     "updatedAt": "2026-06-23T15:17:38.849Z"
   },
   {
-    "id": "scatter-clustering-process",
-    "library": "echarts",
-    "title": "聚合过程可视化",
-    "titleEn": "Clustering Process",
-    "description": "Clustering Process - 难度 1",
-    "category": "散点图",
-    "loaderKind": "option",
-    "tags": [
-      "散点图",
-      "提示框",
-      "动画",
-      "时间线"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-clustering-process",
-    "sortOrder": 309,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-clustering-process.webp",
-    "createdAt": "2026-06-21T21:01:49.617Z",
-    "updatedAt": "2026-06-23T15:17:39.300Z"
-  },
-  {
     "id": "scatter-clustering",
     "library": "echarts",
     "title": "数据聚合",
@@ -7053,29 +5207,6 @@
     "updatedAt": "2026-06-23T15:17:39.302Z"
   },
   {
-    "id": "scatter-exponential-regression",
-    "library": "echarts",
-    "title": "指数回归（使用统计插件）",
-    "titleEn": "Exponential Regression",
-    "description": "Exponential Regression - 难度 1",
-    "category": "散点图",
-    "loaderKind": "option",
-    "tags": [
-      "散点图",
-      "提示框",
-      "数据集"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-exponential-regression",
-    "sortOrder": 312,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-exponential-regression.webp",
-    "createdAt": "2026-06-21T21:01:49.619Z",
-    "updatedAt": "2026-06-23T15:17:38.969Z"
-  },
-  {
     "id": "scatter-jitter",
     "library": "echarts",
     "title": "带抖动的散点图",
@@ -7095,27 +5226,6 @@
     "thumbnail": "/echarts-thumbs/scatter-jitter.webp",
     "createdAt": "2026-06-21T21:01:49.620Z",
     "updatedAt": "2026-06-23T15:17:39.304Z"
-  },
-  {
-    "id": "scatter-label-align-right",
-    "library": "echarts",
-    "title": "散点图标签顶部对齐",
-    "titleEn": "Align Label on the Top",
-    "description": "Align Label on the Top - 难度 4",
-    "category": "散点图",
-    "loaderKind": "option",
-    "tags": [
-      "散点图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-label-align-right",
-    "sortOrder": 314,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-label-align-right.webp",
-    "createdAt": "2026-06-21T21:01:49.620Z",
-    "updatedAt": "2026-06-23T15:17:39.306Z"
   },
   {
     "id": "scatter-label-align-top",
@@ -7215,31 +5325,6 @@
     "updatedAt": "2026-06-23T15:17:39.140Z"
   },
   {
-    "id": "scatter-logarithmic-regression",
-    "library": "echarts",
-    "title": "对数回归（使用统计插件）",
-    "titleEn": "Logarithmic Regression",
-    "description": "Logarithmic Regression - 难度 16",
-    "category": "散点图",
-    "loaderKind": "option",
-    "tags": [
-      "散点图",
-      "提示框",
-      "图例",
-      "视觉映射",
-      "数据集"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-logarithmic-regression",
-    "sortOrder": 319,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-logarithmic-regression.webp",
-    "createdAt": "2026-06-21T21:01:49.623Z",
-    "updatedAt": "2026-06-23T15:17:39.311Z"
-  },
-  {
     "id": "scatter-matrix",
     "library": "echarts",
     "title": "散点矩阵和平行坐标",
@@ -7315,30 +5400,6 @@
     "updatedAt": "2026-06-23T15:17:39.314Z"
   },
   {
-    "id": "scatter-nutrients",
-    "library": "echarts",
-    "title": "营养分布散点图",
-    "titleEn": "Scatter Nutrients",
-    "description": "Scatter Nutrients - 难度 7 - 异步数据",
-    "category": "散点图",
-    "loaderKind": "api-async",
-    "tags": [
-      "散点图",
-      "视觉映射",
-      "动画",
-      "异步数据"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-nutrients",
-    "sortOrder": 323,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-nutrients.webp",
-    "createdAt": "2026-06-21T21:01:49.627Z",
-    "updatedAt": "2026-06-23T15:17:39.315Z"
-  },
-  {
     "id": "scatter-painter-choice",
     "library": "echarts",
     "title": "历代绘画大师的色彩运用",
@@ -7359,31 +5420,6 @@
     "thumbnail": "/echarts-thumbs/scatter-painter-choice.webp",
     "createdAt": "2026-06-21T21:01:49.628Z",
     "updatedAt": "2026-06-23T15:17:39.317Z"
-  },
-  {
-    "id": "scatter-polar-punchCard",
-    "library": "echarts",
-    "title": "GitHub 打卡气泡图（极坐标）",
-    "titleEn": "Punch Card of Github",
-    "description": "Punch Card of Github - 难度 8",
-    "category": "散点图",
-    "loaderKind": "option",
-    "tags": [
-      "散点图",
-      "提示框",
-      "图例",
-      "动画",
-      "极坐标"
-    ],
-    "difficulty": "advanced",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-polar-punchCard",
-    "sortOrder": 325,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-polar-punchCard.webp",
-    "createdAt": "2026-06-21T21:01:49.628Z",
-    "updatedAt": "2026-06-23T15:17:39.318Z"
   },
   {
     "id": "scatter-polynomial-regression",
@@ -7500,27 +5536,6 @@
     "updatedAt": "2026-06-23T15:17:39.324Z"
   },
   {
-    "id": "scatter-symbol-morph",
-    "library": "echarts",
-    "title": "散点图变形动画",
-    "titleEn": "Symbol Shape Morph",
-    "description": "Symbol Shape Morph - 难度 4 - 异步数据",
-    "category": "散点图",
-    "loaderKind": "api-async",
-    "tags": [
-      "散点图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=scatter-symbol-morph",
-    "sortOrder": 331,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/scatter-symbol-morph.webp",
-    "createdAt": "2026-06-21T21:01:49.632Z",
-    "updatedAt": "2026-06-23T15:17:39.326Z"
-  },
-  {
     "id": "scatter-weight",
     "library": "echarts",
     "title": "男性女性身高体重分布",
@@ -7594,27 +5609,6 @@
     "updatedAt": "2026-06-23T15:17:39.330Z"
   },
   {
-    "id": "sunburst-borderRadius",
-    "library": "echarts",
-    "title": "圆角旭日图",
-    "titleEn": "Sunburst with Rounded Corner",
-    "description": "Sunburst with Rounded Corner - 难度 2",
-    "category": "旭日图",
-    "loaderKind": "option",
-    "tags": [
-      "旭日图"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sunburst-borderRadius",
-    "sortOrder": 335,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/sunburst-borderRadius.webp",
-    "createdAt": "2026-06-21T21:01:49.637Z",
-    "updatedAt": "2026-06-23T15:17:39.331Z"
-  },
-  {
     "id": "sunburst-drink",
     "library": "echarts",
     "title": "饮品风味分类",
@@ -7634,27 +5628,6 @@
     "thumbnail": "/echarts-thumbs/sunburst-drink.webp",
     "createdAt": "2026-06-21T21:01:49.638Z",
     "updatedAt": "2026-06-23T15:17:39.332Z"
-  },
-  {
-    "id": "sunburst-label-rotate",
-    "library": "echarts",
-    "title": "旭日图标签旋转",
-    "titleEn": "Sunburst Label Rotate",
-    "description": "Sunburst Label Rotate - 难度 2",
-    "category": "旭日图",
-    "loaderKind": "option",
-    "tags": [
-      "旭日图"
-    ],
-    "difficulty": "beginner",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=sunburst-label-rotate",
-    "sortOrder": 337,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/sunburst-label-rotate.webp",
-    "createdAt": "2026-06-21T21:01:49.639Z",
-    "updatedAt": "2026-06-23T15:17:39.339Z"
   },
   {
     "id": "sunburst-monochrome",
@@ -7839,30 +5812,6 @@
     "updatedAt": "2026-06-23T15:17:39.338Z"
   },
   {
-    "id": "tree-orient-right-left",
-    "library": "echarts",
-    "title": "从右到左树状图",
-    "titleEn": "From Right to Left Tree",
-    "description": "From Right to Left Tree - 异步数据",
-    "category": "树图",
-    "loaderKind": "api-async",
-    "tags": [
-      "树图",
-      "提示框",
-      "动画",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-orient-right-left",
-    "sortOrder": 346,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/tree-orient-right-left.webp",
-    "createdAt": "2026-06-21T21:01:49.645Z",
-    "updatedAt": "2026-06-23T15:17:39.340Z"
-  },
-  {
     "id": "tree-polyline",
     "library": "echarts",
     "title": "折线树图",
@@ -7911,30 +5860,6 @@
     "updatedAt": "2026-06-23T15:17:39.344Z"
   },
   {
-    "id": "tree-vertical",
-    "library": "echarts",
-    "title": "从上到下树状图",
-    "titleEn": "From Top to Bottom Tree",
-    "description": "From Top to Bottom Tree - 异步数据",
-    "category": "树图",
-    "loaderKind": "api-async",
-    "tags": [
-      "树图",
-      "提示框",
-      "动画",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=tree-vertical",
-    "sortOrder": 349,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/tree-vertical.webp",
-    "createdAt": "2026-06-21T21:01:49.647Z",
-    "updatedAt": "2026-06-23T15:17:39.346Z"
-  },
-  {
     "id": "treemap-disk",
     "library": "echarts",
     "title": "磁盘占用",
@@ -7979,30 +5904,6 @@
     "thumbnail": "/echarts-thumbs/treemap-drill-down.webp",
     "createdAt": "2026-06-21T21:01:49.648Z",
     "updatedAt": "2026-06-23T15:17:39.351Z"
-  },
-  {
-    "id": "treemap-obama",
-    "library": "echarts",
-    "title": "3.7 万亿美元支出构成",
-    "titleEn": "How $3.7 Trillion is Spent",
-    "description": "How $3.7 Trillion is Spent - 异步数据",
-    "category": "矩形树图",
-    "loaderKind": "api-async",
-    "tags": [
-      "矩形树图",
-      "提示框",
-      "图例",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-obama",
-    "sortOrder": 352,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/treemap-obama.webp",
-    "createdAt": "2026-06-21T21:01:49.648Z",
-    "updatedAt": "2026-06-23T15:17:39.350Z"
   },
   {
     "id": "treemap-show-parent",
@@ -8070,60 +5971,6 @@
     "thumbnail": "/echarts-thumbs/treemap-sunburst-transition.webp",
     "createdAt": "2026-06-21T21:01:49.650Z",
     "updatedAt": "2026-06-23T15:17:39.354Z"
-  },
-  {
-    "id": "treemap-visual",
-    "library": "echarts",
-    "title": "映射为渐变色",
-    "titleEn": "Gradient Mapping",
-    "description": "Gradient Mapping - 异步数据",
-    "category": "矩形树图",
-    "loaderKind": "api-async",
-    "tags": [
-      "矩形树图",
-      "提示框",
-      "异步数据"
-    ],
-    "difficulty": null,
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=treemap-visual",
-    "sortOrder": 356,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": true,
-    "thumbnail": "/echarts-thumbs/treemap-visual.webp",
-    "createdAt": "2026-06-21T21:01:49.650Z",
-    "updatedAt": "2026-06-23T15:17:39.356Z"
-  },
-  {
-    "id": "watermark",
-    "library": "echarts",
-    "title": "水印 - ECharts 下载统计",
-    "titleEn": "Watermark - ECharts Download",
-    "description": "Watermark - ECharts Download - 难度 6",
-    "category": "柱状图",
-    "loaderKind": "option",
-    "tags": [
-      "柱状图",
-      "数据缩放",
-      "提示框",
-      "图例",
-      "工具箱",
-      "视觉映射",
-      "图形组件",
-      "标记线",
-      "标记点",
-      "时间线",
-      "极坐标"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=watermark",
-    "sortOrder": 357,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/echarts-thumbs/watermark.webp",
-    "createdAt": "2026-06-21T21:01:49.651Z",
-    "updatedAt": "2026-06-23T15:17:39.355Z"
   },
   {
     "id": "wind-barb",

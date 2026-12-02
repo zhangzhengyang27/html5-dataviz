@@ -18,6 +18,7 @@ import Pagination from '@/components/layout/Pagination.vue'
 import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 import { CHART_LIBRARY_COUNTS } from '@/config/chartLibraryCounts'
+import { CHART_LIBRARY_SECTIONS } from '@/config/chartLibrarySections'
 import { webglCategoryOrder } from '@/chart-examples/webgl-manifest'
 import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
 import { threeCategoryOrder } from '@/chart-examples/three-manifest'
@@ -224,6 +225,26 @@ const threeSectionTabs = computed(() => [
   { id: 'xr' as const, label: 'XR', count: CHART_LIBRARY_COUNTS.threeXr ?? 0 },
 ])
 
+// ─── 非 three 库的分区（基础 / 关系 / 3D / 课程…）───
+// 分区是“分类集合”的展示层映射，不写进数据；URL 只用 ?group= 记录当前分区。
+// 这样新增/删除分类时只需维护 chartLibrarySections.ts，不需要迁移 941 条数据。
+type LibraryGroup = string
+function readLibraryGroup(lib: string): LibraryGroup {
+  if (typeof window === 'undefined') return 'all'
+  const groups = CHART_LIBRARY_SECTIONS[lib]
+  if (!groups?.length) return 'all'
+  const raw = new URLSearchParams(window.location.search).get('group')
+  return groups.some((g) => g.id === raw) ? raw! : 'all'
+}
+const activeGroup = ref<LibraryGroup>(readLibraryGroup(library.value))
+const activeSection = computed(() => {
+  const groups = CHART_LIBRARY_SECTIONS[library.value] ?? []
+  return groups.find((g) => g.id === activeGroup.value) ?? null
+})
+const activeGroupCategories = computed<string[] | undefined>(() =>
+  activeSection.value ? activeSection.value.categories : undefined
+)
+
 const meta = computed<{ name: string; title: string; description: string }>(() => {
   return (
     LIBRARY_META[library.value] ?? {
@@ -272,6 +293,29 @@ function getChartExampleRoute(example: ChartExample) {
 
 // ─── 分类元数据（侧边栏数据源，独立于示例加载） ───
 const chartCategories = ref<CategoryStat[]>([])
+
+// tab 计数直接由分类统计求和，不额外请求；切库时分类会重载，计数随之刷新。
+const groupTabs = computed(() => {
+  const groups = CHART_LIBRARY_SECTIONS[library.value]
+  if (!groups?.length) return []
+  const counts = new Map(chartCategories.value.map((c) => [c.category, c.count]))
+  const allCount = chartCategories.value.reduce((sum, c) => sum + c.count, 0)
+  return [
+    { id: 'all', label: '全部', count: allCount },
+    ...groups.map((g) => ({
+      id: g.id,
+      label: g.label,
+      count: g.categories.reduce((sum, category) => sum + (counts.get(category) ?? 0), 0),
+    })),
+  ]
+})
+
+// 侧边栏只展示当前分区内的分类，避免“tab 选了课程，侧栏还列出全部”。
+const visibleCategories = computed(() => {
+  const allowed = activeGroupCategories.value
+  if (!allowed) return chartCategories.value
+  return chartCategories.value.filter((c) => allowed.includes(c.category))
+})
 
 async function loadCategories() {
   if (!isValidLibrary.value) {
@@ -347,6 +391,7 @@ const {
       page: page.value,
       limit: pageSize.value,
       category: filters.category || undefined,
+      categories: activeGroupCategories.value,
       search: debouncedFilters.value.search.trim() || undefined,
       section: sectionForQuery.value,
     })
@@ -358,7 +403,7 @@ const {
   },
   {
     immediate: false,
-    watch: [library, page, () => filters.category],
+    watch: [library, page, () => filters.category, () => activeGroup.value],
     onSuccess: (data) => {
       examples.value = data.examples
       total.value = data.total
@@ -403,6 +448,8 @@ watch(library, () => {
   if (library.value !== 'three' && threeSection.value !== 'example') {
     threeSection.value = 'example'
   }
+  // 非 three 库按 URL 恢复分区；切库后先落到“全部”
+  activeGroup.value = readLibraryGroup(library.value)
   if (!isValidLibrary.value) return
   void loadCategories()
   // page 重置若触发 useResourceFetch watch 会自动加载；否则显式刷新
@@ -413,9 +460,34 @@ watch(library, () => {
   }
 })
 
-// three 分区切换：清空搜索/分类、回第一页，并把 section 写进 URL（刷新可恢复）。
+// 非 three 分区切换：与 three section 一样写 replaceState，不堆历史；清空搜索/分类并回第一页。
 // 不依赖 route.query：useListFilter 用 history.replaceState 写 q/cat，router 不会感知；
 // 这里同样用 replaceState，避免在浏览器历史里堆积每次 tab 点击。
+watch(activeGroup, (group) => {
+  if (library.value === 'three') return
+  const params = new URLSearchParams(window.location.search)
+  if (group === 'all') {
+    params.delete('group')
+  } else {
+    params.set('group', group)
+  }
+  const qs = params.toString()
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
+  )
+
+  if (filters.search) filters.search = ''
+  if (filters.category) filters.category = ''
+  if (page.value !== 1) {
+    setPage(1)
+  } else {
+    void refreshExamples()
+  }
+})
+
+// three 分区切换：清空搜索/分类、回第一页，并把 section 写进 URL（刷新可恢复）。
 watch(threeSection, (section) => {
   if (library.value !== 'three') return
   const params = new URLSearchParams(window.location.search)
@@ -452,12 +524,12 @@ const LIBRARY_CATEGORY_ORDERS: Record<string, string[]> = {
 const sidebarItems = computed<TreeNode[]>(() => {
   const order = LIBRARY_CATEGORY_ORDERS[library.value]
   const cats = order
-    ? [...chartCategories.value].sort((a, b) => {
+    ? [...visibleCategories.value].sort((a, b) => {
         const ia = order.indexOf(a.category)
         const ib = order.indexOf(b.category)
         return (ia === -1 ? order.length : ia) - (ib === -1 ? order.length : ib)
       })
-    : chartCategories.value
+    : visibleCategories.value
   return cats.map((c) => ({
     id: c.category,
     label: c.category,
@@ -498,7 +570,7 @@ function handleSidebarSelect(id: string) {
   mobileFilterOpen.value = false
 }
 
-const sidebarAllCount = computed(() => chartCategories.value.reduce((sum, c) => sum + c.count, 0))
+const sidebarAllCount = computed(() => visibleCategories.value.reduce((sum, c) => sum + c.count, 0))
 
 const errorMessage = computed(() => fetchError.value?.message ?? '加载图表库失败')
 
@@ -662,6 +734,28 @@ onDeactivated(() => {
           </button>
         </div>
 
+        <!-- 非 three 库分区：基础 / 关系 / 3D / 课程…；全部 + 各组，移动端横向滚动 -->
+        <div
+          v-else-if="groupTabs.length"
+          class="chart-library-sections"
+          role="tablist"
+          :aria-label="`${meta.name} 内容分区`"
+        >
+          <button
+            v-for="tab in groupTabs"
+            :key="tab.id"
+            type="button"
+            role="tab"
+            class="chart-library-sections__tab"
+            :class="{ 'is-active': activeGroup === tab.id }"
+            :aria-selected="activeGroup === tab.id"
+            @click="activeGroup = tab.id"
+          >
+            <span>{{ tab.label }}</span>
+            <span class="chart-library-sections__count">{{ tab.count }}</span>
+          </button>
+        </div>
+
         <!-- 移动端分类条：替代被隐藏的左侧栏，保持“当前分类 + 总数”可感知 -->
         <div class="chart-library-mobile-bar">
           <button
@@ -715,7 +809,7 @@ onDeactivated(() => {
                   <span class="chart-library-header__stat-label">个示例</span>
                 </div>
                 <div class="chart-library-header__stat">
-                  <span class="chart-library-header__stat-value">{{ chartCategories.length }}</span>
+                  <span class="chart-library-header__stat-value">{{ visibleCategories.length }}</span>
                   <span class="chart-library-header__stat-label">个分类</span>
                 </div>
                 <div class="chart-library-header__stat">
@@ -937,6 +1031,7 @@ onDeactivated(() => {
   align-items: center;
   gap: 4px;
   align-self: flex-start;
+  max-width: calc(100% - 2 * var(--page-padding-x));
   margin: 18px var(--page-padding-x) 0;
   padding: 4px;
   border: 1px solid rgb(var(--color-border-glass-rgb) / 0.16);
@@ -944,6 +1039,13 @@ onDeactivated(() => {
   background: rgb(var(--color-surface-rgb) / 0.72);
   box-shadow: var(--shadow-xs);
   backdrop-filter: blur(14px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.chart-library-sections::-webkit-scrollbar {
+  display: none;
 }
 
 .chart-library-sections__tab {

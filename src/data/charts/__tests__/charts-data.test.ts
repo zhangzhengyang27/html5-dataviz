@@ -8,11 +8,11 @@ import cesium from '../cesium.json'
 import { echartsLocalManifest, antvLocalManifest, threeLocalManifest, webglLocalManifest, cesiumLocalManifest } from '@/chart-examples/manifest'
 
 const FILES = [
-  { library: 'antv', data: antv, expected: 325 },
-  { library: 'echarts', data: echarts, expected: 348 },
+  { library: 'antv', data: antv, expected: 240 },
+  { library: 'echarts', data: echarts, expected: 257 },
   { library: 'three', data: three, expected: 625 },
-  { library: 'webgl', data: webgl, expected: 191 },
-  { library: 'cesium', data: cesium, expected: 77 },
+  { library: 'webgl', data: webgl, expected: 150 },
+  { library: 'cesium', data: cesium, expected: 60 },
 ]
 
 const REQUIRED_KEYS = [
@@ -66,8 +66,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 1566（echarts 348 + antv 325 + three 625 + webgl 191 + cesium 77）', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1566)
+  it('总数为 1332（echarts 257 + antv 240 + three 625 + webgl 150 + cesium 60）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1332)
   })
 
   it('每条记录包含全部元数据 key', () => {

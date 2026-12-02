@@ -1,28 +1,5 @@
 [
   {
-    "id": "antv-area-basic-basic-annotation",
-    "library": "antv",
-    "title": "area basic basic-annotation",
-    "titleEn": "area basic basic-annotation",
-    "description": "area basic basic-annotation 示例（来自 AntV G2Plot 官方文档）",
-    "category": "面积图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "面积图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/area/basic/demo",
-    "sortOrder": 1,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-area-basic-basic-annotation.webp",
-    "createdAt": "2026-06-23T11:25:50.951Z",
-    "updatedAt": "2026-06-23T16:09:05.797Z"
-  },
-  {
     "id": "antv-line-basic",
     "library": "antv",
     "title": "基础折线图",
@@ -90,29 +67,6 @@
     "thumbnail": "/chart-thumbs/antv-column-basic.webp",
     "createdAt": "2026-06-23T08:27:23.928Z",
     "updatedAt": "2026-06-23T23:15:15.008Z"
-  },
-  {
-    "id": "antv-area-basic-basic-slider",
-    "library": "antv",
-    "title": "area basic basic-slider",
-    "titleEn": "area basic basic-slider",
-    "description": "area basic basic-slider 示例（来自 AntV G2Plot 官方文档）",
-    "category": "面积图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "面积图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/area/basic/demo",
-    "sortOrder": 3,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-area-basic-basic-slider.webp",
-    "createdAt": "2026-06-23T11:25:50.970Z",
-    "updatedAt": "2026-06-23T16:09:05.801Z"
   },
   {
     "id": "antv-pie-basic",
@@ -230,29 +184,6 @@
     "updatedAt": "2026-06-23T16:09:05.821Z"
   },
   {
-    "id": "antv-area-percent-pattern",
-    "library": "antv",
-    "title": "area percent pattern",
-    "titleEn": "area percent pattern",
-    "description": "area percent pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "面积图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "面积图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/area/percent/demo",
-    "sortOrder": 6,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-area-percent-pattern.webp",
-    "createdAt": "2026-06-23T11:25:51.108Z",
-    "updatedAt": "2026-06-23T16:09:05.823Z"
-  },
-  {
     "id": "antv-area-stacked-area-large-data",
     "library": "antv",
     "title": "area stacked area-large-data",
@@ -322,29 +253,6 @@
     "updatedAt": "2026-06-23T16:09:05.825Z"
   },
   {
-    "id": "antv-bar-basic-bar-background",
-    "library": "antv",
-    "title": "bar basic bar-background",
-    "titleEn": "bar basic bar-background",
-    "description": "bar basic bar-background 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/bar/basic/demo",
-    "sortOrder": 10,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-bar-basic-bar-background.webp",
-    "createdAt": "2026-06-23T09:08:36.841Z",
-    "updatedAt": "2026-06-23T16:09:05.828Z"
-  },
-  {
     "id": "antv-bar-basic-basic",
     "library": "antv",
     "title": "bar basic basic",
@@ -389,29 +297,6 @@
     "thumbnail": "/chart-thumbs/antv-bar-basic-color.webp",
     "createdAt": "2026-06-23T09:08:36.863Z",
     "updatedAt": "2026-06-23T16:09:06.035Z"
-  },
-  {
-    "id": "antv-bar-basic-conversion-tag",
-    "library": "antv",
-    "title": "bar basic conversion-tag",
-    "titleEn": "bar basic conversion-tag",
-    "description": "bar basic conversion-tag 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/bar/basic/demo",
-    "sortOrder": 13,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-bar-basic-conversion-tag.webp",
-    "createdAt": "2026-06-23T09:08:36.885Z",
-    "updatedAt": "2026-06-23T16:09:05.596Z"
   },
   {
     "id": "antv-bar-basic-coordinate",
@@ -506,29 +391,6 @@
     "updatedAt": "2026-06-23T16:09:05.490Z"
   },
   {
-    "id": "antv-bar-basic-width-ratio",
-    "library": "antv",
-    "title": "bar basic width-ratio",
-    "titleEn": "bar basic width-ratio",
-    "description": "bar basic width-ratio 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/bar/basic/demo",
-    "sortOrder": 18,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-bar-basic-width-ratio.webp",
-    "createdAt": "2026-06-23T09:08:36.904Z",
-    "updatedAt": "2026-06-23T16:09:05.836Z"
-  },
-  {
     "id": "antv-bar-basic-width",
     "library": "antv",
     "title": "bar basic width",
@@ -573,75 +435,6 @@
     "thumbnail": "/chart-thumbs/antv-bar-grouped-basic.webp",
     "createdAt": "2026-06-23T09:08:36.913Z",
     "updatedAt": "2026-06-23T16:09:05.622Z"
-  },
-  {
-    "id": "antv-bar-grouped-corner-radius",
-    "library": "antv",
-    "title": "bar grouped corner-radius",
-    "titleEn": "bar grouped corner-radius",
-    "description": "bar grouped corner-radius 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/bar/grouped/demo",
-    "sortOrder": 21,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-bar-grouped-corner-radius.webp",
-    "createdAt": "2026-06-23T09:08:36.934Z",
-    "updatedAt": "2026-06-23T16:09:06.035Z"
-  },
-  {
-    "id": "antv-bar-grouped-dodge-padding",
-    "library": "antv",
-    "title": "bar grouped dodge-padding",
-    "titleEn": "bar grouped dodge-padding",
-    "description": "bar grouped dodge-padding 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/bar/grouped/demo",
-    "sortOrder": 22,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-bar-grouped-dodge-padding.webp",
-    "createdAt": "2026-06-23T09:08:36.945Z",
-    "updatedAt": "2026-06-23T16:09:05.624Z"
-  },
-  {
-    "id": "antv-bar-grouped-interval-padding",
-    "library": "antv",
-    "title": "bar grouped interval-padding",
-    "titleEn": "bar grouped interval-padding",
-    "description": "bar grouped interval-padding 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/bar/grouped/demo",
-    "sortOrder": 23,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-bar-grouped-interval-padding.webp",
-    "createdAt": "2026-06-23T09:08:37.054Z",
-    "updatedAt": "2026-06-23T16:09:05.842Z"
   },
   {
     "id": "antv-bar-percent-basic",
@@ -759,29 +552,6 @@
     "updatedAt": "2026-06-23T16:09:05.848Z"
   },
   {
-    "id": "antv-case-advanced-conversion-analysis-bar",
-    "library": "antv",
-    "title": "case advanced conversion-analysis-bar",
-    "titleEn": "case advanced conversion-analysis-bar",
-    "description": "case advanced conversion-analysis-bar 示例（来自 AntV G2Plot 官方文档）",
-    "category": "案例",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "案例"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/case/advanced/demo",
-    "sortOrder": 29,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-case-advanced-conversion-analysis-bar.webp",
-    "createdAt": "2026-06-23T09:08:37.097Z",
-    "updatedAt": "2026-06-23T16:09:06.037Z"
-  },
-  {
     "id": "antv-case-advanced-conversion-analysis",
     "library": "antv",
     "title": "case advanced conversion-analysis",
@@ -872,75 +642,6 @@
     "thumbnail": "/chart-thumbs/antv-case-interactions-element-selected.webp",
     "createdAt": "2026-06-23T09:08:37.107Z",
     "updatedAt": "2026-06-23T16:09:05.870Z"
-  },
-  {
-    "id": "antv-case-interactions-funnel-element-selected",
-    "library": "antv",
-    "title": "case interactions funnel-element-selected",
-    "titleEn": "case interactions funnel-element-selected",
-    "description": "case interactions funnel-element-selected 示例（来自 AntV G2Plot 官方文档）",
-    "category": "案例",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "案例"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/case/interactions/demo",
-    "sortOrder": 35,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-case-interactions-funnel-element-selected.webp",
-    "createdAt": "2026-06-23T09:08:37.112Z",
-    "updatedAt": "2026-06-23T16:09:05.872Z"
-  },
-  {
-    "id": "antv-case-interactions-pie-element-selected",
-    "library": "antv",
-    "title": "case interactions pie-element-selected",
-    "titleEn": "case interactions pie-element-selected",
-    "description": "case interactions pie-element-selected 示例（来自 AntV G2Plot 官方文档）",
-    "category": "案例",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "案例"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/case/interactions/demo",
-    "sortOrder": 36,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-case-interactions-pie-element-selected.webp",
-    "createdAt": "2026-06-23T09:08:37.115Z",
-    "updatedAt": "2026-06-23T16:09:05.642Z"
-  },
-  {
-    "id": "antv-case-statistical-scenario-compare-funnel",
-    "library": "antv",
-    "title": "case statistical-scenario compare-funnel",
-    "titleEn": "case statistical-scenario compare-funnel",
-    "description": "case statistical-scenario compare-funnel 示例（来自 AntV G2Plot 官方文档）",
-    "category": "案例",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "案例"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/case/statistical-scenario/demo",
-    "sortOrder": 37,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-case-statistical-scenario-compare-funnel.webp",
-    "createdAt": "2026-06-23T09:08:37.135Z",
-    "updatedAt": "2026-06-23T16:09:05.644Z"
   },
   {
     "id": "antv-case-statistical-scenario-conversion-funnel",
@@ -1035,29 +736,6 @@
     "updatedAt": "2026-06-23T16:09:05.878Z"
   },
   {
-    "id": "antv-column-basic-color",
-    "library": "antv",
-    "title": "column basic color",
-    "titleEn": "column basic color",
-    "description": "column basic color 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/basic/demo",
-    "sortOrder": 42,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-basic-color.webp",
-    "createdAt": "2026-06-23T09:08:37.149Z",
-    "updatedAt": "2026-06-23T16:09:05.880Z"
-  },
-  {
     "id": "antv-column-basic-conversion-tag",
     "library": "antv",
     "title": "column basic conversion-tag",
@@ -1104,29 +782,6 @@
     "updatedAt": "2026-06-23T16:09:05.647Z"
   },
   {
-    "id": "antv-column-basic-custom-shape",
-    "library": "antv",
-    "title": "column basic custom-shape",
-    "titleEn": "column basic custom-shape",
-    "description": "column basic custom-shape 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/basic/demo",
-    "sortOrder": 45,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-basic-custom-shape.webp",
-    "createdAt": "2026-06-23T11:25:51.367Z",
-    "updatedAt": "2026-06-23T16:09:05.881Z"
-  },
-  {
     "id": "antv-column-basic-region-annotation",
     "library": "antv",
     "title": "column basic region-annotation",
@@ -1148,29 +803,6 @@
     "thumbnail": "/chart-thumbs/antv-column-basic-region-annotation.webp",
     "createdAt": "2026-06-23T09:08:37.157Z",
     "updatedAt": "2026-06-23T16:09:05.894Z"
-  },
-  {
-    "id": "antv-column-basic-scrollbar",
-    "library": "antv",
-    "title": "column basic scrollbar",
-    "titleEn": "column basic scrollbar",
-    "description": "column basic scrollbar 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/basic/demo",
-    "sortOrder": 47,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-basic-scrollbar.webp",
-    "createdAt": "2026-06-23T11:25:51.371Z",
-    "updatedAt": "2026-06-23T16:09:05.895Z"
   },
   {
     "id": "antv-column-basic-slider",
@@ -1265,52 +897,6 @@
     "updatedAt": "2026-06-23T16:09:05.651Z"
   },
   {
-    "id": "antv-column-grouped-corner-radius",
-    "library": "antv",
-    "title": "column grouped corner-radius",
-    "titleEn": "column grouped corner-radius",
-    "description": "column grouped corner-radius 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/grouped/demo",
-    "sortOrder": 52,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-grouped-corner-radius.webp",
-    "createdAt": "2026-06-23T11:25:51.398Z",
-    "updatedAt": "2026-06-23T16:09:05.920Z"
-  },
-  {
-    "id": "antv-column-grouped-dodge-padding",
-    "library": "antv",
-    "title": "column grouped dodge-padding",
-    "titleEn": "column grouped dodge-padding",
-    "description": "column grouped dodge-padding 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/grouped/demo",
-    "sortOrder": 53,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-grouped-dodge-padding.webp",
-    "createdAt": "2026-06-23T11:25:51.401Z",
-    "updatedAt": "2026-06-23T16:09:05.923Z"
-  },
-  {
     "id": "antv-column-grouped-interval-padding",
     "library": "antv",
     "title": "column grouped interval-padding",
@@ -1355,52 +941,6 @@
     "thumbnail": "/chart-thumbs/antv-column-grouped-stacked.webp",
     "createdAt": "2026-06-23T11:25:51.406Z",
     "updatedAt": "2026-06-23T16:09:05.928Z"
-  },
-  {
-    "id": "antv-column-grouped-stacked2",
-    "library": "antv",
-    "title": "column grouped stacked2",
-    "titleEn": "column grouped stacked2",
-    "description": "column grouped stacked2 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/grouped/demo",
-    "sortOrder": 56,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-grouped-stacked2.webp",
-    "createdAt": "2026-06-23T11:25:51.409Z",
-    "updatedAt": "2026-06-23T16:09:05.929Z"
-  },
-  {
-    "id": "antv-column-grouped-tooltip-formatter",
-    "library": "antv",
-    "title": "column grouped tooltip-formatter",
-    "titleEn": "column grouped tooltip-formatter",
-    "description": "column grouped tooltip-formatter 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/grouped/demo",
-    "sortOrder": 57,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-grouped-tooltip-formatter.webp",
-    "createdAt": "2026-06-23T11:25:51.412Z",
-    "updatedAt": "2026-06-23T16:09:05.930Z"
   },
   {
     "id": "antv-column-percent-basic",
@@ -1518,29 +1058,6 @@
     "updatedAt": "2026-06-23T16:09:05.933Z"
   },
   {
-    "id": "antv-column-stacked-column-background",
-    "library": "antv",
-    "title": "column stacked column-background",
-    "titleEn": "column stacked column-background",
-    "description": "column stacked column-background 示例（来自 AntV G2Plot 官方文档）",
-    "category": "柱状图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "柱状图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/column/stacked/demo",
-    "sortOrder": 63,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-column-stacked-column-background.webp",
-    "createdAt": "2026-06-23T11:25:51.445Z",
-    "updatedAt": "2026-06-23T16:09:05.934Z"
-  },
-  {
     "id": "antv-column-stacked-connect-area",
     "library": "antv",
     "title": "column stacked connect-area",
@@ -1585,29 +1102,6 @@
     "thumbnail": "/chart-thumbs/antv-component-annotation-image-annotation.webp",
     "createdAt": "2026-06-23T09:08:37.197Z",
     "updatedAt": "2026-06-23T16:09:05.938Z"
-  },
-  {
-    "id": "antv-component-annotation-line-annotation-accurate",
-    "library": "antv",
-    "title": "component annotation line-annotation-accurate",
-    "titleEn": "component annotation line-annotation-accurate",
-    "description": "component annotation line-annotation-accurate 示例（来自 AntV G2Plot 官方文档）",
-    "category": "annotation",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "annotation"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/component/annotation/demo",
-    "sortOrder": 66,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-component-annotation-line-annotation-accurate.webp",
-    "createdAt": "2026-06-23T11:25:51.453Z",
-    "updatedAt": "2026-06-23T16:09:05.942Z"
   },
   {
     "id": "antv-component-annotation-line-annotation",
@@ -1723,29 +1217,6 @@
     "thumbnail": "/chart-thumbs/antv-component-annotation-text-annotation1.webp",
     "createdAt": "2026-06-23T09:08:37.206Z",
     "updatedAt": "2026-06-23T16:09:05.672Z"
-  },
-  {
-    "id": "antv-component-annotation-text-annotation2",
-    "library": "antv",
-    "title": "component annotation text-annotation2",
-    "titleEn": "component annotation text-annotation2",
-    "description": "component annotation text-annotation2 示例（来自 AntV G2Plot 官方文档）",
-    "category": "annotation",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "annotation"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/component/annotation/demo",
-    "sortOrder": 72,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-component-annotation-text-annotation2.webp",
-    "createdAt": "2026-06-23T09:08:37.209Z",
-    "updatedAt": "2026-06-23T16:09:06.134Z"
   },
   {
     "id": "antv-component-label-custom-label",
@@ -2001,52 +1472,6 @@
     "updatedAt": "2026-06-23T16:09:06.041Z"
   },
   {
-    "id": "antv-dual-axes-column-line-demo-more-1",
-    "library": "antv",
-    "title": "dual-axes column-line demo-more-1",
-    "titleEn": "dual-axes column-line demo-more-1",
-    "description": "dual-axes column-line demo-more-1 示例（来自 AntV G2Plot 官方文档）",
-    "category": "column-line",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "column-line"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/column-line/demo",
-    "sortOrder": 84,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-dual-axes-column-line-demo-more-1.webp",
-    "createdAt": "2026-06-23T09:08:37.242Z",
-    "updatedAt": "2026-06-23T16:09:05.678Z"
-  },
-  {
-    "id": "antv-dual-axes-column-line-pattern",
-    "library": "antv",
-    "title": "dual-axes column-line pattern",
-    "titleEn": "dual-axes column-line pattern",
-    "description": "dual-axes column-line pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "column-line",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "column-line"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/column-line/demo",
-    "sortOrder": 85,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-dual-axes-column-line-pattern.webp",
-    "createdAt": "2026-06-23T09:08:37.245Z",
-    "updatedAt": "2026-06-23T16:09:06.142Z"
-  },
-  {
     "id": "antv-dual-axes-column-line-range-column-line",
     "library": "antv",
     "title": "dual-axes column-line range-column-line",
@@ -2139,29 +1564,6 @@
     "updatedAt": "2026-06-23T16:09:05.681Z"
   },
   {
-    "id": "antv-dual-axes-dual-line-dual-multi-line",
-    "library": "antv",
-    "title": "dual-axes dual-line dual-multi-line",
-    "titleEn": "dual-axes dual-line dual-multi-line",
-    "description": "dual-axes dual-line dual-multi-line 示例（来自 AntV G2Plot 官方文档）",
-    "category": "dual-line",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "dual-line"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/dual-line/demo",
-    "sortOrder": 90,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-dual-axes-dual-line-dual-multi-line.webp",
-    "createdAt": "2026-06-23T09:08:37.260Z",
-    "updatedAt": "2026-06-23T16:09:06.042Z"
-  },
-  {
     "id": "antv-dual-axes-dual-line-dual-step-line",
     "library": "antv",
     "title": "dual-axes dual-line dual-step-line",
@@ -2229,29 +1631,6 @@
     "thumbnail": "/chart-thumbs/antv-dual-axes-grouped-column-line-grouped-column-line.webp",
     "createdAt": "2026-06-23T09:08:37.283Z",
     "updatedAt": "2026-06-23T16:09:05.686Z"
-  },
-  {
-    "id": "antv-dual-axes-grouped-column-line-grouped-column-multi-line",
-    "library": "antv",
-    "title": "dual-axes grouped-column-line grouped-column-multi-line",
-    "titleEn": "dual-axes grouped-column-line grouped-column-multi-line",
-    "description": "dual-axes grouped-column-line grouped-column-multi-line 示例（来自 AntV G2Plot 官方文档）",
-    "category": "grouped-column-line",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "grouped-column-line"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/grouped-column-line/demo",
-    "sortOrder": 94,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-dual-axes-grouped-column-line-grouped-column-multi-line.webp",
-    "createdAt": "2026-06-23T09:08:37.287Z",
-    "updatedAt": "2026-06-23T16:09:06.049Z"
   },
   {
     "id": "antv-dual-axes-grouped-column-line-pattern-with-callback",
@@ -2344,29 +1723,6 @@
     "thumbnail": "/chart-thumbs/antv-dual-axes-stacked-column-line-stacked-column-line.webp",
     "createdAt": "2026-06-23T09:08:37.299Z",
     "updatedAt": "2026-06-23T16:09:05.691Z"
-  },
-  {
-    "id": "antv-dual-axes-stacked-column-line-stacked-column-multi-line",
-    "library": "antv",
-    "title": "dual-axes stacked-column-line stacked-column-multi-line",
-    "titleEn": "dual-axes stacked-column-line stacked-column-multi-line",
-    "description": "dual-axes stacked-column-line stacked-column-multi-line 示例（来自 AntV G2Plot 官方文档）",
-    "category": "stacked-column-line",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "stacked-column-line"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/stacked-column-line/demo",
-    "sortOrder": 99,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-dual-axes-stacked-column-line-stacked-column-multi-line.webp",
-    "createdAt": "2026-06-23T09:08:37.302Z",
-    "updatedAt": "2026-06-23T16:09:06.146Z"
   },
   {
     "id": "antv-dual-axes-stacked-column-line-stacked-percent-column-line",
@@ -2505,52 +1861,6 @@
     "thumbnail": "/chart-thumbs/antv-dynamic-plots-brush-advanced-brush1.webp",
     "createdAt": "2026-06-23T11:25:51.606Z",
     "updatedAt": "2026-06-23T16:09:06.150Z"
-  },
-  {
-    "id": "antv-dynamic-plots-brush-advanced-brush2",
-    "library": "antv",
-    "title": "dynamic-plots brush advanced-brush2",
-    "titleEn": "dynamic-plots brush advanced-brush2",
-    "description": "dynamic-plots brush advanced-brush2 示例（来自 AntV G2Plot 官方文档）",
-    "category": "brush",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "brush"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dynamic-plots/brush/demo",
-    "sortOrder": 108,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-dynamic-plots-brush-advanced-brush2.webp",
-    "createdAt": "2026-06-23T11:25:51.611Z",
-    "updatedAt": "2026-06-23T16:09:06.151Z"
-  },
-  {
-    "id": "antv-dynamic-plots-brush-advanced-brush3",
-    "library": "antv",
-    "title": "dynamic-plots brush advanced-brush3",
-    "titleEn": "dynamic-plots brush advanced-brush3",
-    "description": "dynamic-plots brush advanced-brush3 示例（来自 AntV G2Plot 官方文档）",
-    "category": "brush",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "brush"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dynamic-plots/brush/demo",
-    "sortOrder": 109,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-dynamic-plots-brush-advanced-brush3.webp",
-    "createdAt": "2026-06-23T09:08:37.339Z",
-    "updatedAt": "2026-06-23T16:09:06.169Z"
   },
   {
     "id": "antv-dynamic-plots-brush-bar-brush",
@@ -2829,29 +2139,6 @@
     "updatedAt": "2026-06-23T16:09:06.174Z"
   },
   {
-    "id": "antv-heatmap-basic-pattern",
-    "library": "antv",
-    "title": "heatmap basic pattern",
-    "titleEn": "heatmap basic pattern",
-    "description": "heatmap basic pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "热力图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "热力图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/heatmap/basic/demo",
-    "sortOrder": 123,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-heatmap-basic-pattern.webp",
-    "createdAt": "2026-06-23T11:25:51.696Z",
-    "updatedAt": "2026-06-23T16:09:06.175Z"
-  },
-  {
     "id": "antv-heatmap-basic-polar",
     "library": "antv",
     "title": "heatmap basic polar",
@@ -2898,29 +2185,6 @@
     "updatedAt": "2026-06-23T16:09:06.176Z"
   },
   {
-    "id": "antv-heatmap-basic-size",
-    "library": "antv",
-    "title": "heatmap basic size",
-    "titleEn": "heatmap basic size",
-    "description": "heatmap basic size 示例（来自 AntV G2Plot 官方文档）",
-    "category": "热力图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "热力图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/heatmap/basic/demo",
-    "sortOrder": 126,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-heatmap-basic-size.webp",
-    "createdAt": "2026-06-23T11:25:51.707Z",
-    "updatedAt": "2026-06-23T16:09:06.177Z"
-  },
-  {
     "id": "antv-heatmap-density-basic",
     "library": "antv",
     "title": "heatmap density basic",
@@ -2942,75 +2206,6 @@
     "thumbnail": "/chart-thumbs/antv-heatmap-density-basic.webp",
     "createdAt": "2026-06-23T11:25:51.711Z",
     "updatedAt": "2026-06-23T16:09:06.178Z"
-  },
-  {
-    "id": "antv-line-basic-custom-marker",
-    "library": "antv",
-    "title": "line basic custom-marker",
-    "titleEn": "line basic custom-marker",
-    "description": "line basic custom-marker 示例（来自 AntV G2Plot 官方文档）",
-    "category": "折线图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "折线图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/line/basic/demo",
-    "sortOrder": 128,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-line-basic-custom-marker.webp",
-    "createdAt": "2026-06-23T09:08:37.357Z",
-    "updatedAt": "2026-06-23T16:09:05.702Z"
-  },
-  {
-    "id": "antv-line-basic-line-annotation",
-    "library": "antv",
-    "title": "line basic line-annotation",
-    "titleEn": "line basic line-annotation",
-    "description": "line basic line-annotation 示例（来自 AntV G2Plot 官方文档）",
-    "category": "折线图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "折线图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/line/basic/demo",
-    "sortOrder": 129,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-line-basic-line-annotation.webp",
-    "createdAt": "2026-06-23T11:25:51.715Z",
-    "updatedAt": "2026-06-23T16:09:06.178Z"
-  },
-  {
-    "id": "antv-line-basic-line-point-style",
-    "library": "antv",
-    "title": "line basic line-point-style",
-    "titleEn": "line basic line-point-style",
-    "description": "line basic line-point-style 示例（来自 AntV G2Plot 官方文档）",
-    "category": "折线图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "折线图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/line/basic/demo",
-    "sortOrder": 130,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-line-basic-line-point-style.webp",
-    "createdAt": "2026-06-23T09:08:37.360Z",
-    "updatedAt": "2026-06-23T16:09:06.179Z"
   },
   {
     "id": "antv-line-basic-line-slider",
@@ -3174,29 +2369,6 @@
     "updatedAt": "2026-06-23T16:09:06.184Z"
   },
   {
-    "id": "antv-line-multiple-line-grid",
-    "library": "antv",
-    "title": "年份",
-    "titleEn": "年份",
-    "description": "年份 示例（来自 AntV G2Plot 官方文档）",
-    "category": "折线图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "折线图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/line/multiple/demo",
-    "sortOrder": 138,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-line-multiple-line-grid.webp",
-    "createdAt": "2026-06-23T11:25:51.757Z",
-    "updatedAt": "2026-06-23T16:09:06.184Z"
-  },
-  {
     "id": "antv-line-multiple-line-label",
     "library": "antv",
     "title": "line multiple line-label",
@@ -3243,29 +2415,6 @@
     "updatedAt": "2026-06-23T16:09:05.840Z"
   },
   {
-    "id": "antv-line-multiple-marker-active",
-    "library": "antv",
-    "title": "line multiple marker-active",
-    "titleEn": "line multiple marker-active",
-    "description": "line multiple marker-active 示例（来自 AntV G2Plot 官方文档）",
-    "category": "折线图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "折线图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/line/multiple/demo",
-    "sortOrder": 141,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-line-multiple-marker-active.webp",
-    "createdAt": "2026-06-23T11:25:51.766Z",
-    "updatedAt": "2026-06-23T16:09:05.887Z"
-  },
-  {
     "id": "antv-line-multiple-style-callback",
     "library": "antv",
     "title": "line multiple style-callback",
@@ -3287,29 +2436,6 @@
     "thumbnail": "/chart-thumbs/antv-line-multiple-style-callback.webp",
     "createdAt": "2026-06-23T11:25:51.769Z",
     "updatedAt": "2026-06-23T16:09:05.940Z"
-  },
-  {
-    "id": "antv-line-scenario-derived-measures-line",
-    "library": "antv",
-    "title": "line scenario derived-measures-line",
-    "titleEn": "line scenario derived-measures-line",
-    "description": "line scenario derived-measures-line 示例（来自 AntV G2Plot 官方文档）",
-    "category": "折线图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "折线图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/line/scenario/demo",
-    "sortOrder": 143,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-line-scenario-derived-measures-line.webp",
-    "createdAt": "2026-06-23T11:25:51.772Z",
-    "updatedAt": "2026-06-23T16:09:05.978Z"
   },
   {
     "id": "antv-line-scenario-multiple-measures-line",
@@ -3471,29 +2597,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-bidirectional-bar-layout.webp",
     "createdAt": "2026-06-23T09:08:37.398Z",
     "updatedAt": "2026-06-23T16:09:05.722Z"
-  },
-  {
-    "id": "antv-more-plots-bidirectional-bar-vertical-label",
-    "library": "antv",
-    "title": "more-plots bidirectional-bar vertical-label",
-    "titleEn": "more-plots bidirectional-bar vertical-label",
-    "description": "more-plots bidirectional-bar vertical-label 示例（来自 AntV G2Plot 官方文档）",
-    "category": "bidirectional-bar",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "bidirectional-bar"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/bidirectional-bar/demo",
-    "sortOrder": 151,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-bidirectional-bar-vertical-label.webp",
-    "createdAt": "2026-06-23T09:08:37.400Z",
-    "updatedAt": "2026-06-23T16:09:06.071Z"
   },
   {
     "id": "antv-more-plots-box-basic",
@@ -3749,29 +2852,6 @@
     "updatedAt": "2026-06-23T16:09:05.693Z"
   },
   {
-    "id": "antv-more-plots-funnel-basic-transpose",
-    "library": "antv",
-    "title": "more-plots funnel basic-transpose",
-    "titleEn": "more-plots funnel basic-transpose",
-    "description": "more-plots funnel basic-transpose 示例（来自 AntV G2Plot 官方文档）",
-    "category": "funnel",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "funnel"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/funnel/demo",
-    "sortOrder": 163,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-funnel-basic-transpose.webp",
-    "createdAt": "2026-06-23T09:08:37.438Z",
-    "updatedAt": "2026-06-23T16:09:06.189Z"
-  },
-  {
     "id": "antv-more-plots-funnel-basic",
     "library": "antv",
     "title": "more-plots funnel basic",
@@ -3793,29 +2873,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-funnel-basic.webp",
     "createdAt": "2026-06-23T09:08:37.441Z",
     "updatedAt": "2026-06-23T16:09:05.732Z"
-  },
-  {
-    "id": "antv-more-plots-funnel-compare-transpose",
-    "library": "antv",
-    "title": "more-plots funnel compare-transpose",
-    "titleEn": "more-plots funnel compare-transpose",
-    "description": "more-plots funnel compare-transpose 示例（来自 AntV G2Plot 官方文档）",
-    "category": "funnel",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "funnel"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/funnel/demo",
-    "sortOrder": 165,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-funnel-compare-transpose.webp",
-    "createdAt": "2026-06-23T09:08:37.443Z",
-    "updatedAt": "2026-06-23T16:09:06.072Z"
   },
   {
     "id": "antv-more-plots-funnel-compare",
@@ -3885,29 +2942,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-funnel-dynamic-height.webp",
     "createdAt": "2026-06-23T09:08:37.450Z",
     "updatedAt": "2026-06-23T16:09:06.081Z"
-  },
-  {
-    "id": "antv-more-plots-funnel-facet-transpose",
-    "library": "antv",
-    "title": "more-plots funnel facet-transpose",
-    "titleEn": "more-plots funnel facet-transpose",
-    "description": "more-plots funnel facet-transpose 示例（来自 AntV G2Plot 官方文档）",
-    "category": "funnel",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "funnel"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/funnel/demo",
-    "sortOrder": 169,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-funnel-facet-transpose.webp",
-    "createdAt": "2026-06-23T09:08:37.452Z",
-    "updatedAt": "2026-06-23T16:09:06.085Z"
   },
   {
     "id": "antv-more-plots-funnel-facet",
@@ -4002,29 +3036,6 @@
     "updatedAt": "2026-06-23T16:09:06.193Z"
   },
   {
-    "id": "antv-more-plots-histogram-binWidth",
-    "library": "antv",
-    "title": "more-plots histogram binWidth",
-    "titleEn": "more-plots histogram binWidth",
-    "description": "more-plots histogram binWidth 示例（来自 AntV G2Plot 官方文档）",
-    "category": "histogram",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "histogram"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/histogram/demo",
-    "sortOrder": 174,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-histogram-binWidth.webp",
-    "createdAt": "2026-06-23T09:08:37.465Z",
-    "updatedAt": "2026-06-23T16:09:06.194Z"
-  },
-  {
     "id": "antv-more-plots-histogram-stack",
     "library": "antv",
     "title": "more-plots histogram stack",
@@ -4046,29 +3057,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-histogram-stack.webp",
     "createdAt": "2026-06-23T11:25:51.893Z",
     "updatedAt": "2026-06-23T16:09:06.195Z"
-  },
-  {
-    "id": "antv-more-plots-radar-area-alternate-grid",
-    "library": "antv",
-    "title": "more-plots radar area-alternate-grid",
-    "titleEn": "more-plots radar area-alternate-grid",
-    "description": "more-plots radar area-alternate-grid 示例（来自 AntV G2Plot 官方文档）",
-    "category": "radar",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "radar"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/radar/demo",
-    "sortOrder": 176,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-radar-area-alternate-grid.webp",
-    "createdAt": "2026-06-23T11:25:51.896Z",
-    "updatedAt": "2026-06-23T16:09:06.094Z"
   },
   {
     "id": "antv-more-plots-radar-area-grid",
@@ -4140,29 +3128,6 @@
     "updatedAt": "2026-06-23T16:09:06.195Z"
   },
   {
-    "id": "antv-more-plots-radar-line-alternate-grid",
-    "library": "antv",
-    "title": "more-plots radar line-alternate-grid",
-    "titleEn": "more-plots radar line-alternate-grid",
-    "description": "more-plots radar line-alternate-grid 示例（来自 AntV G2Plot 官方文档）",
-    "category": "radar",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "radar"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/radar/demo",
-    "sortOrder": 180,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-radar-line-alternate-grid.webp",
-    "createdAt": "2026-06-23T11:25:51.910Z",
-    "updatedAt": "2026-06-23T16:09:06.196Z"
-  },
-  {
     "id": "antv-more-plots-radar-line-grid",
     "library": "antv",
     "title": "more-plots radar line-grid",
@@ -4232,29 +3197,6 @@
     "updatedAt": "2026-06-23T16:09:06.198Z"
   },
   {
-    "id": "antv-more-plots-radial-bar-background",
-    "library": "antv",
-    "title": "more-plots radial-bar background",
-    "titleEn": "more-plots radial-bar background",
-    "description": "more-plots radial-bar background 示例（来自 AntV G2Plot 官方文档）",
-    "category": "radial-bar",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "radial-bar"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/radial-bar/demo",
-    "sortOrder": 184,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-radial-bar-background.webp",
-    "createdAt": "2026-06-23T09:08:37.493Z",
-    "updatedAt": "2026-06-23T16:09:06.198Z"
-  },
-  {
     "id": "antv-more-plots-radial-bar-basic",
     "library": "antv",
     "title": "more-plots radial-bar basic",
@@ -4276,29 +3218,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-radial-bar-basic.webp",
     "createdAt": "2026-06-23T09:08:37.497Z",
     "updatedAt": "2026-06-23T16:09:05.749Z"
-  },
-  {
-    "id": "antv-more-plots-radial-bar-color",
-    "library": "antv",
-    "title": "more-plots radial-bar color",
-    "titleEn": "more-plots radial-bar color",
-    "description": "more-plots radial-bar color 示例（来自 AntV G2Plot 官方文档）",
-    "category": "radial-bar",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "radial-bar"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/radial-bar/demo",
-    "sortOrder": 186,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-radial-bar-color.webp",
-    "createdAt": "2026-06-23T09:08:37.500Z",
-    "updatedAt": "2026-06-23T16:09:06.201Z"
   },
   {
     "id": "antv-more-plots-radial-bar-grouped",
@@ -4416,29 +3335,6 @@
     "updatedAt": "2026-06-23T16:09:06.220Z"
   },
   {
-    "id": "antv-more-plots-stock-custom-color",
-    "library": "antv",
-    "title": "more-plots stock custom-color",
-    "titleEn": "more-plots stock custom-color",
-    "description": "more-plots stock custom-color 示例（来自 AntV G2Plot 官方文档）",
-    "category": "stock",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "stock"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/stock/demo",
-    "sortOrder": 192,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-stock-custom-color.webp",
-    "createdAt": "2026-06-23T11:25:51.954Z",
-    "updatedAt": "2026-06-23T16:09:06.221Z"
-  },
-  {
     "id": "antv-more-plots-stock-custom-crosshairs",
     "library": "antv",
     "title": "more-plots stock custom-crosshairs",
@@ -4531,29 +3427,6 @@
     "updatedAt": "2026-06-23T16:09:05.339Z"
   },
   {
-    "id": "antv-more-plots-stock-meta-alias",
-    "library": "antv",
-    "title": "more-plots stock meta-alias",
-    "titleEn": "more-plots stock meta-alias",
-    "description": "more-plots stock meta-alias 示例（来自 AntV G2Plot 官方文档）",
-    "category": "stock",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "stock"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/stock/demo",
-    "sortOrder": 197,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-stock-meta-alias.webp",
-    "createdAt": "2026-06-23T11:25:51.966Z",
-    "updatedAt": "2026-06-23T16:09:05.350Z"
-  },
-  {
     "id": "antv-more-plots-stock-slider",
     "library": "antv",
     "title": "more-plots stock slider",
@@ -4621,52 +3494,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-sunburst-basic.webp",
     "createdAt": "2026-06-23T11:25:51.992Z",
     "updatedAt": "2026-06-23T16:09:05.572Z"
-  },
-  {
-    "id": "antv-more-plots-sunburst-basic2",
-    "library": "antv",
-    "title": "more-plots sunburst basic2",
-    "titleEn": "more-plots sunburst basic2",
-    "description": "more-plots sunburst basic2 示例（来自 AntV G2Plot 官方文档）",
-    "category": "sunburst",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "sunburst"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/sunburst/demo",
-    "sortOrder": 201,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-sunburst-basic2.webp",
-    "createdAt": "2026-06-23T11:25:51.995Z",
-    "updatedAt": "2026-06-23T16:09:05.588Z"
-  },
-  {
-    "id": "antv-more-plots-sunburst-color-field",
-    "library": "antv",
-    "title": "more-plots sunburst color-field",
-    "titleEn": "more-plots sunburst color-field",
-    "description": "more-plots sunburst color-field 示例（来自 AntV G2Plot 官方文档）",
-    "category": "sunburst",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "sunburst"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/sunburst/demo",
-    "sortOrder": 202,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-sunburst-color-field.webp",
-    "createdAt": "2026-06-23T11:25:51.997Z",
-    "updatedAt": "2026-06-23T16:09:05.589Z"
   },
   {
     "id": "antv-more-plots-sunburst-color",
@@ -4784,29 +3611,6 @@
     "updatedAt": "2026-06-23T16:09:06.222Z"
   },
   {
-    "id": "antv-more-plots-sunburst-tooltip-fields",
-    "library": "antv",
-    "title": "more-plots sunburst tooltip-fields",
-    "titleEn": "more-plots sunburst tooltip-fields",
-    "description": "more-plots sunburst tooltip-fields 示例（来自 AntV G2Plot 官方文档）",
-    "category": "sunburst",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "sunburst"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/sunburst/demo",
-    "sortOrder": 208,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-sunburst-tooltip-fields.webp",
-    "createdAt": "2026-06-23T11:25:52.021Z",
-    "updatedAt": "2026-06-23T16:09:06.223Z"
-  },
-  {
     "id": "antv-more-plots-venn-basic",
     "library": "antv",
     "title": "more-plots venn basic",
@@ -4828,29 +3632,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-venn-basic.webp",
     "createdAt": "2026-06-23T09:08:37.536Z",
     "updatedAt": "2026-06-23T16:09:05.751Z"
-  },
-  {
-    "id": "antv-more-plots-venn-blend-mode",
-    "library": "antv",
-    "title": "more-plots venn blend-mode",
-    "titleEn": "more-plots venn blend-mode",
-    "description": "more-plots venn blend-mode 示例（来自 AntV G2Plot 官方文档）",
-    "category": "venn",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "venn"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/venn/demo",
-    "sortOrder": 213,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-venn-blend-mode.webp",
-    "createdAt": "2026-06-23T09:08:37.539Z",
-    "updatedAt": "2026-06-23T16:09:06.227Z"
   },
   {
     "id": "antv-more-plots-venn-color",
@@ -4899,52 +3680,6 @@
     "updatedAt": "2026-06-23T16:09:06.229Z"
   },
   {
-    "id": "antv-more-plots-venn-element-active",
-    "library": "antv",
-    "title": "more-plots venn element-active",
-    "titleEn": "more-plots venn element-active",
-    "description": "more-plots venn element-active 示例（来自 AntV G2Plot 官方文档）",
-    "category": "venn",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "venn"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/venn/demo",
-    "sortOrder": 216,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-venn-element-active.webp",
-    "createdAt": "2026-06-23T09:08:37.544Z",
-    "updatedAt": "2026-06-23T16:09:05.742Z"
-  },
-  {
-    "id": "antv-more-plots-venn-element-highlight",
-    "library": "antv",
-    "title": "more-plots venn element-highlight",
-    "titleEn": "more-plots venn element-highlight",
-    "description": "more-plots venn element-highlight 示例（来自 AntV G2Plot 官方文档）",
-    "category": "venn",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "venn"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/venn/demo",
-    "sortOrder": 217,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-venn-element-highlight.webp",
-    "createdAt": "2026-06-23T09:08:37.546Z",
-    "updatedAt": "2026-06-23T16:09:05.744Z"
-  },
-  {
     "id": "antv-more-plots-venn-interaction",
     "library": "antv",
     "title": "more-plots venn interaction",
@@ -4989,52 +3724,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-venn-label.webp",
     "createdAt": "2026-06-23T09:08:37.555Z",
     "updatedAt": "2026-06-23T16:09:06.229Z"
-  },
-  {
-    "id": "antv-more-plots-venn-legend-active",
-    "library": "antv",
-    "title": "more-plots venn legend-active",
-    "titleEn": "more-plots venn legend-active",
-    "description": "more-plots venn legend-active 示例（来自 AntV G2Plot 官方文档）",
-    "category": "venn",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "venn"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/venn/demo",
-    "sortOrder": 220,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-venn-legend-active.webp",
-    "createdAt": "2026-06-23T09:08:37.557Z",
-    "updatedAt": "2026-06-23T16:09:06.230Z"
-  },
-  {
-    "id": "antv-more-plots-venn-legend-highlight",
-    "library": "antv",
-    "title": "more-plots venn legend-highlight",
-    "titleEn": "more-plots venn legend-highlight",
-    "description": "more-plots venn legend-highlight 示例（来自 AntV G2Plot 官方文档）",
-    "category": "venn",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "venn"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/venn/demo",
-    "sortOrder": 221,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-venn-legend-highlight.webp",
-    "createdAt": "2026-06-23T09:08:37.560Z",
-    "updatedAt": "2026-06-23T16:09:05.770Z"
   },
   {
     "id": "antv-more-plots-venn-tooltip",
@@ -5129,29 +3818,6 @@
     "updatedAt": "2026-06-23T16:09:06.231Z"
   },
   {
-    "id": "antv-more-plots-violin-tooltip",
-    "library": "antv",
-    "title": "more-plots violin tooltip",
-    "titleEn": "more-plots violin tooltip",
-    "description": "more-plots violin tooltip 示例（来自 AntV G2Plot 官方文档）",
-    "category": "violin",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "violin"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/violin/demo",
-    "sortOrder": 226,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-violin-tooltip.webp",
-    "createdAt": "2026-06-23T11:25:52.100Z",
-    "updatedAt": "2026-06-23T16:09:06.232Z"
-  },
-  {
     "id": "antv-more-plots-waterfall-absolute-label",
     "library": "antv",
     "title": "more-plots waterfall absolute-label",
@@ -5173,29 +3839,6 @@
     "thumbnail": "/chart-thumbs/antv-more-plots-waterfall-absolute-label.webp",
     "createdAt": "2026-06-23T09:08:37.585Z",
     "updatedAt": "2026-06-23T16:09:06.232Z"
-  },
-  {
-    "id": "antv-more-plots-waterfall-annotation",
-    "library": "antv",
-    "title": "more-plots waterfall annotation",
-    "titleEn": "more-plots waterfall annotation",
-    "description": "more-plots waterfall annotation 示例（来自 AntV G2Plot 官方文档）",
-    "category": "waterfall",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "waterfall"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/waterfall/demo",
-    "sortOrder": 228,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-waterfall-annotation.webp",
-    "createdAt": "2026-06-23T09:08:37.588Z",
-    "updatedAt": "2026-06-23T16:09:06.235Z"
   },
   {
     "id": "antv-more-plots-waterfall-basic",
@@ -5313,52 +3956,6 @@
     "updatedAt": "2026-06-23T16:09:06.092Z"
   },
   {
-    "id": "antv-more-plots-word-cloud-same-place",
-    "library": "antv",
-    "title": "more-plots word-cloud same-place",
-    "titleEn": "more-plots word-cloud same-place",
-    "description": "more-plots word-cloud same-place 示例（来自 AntV G2Plot 官方文档）",
-    "category": "word-cloud",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "word-cloud"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/more-plots/word-cloud/demo",
-    "sortOrder": 237,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-more-plots-word-cloud-same-place.webp",
-    "createdAt": "2026-06-23T11:25:52.150Z",
-    "updatedAt": "2026-06-23T16:09:06.122Z"
-  },
-  {
-    "id": "antv-pie-basic-basic",
-    "library": "antv",
-    "title": "pie basic basic",
-    "titleEn": "pie basic basic",
-    "description": "pie basic basic 示例（来自 AntV G2Plot 官方文档）",
-    "category": "饼图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "饼图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/pie/basic/demo",
-    "sortOrder": 238,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-pie-basic-basic.webp",
-    "createdAt": "2026-06-23T09:08:37.599Z",
-    "updatedAt": "2026-06-23T16:09:06.237Z"
-  },
-  {
     "id": "antv-pie-basic-legend-interaction",
     "library": "antv",
     "title": "pie basic legend-interaction",
@@ -5403,29 +4000,6 @@
     "thumbnail": "/chart-thumbs/antv-pie-basic-outer-label.webp",
     "createdAt": "2026-06-23T09:08:37.603Z",
     "updatedAt": "2026-06-23T16:09:06.238Z"
-  },
-  {
-    "id": "antv-pie-basic-pie-custome-label",
-    "library": "antv",
-    "title": "pie basic pie-custome-label",
-    "titleEn": "pie basic pie-custome-label",
-    "description": "pie basic pie-custome-label 示例（来自 AntV G2Plot 官方文档）",
-    "category": "饼图",
-    "loaderKind": "component",
-    "tags": [
-      "antv",
-      "g2plot",
-      "饼图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/pie/basic/demo",
-    "sortOrder": 241,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-pie-basic-pie-custome-label.webp",
-    "createdAt": "2026-06-23T09:08:37.605Z",
-    "updatedAt": "2026-06-23T23:15:15.056Z"
   },
   {
     "id": "antv-pie-basic-pie-texture",
@@ -5520,52 +4094,6 @@
     "updatedAt": "2026-06-23T16:09:06.240Z"
   },
   {
-    "id": "antv-pie-donut-statistics",
-    "library": "antv",
-    "title": "pie donut statistics",
-    "titleEn": "pie donut statistics",
-    "description": "pie donut statistics 示例（来自 AntV G2Plot 官方文档）",
-    "category": "饼图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "饼图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/pie/donut/demo",
-    "sortOrder": 246,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-pie-donut-statistics.webp",
-    "createdAt": "2026-06-23T09:08:37.637Z",
-    "updatedAt": "2026-06-23T16:09:05.781Z"
-  },
-  {
-    "id": "antv-plugin-basic-hill-column",
-    "library": "antv",
-    "title": "plugin basic hill-column",
-    "titleEn": "plugin basic hill-column",
-    "description": "plugin basic hill-column 示例（来自 AntV G2Plot 官方文档）",
-    "category": "basic",
-    "loaderKind": "component",
-    "tags": [
-      "antv",
-      "g2plot",
-      "basic"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/plugin/basic/demo",
-    "sortOrder": 251,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-plugin-basic-hill-column.webp",
-    "createdAt": "2026-06-23T09:08:37.640Z",
-    "updatedAt": "2026-06-23T23:15:15.098Z"
-  },
-  {
     "id": "antv-plugin-custom-pattern-pattern1",
     "library": "antv",
     "title": "plugin custom-pattern pattern1",
@@ -5612,29 +4140,6 @@
     "updatedAt": "2026-06-23T16:09:06.095Z"
   },
   {
-    "id": "antv-plugin-custom-pattern-pattern3",
-    "library": "antv",
-    "title": "plugin custom-pattern pattern3",
-    "titleEn": "plugin custom-pattern pattern3",
-    "description": "plugin custom-pattern pattern3 示例（来自 AntV G2Plot 官方文档）",
-    "category": "custom-pattern",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "custom-pattern"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/plugin/custom-pattern/demo",
-    "sortOrder": 254,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-plugin-custom-pattern-pattern3.webp",
-    "createdAt": "2026-06-23T09:08:37.648Z",
-    "updatedAt": "2026-06-23T16:09:06.248Z"
-  },
-  {
     "id": "antv-plugin-custom-shape-bar-custom-shape",
     "library": "antv",
     "title": "plugin custom-shape bar-custom-shape",
@@ -5656,29 +4161,6 @@
     "thumbnail": "/chart-thumbs/antv-plugin-custom-shape-bar-custom-shape.webp",
     "createdAt": "2026-06-23T09:08:37.651Z",
     "updatedAt": "2026-06-23T16:09:06.095Z"
-  },
-  {
-    "id": "antv-plugin-custom-shape-conversion-bar-shape",
-    "library": "antv",
-    "title": "plugin custom-shape conversion-bar-shape",
-    "titleEn": "plugin custom-shape conversion-bar-shape",
-    "description": "plugin custom-shape conversion-bar-shape 示例（来自 AntV G2Plot 官方文档）",
-    "category": "custom-shape",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "custom-shape"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/plugin/custom-shape/demo",
-    "sortOrder": 256,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-plugin-custom-shape-conversion-bar-shape.webp",
-    "createdAt": "2026-06-23T09:08:37.654Z",
-    "updatedAt": "2026-06-23T16:09:06.249Z"
   },
   {
     "id": "antv-plugin-custom-shape-pie-custom-shape",
@@ -5819,29 +4301,6 @@
     "updatedAt": "2026-06-23T16:09:06.271Z"
   },
   {
-    "id": "antv-plugin-pattern-area-pattern",
-    "library": "antv",
-    "title": "plugin pattern area-pattern",
-    "titleEn": "plugin pattern area-pattern",
-    "description": "plugin pattern area-pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "pattern",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "pattern"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/plugin/pattern/demo",
-    "sortOrder": 275,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-plugin-pattern-area-pattern.webp",
-    "createdAt": "2026-06-23T09:08:37.701Z",
-    "updatedAt": "2026-06-23T16:17:36.405Z"
-  },
-  {
     "id": "antv-plugin-pattern-bar-pattern",
     "library": "antv",
     "title": "plugin pattern bar-pattern",
@@ -5886,52 +4345,6 @@
     "thumbnail": "/chart-thumbs/antv-plugin-pattern-donut-pattern.webp",
     "createdAt": "2026-06-23T09:08:37.706Z",
     "updatedAt": "2026-06-23T16:09:06.273Z"
-  },
-  {
-    "id": "antv-plugin-pattern-group-column-pattern",
-    "library": "antv",
-    "title": "plugin pattern group-column-pattern",
-    "titleEn": "plugin pattern group-column-pattern",
-    "description": "plugin pattern group-column-pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "pattern",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "pattern"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/plugin/pattern/demo",
-    "sortOrder": 278,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-plugin-pattern-group-column-pattern.webp",
-    "createdAt": "2026-06-23T09:08:37.709Z",
-    "updatedAt": "2026-06-23T16:09:05.795Z"
-  },
-  {
-    "id": "antv-plugin-pattern-heatmap-cookie-pattern",
-    "library": "antv",
-    "title": "plugin pattern heatmap-cookie-pattern",
-    "titleEn": "plugin pattern heatmap-cookie-pattern",
-    "description": "plugin pattern heatmap-cookie-pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "pattern",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "pattern"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/plugin/pattern/demo",
-    "sortOrder": 279,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-plugin-pattern-heatmap-cookie-pattern.webp",
-    "createdAt": "2026-06-23T11:25:52.312Z",
-    "updatedAt": "2026-06-23T16:09:06.275Z"
   },
   {
     "id": "antv-plugin-pattern-heatmap-pattern",
@@ -6049,29 +4462,6 @@
     "updatedAt": "2026-06-23T16:09:06.281Z"
   },
   {
-    "id": "antv-plugin-pattern-stacked-group-column-pattern",
-    "library": "antv",
-    "title": "plugin pattern stacked-group-column-pattern",
-    "titleEn": "plugin pattern stacked-group-column-pattern",
-    "description": "plugin pattern stacked-group-column-pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "pattern",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "pattern"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/plugin/pattern/demo",
-    "sortOrder": 285,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-plugin-pattern-stacked-group-column-pattern.webp",
-    "createdAt": "2026-06-23T11:25:52.341Z",
-    "updatedAt": "2026-06-23T16:09:06.282Z"
-  },
-  {
     "id": "antv-progress-plots-bullet-basic",
     "library": "antv",
     "title": "满意度",
@@ -6095,29 +4485,6 @@
     "updatedAt": "2026-06-23T16:09:05.798Z"
   },
   {
-    "id": "antv-progress-plots-bullet-color",
-    "library": "antv",
-    "title": "满意度",
-    "titleEn": "满意度",
-    "description": "满意度 示例（来自 AntV G2Plot 官方文档）",
-    "category": "bullet",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "bullet"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/bullet/demo",
-    "sortOrder": 287,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-bullet-color.webp",
-    "createdAt": "2026-06-23T09:08:37.740Z",
-    "updatedAt": "2026-06-23T16:09:05.800Z"
-  },
-  {
     "id": "antv-progress-plots-bullet-grouped",
     "library": "antv",
     "title": "重庆",
@@ -6139,29 +4506,6 @@
     "thumbnail": "/chart-thumbs/antv-progress-plots-bullet-grouped.webp",
     "createdAt": "2026-06-23T09:08:37.742Z",
     "updatedAt": "2026-06-23T16:09:06.282Z"
-  },
-  {
-    "id": "antv-progress-plots-bullet-layout",
-    "library": "antv",
-    "title": "满意度",
-    "titleEn": "满意度",
-    "description": "满意度 示例（来自 AntV G2Plot 官方文档）",
-    "category": "bullet",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "bullet"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/bullet/demo",
-    "sortOrder": 289,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-bullet-layout.webp",
-    "createdAt": "2026-06-23T09:08:37.745Z",
-    "updatedAt": "2026-06-23T16:09:06.283Z"
   },
   {
     "id": "antv-progress-plots-bullet-stacked",
@@ -6279,75 +4623,6 @@
     "updatedAt": "2026-06-23T16:09:06.097Z"
   },
   {
-    "id": "antv-progress-plots-gauge-custom-indicator2",
-    "library": "antv",
-    "title": "progress-plots gauge custom-indicator2",
-    "titleEn": "progress-plots gauge custom-indicator2",
-    "description": "progress-plots gauge custom-indicator2 示例（来自 AntV G2Plot 官方文档）",
-    "category": "gauge",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "gauge"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/gauge/demo",
-    "sortOrder": 295,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-gauge-custom-indicator2.webp",
-    "createdAt": "2026-06-23T09:08:37.761Z",
-    "updatedAt": "2026-06-23T16:09:06.098Z"
-  },
-  {
-    "id": "antv-progress-plots-gauge-custom-indicator3",
-    "library": "antv",
-    "title": "progress-plots gauge custom-indicator3",
-    "titleEn": "progress-plots gauge custom-indicator3",
-    "description": "progress-plots gauge custom-indicator3 示例（来自 AntV G2Plot 官方文档）",
-    "category": "gauge",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "gauge"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/gauge/demo",
-    "sortOrder": 296,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-gauge-custom-indicator3.webp",
-    "createdAt": "2026-06-23T09:08:37.764Z",
-    "updatedAt": "2026-06-23T16:09:06.286Z"
-  },
-  {
-    "id": "antv-progress-plots-gauge-custom-meter-step",
-    "library": "antv",
-    "title": "progress-plots gauge custom-meter-step",
-    "titleEn": "progress-plots gauge custom-meter-step",
-    "description": "progress-plots gauge custom-meter-step 示例（来自 AntV G2Plot 官方文档）",
-    "category": "gauge",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "gauge"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/gauge/demo",
-    "sortOrder": 297,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-gauge-custom-meter-step.webp",
-    "createdAt": "2026-06-23T09:08:37.783Z",
-    "updatedAt": "2026-06-23T16:09:06.288Z"
-  },
-  {
     "id": "antv-progress-plots-gauge-meter-gauge",
     "library": "antv",
     "title": "progress-plots gauge meter-gauge",
@@ -6440,29 +4715,6 @@
     "updatedAt": "2026-06-23T16:09:05.831Z"
   },
   {
-    "id": "antv-progress-plots-gauge-tooltip-gauge",
-    "library": "antv",
-    "title": "progress-plots gauge tooltip-gauge",
-    "titleEn": "progress-plots gauge tooltip-gauge",
-    "description": "progress-plots gauge tooltip-gauge 示例（来自 AntV G2Plot 官方文档）",
-    "category": "gauge",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "gauge"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/gauge/demo",
-    "sortOrder": 302,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-gauge-tooltip-gauge.webp",
-    "createdAt": "2026-06-23T09:08:37.796Z",
-    "updatedAt": "2026-06-23T16:09:05.834Z"
-  },
-  {
     "id": "antv-progress-plots-liquid-basic",
     "library": "antv",
     "title": "progress-plots liquid basic",
@@ -6532,29 +4784,6 @@
     "updatedAt": "2026-06-23T16:09:06.292Z"
   },
   {
-    "id": "antv-progress-plots-liquid-outline-style",
-    "library": "antv",
-    "title": "progress-plots liquid outline-style",
-    "titleEn": "progress-plots liquid outline-style",
-    "description": "progress-plots liquid outline-style 示例（来自 AntV G2Plot 官方文档）",
-    "category": "liquid",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "liquid"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/liquid/demo",
-    "sortOrder": 306,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-liquid-outline-style.webp",
-    "createdAt": "2026-06-23T09:08:37.805Z",
-    "updatedAt": "2026-06-23T16:09:06.099Z"
-  },
-  {
     "id": "antv-progress-plots-liquid-pattern",
     "library": "antv",
     "title": "progress-plots liquid pattern",
@@ -6599,29 +4828,6 @@
     "thumbnail": "/chart-thumbs/antv-progress-plots-liquid-rect.webp",
     "createdAt": "2026-06-23T09:08:37.810Z",
     "updatedAt": "2026-06-23T16:09:05.838Z"
-  },
-  {
-    "id": "antv-progress-plots-liquid-style",
-    "library": "antv",
-    "title": "progress-plots liquid style",
-    "titleEn": "progress-plots liquid style",
-    "description": "progress-plots liquid style 示例（来自 AntV G2Plot 官方文档）",
-    "category": "liquid",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "liquid"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/progress-plots/liquid/demo",
-    "sortOrder": 309,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-progress-plots-liquid-style.webp",
-    "createdAt": "2026-06-23T09:08:37.812Z",
-    "updatedAt": "2026-06-23T16:09:06.293Z"
   },
   {
     "id": "antv-relation-plots-chord-chord-population",
@@ -6854,29 +5060,6 @@
     "updatedAt": "2026-06-23T16:09:06.102Z"
   },
   {
-    "id": "antv-rose-basic-rose-pattern",
-    "library": "antv",
-    "title": "rose basic rose-pattern",
-    "titleEn": "rose basic rose-pattern",
-    "description": "rose basic rose-pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "玫瑰图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "玫瑰图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/rose/basic/demo",
-    "sortOrder": 320,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-rose-basic-rose-pattern.webp",
-    "createdAt": "2026-06-23T09:08:37.859Z",
-    "updatedAt": "2026-06-23T16:09:06.294Z"
-  },
-  {
     "id": "antv-rose-basic-rose-state",
     "library": "antv",
     "title": "rose basic rose-state",
@@ -6923,29 +5106,6 @@
     "updatedAt": "2026-06-23T16:09:06.300Z"
   },
   {
-    "id": "antv-rose-grouped-pattern",
-    "library": "antv",
-    "title": "rose grouped pattern",
-    "titleEn": "rose grouped pattern",
-    "description": "rose grouped pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "玫瑰图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "玫瑰图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/rose/grouped/demo",
-    "sortOrder": 323,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-rose-grouped-pattern.webp",
-    "createdAt": "2026-06-23T11:25:52.453Z",
-    "updatedAt": "2026-06-23T16:09:06.300Z"
-  },
-  {
     "id": "antv-rose-stacked-basic",
     "library": "antv",
     "title": "rose stacked basic",
@@ -6969,29 +5129,6 @@
     "updatedAt": "2026-06-23T16:09:05.847Z"
   },
   {
-    "id": "antv-scatter-bubble-axis-right",
-    "library": "antv",
-    "title": "scatter bubble axis-right",
-    "titleEn": "scatter bubble axis-right",
-    "description": "scatter bubble axis-right 示例（来自 AntV G2Plot 官方文档）",
-    "category": "散点图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "散点图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/scatter/bubble/demo",
-    "sortOrder": 325,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-scatter-bubble-axis-right.webp",
-    "createdAt": "2026-06-23T11:25:52.457Z",
-    "updatedAt": "2026-06-23T16:09:06.301Z"
-  },
-  {
     "id": "antv-scatter-bubble-bubble-3d",
     "library": "antv",
     "title": "scatter bubble bubble-3d",
@@ -7013,29 +5150,6 @@
     "thumbnail": "/chart-thumbs/antv-scatter-bubble-bubble-3d.webp",
     "createdAt": "2026-06-23T11:25:52.459Z",
     "updatedAt": "2026-06-23T16:09:06.301Z"
-  },
-  {
-    "id": "antv-scatter-bubble-quadrant-tooltip",
-    "library": "antv",
-    "title": "scatter bubble quadrant-tooltip",
-    "titleEn": "scatter bubble quadrant-tooltip",
-    "description": "scatter bubble quadrant-tooltip 示例（来自 AntV G2Plot 官方文档）",
-    "category": "散点图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "散点图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/scatter/bubble/demo",
-    "sortOrder": 327,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-scatter-bubble-quadrant-tooltip.webp",
-    "createdAt": "2026-06-23T09:08:37.889Z",
-    "updatedAt": "2026-06-23T16:09:06.302Z"
   },
   {
     "id": "antv-scatter-bubble-quadrant",
@@ -7151,29 +5265,6 @@
     "thumbnail": "/chart-thumbs/antv-scatter-scatter-line.webp",
     "createdAt": "2026-06-23T09:08:37.893Z",
     "updatedAt": "2026-06-23T16:09:06.325Z"
-  },
-  {
-    "id": "antv-scatter-scatter-mapping-color-and-shape",
-    "library": "antv",
-    "title": "scatter scatter mapping-color-and-shape",
-    "titleEn": "scatter scatter mapping-color-and-shape",
-    "description": "scatter scatter mapping-color-and-shape 示例（来自 AntV G2Plot 官方文档）",
-    "category": "散点图",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "散点图"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/scatter/scatter/demo",
-    "sortOrder": 333,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-scatter-scatter-mapping-color-and-shape.webp",
-    "createdAt": "2026-06-23T11:25:52.494Z",
-    "updatedAt": "2026-06-23T16:09:06.326Z"
   },
   {
     "id": "antv-tiny-progress-progress-style",
@@ -7337,29 +5428,6 @@
     "updatedAt": "2026-06-23T16:09:05.849Z"
   },
   {
-    "id": "antv-tiny-tiny-area-pattern",
-    "library": "antv",
-    "title": "tiny tiny-area pattern",
-    "titleEn": "tiny tiny-area pattern",
-    "description": "tiny tiny-area pattern 示例（来自 AntV G2Plot 官方文档）",
-    "category": "tiny-area",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "tiny-area"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/tiny/tiny-area/demo",
-    "sortOrder": 341,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-tiny-tiny-area-pattern.webp",
-    "createdAt": "2026-06-23T09:08:37.914Z",
-    "updatedAt": "2026-06-23T16:09:06.100Z"
-  },
-  {
     "id": "antv-tiny-tiny-column-basic-column",
     "library": "antv",
     "title": "tiny tiny-column basic-column",
@@ -7381,29 +5449,6 @@
     "thumbnail": "/chart-thumbs/antv-tiny-tiny-column-basic-column.webp",
     "createdAt": "2026-06-23T09:08:37.934Z",
     "updatedAt": "2026-06-23T16:09:05.695Z"
-  },
-  {
-    "id": "antv-tiny-tiny-column-column-annotation",
-    "library": "antv",
-    "title": "tiny tiny-column column-annotation",
-    "titleEn": "tiny tiny-column column-annotation",
-    "description": "tiny tiny-column column-annotation 示例（来自 AntV G2Plot 官方文档）",
-    "category": "tiny-column",
-    "loaderKind": "antv-config",
-    "tags": [
-      "antv",
-      "g2plot",
-      "tiny-column"
-    ],
-    "difficulty": "intermediate",
-    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/tiny/tiny-column/demo",
-    "sortOrder": 343,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/chart-thumbs/antv-tiny-tiny-column-column-annotation.webp",
-    "createdAt": "2026-06-23T09:08:37.937Z",
-    "updatedAt": "2026-06-23T16:09:06.333Z"
   },
   {
     "id": "antv-tiny-tiny-column-tiny-column-pattern",

@@ -14,28 +14,10 @@ export interface ChartExampleLocalMeta {
 
 export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
-    id: 'archive-custom-one-to-one-morph',
-    title: '一对一映射形变',
-    category: '自定义系列',
-    tags: ['自定义系列', '动画', '异步数据'],
-  },
-  {
     id: 'area-basic',
     title: '基础面积图',
     category: '折线图',
     tags: ['折线图'],
-  },
-  {
-    id: 'area-pieces',
-    title: '折线图区域高亮',
-    category: '折线图',
-    tags: ['折线图', '视觉映射', '标记线'],
-  },
-  {
-    id: 'area-rainfall',
-    title: '雨量流量关系图',
-    category: '折线图',
-    tags: ['折线图', '数据缩放', '提示框', '图例', '工具箱', '动画', '标记区域'],
   },
   {
     id: 'area-simple',
@@ -68,18 +50,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['柱状图', '提示框', '图例', '工具箱', '动画'],
   },
   {
-    id: 'bar-background',
-    title: '带背景色的柱状图',
-    category: '柱状图',
-    tags: ['柱状图'],
-  },
-  {
-    id: 'bar-breaks-brush',
-    title: '断轴上的柱状图（可刷选）',
-    category: '柱状图',
-    tags: ['柱状图', '提示框', '图例', '动画', '图形组件'],
-  },
-  {
     id: 'bar-breaks-simple',
     title: '断轴上的柱状图',
     category: '柱状图',
@@ -92,40 +62,16 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['柱状图', '提示框', '图例', '工具箱'],
   },
   {
-    id: 'bar-data-color',
-    title: '自定义单个柱子颜色',
-    category: '柱状图',
-    tags: ['柱状图'],
-  },
-  {
     id: 'bar-drilldown',
     title: '柱状图下钻动画',
     category: '柱状图',
     tags: ['柱状图', '动画', '图形组件'],
   },
   {
-    id: 'bar-gradient',
-    title: '特性示例：渐变色 阴影 点击缩放',
-    category: '柱状图',
-    tags: ['柱状图', '数据缩放', '图形组件'],
-  },
-  {
-    id: 'bar-label-rotation',
-    title: '柱状图标签旋转',
-    category: '柱状图',
-    tags: ['柱状图', '提示框', '图例', '工具箱'],
-  },
-  {
     id: 'bar-large',
     title: '大数据量柱图',
     category: '柱状图',
     tags: ['柱状图', '数据缩放', '提示框', '工具箱'],
-  },
-  {
-    id: 'bar-multi-drilldown',
-    title: '柱状图多层下钻动画',
-    category: '柱状图',
-    tags: ['柱状图', '动画', '图形组件'],
   },
   {
     id: 'bar-negative',
@@ -144,12 +90,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '极坐标柱状图标签',
     category: '柱状图',
     tags: ['柱状图', '提示框', '动画', '极坐标'],
-  },
-  {
-    id: 'bar-polar-label-tangential',
-    title: '极坐标柱状图标签',
-    category: '柱状图',
-    tags: ['柱状图', '提示框', '极坐标'],
   },
   {
     id: 'bar-polar-real-estate',
@@ -200,12 +140,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['柱状图'],
   },
   {
-    id: 'bar-stack-normalization-and-variation',
-    title: '堆叠柱状图的归一化和变化',
-    category: '柱状图',
-    tags: ['柱状图', '图例', '图形组件'],
-  },
-  {
     id: 'bar-stack-normalization',
     title: '堆叠柱状图的归一化',
     category: '柱状图',
@@ -218,22 +152,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['柱状图', '提示框', '图例', '标记线'],
   },
   {
-    id: 'bar-tick-align',
-    title: '坐标轴刻度与标签对齐',
-    category: '柱状图',
-    tags: ['柱状图', '提示框'],
-  },
-  {
     id: 'bar-waterfall',
     title: '瀑布图（柱状图模拟）',
     category: '柱状图',
     tags: ['柱状图', '提示框'],
-  },
-  {
-    id: 'bar-waterfall2',
-    title: '阶梯瀑布图（柱状图模拟）',
-    category: '柱状图',
-    tags: ['柱状图', '提示框', '图例'],
   },
   {
     id: 'bar-y-category-stack',
@@ -256,12 +178,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'boxplot-light-velocity',
     title: '基础盒须图',
-    category: '盒须图',
-    tags: ['盒须图', '提示框', '数据集'],
-  },
-  {
-    id: 'boxplot-light-velocity2',
-    title: '垂直方向盒须图',
     category: '盒须图',
     tags: ['盒须图', '提示框', '数据集'],
   },
@@ -308,22 +224,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['日历坐标', '提示框', '视觉映射', '日历'],
   },
   {
-    id: 'calendar-horizontal',
-    title: '横向日历图',
-    category: '日历坐标',
-    tags: ['日历坐标', '提示框', '视觉映射', '日历'],
-  },
-  {
     id: 'calendar-lunar',
     title: '农历日历图',
     category: '日历坐标',
     tags: ['日历坐标', '提示框', '视觉映射', '日历'],
-  },
-  {
-    id: 'calendar-pie',
-    title: '日历饼图',
-    category: '日历坐标',
-    tags: ['日历坐标', '提示框', '图例', '日历'],
   },
   {
     id: 'calendar-simple',
@@ -350,12 +254,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['K线图', '数据缩放', '提示框', '工具箱', '视觉映射', '数据集'],
   },
   {
-    id: 'candlestick-sh-2015',
-    title: '2015 年上证指数',
-    category: 'K线图',
-    tags: ['K线图', '数据缩放', '提示框', '图例', '动画'],
-  },
-  {
     id: 'candlestick-sh',
     title: '上证指数',
     category: 'K线图',
@@ -374,12 +272,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['K线图', '数据缩放', '提示框', '图例', '动画', '图形组件'],
   },
   {
-    id: 'chord-lineStyle-color',
-    title: '和弦图边的颜色',
-    category: '和弦图',
-    tags: ['和弦图', '提示框', '图例'],
-  },
-  {
     id: 'chord-minAngle',
     title: '和弦图 minAngle',
     category: '和弦图',
@@ -396,12 +288,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '和弦图样式',
     category: '和弦图',
     tags: ['和弦图', '提示框', '图例'],
-  },
-  {
-    id: 'circle-packing-with-d3',
-    title: '基于 d3 的圆形包络图',
-    category: '自定义系列',
-    tags: ['自定义系列', '提示框', '视觉映射', '数据集', '异步数据'],
   },
   {
     id: 'confidence-band',
@@ -470,12 +356,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['自定义系列', '提示框', '图例', '视觉映射', '极坐标'],
   },
   {
-    id: 'custom-profile',
-    title: '性能分析图',
-    category: '自定义系列',
-    tags: ['自定义系列', '数据缩放', '提示框', '图形组件'],
-  },
-  {
     id: 'custom-profit',
     title: '利润分布直方图',
     category: '自定义系列',
@@ -530,20 +410,8 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['数据集', '视觉映射'],
   },
   {
-    id: 'dataset-encode1',
-    title: '指定数据到坐标轴的映射',
-    category: '数据集',
-    tags: ['数据集', '数据缩放', '提示框', '图例', '工具箱', '异步数据'],
-  },
-  {
     id: 'dataset-link',
     title: '联动和共享数据集',
-    category: '数据集',
-    tags: ['数据集', '提示框', '图例'],
-  },
-  {
-    id: 'dataset-series-layout-by',
-    title: '系列按行和按列排布',
     category: '数据集',
     tags: ['数据集', '提示框', '图例'],
   },
@@ -590,12 +458,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['漏斗图', '提示框', '图例', '工具箱'],
   },
   {
-    id: 'funnel-customize',
-    title: '漏斗图',
-    category: '漏斗图',
-    tags: ['漏斗图', '提示框', '图例', '工具箱'],
-  },
-  {
     id: 'funnel-mutiple',
     title: '多漏斗图',
     category: '漏斗图',
@@ -620,20 +482,8 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['仪表盘', '提示框', '工具箱'],
   },
   {
-    id: 'gauge-clock',
-    title: '时钟仪表盘',
-    category: '仪表盘',
-    tags: ['仪表盘', '动画'],
-  },
-  {
     id: 'gauge-grade',
     title: '等级仪表盘',
-    category: '仪表盘',
-    tags: ['仪表盘'],
-  },
-  {
-    id: 'gauge-multi-title',
-    title: '多标题仪表盘',
     category: '仪表盘',
     tags: ['仪表盘'],
   },
@@ -662,12 +512,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['仪表盘'],
   },
   {
-    id: 'gauge-stage',
-    title: '阶段速度仪表盘',
-    category: '仪表盘',
-    tags: ['仪表盘'],
-  },
-  {
     id: 'gauge-temperature',
     title: '气温仪表盘',
     category: '仪表盘',
@@ -680,12 +524,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['仪表盘', '提示框'],
   },
   {
-    id: 'geo-beef-cuts',
-    title: '庖丁解牛',
-    category: '地图',
-    tags: ['地图', '提示框', '视觉映射', '地图注册', '异步数据'],
-  },
-  {
     id: 'geo-choropleth-scatter',
     title: '地理坐标系上的等值区划图和散点图',
     category: '地图',
@@ -694,18 +532,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'geo-graph',
     title: '地理坐标系上的关系图',
-    category: '地图',
-    tags: ['地图', '提示框', '地图注册', '异步数据'],
-  },
-  {
-    id: 'geo-organ',
-    title: '内脏数据（SVG）',
-    category: '地图',
-    tags: ['地图', '提示框', '地图注册', '异步数据'],
-  },
-  {
-    id: 'geo-seatmap-flight',
-    title: '航班选座（SVG）',
     category: '地图',
     tags: ['地图', '提示框', '地图注册', '异步数据'],
   },
@@ -728,12 +554,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['地图', '提示框', '图形组件', '地图注册', '异步数据'],
   },
   {
-    id: 'geo-svg-scatter-simple',
-    title: '散点图（SVG）',
-    category: '地图',
-    tags: ['地图', '提示框', '地图注册', '异步数据'],
-  },
-  {
     id: 'geo-svg-traffic',
     title: '交通（SVG）',
     category: '地图',
@@ -752,12 +572,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['3D 地理坐标'],
   },
   {
-    id: 'gl-global-wind-visualization-2',
-    title: 'Global Wind Visualization 2',
-    category: '粒子流图',
-    tags: ['bmap', '粒子流图', '视觉映射', '异步数据'],
-  },
-  {
     id: 'gl-global-wind-visualization',
     title: 'Global wind visualization',
     category: '粒子流图',
@@ -770,18 +584,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['地球仪'],
   },
   {
-    id: 'gl-globe-country-carousel',
-    title: 'Country Carousel',
-    category: '地球仪',
-    tags: ['地球仪', '动画'],
-  },
-  {
-    id: 'gl-globe-displacement',
-    title: '地形位移',
-    category: '地球仪',
-    tags: ['地球仪'],
-  },
-  {
     id: 'gl-globe-echarts-gl-hello-world',
     title: 'ECharts GL 入门',
     category: '地球仪',
@@ -790,12 +592,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'gl-globe-layers',
     title: '地球图层',
-    category: '地球仪',
-    tags: ['地球仪'],
-  },
-  {
-    id: 'gl-globe-moon',
-    title: '月球',
     category: '地球仪',
     tags: ['地球仪'],
   },
@@ -842,12 +638,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['3D 地图', '地图注册', '异步数据'],
   },
   {
-    id: 'gl-map3d-wood-map',
-    title: '木质世界地图',
-    category: '3D 地图',
-    tags: ['3D 地图', '异步数据'],
-  },
-  {
     id: 'graph-circular-layout',
     title: '悲惨世界人物关系图(环形布局)',
     category: '关系图',
@@ -866,28 +656,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['关系图', '提示框', '图例', '异步数据'],
   },
   {
-    id: 'graph-force2',
-    title: '力引导布局',
-    category: '关系图',
-    tags: ['关系图', '动画'],
-  },
-  {
-    id: 'graph-grid',
-    title: '笛卡尔坐标系上的 Graph',
-    category: '关系图',
-    tags: ['关系图', '提示框'],
-  },
-  {
     id: 'graph-label-overlap',
     title: '关系图自动隐藏重叠标签',
     category: '关系图',
     tags: ['关系图', '提示框', '图例', '异步数据'],
-  },
-  {
-    id: 'graph-life-expectancy',
-    title: '预期寿命',
-    category: '关系图',
-    tags: ['关系图', '数据缩放', '图例', '工具箱', '视觉映射', '动画', '异步数据'],
   },
   {
     id: 'graph-npm',
@@ -914,12 +686,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['关系图', '提示框', '图例', '动画', '异步数据'],
   },
   {
-    id: 'graphic-loading',
-    title: '加载动画',
-    category: '图形组件',
-    tags: ['图形组件'],
-  },
-  {
     id: 'graphic-stroke-animation',
     title: '关键帧描边动画',
     category: '图形组件',
@@ -944,12 +710,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['热力图', '提示框', '视觉映射'],
   },
   {
-    id: 'heatmap-large-piecewise',
-    title: '热力图 - 颜色的离散映射',
-    category: '热力图',
-    tags: ['热力图', '提示框', '视觉映射', '动画'],
-  },
-  {
     id: 'heatmap-large',
     title: '热力图 - 2w 数据',
     category: '热力图',
@@ -958,12 +718,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'intraday-breaks-1',
     title: '断轴上的日内走势图',
-    category: 'K线图',
-    tags: ['K线图', '数据缩放', '提示框'],
-  },
-  {
-    id: 'intraday-breaks-2',
-    title: '断轴上的日内走势图 (II)',
     category: 'K线图',
     tags: ['K线图', '数据缩放', '提示框'],
   },
@@ -980,18 +734,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['折线图', '数据缩放', '提示框', '图形组件'],
   },
   {
-    id: 'line-easing',
-    title: '缓动函数可视化',
-    category: '折线图',
-    tags: ['折线图', '动画'],
-  },
-  {
-    id: 'line-fisheye-lens',
-    title: '折线图鱼眼放大',
-    category: '折线图',
-    tags: ['折线图', '提示框', '图例', '动画', '图形组件'],
-  },
-  {
     id: 'line-function',
     title: '函数绘图',
     category: '折线图',
@@ -1002,12 +744,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '折线图的渐变',
     category: '折线图',
     tags: ['折线图', '提示框', '视觉映射'],
-  },
-  {
-    id: 'line-graphic',
-    title: '自定义图形组件',
-    category: '折线图',
-    tags: ['折线图', '提示框', '图例', '图形组件'],
   },
   {
     id: 'line-in-cartesian-coordinate-system',
@@ -1046,22 +782,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['折线图', '提示框', '图例', '极坐标'],
   },
   {
-    id: 'line-polar2',
-    title: '极坐标双数值轴',
-    category: '折线图',
-    tags: ['折线图', '提示框', '图例', '动画', '极坐标'],
-  },
-  {
     id: 'line-race',
     title: '动态排序折线图',
     category: '折线图',
     tags: ['折线图', '提示框', '动画', '数据集', '异步数据'],
-  },
-  {
-    id: 'line-sections',
-    title: '一天用电量分布',
-    category: '折线图',
-    tags: ['折线图', '提示框', '工具箱', '视觉映射', '标记区域'],
   },
   {
     id: 'line-simple',
@@ -1092,18 +816,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '自定义折线图样式',
     category: '折线图',
     tags: ['折线图'],
-  },
-  {
-    id: 'line-tooltip-touch',
-    title: '移动端上的 dataZoom 和 tooltip',
-    category: '折线图',
-    tags: ['折线图', '数据缩放', '提示框', '图例', '工具箱', '图形组件'],
-  },
-  {
-    id: 'line-y-category',
-    title: '垂直折线图（Y轴为类目轴）',
-    category: '折线图',
-    tags: ['折线图', '提示框', '图例'],
   },
   {
     id: 'lines-airline',
@@ -1160,28 +872,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['矩阵图', '视觉映射'],
   },
   {
-    id: 'matrix-correlation-scatter',
-    title: '相关矩阵（散点图）',
-    category: '矩阵图',
-    tags: ['矩阵图', '视觉映射'],
-  },
-  {
-    id: 'matrix-covariance',
-    title: '协方差矩阵',
-    category: '矩阵图',
-    tags: ['矩阵图', '提示框', '视觉映射'],
-  },
-  {
     id: 'matrix-graph',
     title: '矩阵布局下的关系图',
     category: '矩阵图',
     tags: ['矩阵图', '图形组件'],
-  },
-  {
-    id: 'matrix-grid-layout',
-    title: '矩阵中响应式网格布局',
-    category: '矩阵图',
-    tags: ['矩阵图', '提示框'],
   },
   {
     id: 'matrix-mbti',
@@ -1212,12 +906,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '简单的矩阵图',
     category: '矩阵图',
     tags: ['矩阵图', '视觉映射'],
-  },
-  {
-    id: 'matrix-sparkline',
-    title: '矩阵中的微型折线图',
-    category: '矩阵图',
-    tags: ['矩阵图', '数据缩放', '提示框'],
   },
   {
     id: 'matrix-stock',
@@ -1262,22 +950,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['平行坐标', '提示框', '图例', '视觉映射'],
   },
   {
-    id: 'parallel-nutrients',
-    title: '营养结构（平行坐标）',
-    category: '平行坐标',
-    tags: ['平行坐标', '提示框', '视觉映射', '动画', '异步数据'],
-  },
-  {
     id: 'parallel-simple',
     title: '基础平行坐标',
     category: '平行坐标',
     tags: ['平行坐标'],
-  },
-  {
-    id: 'pictorialBar-bar-transition',
-    title: '象形主图变形为柱状图',
-    category: '象形柱图',
-    tags: ['象形柱图', '提示框', '图例', '动画'],
   },
   {
     id: 'pictorialBar-body-fill',
@@ -1296,12 +972,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '森林的增长',
     category: '象形柱图',
     tags: ['象形柱图', '动画'],
-  },
-  {
-    id: 'pictorialBar-hill',
-    title: '圣诞愿望清单和山峰高度',
-    category: '象形柱图',
-    tags: ['象形柱图', '提示框', '图例', '动画', '标记线'],
   },
   {
     id: 'pictorialBar-spirit',
@@ -1326,12 +996,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '饼图标签对齐',
     category: '饼图',
     tags: ['饼图'],
-  },
-  {
-    id: 'pie-borderRadius',
-    title: '圆角环形图',
-    category: '饼图',
-    tags: ['饼图', '提示框', '图例'],
   },
   {
     id: 'pie-custom',
@@ -1370,12 +1034,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['饼图', '提示框', '图例'],
   },
   {
-    id: 'pie-padAngle',
-    title: '饼图扇区间隙',
-    category: '饼图',
-    tags: ['饼图', '提示框', '图例'],
-  },
-  {
     id: 'pie-parliament-transition',
     title: '自定义议会图与饼图过渡动画',
     category: '自定义系列',
@@ -1392,12 +1050,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '富文本标签',
     category: '饼图',
     tags: ['饼图', '提示框', '图例'],
-  },
-  {
-    id: 'pie-roseType-simple',
-    title: '基础南丁格尔玫瑰图',
-    category: '饼图',
-    tags: ['饼图', '图例', '工具箱'],
   },
   {
     id: 'pie-roseType',
@@ -1448,12 +1100,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['雷达图', '图例'],
   },
   {
-    id: 'radar2',
-    title: '浏览器占比变化',
-    category: '雷达图',
-    tags: ['雷达图', '提示框', '图例', '视觉映射'],
-  },
-  {
     id: 'sankey-energy',
     title: '桑基图渐变色边',
     category: '桑基图',
@@ -1472,18 +1118,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['桑基图', '提示框', '异步数据'],
   },
   {
-    id: 'sankey-nodeAlign-left',
-    title: '桑基图左对齐布局',
-    category: '桑基图',
-    tags: ['桑基图', '提示框', '异步数据'],
-  },
-  {
-    id: 'sankey-nodeAlign-right',
-    title: '桑基图右对齐布局',
-    category: '桑基图',
-    tags: ['桑基图', '提示框', '动画', '异步数据'],
-  },
-  {
     id: 'sankey-simple',
     title: '基础桑基图',
     category: '桑基图',
@@ -1494,12 +1128,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: '垂直方向的桑基图',
     category: '桑基图',
     tags: ['桑基图', '提示框', '动画'],
-  },
-  {
-    id: 'scatter-aggregate-bar',
-    title: '散点图聚合为柱状图动画',
-    category: '散点图',
-    tags: ['散点图'],
   },
   {
     id: 'scatter-anscombe-quartet',
@@ -1522,12 +1150,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'scatter-jitter',
     title: '带抖动的散点图',
-    category: '散点图',
-    tags: ['散点图'],
-  },
-  {
-    id: 'scatter-label-align-right',
-    title: '散点图标签顶部对齐',
     category: '散点图',
     tags: ['散点图'],
   },
@@ -1568,22 +1190,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['散点图', '数据缩放', '提示框', '视觉映射', '动画', '异步数据'],
   },
   {
-    id: 'scatter-nutrients',
-    title: '营养分布散点图',
-    category: '散点图',
-    tags: ['散点图', '视觉映射', '动画', '异步数据'],
-  },
-  {
     id: 'scatter-painter-choice',
     title: '历代绘画大师的色彩运用',
     category: '散点图',
     tags: ['散点图', '异步数据'],
-  },
-  {
-    id: 'scatter-polar-punchCard',
-    title: 'GitHub 打卡气泡图（极坐标）',
-    category: '散点图',
-    tags: ['散点图', '提示框', '图例', '动画', '极坐标'],
   },
   {
     id: 'scatter-punchCard',
@@ -1610,12 +1220,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['散点图', '提示框', '视觉映射', '异步数据'],
   },
   {
-    id: 'scatter-symbol-morph',
-    title: '散点图变形动画',
-    category: '散点图',
-    tags: ['散点图'],
-  },
-  {
     id: 'scatter-weight',
     title: '男性女性身高体重分布',
     category: '散点图',
@@ -1634,20 +1238,8 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['旭日图'],
   },
   {
-    id: 'sunburst-borderRadius',
-    title: '圆角旭日图',
-    category: '旭日图',
-    tags: ['旭日图'],
-  },
-  {
     id: 'sunburst-drink',
     title: '饮品风味分类',
-    category: '旭日图',
-    tags: ['旭日图'],
-  },
-  {
-    id: 'sunburst-label-rotate',
-    title: '旭日图标签旋转',
     category: '旭日图',
     tags: ['旭日图'],
   },
@@ -1700,12 +1292,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['树图', '提示框', '动画', '异步数据'],
   },
   {
-    id: 'tree-orient-right-left',
-    title: '从右到左树状图',
-    category: '树图',
-    tags: ['树图', '提示框', '动画', '异步数据'],
-  },
-  {
     id: 'tree-polyline',
     title: '折线树图',
     category: '树图',
@@ -1714,12 +1300,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'tree-radial',
     title: '径向树状图',
-    category: '树图',
-    tags: ['树图', '提示框', '动画', '异步数据'],
-  },
-  {
-    id: 'tree-vertical',
-    title: '从上到下树状图',
     category: '树图',
     tags: ['树图', '提示框', '动画', '异步数据'],
   },
@@ -1734,12 +1314,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     title: 'ECharts 配置项查询分布',
     category: '矩形树图',
     tags: ['矩形树图', '提示框', '异步数据'],
-  },
-  {
-    id: 'treemap-obama',
-    title: '3.7 万亿美元支出构成',
-    category: '矩形树图',
-    tags: ['矩形树图', '提示框', '图例', '异步数据'],
   },
   {
     id: 'treemap-show-parent',
@@ -1760,64 +1334,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['矩形树图', '动画', '异步数据'],
   },
   {
-    id: 'treemap-visual',
-    title: '映射为渐变色',
-    category: '矩形树图',
-    tags: ['矩形树图', '提示框', '异步数据'],
-  },
-  {
-    id: 'watermark',
-    title: '水印 - ECharts 下载统计',
-    category: '柱状图',
-    tags: [
-      '柱状图',
-      '数据缩放',
-      '提示框',
-      '图例',
-      '工具箱',
-      '视觉映射',
-      '图形组件',
-      '标记线',
-      '标记点',
-      '时间线',
-      '极坐标',
-    ],
-  },
-  {
     id: 'wind-barb',
     title: '风向图',
     category: '自定义系列',
     tags: ['自定义系列', '数据缩放', '提示框', '视觉映射', '异步数据'],
-  },
-  {
-    id: "archive-custom-aggregate-scatter-bar",
-    title: "聚合分割形变（散点图 - 柱状图）",
-    category: "自定义系列",
-    tags: ["自定义系列", "提示框", "视觉映射", "动画", "数据集", "异步数据"],
-  },
-  {
-    id: "archive-custom-aggregate-scatter-cluster",
-    title: "聚合分割形变（散点图聚类）",
-    category: "自定义系列",
-    tags: ["自定义系列", "提示框", "动画", "数据集", "异步数据"],
-  },
-  {
-    id: "archive-custom-aggregate-scatter-pie",
-    title: "聚合分割形变（散点图 - 饼图）",
-    category: "自定义系列",
-    tags: ["自定义系列", "提示框", "视觉映射", "动画", "数据集", "异步数据"],
-  },
-  {
-    id: "archive-custom-combine-separate-morph",
-    title: "聚合分割形变",
-    category: "自定义系列",
-    tags: ["自定义系列", "提示框", "动画", "数据集", "异步数据"],
-  },
-  {
-    id: "archive-custom-story-transition",
-    title: "极简场景变换示例",
-    category: "自定义系列",
-    tags: ["自定义系列", "提示框", "动画", "数据集", "异步数据"],
   },
   {
     id: "bar-histogram",
@@ -1856,24 +1376,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ["3D 柱状图", "提示框", "视觉映射", "动画", "3D"],
   },
   {
-    id: "gl-bar3d-myth",
-    title: "Bar3D - 星云",
-    category: "3D 柱状图",
-    tags: ["3D 柱状图", "提示框", "3D"],
-  },
-  {
-    id: "gl-bar3d-noise-modified-from-marpi-demo",
-    title: "基于 marpi 示例修改的噪声效果",
-    category: "3D 柱状图",
-    tags: ["3D 柱状图", "提示框", "工具箱", "视觉映射", "动画", "3D"],
-  },
-  {
-    id: "gl-bar3d-punch-card",
-    title: "Bar3D - 打卡统计柱状图",
-    category: "3D 柱状图",
-    tags: ["3D 柱状图", "提示框", "视觉映射", "图形组件", "3D"],
-  },
-  {
     id: "gl-bar3d-simplex-noise",
     title: "Bar3D - 单纯形噪声",
     category: "3D 柱状图",
@@ -1904,12 +1406,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ["地球仪", "图形组件", "异步数据"],
   },
   {
-    id: "gl-image-surface-sushuang",
-    title: "Image Surface Sushuang",
-    category: "3D 曲面图",
-    tags: ["3D 曲面图", "提示框"],
-  },
-  {
     id: "gl-image-to-bar3d",
     title: "图像转三维柱状图",
     category: "3D 柱状图",
@@ -1924,12 +1420,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: "gl-lines3d-airline-on-globe",
     title: "Airline on Globe",
-    category: "3D 路径图",
-    tags: ["3D 路径图", "异步数据"],
-  },
-  {
-    id: "gl-lines3d-flights-gl",
-    title: "Flights GL",
     category: "3D 路径图",
     tags: ["3D 路径图", "异步数据"],
   },
@@ -1982,22 +1472,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ["3D 散点图", "视觉映射", "异步数据"],
   },
   {
-    id: "gl-scatter3d-orthographic",
-    title: "三维散点图 - 正交投影",
-    category: "3D 散点图",
-    tags: ["3D 散点图", "视觉映射", "图形组件"],
-  },
-  {
     id: "gl-scatter3d-scatter",
     title: "三维散点图和散点矩阵结合使用",
     category: "3D 散点图",
     tags: ["3D 散点图", "提示框", "数据集", "异步数据"],
-  },
-  {
-    id: "gl-scatter3d-simplex-noise",
-    title: "三维散点图 - 单纯形噪声",
-    category: "3D 散点图",
-    tags: ["3D 散点图", "视觉映射"],
   },
   {
     id: "gl-scatter3d",
@@ -2036,28 +1514,10 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ["3D 柱状图", "3D"],
   },
   {
-    id: "gl-surface-breather",
-    title: "Breather",
-    category: "3D 曲面图",
-    tags: ["3D 曲面图", "提示框", "工具箱", "视觉映射"],
-  },
-  {
-    id: "gl-surface-golden-rose",
-    title: "Golden Rose",
-    category: "3D 曲面图",
-    tags: ["3D 曲面图", "工具箱", "图形组件"],
-  },
-  {
     id: "gl-surface-leather",
     title: "皮革材质",
     category: "3D 曲面图",
     tags: ["3D 曲面图", "图形组件"],
-  },
-  {
-    id: "gl-surface-mollusc-shell",
-    title: "Mollusc Shell",
-    category: "3D 曲面图",
-    tags: ["3D 曲面图", "提示框", "视觉映射"],
   },
   {
     id: "gl-surface-theme-roses",
@@ -2078,34 +1538,16 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
     tags: ["3D 柱状图", "提示框", "视觉映射", "3D"],
   },
   {
-    id: "scatter-clustering-process",
-    title: "聚合过程可视化",
-    category: "散点图",
-    tags: ["散点图", "提示框", "动画", "时间线"],
-  },
-  {
     id: "scatter-clustering",
     title: "数据聚合",
     category: "散点图",
     tags: ["散点图", "提示框", "视觉映射", "数据集"],
   },
   {
-    id: "scatter-exponential-regression",
-    title: "指数回归（使用统计插件）",
-    category: "散点图",
-    tags: ["散点图", "提示框", "数据集"],
-  },
-  {
     id: "scatter-linear-regression",
     title: "线性回归（使用统计插件）",
     category: "散点图",
     tags: ["散点图", "提示框", "图例", "数据集"],
-  },
-  {
-    id: "scatter-logarithmic-regression",
-    title: "对数回归（使用统计插件）",
-    category: "散点图",
-    tags: ["散点图", "提示框", "图例", "视觉映射", "数据集"],
   },
   {
     id: "scatter-polynomial-regression",
@@ -2118,12 +1560,6 @@ export const echartsLocalManifest: ChartExampleLocalMeta[] = [
 export const echartsLocalIds: Set<string> = new Set(echartsLocalManifest.map((m) => m.id))
 
 export const antvLocalManifest: ChartExampleLocalMeta[] = [
-  {
-    id: 'antv-area-basic-basic-annotation',
-    title: 'area basic basic-annotation',
-    category: '面积图',
-    tags: ['antv', 'g2plot', '面积图'],
-  },
   {
     id: 'antv-line-basic',
     title: '基础折线图',
@@ -2141,12 +1577,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     title: '基础柱状图',
     category: '柱状图',
     tags: ['antv', 'g2plot', 'column'],
-  },
-  {
-    id: 'antv-area-basic-basic-slider',
-    title: 'area basic basic-slider',
-    category: '面积图',
-    tags: ['antv', 'g2plot', '面积图'],
   },
   {
     id: 'antv-pie-basic',
@@ -2179,12 +1609,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '面积图'],
   },
   {
-    id: 'antv-area-percent-pattern',
-    title: 'area percent pattern',
-    category: '面积图',
-    tags: ['antv', 'g2plot', '面积图'],
-  },
-  {
     id: 'antv-area-stacked-basic-slider',
     title: 'area stacked basic-slider',
     category: '面积图',
@@ -2197,12 +1621,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '面积图'],
   },
   {
-    id: 'antv-bar-basic-bar-background',
-    title: 'bar basic bar-background',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
     id: 'antv-bar-basic-basic',
     title: 'bar basic basic',
     category: '柱状图',
@@ -2211,12 +1629,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-bar-basic-color',
     title: 'bar basic color',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
-    id: 'antv-bar-basic-conversion-tag',
-    title: 'bar basic conversion-tag',
     category: '柱状图',
     tags: ['antv', 'g2plot', '柱状图'],
   },
@@ -2245,12 +1657,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '柱状图'],
   },
   {
-    id: 'antv-bar-basic-width-ratio',
-    title: 'bar basic width-ratio',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
     id: 'antv-bar-basic-width',
     title: 'bar basic width',
     category: '柱状图',
@@ -2259,24 +1665,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-bar-grouped-basic',
     title: 'bar grouped basic',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
-    id: 'antv-bar-grouped-corner-radius',
-    title: 'bar grouped corner-radius',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
-    id: 'antv-bar-grouped-dodge-padding',
-    title: 'bar grouped dodge-padding',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
-    id: 'antv-bar-grouped-interval-padding',
-    title: 'bar grouped interval-padding',
     category: '柱状图',
     tags: ['antv', 'g2plot', '柱状图'],
   },
@@ -2311,12 +1699,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '案例'],
   },
   {
-    id: 'antv-case-advanced-conversion-analysis-bar',
-    title: 'case advanced conversion-analysis-bar',
-    category: '案例',
-    tags: ['antv', 'g2plot', '案例'],
-  },
-  {
     id: 'antv-case-advanced-conversion-analysis',
     title: 'case advanced conversion-analysis',
     category: '案例',
@@ -2331,24 +1713,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-case-interactions-element-selected',
     title: 'case interactions element-selected',
-    category: '案例',
-    tags: ['antv', 'g2plot', '案例'],
-  },
-  {
-    id: 'antv-case-interactions-funnel-element-selected',
-    title: 'case interactions funnel-element-selected',
-    category: '案例',
-    tags: ['antv', 'g2plot', '案例'],
-  },
-  {
-    id: 'antv-case-interactions-pie-element-selected',
-    title: 'case interactions pie-element-selected',
-    category: '案例',
-    tags: ['antv', 'g2plot', '案例'],
-  },
-  {
-    id: 'antv-case-statistical-scenario-compare-funnel',
-    title: 'case statistical-scenario compare-funnel',
     category: '案例',
     tags: ['antv', 'g2plot', '案例'],
   },
@@ -2377,12 +1741,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '柱状图'],
   },
   {
-    id: 'antv-column-basic-color',
-    title: 'column basic color',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
     id: 'antv-column-basic-conversion-tag',
     title: 'column basic conversion-tag',
     category: '柱状图',
@@ -2397,12 +1755,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-column-basic-region-annotation',
     title: 'column basic region-annotation',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
-    id: 'antv-column-basic-scrollbar',
-    title: 'column basic scrollbar',
     category: '柱状图',
     tags: ['antv', 'g2plot', '柱状图'],
   },
@@ -2431,18 +1783,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '柱状图'],
   },
   {
-    id: 'antv-column-grouped-corner-radius',
-    title: 'column grouped corner-radius',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
-    id: 'antv-column-grouped-dodge-padding',
-    title: 'column grouped dodge-padding',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
     id: 'antv-column-grouped-interval-padding',
     title: 'column grouped interval-padding',
     category: '柱状图',
@@ -2451,12 +1791,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-column-grouped-stacked',
     title: 'column grouped stacked',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
-    id: 'antv-column-grouped-stacked2',
-    title: 'column grouped stacked2',
     category: '柱状图',
     tags: ['antv', 'g2plot', '柱状图'],
   },
@@ -2491,12 +1825,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '柱状图'],
   },
   {
-    id: 'antv-column-stacked-column-background',
-    title: 'column stacked column-background',
-    category: '柱状图',
-    tags: ['antv', 'g2plot', '柱状图'],
-  },
-  {
     id: 'antv-column-stacked-connect-area',
     title: 'column stacked connect-area',
     category: '柱状图',
@@ -2505,12 +1833,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-component-annotation-image-annotation',
     title: 'component annotation image-annotation',
-    category: 'annotation',
-    tags: ['antv', 'g2plot', 'annotation'],
-  },
-  {
-    id: 'antv-component-annotation-line-annotation-accurate',
-    title: 'component annotation line-annotation-accurate',
     category: 'annotation',
     tags: ['antv', 'g2plot', 'annotation'],
   },
@@ -2541,12 +1863,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-component-annotation-text-annotation1',
     title: 'component annotation text-annotation1',
-    category: 'annotation',
-    tags: ['antv', 'g2plot', 'annotation'],
-  },
-  {
-    id: 'antv-component-annotation-text-annotation2',
-    title: 'component annotation text-annotation2',
     category: 'annotation',
     tags: ['antv', 'g2plot', 'annotation'],
   },
@@ -2611,18 +1927,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'column-line'],
   },
   {
-    id: 'antv-dual-axes-column-line-demo-more-1',
-    title: 'dual-axes column-line demo-more-1',
-    category: 'column-line',
-    tags: ['antv', 'g2plot', 'column-line'],
-  },
-  {
-    id: 'antv-dual-axes-column-line-pattern',
-    title: 'dual-axes column-line pattern',
-    category: 'column-line',
-    tags: ['antv', 'g2plot', 'column-line'],
-  },
-  {
     id: 'antv-dual-axes-column-line-range-column-line',
     title: 'dual-axes column-line range-column-line',
     category: 'column-line',
@@ -2647,12 +1951,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'dual-line'],
   },
   {
-    id: 'antv-dual-axes-dual-line-dual-multi-line',
-    title: 'dual-axes dual-line dual-multi-line',
-    category: 'dual-line',
-    tags: ['antv', 'g2plot', 'dual-line'],
-  },
-  {
     id: 'antv-dual-axes-dual-line-dual-step-line',
     title: 'dual-axes dual-line dual-step-line',
     category: 'dual-line',
@@ -2667,12 +1965,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-dual-axes-grouped-column-line-grouped-column-line',
     title: 'dual-axes grouped-column-line grouped-column-line',
-    category: 'grouped-column-line',
-    tags: ['antv', 'g2plot', 'grouped-column-line'],
-  },
-  {
-    id: 'antv-dual-axes-grouped-column-line-grouped-column-multi-line',
-    title: 'dual-axes grouped-column-line grouped-column-multi-line',
     category: 'grouped-column-line',
     tags: ['antv', 'g2plot', 'grouped-column-line'],
   },
@@ -2697,12 +1989,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-dual-axes-stacked-column-line-stacked-column-line',
     title: 'dual-axes stacked-column-line stacked-column-line',
-    category: 'stacked-column-line',
-    tags: ['antv', 'g2plot', 'stacked-column-line'],
-  },
-  {
-    id: 'antv-dual-axes-stacked-column-line-stacked-column-multi-line',
-    title: 'dual-axes stacked-column-line stacked-column-multi-line',
     category: 'stacked-column-line',
     tags: ['antv', 'g2plot', 'stacked-column-line'],
   },
@@ -2739,18 +2025,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-dynamic-plots-brush-advanced-brush1',
     title: 'dynamic-plots brush advanced-brush1',
-    category: 'brush',
-    tags: ['antv', 'g2plot', 'brush'],
-  },
-  {
-    id: 'antv-dynamic-plots-brush-advanced-brush2',
-    title: 'dynamic-plots brush advanced-brush2',
-    category: 'brush',
-    tags: ['antv', 'g2plot', 'brush'],
-  },
-  {
-    id: 'antv-dynamic-plots-brush-advanced-brush3',
-    title: 'dynamic-plots brush advanced-brush3',
     category: 'brush',
     tags: ['antv', 'g2plot', 'brush'],
   },
@@ -2821,12 +2095,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '热力图'],
   },
   {
-    id: 'antv-heatmap-basic-pattern',
-    title: 'heatmap basic pattern',
-    category: '热力图',
-    tags: ['antv', 'g2plot', '热力图'],
-  },
-  {
     id: 'antv-heatmap-basic-polar',
     title: 'heatmap basic polar',
     category: '热力图',
@@ -2839,34 +2107,10 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '热力图'],
   },
   {
-    id: 'antv-heatmap-basic-size',
-    title: 'heatmap basic size',
-    category: '热力图',
-    tags: ['antv', 'g2plot', '热力图'],
-  },
-  {
     id: 'antv-heatmap-density-basic',
     title: 'heatmap density basic',
     category: '热力图',
     tags: ['antv', 'g2plot', '热力图'],
-  },
-  {
-    id: 'antv-line-basic-custom-marker',
-    title: 'line basic custom-marker',
-    category: '折线图',
-    tags: ['antv', 'g2plot', '折线图'],
-  },
-  {
-    id: 'antv-line-basic-line-annotation',
-    title: 'line basic line-annotation',
-    category: '折线图',
-    tags: ['antv', 'g2plot', '折线图'],
-  },
-  {
-    id: 'antv-line-basic-line-point-style',
-    title: 'line basic line-point-style',
-    category: '折线图',
-    tags: ['antv', 'g2plot', '折线图'],
   },
   {
     id: 'antv-line-basic-line-slider',
@@ -2911,12 +2155,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '折线图'],
   },
   {
-    id: 'antv-line-scenario-derived-measures-line',
-    title: 'line scenario derived-measures-line',
-    category: '折线图',
-    tags: ['antv', 'g2plot', '折线图'],
-  },
-  {
     id: 'antv-line-scenario-multiple-measures-line',
     title: 'line scenario multiple-measures-line',
     category: '折线图',
@@ -2955,12 +2193,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-more-plots-bidirectional-bar-layout',
     title: 'more-plots bidirectional-bar layout',
-    category: 'bidirectional-bar',
-    tags: ['antv', 'g2plot', 'bidirectional-bar'],
-  },
-  {
-    id: 'antv-more-plots-bidirectional-bar-vertical-label',
-    title: 'more-plots bidirectional-bar vertical-label',
     category: 'bidirectional-bar',
     tags: ['antv', 'g2plot', 'bidirectional-bar'],
   },
@@ -3025,20 +2257,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'circle-packing'],
   },
   {
-    id: 'antv-more-plots-funnel-basic-transpose',
-    title: 'more-plots funnel basic-transpose',
-    category: 'funnel',
-    tags: ['antv', 'g2plot', 'funnel'],
-  },
-  {
     id: 'antv-more-plots-funnel-basic',
     title: 'more-plots funnel basic',
-    category: 'funnel',
-    tags: ['antv', 'g2plot', 'funnel'],
-  },
-  {
-    id: 'antv-more-plots-funnel-compare-transpose',
-    title: 'more-plots funnel compare-transpose',
     category: 'funnel',
     tags: ['antv', 'g2plot', 'funnel'],
   },
@@ -3057,12 +2277,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-more-plots-funnel-dynamic-height',
     title: 'more-plots funnel dynamic-height',
-    category: 'funnel',
-    tags: ['antv', 'g2plot', 'funnel'],
-  },
-  {
-    id: 'antv-more-plots-funnel-facet-transpose',
-    title: 'more-plots funnel facet-transpose',
     category: 'funnel',
     tags: ['antv', 'g2plot', 'funnel'],
   },
@@ -3091,22 +2305,10 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'histogram'],
   },
   {
-    id: 'antv-more-plots-histogram-binWidth',
-    title: 'more-plots histogram binWidth',
-    category: 'histogram',
-    tags: ['antv', 'g2plot', 'histogram'],
-  },
-  {
     id: 'antv-more-plots-histogram-stack',
     title: 'more-plots histogram stack',
     category: 'histogram',
     tags: ['antv', 'g2plot', 'histogram'],
-  },
-  {
-    id: 'antv-more-plots-radar-area-alternate-grid',
-    title: 'more-plots radar area-alternate-grid',
-    category: 'radar',
-    tags: ['antv', 'g2plot', 'radar'],
   },
   {
     id: 'antv-more-plots-radar-area-grid',
@@ -3123,12 +2325,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-more-plots-radar-basic',
     title: 'more-plots radar basic',
-    category: 'radar',
-    tags: ['antv', 'g2plot', 'radar'],
-  },
-  {
-    id: 'antv-more-plots-radar-line-alternate-grid',
-    title: 'more-plots radar line-alternate-grid',
     category: 'radar',
     tags: ['antv', 'g2plot', 'radar'],
   },
@@ -3151,20 +2347,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'radial-bar'],
   },
   {
-    id: 'antv-more-plots-radial-bar-background',
-    title: 'more-plots radial-bar background',
-    category: 'radial-bar',
-    tags: ['antv', 'g2plot', 'radial-bar'],
-  },
-  {
     id: 'antv-more-plots-radial-bar-basic',
     title: 'more-plots radial-bar basic',
-    category: 'radial-bar',
-    tags: ['antv', 'g2plot', 'radial-bar'],
-  },
-  {
-    id: 'antv-more-plots-radial-bar-color',
-    title: 'more-plots radial-bar color',
     category: 'radial-bar',
     tags: ['antv', 'g2plot', 'radial-bar'],
   },
@@ -3199,12 +2383,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'stock'],
   },
   {
-    id: 'antv-more-plots-stock-custom-color',
-    title: 'more-plots stock custom-color',
-    category: 'stock',
-    tags: ['antv', 'g2plot', 'stock'],
-  },
-  {
     id: 'antv-more-plots-stock-custom-crosshairs',
     title: 'more-plots stock custom-crosshairs',
     category: 'stock',
@@ -3229,12 +2407,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'stock'],
   },
   {
-    id: 'antv-more-plots-stock-meta-alias',
-    title: 'more-plots stock meta-alias',
-    category: 'stock',
-    tags: ['antv', 'g2plot', 'stock'],
-  },
-  {
     id: 'antv-more-plots-stock-slider',
     title: 'more-plots stock slider',
     category: 'stock',
@@ -3249,18 +2421,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-more-plots-sunburst-basic',
     title: 'more-plots sunburst basic',
-    category: 'sunburst',
-    tags: ['antv', 'g2plot', 'sunburst'],
-  },
-  {
-    id: 'antv-more-plots-sunburst-basic2',
-    title: 'more-plots sunburst basic2',
-    category: 'sunburst',
-    tags: ['antv', 'g2plot', 'sunburst'],
-  },
-  {
-    id: 'antv-more-plots-sunburst-color-field',
-    title: 'more-plots sunburst color-field',
     category: 'sunburst',
     tags: ['antv', 'g2plot', 'sunburst'],
   },
@@ -3295,26 +2455,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'venn'],
   },
   {
-    id: 'antv-more-plots-venn-blend-mode',
-    title: 'more-plots venn blend-mode',
-    category: 'venn',
-    tags: ['antv', 'g2plot', 'venn'],
-  },
-  {
     id: 'antv-more-plots-venn-color',
     title: 'more-plots venn color',
-    category: 'venn',
-    tags: ['antv', 'g2plot', 'venn'],
-  },
-  {
-    id: 'antv-more-plots-venn-element-active',
-    title: 'more-plots venn element-active',
-    category: 'venn',
-    tags: ['antv', 'g2plot', 'venn'],
-  },
-  {
-    id: 'antv-more-plots-venn-element-highlight',
-    title: 'more-plots venn element-highlight',
     category: 'venn',
     tags: ['antv', 'g2plot', 'venn'],
   },
@@ -3327,18 +2469,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-more-plots-venn-label',
     title: 'more-plots venn label',
-    category: 'venn',
-    tags: ['antv', 'g2plot', 'venn'],
-  },
-  {
-    id: 'antv-more-plots-venn-legend-active',
-    title: 'more-plots venn legend-active',
-    category: 'venn',
-    tags: ['antv', 'g2plot', 'venn'],
-  },
-  {
-    id: 'antv-more-plots-venn-legend-highlight',
-    title: 'more-plots venn legend-highlight',
     category: 'venn',
     tags: ['antv', 'g2plot', 'venn'],
   },
@@ -3367,20 +2497,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'violin'],
   },
   {
-    id: 'antv-more-plots-violin-tooltip',
-    title: 'more-plots violin tooltip',
-    category: 'violin',
-    tags: ['antv', 'g2plot', 'violin'],
-  },
-  {
     id: 'antv-more-plots-waterfall-absolute-label',
     title: 'more-plots waterfall absolute-label',
-    category: 'waterfall',
-    tags: ['antv', 'g2plot', 'waterfall'],
-  },
-  {
-    id: 'antv-more-plots-waterfall-annotation',
-    title: 'more-plots waterfall annotation',
     category: 'waterfall',
     tags: ['antv', 'g2plot', 'waterfall'],
   },
@@ -3415,18 +2533,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'word-cloud'],
   },
   {
-    id: 'antv-more-plots-word-cloud-same-place',
-    title: 'more-plots word-cloud same-place',
-    category: 'word-cloud',
-    tags: ['antv', 'g2plot', 'word-cloud'],
-  },
-  {
-    id: 'antv-pie-basic-basic',
-    title: 'pie basic basic',
-    category: '饼图',
-    tags: ['antv', 'g2plot', '饼图'],
-  },
-  {
     id: 'antv-pie-basic-legend-interaction',
     title: 'pie basic legend-interaction',
     category: '饼图',
@@ -3435,12 +2541,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-pie-basic-outer-label',
     title: 'pie basic outer-label',
-    category: '饼图',
-    tags: ['antv', 'g2plot', '饼图'],
-  },
-  {
-    id: 'antv-pie-basic-pie-custome-label',
-    title: 'pie basic pie-custome-label',
     category: '饼图',
     tags: ['antv', 'g2plot', '饼图'],
   },
@@ -3469,18 +2569,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '饼图'],
   },
   {
-    id: 'antv-pie-donut-statistics',
-    title: 'pie donut statistics',
-    category: '饼图',
-    tags: ['antv', 'g2plot', '饼图'],
-  },
-  {
-    id: 'antv-plugin-basic-hill-column',
-    title: 'plugin basic hill-column',
-    category: 'basic',
-    tags: ['antv', 'g2plot', 'basic'],
-  },
-  {
     id: 'antv-plugin-custom-pattern-pattern1',
     title: 'plugin custom-pattern pattern1',
     category: 'custom-pattern',
@@ -3493,20 +2581,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'custom-pattern'],
   },
   {
-    id: 'antv-plugin-custom-pattern-pattern3',
-    title: 'plugin custom-pattern pattern3',
-    category: 'custom-pattern',
-    tags: ['antv', 'g2plot', 'custom-pattern'],
-  },
-  {
     id: 'antv-plugin-custom-shape-bar-custom-shape',
     title: 'plugin custom-shape bar-custom-shape',
-    category: 'custom-shape',
-    tags: ['antv', 'g2plot', 'custom-shape'],
-  },
-  {
-    id: 'antv-plugin-custom-shape-conversion-bar-shape',
-    title: 'plugin custom-shape conversion-bar-shape',
     category: 'custom-shape',
     tags: ['antv', 'g2plot', 'custom-shape'],
   },
@@ -3541,12 +2617,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'multi-view'],
   },
   {
-    id: 'antv-plugin-pattern-area-pattern',
-    title: 'plugin pattern area-pattern',
-    category: 'pattern',
-    tags: ['antv', 'g2plot', 'pattern'],
-  },
-  {
     id: 'antv-plugin-pattern-bar-pattern',
     title: 'plugin pattern bar-pattern',
     category: 'pattern',
@@ -3555,18 +2625,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-plugin-pattern-donut-pattern',
     title: 'plugin pattern donut-pattern',
-    category: 'pattern',
-    tags: ['antv', 'g2plot', 'pattern'],
-  },
-  {
-    id: 'antv-plugin-pattern-group-column-pattern',
-    title: 'plugin pattern group-column-pattern',
-    category: 'pattern',
-    tags: ['antv', 'g2plot', 'pattern'],
-  },
-  {
-    id: 'antv-plugin-pattern-heatmap-cookie-pattern',
-    title: 'plugin pattern heatmap-cookie-pattern',
     category: 'pattern',
     tags: ['antv', 'g2plot', 'pattern'],
   },
@@ -3601,19 +2659,7 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'pattern'],
   },
   {
-    id: 'antv-plugin-pattern-stacked-group-column-pattern',
-    title: 'plugin pattern stacked-group-column-pattern',
-    category: 'pattern',
-    tags: ['antv', 'g2plot', 'pattern'],
-  },
-  {
     id: 'antv-progress-plots-bullet-basic',
-    title: '满意度',
-    category: 'bullet',
-    tags: ['antv', 'g2plot', 'bullet'],
-  },
-  {
-    id: 'antv-progress-plots-bullet-color',
     title: '满意度',
     category: 'bullet',
     tags: ['antv', 'g2plot', 'bullet'],
@@ -3621,12 +2667,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-progress-plots-bullet-grouped',
     title: '重庆',
-    category: 'bullet',
-    tags: ['antv', 'g2plot', 'bullet'],
-  },
-  {
-    id: 'antv-progress-plots-bullet-layout',
-    title: '满意度',
     category: 'bullet',
     tags: ['antv', 'g2plot', 'bullet'],
   },
@@ -3661,24 +2701,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'gauge'],
   },
   {
-    id: 'antv-progress-plots-gauge-custom-indicator2',
-    title: 'progress-plots gauge custom-indicator2',
-    category: 'gauge',
-    tags: ['antv', 'g2plot', 'gauge'],
-  },
-  {
-    id: 'antv-progress-plots-gauge-custom-indicator3',
-    title: 'progress-plots gauge custom-indicator3',
-    category: 'gauge',
-    tags: ['antv', 'g2plot', 'gauge'],
-  },
-  {
-    id: 'antv-progress-plots-gauge-custom-meter-step',
-    title: 'progress-plots gauge custom-meter-step',
-    category: 'gauge',
-    tags: ['antv', 'g2plot', 'gauge'],
-  },
-  {
     id: 'antv-progress-plots-gauge-meter-gauge',
     title: 'progress-plots gauge meter-gauge',
     category: 'gauge',
@@ -3703,12 +2725,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'gauge'],
   },
   {
-    id: 'antv-progress-plots-gauge-tooltip-gauge',
-    title: 'progress-plots gauge tooltip-gauge',
-    category: 'gauge',
-    tags: ['antv', 'g2plot', 'gauge'],
-  },
-  {
     id: 'antv-progress-plots-liquid-basic',
     title: 'progress-plots liquid basic',
     category: 'liquid',
@@ -3727,12 +2743,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'liquid'],
   },
   {
-    id: 'antv-progress-plots-liquid-outline-style',
-    title: 'progress-plots liquid outline-style',
-    category: 'liquid',
-    tags: ['antv', 'g2plot', 'liquid'],
-  },
-  {
     id: 'antv-progress-plots-liquid-pattern',
     title: 'progress-plots liquid pattern',
     category: 'liquid',
@@ -3741,12 +2751,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-progress-plots-liquid-rect',
     title: 'progress-plots liquid rect',
-    category: 'liquid',
-    tags: ['antv', 'g2plot', 'liquid'],
-  },
-  {
-    id: 'antv-progress-plots-liquid-style',
-    title: 'progress-plots liquid style',
     category: 'liquid',
     tags: ['antv', 'g2plot', 'liquid'],
   },
@@ -3805,12 +2809,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '玫瑰图'],
   },
   {
-    id: 'antv-rose-basic-rose-pattern',
-    title: 'rose basic rose-pattern',
-    category: '玫瑰图',
-    tags: ['antv', 'g2plot', '玫瑰图'],
-  },
-  {
     id: 'antv-rose-basic-rose-state',
     title: 'rose basic rose-state',
     category: '玫瑰图',
@@ -3823,32 +2821,14 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', '玫瑰图'],
   },
   {
-    id: 'antv-rose-grouped-pattern',
-    title: 'rose grouped pattern',
-    category: '玫瑰图',
-    tags: ['antv', 'g2plot', '玫瑰图'],
-  },
-  {
     id: 'antv-rose-stacked-basic',
     title: 'rose stacked basic',
     category: '玫瑰图',
     tags: ['antv', 'g2plot', '玫瑰图'],
   },
   {
-    id: 'antv-scatter-bubble-axis-right',
-    title: 'scatter bubble axis-right',
-    category: '散点图',
-    tags: ['antv', 'g2plot', '散点图'],
-  },
-  {
     id: 'antv-scatter-bubble-bubble-3d',
     title: 'scatter bubble bubble-3d',
-    category: '散点图',
-    tags: ['antv', 'g2plot', '散点图'],
-  },
-  {
-    id: 'antv-scatter-bubble-quadrant-tooltip',
-    title: 'scatter bubble quadrant-tooltip',
     category: '散点图',
     tags: ['antv', 'g2plot', '散点图'],
   },
@@ -3879,12 +2859,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: 'antv-scatter-scatter-line',
     title: 'scatter scatter line',
-    category: '散点图',
-    tags: ['antv', 'g2plot', '散点图'],
-  },
-  {
-    id: 'antv-scatter-scatter-mapping-color-and-shape',
-    title: 'scatter scatter mapping-color-and-shape',
     category: '散点图',
     tags: ['antv', 'g2plot', '散点图'],
   },
@@ -3931,20 +2905,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['antv', 'g2plot', 'tiny-area'],
   },
   {
-    id: 'antv-tiny-tiny-area-pattern',
-    title: 'tiny tiny-area pattern',
-    category: 'tiny-area',
-    tags: ['antv', 'g2plot', 'tiny-area'],
-  },
-  {
     id: 'antv-tiny-tiny-column-basic-column',
     title: 'tiny tiny-column basic-column',
-    category: 'tiny-column',
-    tags: ['antv', 'g2plot', 'tiny-column'],
-  },
-  {
-    id: 'antv-tiny-tiny-column-column-annotation',
-    title: 'tiny tiny-column column-annotation',
     category: 'tiny-column',
     tags: ['antv', 'g2plot', 'tiny-column'],
   },
@@ -3979,18 +2941,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ["antv", "g2plot", "案例"],
   },
   {
-    id: "antv-column-basic-custom-shape",
-    title: "column basic custom-shape",
-    category: "柱状图",
-    tags: ["antv", "g2plot", "柱状图"],
-  },
-  {
-    id: "antv-column-grouped-tooltip-formatter",
-    title: "column grouped tooltip-formatter",
-    category: "柱状图",
-    tags: ["antv", "g2plot", "柱状图"],
-  },
-  {
     id: "antv-component-tooltip-html-tooltip",
     title: "component tooltip html-tooltip",
     category: "tooltip",
@@ -4009,20 +2959,8 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
     tags: ["antv", "g2plot", "折线图"],
   },
   {
-    id: "antv-line-multiple-line-grid",
-    title: "年份",
-    category: "折线图",
-    tags: ["antv", "g2plot", "折线图"],
-  },
-  {
     id: "antv-line-multiple-line-large-data",
     title: "line multiple line-large-data",
-    category: "折线图",
-    tags: ["antv", "g2plot", "折线图"],
-  },
-  {
-    id: "antv-line-multiple-marker-active",
-    title: "line multiple marker-active",
     category: "折线图",
     tags: ["antv", "g2plot", "折线图"],
   },
@@ -4041,12 +2979,6 @@ export const antvLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: "antv-more-plots-sunburst-custom-tooltip-items",
     title: "more-plots sunburst custom-tooltip-items",
-    category: "sunburst",
-    tags: ["antv", "g2plot", "sunburst"],
-  },
-  {
-    id: "antv-more-plots-sunburst-tooltip-fields",
-    title: "more-plots sunburst tooltip-fields",
     category: "sunburst",
     tags: ["antv", "g2plot", "sunburst"],
   },
