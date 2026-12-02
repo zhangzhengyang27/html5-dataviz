@@ -128,9 +128,10 @@ node scripts/merge-three-teaching-series.mjs  # 教学系列合并（2026-10-06 
 - `webgl_shaders_ocean`：`renderer.setEffects()` 需要 HalfFloat/Float 输出缓冲，补
   `:renderer-options="{ outputBufferType: THREE.HalfFloatType }"`。
 
-巡检脚本 `scripts/health-three.mjs` 支持断点续跑与 `HEALTH_IDS=a,b` 定向复测。剩余
-13 条硬失败集中在无摄像头、UltraHDR 解码、WebGL2/SwiftShader shader 与动画 API
-兼容性，已在巡检记录中标注为环境/版本相关，不再为通过 headless 强行改示例。
+巡检脚本 `scripts/health-three.mjs` 支持断点续跑与 `HEALTH_IDS=a,b` 定向复测。
+845 条中 829 条拿到结果（816 干净 / 13 硬失败），16 条因 WebXR/AR 或无头页面被回收
+未完成；剩余 13 条硬失败集中在无摄像头、UltraHDR 解码、WebGL2/SwiftShader shader
+与动画 API 兼容性，已在巡检记录中标注为环境/版本相关，不再为通过 headless 强行改示例。
 
 ## 防线
 
