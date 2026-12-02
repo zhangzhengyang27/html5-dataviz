@@ -32,25 +32,26 @@ describe('three 库数据一致性', () => {
     }
   })
 
-  it('分区计数：主库 690 / 课程 129 / XR 26（总数 845）', () => {
+  it('分区计数：主库 400 / WebGPU 100 / 课程 105 / XR 20（总数 625）', () => {
     const count = (section: string) =>
       three.filter((e) => (e.section ?? 'example') === section).length
-    expect(count('example')).toBe(690)
-    expect(count('course')).toBe(129)
-    expect(count('xr')).toBe(26)
-    expect(three).toHaveLength(845)
+    expect(count('example')).toBe(400)
+    expect(count('webgpu')).toBe(100)
+    expect(count('course')).toBe(105)
+    expect(count('xr')).toBe(20)
+    expect(three).toHaveLength(625)
   })
 
   it('首页计数配置与数据分区一致', () => {
-    expect(CHART_LIBRARY_COUNTS.three).toBe(690)
-    expect(CHART_LIBRARY_COUNTS.threeCourse).toBe(129)
-    expect(CHART_LIBRARY_COUNTS.threeXr).toBe(26)
+    expect(CHART_LIBRARY_COUNTS.three).toBe(400)
+    expect(CHART_LIBRARY_COUNTS.threeWebgpu).toBe(100)
+    expect(CHART_LIBRARY_COUNTS.threeCourse).toBe(105)
+    expect(CHART_LIBRARY_COUNTS.threeXr).toBe(20)
   })
 
-  it('section 只允许 course / xr，主库保持省略', () => {
-    const bad = three.filter(
-      (e) => e.section !== undefined && e.section !== 'course' && e.section !== 'xr'
-    )
+  it('section 只允许 webgpu / course / xr，主库保持省略', () => {
+    const allowed = new Set(['webgpu', 'course', 'xr'])
+    const bad = three.filter((e) => e.section !== undefined && !allowed.has(e.section))
     expect(bad.map((e) => e.id)).toEqual([])
   })
 

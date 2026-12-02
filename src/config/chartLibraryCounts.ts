@@ -3,9 +3,10 @@
 export const CHART_LIBRARY_COUNTS: Record<string, number> = {
   echarts: 348,
   antv: 325,
-  three: 690,
-  threeCourse: 129,
-  threeXr: 26,
+  three: 400,
+  threeWebgpu: 100,
+  threeCourse: 105,
+  threeXr: 20,
   webgl: 191,
   cesium: 77,
 }

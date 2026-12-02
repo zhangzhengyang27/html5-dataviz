@@ -92,7 +92,7 @@ export async function getChartExample(id: string, library?: string): Promise<Cha
 
 export async function getChartCategories(
   library: string,
-  section?: 'example' | 'course' | 'xr'
+  section?: 'example' | 'webgpu' | 'course' | 'xr'
 ): Promise<{ data: CategoryStat[] }> {
   const counter = new Map<string, number>()
   for (const item of await loadLibrary(library)) {

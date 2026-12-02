@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Three.js 示例库第二轮瘦身 · 845 → 625</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-solid: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --line: rgba(0, 0, 0, 0.08);
+      --accent: #6d5dfc;
+      --accent-soft: rgba(109, 93, 252, 0.12);
+      --green: #1f9d63;
+      --green-soft: rgba(31, 157, 99, 0.12);
+      --orange: #c77700;
+      --orange-soft: rgba(199, 119, 0, 0.12);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.07);
+      --radius: 24px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e0e11;
+        --surface: rgba(28, 28, 32, 0.78);
+        --surface-solid: #1c1c20;
+        --text: #f5f5f7;
+        --muted: #a1a1a6;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent: #a99cff;
+        --accent-soft: rgba(169, 156, 255, 0.14);
+        --green: #5bd39a;
+        --green-soft: rgba(91, 211, 154, 0.12);
+        --orange: #ffb340;
+        --orange-soft: rgba(255, 179, 64, 0.12);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(109, 93, 252, 0.16), transparent 34rem),
+        radial-gradient(circle at 92% 12%, rgba(38, 168, 255, 0.12), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 72px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px 0;
+      background: linear-gradient(180deg, var(--bg) 70%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+    .brand-mark {
+      width: 26px; height: 26px; border-radius: 8px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, #8d7cff, #5b4bdb);
+      color: #fff; font-size: 12px; font-weight: 800;
+      box-shadow: 0 8px 20px rgba(109, 93, 252, 0.3);
+    }
+    .topbar-note { color: var(--muted); font-size: 12px; }
+    .hero { padding: 54px 0 26px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    h1 {
+      max-width: 820px; margin: 18px 0 14px;
+      font-size: clamp(38px, 6vw, 64px); line-height: 1.02; letter-spacing: -0.045em;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lede { max-width: 720px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      margin: 36px 0 18px;
+    }
+    .stat {
+      padding: 20px; border: 1px solid var(--line); border-radius: 20px;
+      background: var(--surface); box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .stat-value { margin: 8px 0 4px; font-size: clamp(28px, 4vw, 38px); font-weight: 760; letter-spacing: -0.04em; }
+    .stat-note { color: var(--muted); font-size: 12px; }
+    .stat.is-accent .stat-value { color: var(--accent); }
+    .stat.is-green .stat-value { color: var(--green); }
+    .card {
+      margin-top: 18px; padding: clamp(20px, 3vw, 30px);
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+    }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
+    h2 { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.03em; }
+    .section-tag { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .section-desc { max-width: 760px; margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .bars { display: grid; gap: 14px; }
+    .bar-row { display: grid; grid-template-columns: 160px 1fr 118px; align-items: center; gap: 14px; }
+    .bar-name { font-size: 13px; font-weight: 650; }
+    .bar-track { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9d90ff, #6d5dfc); }
+    .bar-fill.is-green { background: linear-gradient(90deg, #6ee7b7, #1f9d63); }
+    .bar-fill.is-orange { background: linear-gradient(90deg, #ffd18a, #c77700); }
+    .bar-value { text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .bar-value b { color: var(--text); font-size: 13px; }
+    .sections { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }
+    .section-card { padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface-solid); }
+    .section-card .num { font-size: 30px; font-weight: 760; letter-spacing: -0.04em; }
+    .section-card .name { margin-top: 4px; font-size: 13px; font-weight: 650; }
+    .section-card .desc { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+    .pill.accent { color: var(--accent); background: var(--accent-soft); }
+    .pill.green { color: var(--green); background: var(--green-soft); }
+    .pill.orange { color: var(--orange); background: var(--orange-soft); }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .principle { padding: 18px; border-radius: 18px; background: var(--surface-solid); border: 1px solid var(--line); }
+    .principle h3 { margin: 0 0 8px; font-size: 14px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+    .checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
+    .check { display: flex; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--surface-solid); border: 1px solid var(--line); }
+    .check-mark {
+      flex: 0 0 auto; width: 20px; height: 20px; border-radius: 999px;
+      display: grid; place-items: center; margin-top: 1px;
+      background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 800;
+    }
+    .check strong { display: block; font-size: 13px; }
+    .check span { display: block; margin-top: 3px; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+    .note {
+      margin-top: 18px; padding: 14px 16px; border-radius: 14px;
+      background: var(--orange-soft); color: var(--text); font-size: 12.5px; line-height: 1.7;
+    }
+    .note b { color: var(--orange); }
+    .footer { margin-top: 36px; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+    .footer a { color: var(--accent); text-decoration: none; }
+    code { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 0.92em; }
+    @media (max-width: 820px) {
+      .stats, .sections { grid-template-columns: repeat(2, 1fr); }
+      .principles, .checklist { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 110px 1fr 94px; gap: 10px; }
+    }
+    @media (max-width: 520px) {
+      .page { width: min(100% - 28px, 1120px); padding-top: 18px; }
+      .topbar-note { display: none; }
+      .hero { padding-top: 36px; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat { padding: 16px; }
+      .section-card .num { font-size: 26px; }
+      .bar-row { grid-template-columns: 92px 1fr 82px; }
+      .bar-name { font-size: 12px; }
+      .bar-value { font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">T</span><span>DevCanvas Dataviz · Three.js</span></div>
+      <div class="topbar-note">第二轮策展 · 2026-12-02</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow"><span class="dot"></span>CURATION REVIEW · SECOND PASS</span>
+        <h1>845 条里，<br />再留下 <em>625</em> 条。</h1>
+        <p class="lede">
+          首轮去重后，代码精确重复已经归零。第二轮不再找“复制粘贴”，而是按
+          <strong>数据可视化相关性、技术覆盖面、视觉代表性</strong>做编辑取舍；同时把 WebGPU 从主库拆成独立分区。
+        </p>
+        <div class="stats">
+          <div class="stat is-accent"><div class="stat-label">保留总量</div><div class="stat-value">625</div><div class="stat-note">845 → 625，净减 220</div></div>
+          <div class="stat is-green"><div class="stat-label">主库示例</div><div class="stat-value">400</div><div class="stat-note">不含 WebGPU / 课程 / XR</div></div>
+          <div class="stat"><div class="stat-label">WebGPU 独立分区</div><div class="stat-value">100</div><div class="stat-note">133 → 100</div></div>
+          <div class="stat"><div class="stat-label">课程 / XR</div><div class="stat-value">105<span style="font-size:16px;color:var(--muted)"> / </span>20</div><div class="stat-note">129 / 26 → 105 / 20</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head"><h2>削减构成</h2><span class="section-tag">220 removed</span></div>
+        <p class="section-desc">每一组都保留了同族代表项；删除的是变体、冷门格式、重复基础课和低相关主题演示，而不是整类技术。</p>
+        <div class="bars">
+          <div class="bar-row"><div class="bar-name">官方 · 非 WebGPU</div><div class="bar-track"><div class="bar-fill" style="width:21.8%"></div></div><div class="bar-value"><b>69</b> / 317</div></div>
+          <div class="bar-row"><div class="bar-name">第三方 three-cesium</div><div class="bar-track"><div class="bar-fill is-orange" style="width:37%"></div></div><div class="bar-value"><b>88</b> / 238</div></div>
+          <div class="bar-row"><div class="bar-name">WebGPU</div><div class="bar-track"><div class="bar-fill is-green" style="width:24.8%"></div></div><div class="bar-value"><b>33</b> / 133</div></div>
+          <div class="bar-row"><div class="bar-name">课程</div><div class="bar-track"><div class="bar-fill" style="width:18.6%"></div></div><div class="bar-value"><b>24</b> / 129</div></div>
+          <div class="bar-row"><div class="bar-name">XR</div><div class="bar-track"><div class="bar-fill is-orange" style="width:23.1%"></div></div><div class="bar-value"><b>6</b> / 26</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head"><h2>最终分区</h2><span class="section-tag">4 sections</span></div>
+        <p class="section-desc">主库不再混入 WebGPU；列表页四个胶囊 tab 与首页计数保持一致。</p>
+        <div class="sections">
+          <div class="section-card"><div class="num">400</div><div class="name">示例</div><div class="desc">官方 248 + 第三方 150 + 其他 2</div><span class="pill accent" style="margin-top:10px">主库</span></div>
+          <div class="section-card"><div class="num">100</div><div class="name">WebGPU</div><div class="desc">compute / TSL / 材质 / 光照 / 后期</div><span class="pill green" style="margin-top:10px">独立分区</span></div>
+          <div class="section-card"><div class="num">105</div><div class="name">课程</div><div class="desc">保留完整动画、物理、原生 WebGL 与实战链</div><span class="pill orange" style="margin-top:10px">学习路径</span></div>
+          <div class="section-card"><div class="num">20</div><div class="name">XR</div><div class="desc">AR 命中、手部追踪、VR 全景代表</div><span class="pill accent" style="margin-top:10px">专题</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head"><h2>取舍原则</h2><span class="section-tag">editorial rules</span></div>
+        <p class="section-desc">不是“越少越好”，而是让留下的每一条都能解释自己为什么存在。</p>
+        <div class="principles">
+          <div class="principle"><h3>数据可视化优先</h3><p>保留 application、particle、expand、ECharts 联动等可直接用于业务场景的示例；主题化 shader 与游戏演示让位。</p></div>
+          <div class="principle"><h3>技术覆盖面优先</h3><p>每个家族保留代表项：加载器保留主流格式，后期保留 bloom/DOF/SSR 等主路径，WebGPU 保留 compute 与 TSL 核心。</p></div>
+          <div class="principle"><h3>学习路径优先</h3><p>课程不按数量平均删，而是保留从基础、材质、动画到物理与实战的完整链路；重复入门课合并掉。</p></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head"><h2>执行与验证</h2><span class="section-tag">verified</span></div>
+        <p class="section-desc">数据、UI、测试与生产构建同步落地；删除只针对按 id 一对一文件。</p>
+        <div class="checklist">
+          <div class="check"><div class="check-mark">✓</div><div><strong>数据与 manifest</strong><span>three.json / three-manifest.ts 同步为 625 条；WebGPU 100 条加 section。</span></div></div>
+          <div class="check"><div class="check-mark">✓</div><div><strong>物理清理</strong><span>219 个组件 + 219 张缩略图，共 6.39 MB；共享资产未动。</span></div></div>
+          <div class="check"><div class="check-mark">✓</div><div><strong>107 个单测</strong><span>32 个测试文件全部通过，含分区计数、API 过滤与 tab 交互。</span></div></div>
+          <div class="check"><div class="check-mark">✓</div><div><strong>类型与 lint</strong><span>vue-tsc --noEmit 与 ESLint 均无报错。</span></div></div>
+          <div class="check"><div class="check-mark">✓</div><div><strong>生产构建</strong><span>2m36s 完成；three-vendor 5237.62 → 4213.47 kB。</span></div></div>
+          <div class="check"><div class="check-mark">✓</div><div><strong>桌面 / 移动端</strong><span>四个 tab 正常显示，390px 无横向溢出，WebGPU 深链可直接恢复。</span></div></div>
+        </div>
+        <div class="note"><b>保留说明：</b><code>misc_controls_fly.vue</code> 存在用户未提交修改，磁盘文件保留，但已从数据清单下架；其余共享贴图、模型、HDR 与字体未在第二轮删除。</div>
+      </section>
+
+      <div class="footer">
+        逐条清单：<a href="./three-second-prune-2026-12-02.csv">three-second-prune-2026-12-02.csv</a>（220 行，含 id / 标题 / 分区 / 分类 / 理由）。<br />
+        代码与运行记录见仓库 <code>src/chart-examples/three/README.md</code> 与 <code>docs/three-second-prune-2026-12-02.csv</code>。
+      </div>
+    </main>
+  </div>
+</body>
+</html>

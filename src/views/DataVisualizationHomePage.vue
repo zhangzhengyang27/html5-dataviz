@@ -32,10 +32,10 @@ const LIBRARY_HOME_META: Record<string, { icon: string; tags: string[]; accent: 
 /** 库卡片计数来自生成文件：首页不再为 5 个数字加载 415KB manifest。 */
 const libraryCount = (id: string) => CHART_LIBRARY_COUNTS[id] ?? 0
 
-/** three 库拆成主库/课程/XR 三段，卡片上一次性说清，避免“690 个示例”被误读为总量。 */
+/** three 库拆成主库/WebGPU/课程/XR 四段，卡片上一次性说清，避免“400 个示例”被误读为总量。 */
 const libraryStats = (id: string) =>
   id === 'three'
-    ? `${libraryCount('three')} 示例 · ${libraryCount('threeCourse')} 课程 · ${libraryCount('threeXr')} XR`
+    ? `${libraryCount('three')} 示例 · ${libraryCount('threeWebgpu')} WebGPU · ${libraryCount('threeCourse')} 课程 · ${libraryCount('threeXr')} XR`
     : `${libraryCount(id)} 个示例`
 
 /** 大屏卡 + 各图表库卡：库列表变化时首页自动联动（单一真源 = chartLibraries.ts）。 */

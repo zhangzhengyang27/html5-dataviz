@@ -2,14 +2,28 @@
 
 本目录是 Three.js 三维示例库，2026-10-04 起从 curio 项目（Desktop/curio，本机仓库，无 remote）分批迁入，作为站点第三个图表库（`/charts/three`）。
 
-## 2026-12-02 瘦身：971 → 845（主库 690 + 课程 129 + XR 26）
+## 2026-12-02 第二轮瘦身：845 → 625（主库 400 + WebGPU 100 + 课程 105 + XR 20）
+
+首轮去重后，845 条之间已没有代码精确重复（Jaccard ≥0.80 仅 6 簇/13 条），继续减只能按“数据可视化相关性 + 技术覆盖面 + 视觉代表性”做策展。第二轮共下架 220 条：
+
+- **官方非 WebGPU 69 条**：基础数学、BufferGeometry 变体、冷门/重复加载格式（3DM/3DS/AMF/BVH/GCode/MDD/PCD/PDB/USDZ/VOX/VRML/XYZ 等）、后期变体（SSAA/TAA/SAO/Afterimage）、Ammo 物理变体；每族保留代表项。
+- **第三方 88 条**：`threeExamples/basic` 45 条全部下架（基础课已由课程分区覆盖），40 条主题化 shader（国旗/爱心/玫瑰/Logo/云朵等与数据可视化弱相关），2 条游戏与 1 条区域地图。保留 application 56、particle 20、expand 13、effectComposer 9、animation 7、physics 3、shader 42。
+- **WebGPU 33 条**：compute/postprocessing/TSL/材质/实例化/体积的重复变体；剩余 100 条从主库拆为 `section: 'webgpu'`。
+- **课程 24 条**：重复基础课、材质/纹理/控制器/灯光入门课；保留完整动画、物理、原生 WebGL 与实战链。
+- **XR 6 条**：4 条手部追踪交互变体、AR 平面检测、VR 全景景深重复项。
+
+分区结果：主库非 WebGPU **400**（官方 248 + 第三方 150 + 其他 2）、WebGPU **100**、课程 **105**、XR **20**，合计 **625**。列表页由三个 tab 改为「示例 400 / WebGPU 100 / 课程 105 / XR 20」，URL 支持 `?section=webgpu|course|xr`。
+
+数据侧仍只改 `three.json` + `three-manifest.ts`；物理清理删除 **219 个下架组件 + 219 张 per-id 缩略图（6.39 MB）**。`misc_controls_fly.vue` 因存在用户未提交修改而保留在磁盘，但已从数据清单下架。逐条清单见 `docs/three-second-prune-2026-12-02.csv`，汇总报告见 `docs/THREE-SECOND-PRUNE-2026-12-02.html`。
+
+## 2026-12-02 首轮瘦身：971 → 845（主库 690 + 课程 129 + XR 26）
 
 对 971 条做了四层重复审计（id/标题、组件代码精确 md5、行集合 Jaccard ≥ 0.72、封面 md5），结论是**没有大规模复制粘贴**：id/标题无重复，971 条都有 `.vue`，代码精确重复 0 组。最终按编辑取舍下架 106 条、合并 20 条：
 
-- **A1 · 78 条 WebGPU 镜像**：`webgpu_*` 与同名 `webgl_*` 是同一场景的双版本，保留 WebGL 版；WebGPU 独有的 135 条（compute/TSL 等）全部保留。
+- **A1 · 78 条 WebGPU 镜像**：`webgpu_*` 与同名 `webgl_*` 是同一场景的双版本，保留 WebGL 版；WebGPU 独有的 135 条（compute/TSL 等）全部保留，第二轮再筛到 100 条。
 - **A2 · 28 条工具/自测/导出/沙盒**：exporter、furnace/pmrem/memory 自测、performance、sandbox 等，不属于“示例”。
 - **B · 20 条同题材合并**：snow/fence/radar/gsap/fire 等同题材多稿，保留信息量最大的一版（这批代码并不重复，是编辑取舍）。
-- **C · 155 条单独分区**：课程 129（`three-project` 105 + `threejs-lesson` 24）与 WebXR 26 保留，数据上加 `section: 'course' | 'xr'`，列表页用「示例 / 课程 / XR」三个 tab 分开。
+- **C · 155 条单独分区**：课程 129（`three-project` 105 + `threejs-lesson` 24）与 WebXR 26 保留，数据上加 `section: 'course' | 'xr'`，列表页用「示例 / 课程 / XR」三个 tab 分开；第二轮再拆出 WebGPU，并把课程/XR 压到 105/20。
 
 数据侧只改 `three.json` 与 `three-manifest.ts`；物理清理只删“按 id 一对一”的文件：**125 个下架组件 + 214 张 per-id 缩略图/截图（约 4.8 MB）**，`webaudio_sandbox.vue` 因有用户未提交修改而保留。共享贴图、模型、HDR、字体与 `3d-file-server` 未动（可能被保留示例跨条目引用，需运行时请求画像才能安全裁剪）。清单与逐条理由见 `docs/THREE-PRUNE-LIST-2026-12-02.html` / `.csv`，执行脚本：
 
@@ -74,7 +88,7 @@ three/
 
 ## 类型检查
 
-`src/chart-examples/three` 已加入 tsconfig exclude：盘上 846 个示例按 curio 的
+`src/chart-examples/three` 已加入 tsconfig exclude：盘上 633 个 .vue 按 curio 的
 "three 类型不可见"现实写作（curio 的 vendored three 无类型声明，代码大量依赖 any 逃逸），
 接入 npm three 的严格 @types 后会产生 2500+ 误报，且逐条修会破坏与上游的一致性。
 壳层 stage/*.ts 在目录内同样豁免；站点自有代码保持 strict 不变。

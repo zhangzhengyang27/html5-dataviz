@@ -23,11 +23,13 @@ for (const file of ['manifest.ts', 'three-manifest.ts', 'webgl-manifest.ts', 'ce
     const entries = match[2].match(/^ {4}id:/gm)?.length ?? 0
     const name = match[1].replace(/LocalManifest$/, '')
     if (name === 'three') {
-      // three 库把课程 / XR 单独分区：首页“示例”只算主库，另外两项单独给出，
-      // 这样卡片上的数字与列表页 tab 的 690/129/26 对得上。
+      // three 库把 WebGPU / 课程 / XR 单独分区：首页“示例”只算主库，另外三项单独给出，
+      // 这样卡片上的数字与列表页 tab 的 400/100/105/20 对得上。
+      const webgpu = match[2].match(/^ {4}section: 'webgpu',$/gm)?.length ?? 0
       const course = match[2].match(/^ {4}section: 'course',$/gm)?.length ?? 0
       const xr = match[2].match(/^ {4}section: 'xr',$/gm)?.length ?? 0
-      counts.three = entries - course - xr
+      counts.three = entries - webgpu - course - xr
+      counts.threeWebgpu = webgpu
       counts.threeCourse = course
       counts.threeXr = xr
     } else {

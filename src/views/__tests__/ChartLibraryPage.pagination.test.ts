@@ -132,23 +132,27 @@ describe('ChartLibraryPage 分页交互', () => {
     wrapper.unmount()
   })
 
-  it('three 分区 tab：切到课程会带 section=course 并写入 URL', async () => {
+  it('three 分区 tab：切到 WebGPU/课程会带 section 并写入 URL', async () => {
     window.history.replaceState(null, '', '/charts/three')
     const wrapper = await mountPage('three')
     const tabs = wrapper.findAll('.chart-library-sections__tab')
-    expect(tabs).toHaveLength(3)
-    expect(tabs.map((t) => t.find('span').text())).toEqual(['示例', '课程', 'XR'])
+    expect(tabs).toHaveLength(4)
+    expect(tabs.map((t) => t.find('span').text())).toEqual(['示例', 'WebGPU', '课程', 'XR'])
     expect(tabs.map((t) => t.find('.chart-library-sections__count').text())).toEqual([
-      '690',
-      '129',
-      '26',
+      '400',
+      '100',
+      '105',
+      '20',
     ])
 
     await tabs[1]!.trigger('click')
     await flushPromises()
+    expect(vi.mocked(getChartExamples).mock.calls.at(-1)?.[0].section).toBe('webgpu')
+    expect(window.location.search).toContain('section=webgpu')
 
-    const lastCall = vi.mocked(getChartExamples).mock.calls.at(-1)?.[0]
-    expect(lastCall?.section).toBe('course')
+    await tabs[2]!.trigger('click')
+    await flushPromises()
+    expect(vi.mocked(getChartExamples).mock.calls.at(-1)?.[0].section).toBe('course')
     expect(window.location.search).toContain('section=course')
     wrapper.unmount()
   })

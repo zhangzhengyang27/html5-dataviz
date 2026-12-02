@@ -29,7 +29,7 @@ export const CHART_LIBRARIES: ChartLibraryDef[] = [
     name: 'Three.js',
     nav: 'standalone',
     description:
-      'Three.js 三维示例集合（迁移自 curio 示例库）：几何/材质/灯光/加载器/CSS2D 标注等主库示例，另设课程序列与 WebXR 专题分区。',
+      'Three.js 三维示例集合（迁移自 curio 示例库）：几何/材质/灯光/加载器/CSS2D 标注等主库示例，另设 WebGPU、课程序列与 WebXR 分区。',
   },
   {
     id: 'webgl',

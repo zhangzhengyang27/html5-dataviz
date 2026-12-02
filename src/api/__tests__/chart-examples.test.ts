@@ -71,8 +71,14 @@ describe('静态图表访问层', () => {
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 
-  it('three 按 section 过滤：主库 690 / 课程 129 / XR 26', async () => {
+  it('three 按 section 过滤：主库 400 / WebGPU 100 / 课程 105 / XR 20', async () => {
     const main = await getChartExamples({ library: 'three', section: 'example', page: 1, limit: 1 })
+    const webgpu = await getChartExamples({
+      library: 'three',
+      section: 'webgpu',
+      page: 1,
+      limit: 1,
+    })
     const course = await getChartExamples({
       library: 'three',
       section: 'course',
@@ -80,14 +86,17 @@ describe('静态图表访问层', () => {
       limit: 1,
     })
     const xr = await getChartExamples({ library: 'three', section: 'xr', page: 1, limit: 1 })
-    expect(main.pagination.total).toBe(690)
-    expect(course.pagination.total).toBe(129)
-    expect(xr.pagination.total).toBe(26)
+    expect(main.pagination.total).toBe(400)
+    expect(webgpu.pagination.total).toBe(100)
+    expect(course.pagination.total).toBe(105)
+    expect(xr.pagination.total).toBe(20)
 
     const { data: courseCats } = await getChartCategories('three', 'course')
-    expect(courseCats.reduce((sum, c) => sum + c.count, 0)).toBe(129)
+    expect(courseCats.reduce((sum, c) => sum + c.count, 0)).toBe(105)
+    const { data: webgpuCats } = await getChartCategories('three', 'webgpu')
+    expect(webgpuCats.reduce((sum, c) => sum + c.count, 0)).toBe(100)
     const all = await getChartExamples({ library: 'three', page: 1, limit: 1 })
-    expect(all.pagination.total).toBe(845)
+    expect(all.pagination.total).toBe(625)
   })
 
   it('page/limit 钳制与原后端一致（page≥1，limit≤200）', async () => {

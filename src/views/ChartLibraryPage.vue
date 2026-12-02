@@ -202,16 +202,16 @@ const library = computed<string>(() => {
   return typeof lib === 'string' && lib ? lib : 'echarts'
 })
 
-// ─── three 库分区（示例 / 课程 / XR）───
-// 课程与 XR 仍保留在 three.json 中，只靠 section 字段与主库分开；
+// ─── three 库分区（示例 / WebGPU / 课程 / XR）───
+// 四类内容仍共用 three.json，只靠 section 字段分区；WebGPU 独立后主库不再混入 133 条 WebGPU。
 // 其他库没有 section，sectionForQuery 返回 undefined，API 行为不变。
-type ThreeSection = 'example' | 'course' | 'xr'
+type ThreeSection = 'example' | 'webgpu' | 'course' | 'xr'
 function readThreeSection(): ThreeSection {
   if (typeof window === 'undefined') return 'example'
-  // 只有 three 库的 URL 才认 section，避免别的库带着残留参数进入时误开课程/XR
+  // 只有 three 库的 URL 才认 section，避免别的库带着残留参数进入时误开分区
   if (!window.location.pathname.startsWith('/charts/three')) return 'example'
   const raw = new URLSearchParams(window.location.search).get('section')
-  return raw === 'course' || raw === 'xr' ? raw : 'example'
+  return raw === 'webgpu' || raw === 'course' || raw === 'xr' ? raw : 'example'
 }
 const threeSection = ref<ThreeSection>(readThreeSection())
 const sectionForQuery = computed<ThreeSection | undefined>(() =>
@@ -219,6 +219,7 @@ const sectionForQuery = computed<ThreeSection | undefined>(() =>
 )
 const threeSectionTabs = computed(() => [
   { id: 'example' as const, label: '示例', count: CHART_LIBRARY_COUNTS.three ?? 0 },
+  { id: 'webgpu' as const, label: 'WebGPU', count: CHART_LIBRARY_COUNTS.threeWebgpu ?? 0 },
   { id: 'course' as const, label: '课程', count: CHART_LIBRARY_COUNTS.threeCourse ?? 0 },
   { id: 'xr' as const, label: 'XR', count: CHART_LIBRARY_COUNTS.threeXr ?? 0 },
 ])
@@ -398,7 +399,7 @@ watch(
 watch(library, () => {
   filters.search = ''
   filters.category = ''
-  // 离开 three 时把分区复位，避免下次进入时停留在课程/XR 却没有 URL 标记
+  // 离开 three 时把分区复位，避免下次进入时停留在 WebGPU/课程/XR 却没有 URL 标记
   if (library.value !== 'three' && threeSection.value !== 'example') {
     threeSection.value = 'example'
   }
@@ -639,7 +640,7 @@ onDeactivated(() => {
 
       <!-- Right Content -->
       <main class="chart-library-main">
-        <!-- three 库分区：示例 / 课程 / XR；其他库不显示 -->
+        <!-- three 库分区：示例 / WebGPU / 课程 / XR；其他库不显示 -->
         <div
           v-if="library === 'three'"
           class="chart-library-sections"
@@ -949,6 +950,7 @@ onDeactivated(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
   padding: 6px 13px;
   border: 0;
   border-radius: 999px;
@@ -958,6 +960,7 @@ onDeactivated(() => {
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background var(--duration-fast) var(--ease-out),
