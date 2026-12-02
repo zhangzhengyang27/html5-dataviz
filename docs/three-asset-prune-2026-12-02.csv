@@ -1,0 +1,15 @@
+path,size_bytes,size_mb,removed_component,evidence
+public/threejs-official/models/gltf/steampunk_camera.glb,3946424,3.764,webgpu_postprocessing_ssr,removed-only; no retained src ref; not requested in runtime audit
+public/threejs-official/models/gltf/CarbonFrameBike.glb,3395040,3.238,misc_exporter_usdz,removed-only; no retained src ref; not requested in runtime audit
+public/threejs-official/models/json/QRCode_buffergeometry.json,223724,0.213,svg_sandbox,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/images/dissolve/dissolveTex.png,207769,0.198,dissolve,removed-only; no retained src ref; not requested in runtime audit
+public/threejs-official/textures/NormalMapDirectX.png,137522,0.131,misc_exporter_gltf_normals,removed-only; no retained src ref; not requested in runtime audit
+public/threejs-official/textures/NormalMapOpenGL.png,128752,0.123,misc_exporter_gltf_normals,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/images/channels/wave.png,97066,0.093,circleWave,removed-only; no retained src ref; not requested in runtime audit
+public/threejs-official/textures/equirectangular/spot1Lux.hdr,38998,0.037,webgl_pmrem_test;webgpu_pmrem_test,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/images/texture/flyLine4.png,16744,0.016,flowLine,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/images/dissolve/dissolveRamp.png,15467,0.015,dissolve,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/images/channels/wall_line.png,6491,0.006,sportFence,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/images/channels/wall_g.png,1214,0.001,drawFence;sportFence,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/threeExamples/particle/particleFire/10.png,513,0.000,particleFire,removed-only; no retained src ref; not requested in runtime audit
+public/external-examples/3d-file-server/threeExamples/application/flyLine/point.png,249,0.000,diffuseLine,removed-only; no retained src ref; not requested in runtime audit

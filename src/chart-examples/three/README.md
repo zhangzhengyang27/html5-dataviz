@@ -22,6 +22,12 @@ node scripts/prune-three-files.mjs --apply       # 已执行：125 组件 + 214 
 
 清理后验证：`vue-tsc --noEmit`、ESLint、107 个单测（32 个文件）与生产构建全部通过；构建 JS chunk 4051 → 3801，`three-vendor` 5401.84 → 5237.62 kB。抽样巡检 31 条（10 个合并目标 + 12 个主库分类代表 + 5 门课程 + 5 条 XR）硬失败 0；`svg_lines` 是 SVG 示例、`webgl_batch_lod_bvh` 仅截图超时，二者 pageerror/console/failed request 均干净。全量 sweep 脚本保留在 `scripts/sweep-three.mjs`，耗时较长未跑完。
 
+### 共享资产清理（2026-12-02）
+
+在组件/缩略图清理之后，又按“资产来源 + 运行画像”删了 14 个只被下架组件引用的文件（7.84 MB）：`steampunk_camera.glb`、`CarbonFrameBike.glb`、`QRCode_buffergeometry.json`、dissolve/NormalMap/fence/flyLine/particle 等散件。`transition1.png` 虽来自下架组件，但保留的 `webgl_postprocessing_transition` 会请求，未删。
+
+资产画像脚本 `scripts/audit-three-assets.mjs` 逐页记录 `public` 资产请求；`scripts/aggregate-three-assets.mjs` 与磁盘清单做差集；`scripts/prune-three-assets.mjs` 只接受 git 跟踪的 `public/` 文件、默认 dry-run。当前画像覆盖 720/845 页（125 条 WebGPU 在 headless 无 WebGPU，未纳入），因此 94.5 MB“未请求 + 无源码强引用”候选没有直接删：其中包含 glTF/FBX/3DTiles 依赖、交互后才加载的资产和跨库共享文件。清单与说明见 `docs/THREE-ASSET-AUDIT-2026-12-02.html` / `docs/three-asset-prune-2026-12-02.csv`。
+
 ## 布局约定
 
 ```
