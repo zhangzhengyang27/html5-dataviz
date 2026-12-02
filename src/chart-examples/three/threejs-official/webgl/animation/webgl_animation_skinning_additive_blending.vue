@@ -387,6 +387,7 @@ function onReady(__stage: any) {
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     timer.update();
+    				if ( ! mixer || ! numAnimations ) return;
     				// Render loop
     				for ( let i = 0; i !== numAnimations; ++ i ) {
     					const action = allActions[ i ];

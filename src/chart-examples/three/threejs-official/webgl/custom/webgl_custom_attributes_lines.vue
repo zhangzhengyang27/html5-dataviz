@@ -170,6 +170,7 @@ function onReady(__stage: any) {
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     {
+    if ( ! line ) return;
     const time = Date.now() * 0.001;
     				line.rotation.y = 0.25 * time;
     				uniforms.amplitude.value = Math.sin( 0.5 * time );

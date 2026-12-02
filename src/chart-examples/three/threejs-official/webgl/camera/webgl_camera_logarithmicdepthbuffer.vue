@@ -211,6 +211,7 @@ function onReady(__stage: any) {
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     {
+    if ( ! objects.normal || ! objects.logzbuf ) return;
     // Put some limits on zooming
     				const minzoom = labeldata[ 0 ].size * labeldata[ 0 ].scale * 1;
     				const maxzoom = labeldata[ labeldata.length - 1 ].size * labeldata[ labeldata.length - 1 ].scale * 100;

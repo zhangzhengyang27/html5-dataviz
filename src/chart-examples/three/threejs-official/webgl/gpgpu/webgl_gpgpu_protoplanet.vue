@@ -199,6 +199,7 @@ function onReady(__stage: any) {
   
   				velocityUniforms[ 'gravityConstant' ] = { value: 0.0 };
   				velocityUniforms[ 'density' ] = { value: 0.0 };
+  				velocityUniforms[ 'delta' ] = { value: 0.016 };
   
   				const error = gpuCompute.init();
   
@@ -390,6 +391,7 @@ function onReady(__stage: any) {
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     {
     // 每帧喂 delta（官方原版 fillTextures 流程的一部分，转换稿丢失）
+    if ( ! velocityVariable || ! particleUniforms?.texturePosition || ! particleUniforms?.textureVelocity ) return;
     velocityVariable.material.uniforms['delta'].value = 0.016;
     gpuCompute.compute();
     				particleUniforms[ 'texturePosition' ].value = gpuCompute.getCurrentRenderTarget( positionVariable ).texture;
@@ -399,6 +401,8 @@ function onReady(__stage: any) {
   })
   
   			function render() {
+  
+  				if ( ! particleUniforms?.texturePosition || ! particleUniforms?.textureVelocity ) return;
   
   				gpuCompute.compute();
   

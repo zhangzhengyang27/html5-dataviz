@@ -22,7 +22,7 @@ import Stats from 'three/examples/jsm/libs/stats.module.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 
 const props = defineProps({
   example: {
@@ -88,7 +88,7 @@ function onReady(__stage: any) {
   			controls.update();
   
   			const dracoLoader = new DRACOLoader();
-  			dracoLoader.setDecoderPath( DRACO_GLTF_CONFIG );
+  			dracoLoader.setDecoderPath( '/vendor-draco/gltf/' );
   
   			const loader = new GLTFLoader();
   			loader.setDRACOLoader( dracoLoader );
@@ -113,7 +113,7 @@ function onReady(__stage: any) {
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     timer.update();
     				const delta = timer.getDelta();
-    				mixer.update( delta );
+    				if ( mixer ) mixer.update( delta );
     				stats.update();
   })
   

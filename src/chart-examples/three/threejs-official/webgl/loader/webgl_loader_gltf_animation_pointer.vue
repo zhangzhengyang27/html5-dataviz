@@ -22,7 +22,7 @@ import Stats from 'three/examples/jsm/libs/stats.module.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { DRACOLoader, DRACO_GLTF_CONFIG } from 'three/examples/jsm/loaders/DRACOLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { GLTFAnimationPointerExtension } from '@needle-tools/three-animation-pointer';
 
@@ -39,6 +39,7 @@ function onReady(__stage: any) {
   const camera = __stage.camera
   const renderer = __stage.renderer
   const controls = __stage.controls
+  const ASSET_HOST = props.example?.globals?.ASSET_HOST || '/threejs-official/'
 
   
   
@@ -76,10 +77,11 @@ function onReady(__stage: any) {
   			controls.enableDamping = true;
   
   			const dracoLoader = new DRACOLoader();
-  			dracoLoader.setDecoderPath( DRACO_GLTF_CONFIG );
+  			dracoLoader.setDecoderPath( '/vendor-draco/gltf/' );
   			
   
   			const ktx2Loader = new KTX2Loader()
+  				.setTranscoderPath( '/vendor-basis/' )
   				.detectSupport( renderer );
   
   			const loader = new GLTFLoader();
@@ -92,7 +94,7 @@ function onReady(__stage: any) {
   
   			} );
   
-  			loader.load( '/threejs-official/models/gltf-needle/Z23hmXB27L6Db-optimized.glb', function ( gltf ) {
+  			loader.load( ASSET_HOST + 'models/gltf-needle/Z23hmXB27L6Db-optimized.glb', function ( gltf ) {
   
   				const model = gltf.scene;
   				scene.add( model );
@@ -113,7 +115,7 @@ function onReady(__stage: any) {
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     timer.update();
     				const delta = timer.getDelta();
-    				mixer.update( delta );
+    				if ( mixer ) mixer.update( delta );
     				stats.update();
   })
   

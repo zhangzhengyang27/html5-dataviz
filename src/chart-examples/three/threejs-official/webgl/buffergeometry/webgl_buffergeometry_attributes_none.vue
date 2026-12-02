@@ -29,6 +29,8 @@ const infoHtml = "<a href=\"https://threejs.org\" target=\"_blank\" rel=\"noopen
 
 const vertexShader = /* glsl */`
   uniform float seed;
+  uniform mat4 modelViewMatrix;
+  uniform mat4 projectionMatrix;
 
   uint hash( uint x ) {
     x += ( x << 10u );
@@ -64,6 +66,7 @@ const vertexShader = /* glsl */`
 `;
 
 const fragmentShader = /* glsl */`
+  precision highp float;
   in vec3 vColor;
   out vec4 outColor;
 

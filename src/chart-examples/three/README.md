@@ -113,26 +113,35 @@ node scripts/merge-three-teaching-series.mjs  # 教学系列合并（2026-10-06 
 
 ## 2026-12-02 健康巡检修复
 
-全量巡检发现 5 个真实资源/初始化问题，均已修复并纳入生产构建：
+全量巡检把 13 条硬失败压到 3 条；15 个真实资源/初始化/着色器问题已修复并纳入生产构建：
 
-- `webgl_geometry_text`：字体加载使用相对 `fonts/...`，在 `/charts/three/...` 下
-  落到 SPA fallback。改为 `ASSET_HOST + 'fonts/'`，并补齐 7 个官方 typeface 字体到
-  `public/threejs-official/fonts/`。
-- `webgl_loader_ldraw`：`LDrawLoader.setPath()` 同时被当作模型路径和零件库路径，
-  绝对模型 URL 被二次拼接成 HTML。改用 `setPartsLibraryPath()`，模型仍走绝对 URL。
-- `webgl_postprocessing_3dlut`：LUT 资源使用相对 `luts/...`，改为 `ASSET_HOST + 'luts/'`，
-  并补齐 9 个 CUBE/3DL/PNG LUT 到 `public/threejs-official/luts/`。
-- `webgl_loader_ifc`：`web-ifc` 包版本与 CDN wasm 版本不一致，且 `_tmpColor` 声明在
-  顶层 `await` 之后导致 TDZ。wasm 改为本地 `public/threejs-official/wasm/web-ifc/`，
-  颜色变量前移到初始化之前。
-- `webgl_shaders_ocean`：`renderer.setEffects()` 需要 HalfFloat/Float 输出缓冲，补
-  `:renderer-options="{ outputBufferType: THREE.HalfFloatType }"`。
+- 资源路径：`webgl_geometry_text` 字体、`webgl_postprocessing_3dlut` LUT 改走
+  `ASSET_HOST`；`webgl_loader_ldraw` 改用 `setPartsLibraryPath()`，避免模型 URL 被二次拼接。
+- 解码器：`webgl_animation_keyframes`、`webgl_loader_gltf_animation_pointer` 的
+  Draco/KTX2 解码器改走 `/vendor-draco/gltf/`、`/vendor-basis/`，不再落到
+  `node_modules/.vite` 的 SPA fallback。
+- 异步初始化：`webgl_animation_keyframes`、`webgl_animation_skinning_blending`、
+  `webgl_animation_skinning_additive_blending`、`webgl_loader_gltf_animation_pointer`、
+  `webgl_camera_logarithmicdepthbuffer`、`webgl_custom_attributes_lines` 在模型/字体
+  加载完成前加 guard，避免 `mixer`、`line`、`objects` 为空时每帧抛错。
+- IFC：`web-ifc` wasm 改为本地 `public/threejs-official/wasm/web-ifc/`，并修复
+  `_tmpColor` 在顶层 `await` 之后导致的 TDZ。
+- 着色器：`webgl_buffergeometry_attributes_none` 给 RawShaderMaterial 补
+  `modelViewMatrix`/`projectionMatrix` 与 precision；`webgl_gpgpu_birds(-gltf)` 补
+  position shader 的 `bounds` 常量；`webgl_gpgpu_protoplanet` 补 `delta` uniform 与
+  初始化 guard。
+- 后期：`webgl_shaders_ocean` 补 `outputBufferType: THREE.HalfFloatType`。
 
 巡检脚本 `scripts/health-three.mjs` 支持断点续跑与 `HEALTH_IDS=a,b` 定向复测。
-845 条中 829 条拿到结果（816 干净 / 13 硬失败），16 条因 WebXR/AR 或无头页面被回收
-未完成；剩余 13 条硬失败集中在无摄像头、UltraHDR 解码、WebGL2/SwiftShader shader
-与动画 API 兼容性，已在巡检记录中标注为环境/版本相关，不再为通过 headless 强行改示例。
+845 条中 829 条拿到结果（826 干净 / 3 硬失败），16 条因 WebXR/AR 或无头页面被回收
+未完成。剩余 3 条是环境/集成限制，不再强行改示例：
 
+- `webgl_materials_video_webcam`：无头环境没有摄像头。
+- `webgl_loader_texture_ultrahdr`：无头 Chromium 不支持 UltraHDR gainmap 解码。
+- `webgl_loader_3dtiles`：`renderer.setEffects()` 的 NormalPass/CloudsEffect
+  深度贴图接入仍未打通，错误为 `CloudsMaterial` 缺少 `readDepthValue`。
+
+## 防线
 ## 防线
 
 - `src/data/charts/__tests__/three-data.test.ts`：three.json ↔ manifest ↔ 封面文件三方一致。

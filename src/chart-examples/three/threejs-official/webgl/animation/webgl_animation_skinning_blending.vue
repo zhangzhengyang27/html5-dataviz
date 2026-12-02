@@ -464,6 +464,7 @@ function onReady(__stage: any) {
   
   			__stage.addUpdateCallback((_delta: any, _elapsed: any) => {
     timer.update();
+    				if ( ! mixer || ! idleAction || ! walkAction || ! runAction ) return;
     				idleWeight = idleAction.getEffectiveWeight();
     				walkWeight = walkAction.getEffectiveWeight();
     				runWeight = runAction.getEffectiveWeight();

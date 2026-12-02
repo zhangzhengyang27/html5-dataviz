@@ -41,6 +41,7 @@ const velocityShader = /* glsl */`
   uniform float cohesionDistance;
   uniform float freedomFactor;
   uniform vec3 predator;
+  const float bounds = 800.0;
 
   const float width = resolution.x;
   const float height = resolution.y;
@@ -152,6 +153,7 @@ const velocityShader = /* glsl */`
 const positionShader = /* glsl */`
   uniform float time;
   uniform float delta;
+  const float bounds = 800.0;
 
   void main() {
     vec2 uv = gl_FragCoord.xy / resolution.xy;
