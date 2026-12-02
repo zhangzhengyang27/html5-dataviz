@@ -18,7 +18,7 @@ import Pagination from '@/components/layout/Pagination.vue'
 import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 import { CHART_LIBRARY_COUNTS } from '@/config/chartLibraryCounts'
-import { CHART_LIBRARY_SECTIONS } from '@/config/chartLibrarySections'
+import { CHART_LIBRARY_SECTIONS, fitCategoryToGroup } from '@/config/chartLibrarySections'
 import { webglCategoryOrder } from '@/chart-examples/webgl-manifest'
 import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
 import { threeCategoryOrder } from '@/chart-examples/three-manifest'
@@ -343,6 +343,12 @@ const { filters, debouncedFilters } = useListFilter<ChartLibraryFilters>({
   urlKeys: { search: 'q', category: 'cat' },
 })
 
+// 分享链接/刷新可能带着与当前分区不匹配的 cat；先收口再请求，避免 API 交集为空。
+function normalizeCategoryForActiveGroup() {
+  const next = fitCategoryToGroup(filters.category, activeGroupCategories.value)
+  if (next !== filters.category) filters.category = next
+}
+
 const initialPageSize = 24
 
 // ─── 数据承载 ref（由 useResourceFetch onSuccess 写入） ───
@@ -628,7 +634,10 @@ watch(
   (query) => {
     if (route.name !== 'ChartLibrary' || route.params.library !== library.value) return
     const nextSearch = typeof query.q === 'string' ? query.q : ''
-    const nextCategory = typeof query.cat === 'string' ? query.cat : ''
+    const nextCategory = fitCategoryToGroup(
+      typeof query.cat === 'string' ? query.cat : '',
+      activeGroupCategories.value
+    )
     const nextPage = Number(route.query.page)
     const normalizedPage = Number.isInteger(nextPage) && nextPage >= 1 ? nextPage : 1
 
@@ -651,7 +660,11 @@ watch(
 // ─── 生命周期：初始化加载 ───
 onMounted(() => {
   if (!isValidLibrary.value) return
+  // 先按当前分区剔掉非法 cat，再加载分类；分类回来后再复查一次，
+  // 避免后续分类元数据/分区状态变化留下不匹配的筛选值。
+  normalizeCategoryForActiveGroup()
   void loadCategories().then(() => {
+    normalizeCategoryForActiveGroup()
     void refreshExamples()
   })
 })

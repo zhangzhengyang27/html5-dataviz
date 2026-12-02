@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CHART_LIBRARY_SECTIONS } from '../chartLibrarySections'
+import { CHART_LIBRARY_SECTIONS, fitCategoryToGroup } from '../chartLibrarySections'
 import echarts from '@/data/charts/echarts.json'
 import antv from '@/data/charts/antv.json'
 import webgl from '@/data/charts/webgl.json'
@@ -31,5 +31,14 @@ describe('图表库分区配置', () => {
       expect(new Set(ids).size, `${library} 分区 id 重复`).toBe(ids.length)
       for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/)
     }
+  })
+
+  it('分类不属于当前分区时清空，避免 group 与 cat 交集为空', () => {
+    const geo3d = CHART_LIBRARY_SECTIONS.echarts.find((section) => section.id === 'geo3d')!
+    expect(fitCategoryToGroup('地图', geo3d.categories)).toBe('地图')
+    expect(fitCategoryToGroup('饼图', geo3d.categories)).toBe('')
+    expect(fitCategoryToGroup('', geo3d.categories)).toBe('')
+    // “全部”没有分类集合，任何分类都应保留
+    expect(fitCategoryToGroup('饼图', undefined)).toBe('饼图')
   })
 })

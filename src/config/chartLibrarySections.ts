@@ -17,6 +17,19 @@ export interface ChartLibrarySection {
   categories: string[]
 }
 
+/**
+ * 分类与分区是两层过滤：?group= 先展开成分类集合，?cat= 再收窄。
+ * 分享链接可能把 A 分区的分类和 B 分区拼在一起，API 交集为空时页面会显示空列表。
+ * 进入页面前把不属于当前分区的分类清掉，回到该分区的“全部”视图。
+ */
+export function fitCategoryToGroup(
+  category: string,
+  allowedCategories: readonly string[] | undefined
+): string {
+  if (!category || !allowedCategories) return category
+  return allowedCategories.includes(category) ? category : ''
+}
+
 export const CHART_LIBRARY_SECTIONS: Record<string, ChartLibrarySection[]> = {
   echarts: [
     {

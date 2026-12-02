@@ -156,4 +156,29 @@ describe('ChartLibraryPage 分页交互', () => {
     expect(window.location.search).toContain('section=course')
     wrapper.unmount()
   })
+
+  it('URL 带 group + 不属于该组的 cat 时，按分区全部加载', async () => {
+    window.history.replaceState(null, '', '/charts/echarts?group=geo3d&cat=pie')
+    const wrapper = await mountPage()
+    await flushPromises()
+
+    const last = vi.mocked(getChartExamples).mock.calls.at(-1)?.[0]
+    expect(last?.categories).toEqual(expect.arrayContaining(['地图']))
+    // cat=pie 不在“地理 3D”里，必须清掉，否则 group 与 cat 交集为空
+    expect(last?.category).toBeUndefined()
+    expect(wrapper.find('.chart-library-sub-header').exists()).toBe(false)
+    wrapper.unmount()
+  })
+
+  it('URL 带 group + 组内 cat 时保留分类过滤', async () => {
+    window.history.replaceState(null, '', '/charts/echarts?group=geo3d&cat=地图')
+    const wrapper = await mountPage()
+    await flushPromises()
+
+    const last = vi.mocked(getChartExamples).mock.calls.at(-1)?.[0]
+    expect(last?.categories).toEqual(expect.arrayContaining(['地图']))
+    expect(last?.category).toBe('地图')
+    expect(wrapper.find('.chart-library-sub-header__title').text()).toBe('地图')
+    wrapper.unmount()
+  })
 })
