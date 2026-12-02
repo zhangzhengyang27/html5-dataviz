@@ -108,7 +108,7 @@ function onReady(__stage: any) {
   					if ( /\.CUBE$/i.test( name ) ) {
   
   						new LUTCubeLoader()
-  							.load( 'luts/' + name, function ( result ) {
+  							.load( ASSET_HOST + 'luts/' + name, function ( result ) {
   
   								(lutMap as any)[ name ] = result;
   
@@ -117,7 +117,7 @@ function onReady(__stage: any) {
   					} else if ( /\LUT$/i.test( name ) ) {
   
   						new LUTImageLoader()
-  							.load( `luts/${name}.png`, function ( result ) {
+  							.load( `${ASSET_HOST}luts/${name}.png`, function ( result ) {
   
   								(lutMap as any)[ name ] = result;
   
@@ -126,7 +126,7 @@ function onReady(__stage: any) {
   					} else {
   
   						new LUT3dlLoader()
-  							.load( 'luts/' + name, function ( result ) {
+  							.load( ASSET_HOST + 'luts/' + name, function ( result ) {
   
   								(lutMap as any)[ name ] = result;
   

@@ -41,8 +41,8 @@ async function onReady(__stage: any) {
   
   
   
-  			const WEB_IFC_VERSION = '0.0.77';
-  			const WEB_IFC_WASM_PATH = `https://cdn.jsdelivr.net/npm/web-ifc@${ WEB_IFC_VERSION }/`;
+  			  			const WEB_IFC_WASM_PATH = ASSET_HOST + 'wasm/web-ifc/';
+			const _tmpColor = new THREE.Color();
   
   
   			
@@ -193,8 +193,7 @@ async function onReady(__stage: any) {
   
   			}
   
-  			const _tmpColor = new THREE.Color();
-  
+    
   			function ifcGeometryToBuffer( color: any, vertexData: any, indexData: any ) {
   
   				// web-ifc returns interleaved [px, py, pz, nx, ny, nz] per vertex.

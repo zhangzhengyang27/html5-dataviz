@@ -3,6 +3,7 @@
     camera="perspective"
     :camera-position="[30, 30, 100]"
     :camera-options="{ fov: 55, near: 1, far: 20000 }"
+    :renderer-options="{ outputBufferType: THREE.HalfFloatType }"
     @ready="onReady"
   >
     <template #default>

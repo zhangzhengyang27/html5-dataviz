@@ -179,7 +179,7 @@ function onReady(__stage: any) {
   				lDrawLoader.setConditionalLineMaterial( LDrawConditionalLineMaterial );
   				lDrawLoader.smoothNormals = guiData.smoothNormals && ! guiData.flatColors;
   				lDrawLoader
-  					.setPath( ldrawPath )
+  					.setPartsLibraryPath( ldrawPath )
   					.load( guiData.modelFileName, function ( group2 ) {
   
   						if ( model ) {

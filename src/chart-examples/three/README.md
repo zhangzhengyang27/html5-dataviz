@@ -111,6 +111,27 @@ node scripts/merge-three-teaching-series.mjs  # 教学系列合并（2026-10-06 
 组件拷贝改名 → `src/data/charts/three.json` 按 source 合并（幂等）→
 静态路径扫描式资产裁剪拷贝 → id 唯一性 / 组件存在 / 封面存在校验。
 
+## 2026-12-02 健康巡检修复
+
+全量巡检发现 5 个真实资源/初始化问题，均已修复并纳入生产构建：
+
+- `webgl_geometry_text`：字体加载使用相对 `fonts/...`，在 `/charts/three/...` 下
+  落到 SPA fallback。改为 `ASSET_HOST + 'fonts/'`，并补齐 7 个官方 typeface 字体到
+  `public/threejs-official/fonts/`。
+- `webgl_loader_ldraw`：`LDrawLoader.setPath()` 同时被当作模型路径和零件库路径，
+  绝对模型 URL 被二次拼接成 HTML。改用 `setPartsLibraryPath()`，模型仍走绝对 URL。
+- `webgl_postprocessing_3dlut`：LUT 资源使用相对 `luts/...`，改为 `ASSET_HOST + 'luts/'`，
+  并补齐 9 个 CUBE/3DL/PNG LUT 到 `public/threejs-official/luts/`。
+- `webgl_loader_ifc`：`web-ifc` 包版本与 CDN wasm 版本不一致，且 `_tmpColor` 声明在
+  顶层 `await` 之后导致 TDZ。wasm 改为本地 `public/threejs-official/wasm/web-ifc/`，
+  颜色变量前移到初始化之前。
+- `webgl_shaders_ocean`：`renderer.setEffects()` 需要 HalfFloat/Float 输出缓冲，补
+  `:renderer-options="{ outputBufferType: THREE.HalfFloatType }"`。
+
+巡检脚本 `scripts/health-three.mjs` 支持断点续跑与 `HEALTH_IDS=a,b` 定向复测。剩余
+13 条硬失败集中在无摄像头、UltraHDR 解码、WebGL2/SwiftShader shader 与动画 API
+兼容性，已在巡检记录中标注为环境/版本相关，不再为通过 headless 强行改示例。
+
 ## 防线
 
 - `src/data/charts/__tests__/three-data.test.ts`：three.json ↔ manifest ↔ 封面文件三方一致。

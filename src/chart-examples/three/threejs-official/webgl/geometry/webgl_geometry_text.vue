@@ -32,6 +32,8 @@ const props = defineProps({
   }
 })
 
+const ASSET_HOST = props.example?.globals?.ASSET_HOST || '/threejs-official/'
+
 const infoHtml = "<a href=\"https://threejs.org\" target=\"_blank\" rel=\"noopener\">three.js</a> - procedural 3D text<br/>\n\t\t\ttype to enter new text, drag to spin the text"
 function onReady(__stage: any) {
   let scene = __stage.scene
@@ -281,7 +283,7 @@ function onReady(__stage: any) {
   			function loadFont() {
   
   				const loader = new FontLoader();
-  				loader.load( 'fonts/' + fontName + '_' + fontWeight + '.typeface.json', function ( response ) {
+  				loader.load( ASSET_HOST + 'fonts/' + fontName + '_' + fontWeight + '.typeface.json', function ( response ) {
   
   					font = response;
   
