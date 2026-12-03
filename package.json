@@ -7,6 +7,8 @@
     "dev": "vite --port 5566",
     "build": "NODE_OPTIONS='--max-old-space-size=8192' vite build && node scripts/copy-cesium-deps.mjs && tsx scripts/gen-sitemap.ts",
     "build:fast": "vite build",
+    "build:split": "npm run build && node scripts/split-dist-assets.mjs --force",
+    "assets:split": "node scripts/split-dist-assets.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

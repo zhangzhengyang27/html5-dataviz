@@ -58,6 +58,6 @@ pnpm sitemap     # 单独生成 sitemap；需 SITE_URL
 
 ## 部署
 
-静态站点：`pnpm build` 后将 `dist/` 交由任意静态服务器托管（无后端依赖）。产物含按需 chunk（图表库 JSON、echarts/three/antv vendor、大屏逐屏分包）。完整示例资产约 1.1 GB（GLB/HDR/贴图/JSON 语料），只影响静态托管体积，不计入首页 JS。
+静态站点：`pnpm build` 后将 `dist/` 交由任意静态服务器托管（无后端依赖）。产物含按需 chunk（图表库 JSON、echarts/three/antv vendor、大屏逐屏分包）。完整示例资产约 1.0 GB（GLB/HDR/贴图/JSON 语料），只影响静态托管体积，不计入首页 JS。若单次全量上传太慢，可用 `pnpm build:split` 把应用壳与约 850 MB 大资产拆成两个发布单元，仍保持同源访问；步骤见 `deploy/README.md` 与 `deploy/nginx.conf.example`。
 
 SEO：`favicon.ico`、`apple-touch-icon.png`、`og-cover.png` 与 OG/Twitter meta 已内置；`robots.txt` 随构建复制。sitemap 需要部署域名，构建时用 `SITE_URL` 注入，未配置时不会生成假地址。

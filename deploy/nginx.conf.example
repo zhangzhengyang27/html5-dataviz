@@ -1,0 +1,49 @@
+# 大资产分层部署示例
+#
+# 前提：`node scripts/split-dist-assets.mjs` 已把 dist/ 拆成
+#   /srv/dataviz/app     ← dist/（应用壳）
+#   /srv/dataviz/assets  ← dist-assets/（示例模型/贴图/数据）
+# URL 不变，仍是同源请求，满足内网“零外链”约束。
+#
+# 这是参考配置，不要直接覆盖线上 conf；先按实际域名/路径改 root。
+# 若服务器没有 brotli 模块，删掉 brotli 相关行；gzip_static 同理。
+
+server {
+    listen 80;
+    server_name dataviz.example.com;
+
+    root /srv/dataviz/app;
+    index index.html;
+
+    gzip on;
+    gzip_comp_level 5;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+    # gzip_static on;   # 需要 ngx_http_gzip_static_module
+    # brotli on;        # 需要 ngx_brotli
+
+    # 构建产物带内容 hash，可以放心 immutable
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    # 大资产目录：文件名稳定、内容偶有更新，用 7 天缓存 + ETag 协商，
+    # 不使用 immutable，避免同名文件更新后客户端一年不刷新。
+    location ~ ^/(threejs-official|external-examples|three-project|echarts-data|graphics|sc-datav|map-geojson|granary-3d|vendor-rhino3dm)/ {
+        root /srv/dataviz/assets;
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=604800";
+        access_log off;
+    }
+
+    # index.html 必须每次协商，否则新版本入口会被缓存
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # history 模式 SPA 回退
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
