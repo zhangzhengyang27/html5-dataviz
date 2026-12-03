@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>静态资产体检 · 2026-12-02/03</title>
+<style>
+  :root {
+    --bg:#f5f4ed; --panel:#faf9f5; --ink:#141413; --muted:#5e5d59;
+    --line:rgba(20,20,19,.12); --accent:#c96442; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:56px 24px 72px; }
+  .eyebrow { font:12px/1.4 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  h1 { font-family:Georgia,"Times New Roman","Songti SC",serif; font-size:clamp(32px,5vw,46px);
+    font-weight:600; letter-spacing:-.02em; margin:10px 0 12px; }
+  .lede { color:var(--muted); max-width:64ch; margin:0 0 34px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); margin:0 0 40px; }
+  .stat { background:var(--panel); padding:18px 20px; }
+  .stat b { display:block; font-family:var(--mono); font-size:26px; font-weight:600; letter-spacing:-.03em; }
+  .stat span { font-size:13px; color:var(--muted); }
+  h2 { font-family:Georgia,"Songti SC",serif; font-size:24px; font-weight:600; margin:44px 0 6px; }
+  h2 .no { font:12px var(--mono); color:var(--accent); margin-right:8px; vertical-align:2px; }
+  p { margin:8px 0 14px; }
+  table { width:100%; border-collapse:collapse; margin:16px 0 8px; font-size:14px; }
+  th { text-align:left; font:12px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase;
+    color:var(--muted); border-bottom:1px solid var(--line); padding:8px 10px; }
+  td { padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { font-family:var(--mono); font-size:13px; white-space:nowrap; }
+  tr:last-child td { border-bottom:0; }
+  .note { font-size:13px; color:var(--muted); }
+  .plans { display:grid; gap:14px; margin-top:16px; }
+  .plan { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--accent); padding:16px 20px; }
+  .plan h3 { margin:0 0 6px; font-size:16px; }
+  .plan p { margin:0; font-size:14px; color:var(--muted); }
+  code { font-family:var(--mono); font-size:13px; background:rgba(201,100,66,.09); padding:2px 6px; border-radius:4px; }
+  footer { margin-top:48px; padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">DataViz · Asset Audit</p>
+  <h1>静态资产体检</h1>
+  <p class="lede">public/ 的 6,928 个文件决定了 dist 的 1.1 GB。示例都是独立 iframe 入口，运行时按需加载，所以体积成本主要在发布与存储，而不是首屏。01–04 节保留删除前基线，05 节记录已执行的两轮清理。</p>
+
+  <div class="stats">
+    <div class="stat"><b>862.6 <small>MB</small></b><span>public 合计 · 6,316 个文件（清理后）</span></div>
+    <div class="stat"><b>612 <small>个</small></b><span>已删除残留 · 71.0 MB</span></div>
+    <div class="stat"><b>28.5 <small>MB</small></b><span>重复文件冗余 · 66 组</span></div>
+  </div>
+
+  <h2><span class="no">01</span>体积构成</h2>
+  <p class="note">删除前基线。前 12 个顶层目录；“疑似未引用”按文件名/相对路径的字面量匹配统计，含动态拼接造成的误判。</p>
+  <table><thead><tr><th>目录</th><th>体积</th><th>文件</th><th>疑似未引用</th></tr></thead><tbody>
+  <tr class=""><td>threejs-official</td><td>374.3 MB</td><td>1,467</td><td>278 / 49.1 MB</td></tr>
+<tr class=""><td>external-examples</td><td>224.4 MB</td><td>4,001</td><td>2,242 / 22.0 MB</td></tr>
+<tr class=""><td>three-project</td><td>192.1 MB</td><td>48</td><td>4 / 2.7 MB</td></tr>
+<tr class=""><td>echarts-data</td><td>71.2 MB</td><td>119</td><td>45 / 29.1 MB</td></tr>
+<tr class=""><td>graphics</td><td>15.8 MB</td><td>45</td><td>7 / 3.8 MB</td></tr>
+<tr class=""><td>example-thumbs</td><td>11.2 MB</td><td>561</td><td>142 / 1.1 MB</td></tr>
+<tr class=""><td>sc-datav</td><td>10.3 MB</td><td>26</td><td>6 / 0.8 MB</td></tr>
+<tr class=""><td>granary-3d</td><td>9.3 MB</td><td>5</td><td>0 / 0.0 MB</td></tr>
+<tr class=""><td>map-geojson</td><td>9.0 MB</td><td>37</td><td>1 / 0.6 MB</td></tr>
+<tr class=""><td>echarts-thumbs</td><td>3.5 MB</td><td>255</td><td>0 / 0.0 MB</td></tr>
+<tr class=""><td>vendor-rhino3dm</td><td>2.7 MB</td><td>2</td><td>0 / 0.0 MB</td></tr>
+<tr class=""><td>chart-thumbs</td><td>2.5 MB</td><td>266</td><td>26 / 0.4 MB</td></tr>
+  </tbody></table>
+
+  <h2><span class="no">02</span>删除前最大的候选文件</h2>
+  <p class="note">这些路径在 src/ 与 public/ 的文本里都找不到引用；抽样（Rhino_Logo、abb_irb52、moon-base 等）在源码中确实为 0 命中，倾向于历史迁移残留。其中 truck.3mf、equirectangular HDR 因示例按名称/分辨率动态拼接，最终保留。</p>
+  <table><thead><tr><th>体积</th><th>路径</th></tr></thead><tbody>
+  <tr class=""><td>6.1 MB</td><td>external-examples/3d-file-server/models/glb/build3.glb</td></tr>
+<tr class=""><td>5.4 MB</td><td>threejs-official/models/3dm/Rhino_Logo.3dm</td></tr>
+<tr class=""><td>4.9 MB</td><td>threejs-official/models/collada/abb_irb52_7_120.dae</td></tr>
+<tr class=""><td>3.7 MB</td><td>threejs-official/models/usdz/saeukkang.usdz</td></tr>
+<tr class=""><td>2.5 MB</td><td>threejs-official/models/3mf/truck.3mf</td></tr>
+<tr class=""><td>2.3 MB</td><td>graphics/vis-geo-earth/docs/assets/js/chunk-vendors.cbc1d7ee.chunk.js</td></tr>
+<tr class=""><td>2.0 MB</td><td>external-examples/3d-file-server/models/su7/sm_car_data.bin</td></tr>
+<tr class=""><td>1.9 MB</td><td>threejs-official/models/gcode/benchy.gcode</td></tr>
+<tr class=""><td>1.8 MB</td><td>external-examples/3d-file-server/images/channels/8k_stars_milky_way.jpg</td></tr>
+<tr class=""><td>1.7 MB</td><td>threejs-official/textures/equirectangular/spruit_sunrise_4k.hdr.jpg</td></tr>
+<tr class=""><td>1.5 MB</td><td>echarts-data/data/asset/img/hill-Qomolangma.png</td></tr>
+<tr class=""><td>1.5 MB</td><td>echarts-data/data-gl/asset/moon-base.jpg</td></tr>
+  </tbody></table>
+
+  <h2><span class="no">03</span>重复文件</h2>
+  <p class="note">sha1 完全相同的文件组；同一资源被不同示例目录各存一份，删除会破坏路径，只能靠构建期硬链接或统一引用。</p>
+  <table><thead><tr><th>单文件</th><th>份数</th><th>示例</th></tr></thead><tbody>
+  <tr class=""><td>1.0 MB</td><td>6</td><td>external-examples/earth-lessons/05-country-borders/world.json · external-examples/earth-lessons/09-railway-lines/world.json</td></tr>
+<tr class=""><td>3.9 MB</td><td>2</td><td>external-examples/3d-file-server/files/model/LittlestTokyo.glb · threejs-official/models/gltf/LittlestTokyo.glb</td></tr>
+<tr class=""><td>2.1 MB</td><td>2</td><td>external-examples/3d-file-server/files/model/Soldier.glb · threejs-official/models/gltf/Soldier.glb</td></tr>
+<tr class=""><td>1.4 MB</td><td>2</td><td>threejs-official/models/10174-1-ImperialAT-ST-UCS.mpd_Packed.mpd · threejs-official/models/ldraw/officialLibrary/models/10174-1-ImperialAT-ST-UCS.mpd_Packed.mpd</td></tr>
+<tr class=""><td>0.7 MB</td><td>3</td><td>external-examples/3d-file-server/js/three/draco/draco_decoder.js · three-project/draco/draco_decoder.js</td></tr>
+<tr class=""><td>1.4 MB</td><td>2</td><td>threejs-official/models/7140-1-X-wingFighter.mpd_Packed.mpd · threejs-official/models/ldraw/officialLibrary/models/7140-1-X-wingFighter.mpd_Packed.mpd</td></tr>
+  </tbody></table>
+
+  <h2><span class="no">04</span>处置方案</h2>
+  <div class="plans">
+    <div class="plan"><h3>A · 删除确认过的残留（已执行）</h3>
+      <p>原始清单 2,759 个 / 110.5 MB，扣除动态路径与资产内部依赖后，两轮实际删除 <b>612 个 / 71.0 MB</b>：threejs-official 237 个 / 33.8 MB、external-examples 179 个 / 22.3 MB、echarts-data 10 个 / 5.4 MB、graphics 8 个 / 4.8 MB。地图瓦片（2,056 个）、<code>links_ny_*.bin</code>（约 20 MB）、gps 分片、字体/3MF/环境贴图等动态资产全部保留。</p></div>
+    <div class="plan"><h3>B · 大资产分层（工具已就位，结构性）</h3>
+      <p>同源拆成两层：应用壳约 60 MB（JS/CSS/字体/缩略图），大资产约 839 MB（模型/贴图/数据集），URL 不变、不引入外链。<code>pnpm build:split</code> 产出 <code>dist/</code> + <code>dist-assets/</code>，Nginx 参考 <code>deploy/nginx.conf.example</code>。它降低的是单次发布体积与缓存粒度，不减少总托管体积；真正的总量下降仍需对象存储或裁剪。已在本地 nginx 验证 6 条路由 0 个 4xx。</p></div>
+    <div class="plan"><h3>C · 部署层缓存（低风险）</h3>
+      <p><code>/assets/*</code> 带内容 hash，设 <code>immutable</code> 一年；大资产文件名稳定，用 7 天 + ETag，不要 <code>immutable</code>；<code>index.html</code> 每次协商。示例配置已写入 <code>deploy/nginx.conf.example</code>。</p></div>
+  </div>
+
+  <h2><span class="no">05</span>已执行：方案 A（两轮）</h2>
+  <p>2026-12-02 / 03 两轮执行。过滤条件为“静态字面量零命中 + 不在动态保护区 + 不被 glTF/OBJ/MTL 内部引用”，累计删除 612 个文件 / 71.0 MB：首轮 500 个 / 63.1 MB，第二轮 112 个 / 7.9 MB（未引用截图与残余模型）。</p>
+  <table><thead><tr><th>指标</th><th>删除前</th><th>删除后</th></tr></thead><tbody>
+  <tr><td>public 体积</td><td>934.9 MB</td><td>862.6 MB</td></tr>
+  <tr><td>public 文件</td><td>6,928</td><td>6,316</td></tr>
+  <tr><td>动态保护区</td><td>未区分</td><td>2,699 个 / 90.5 MB</td></tr>
+  <tr><td>资产内部引用</td><td>未区分</td><td>337 个 / 35.5 MB</td></tr>
+  <tr><td>可清理候选</td><td>2,759 个 / 110.5 MB</td><td>15 个 / 0.3 MB</td></tr>
+  <tr><td>dist</td><td>约 1.1 GB</td><td>约 1.0 GB</td></tr>
+  </tbody></table>
+  <p class="note">剩余 15 个 / 0.3 MB 是字体 NOTICE、模型许可与几个小模型，保留用于合规与演示级复核。</p>
+  <table><thead><tr><th>删除目录</th><th>文件</th><th>体积</th></tr></thead><tbody>
+  <tr><td>threejs-official</td><td>237</td><td>33.8 MB</td></tr>
+  <tr><td>external-examples</td><td>179</td><td>22.3 MB</td></tr>
+  <tr><td>echarts-data</td><td>10</td><td>5.4 MB</td></tr>
+  <tr><td>graphics</td><td>8</td><td>4.8 MB</td></tr>
+  <tr><td>three-project</td><td>4</td><td>2.7 MB</td></tr>
+  <tr><td>sc-datav / thumbs / 其他</td><td>174</td><td>1.7 MB</td></tr>
+  </tbody></table>
+  <p>验证：<code>webgl_loader_gltf</code>（贴图依赖）、<code>webgl_geometry_text</code>（字体）、<code>webgl_loader_3mf</code>（动态模型）、<code>webgl_volume_instancing</code>、<code>lines-ny</code>（分片 bin）等 7 条路由实测 0 个 4xx、0 条控制台错误；<code>vite build</code> 2m25s 通过。</p>
+  <p class="note">所有被删文件都在 git 跟踪内，可 <code>git checkout -- &lt;path&gt;</code> 恢复；另有本地 tar 备份。工作区其他未提交改动未触碰。</p>
+
+  <h2><span class="no">06</span>方法与局限</h2>
+  <p>语料为 src/、根 index.html 与 public/ 下小于 2 MB 的 html/js/css/json/ts/vue/gltf/obj/mtl 等文本，按文件名、去掉扩展名的文件名（≥6 字符，大小写不敏感）、相对路径与引号内整串做匹配；glTF/OBJ/MTL 的相对引用会保护其贴图与 bin。瓦片金字塔、分片序号、字体/3MF/环境贴图等动态路径单列为保护区。清单仍只作人工复核依据；脚本不会删除任何文件。</p>
+
+  <footer>复跑：<code>npm run assets:audit</code> · 导出清单：<code>npm run assets:audit -- --list</code> · 脚本：<code>scripts/audit-public-assets.mjs</code></footer>
+</main>
+</body>
+</html>
