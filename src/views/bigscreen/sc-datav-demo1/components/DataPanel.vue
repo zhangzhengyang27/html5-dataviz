@@ -156,7 +156,7 @@ watch(mode, (v) => {
   height: 10px;
   border-top: 2px solid #ea580c;
   border-left: 2px solid #ea580c;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   pointer-events: none;
 }
 
@@ -169,7 +169,7 @@ watch(mode, (v) => {
   height: 10px;
   border-bottom: 2px solid #ea580c;
   border-right: 2px solid #ea580c;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   pointer-events: none;
 }
 

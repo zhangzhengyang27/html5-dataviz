@@ -329,7 +329,7 @@ onUnmounted(() => {
 .toggle-button {
   border: 1px solid #257dff;
   background: linear-gradient(135deg, rgba(14, 148, 234, 0.1) 0%, rgba(14, 148, 234, 0.05) 100%);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   position: relative;
   overflow: hidden;
 }
@@ -394,7 +394,7 @@ onUnmounted(() => {
 }
 
 .city-filter-button {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   border-radius: 4px;
 }
 
@@ -423,7 +423,7 @@ onUnmounted(() => {
 }
 
 .ranking-row {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   border-bottom: 1px solid rgba(14, 148, 235, 0.1);
 }
 
@@ -441,7 +441,7 @@ onUnmounted(() => {
 }
 
 .data-table-row {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .data-table-row:hover {

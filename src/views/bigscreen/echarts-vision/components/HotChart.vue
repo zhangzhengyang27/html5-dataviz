@@ -42,7 +42,7 @@ function initChart() {
       backgroundColor: 'rgba(10, 18, 40, 0.9)',
       borderColor: 'rgba(37, 125, 255, 0.3)',
       textStyle: { color: '#b7e1ff' },
-      formatter: (arg: any) => {
+      formatter: (arg: { data: { children: HotChild[] } }) => {
         const thirdCategory = arg.data.children as HotChild[]
         let total = 0
         thirdCategory.forEach((item) => {

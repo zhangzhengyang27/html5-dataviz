@@ -595,7 +595,7 @@ onUnmounted(() => {
 .metric-item {
   background: rgba(0, 132, 255, 0.1);
   border: 1px solid rgba(0, 132, 255, 0.2);
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s;
 }
 
 .metric-item:hover {
@@ -608,7 +608,7 @@ onUnmounted(() => {
   background: linear-gradient(135deg, rgba(0, 132, 255, 0.15) 0%, rgba(0, 132, 255, 0.05) 100%);
   border: 1px solid rgba(0, 132, 255, 0.25);
   box-shadow: 0 0 20px rgba(0, 132, 255, 0.1);
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s;
 }
 
 .stat-card:hover {
@@ -653,7 +653,7 @@ onUnmounted(() => {
 .hydrology-item {
   background: rgba(0, 132, 255, 0.1);
   border: 1px solid rgba(0, 132, 255, 0.2);
-  transition: all 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s, opacity 0.2s;
 }
 
 .hydrology-item:hover {

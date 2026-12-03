@@ -406,7 +406,10 @@ onUnmounted(() => {
   background: rgb(var(--color-surface-rgb) / 0.9);
   color: rgb(var(--color-text-secondary-rgb));
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .renderer-tool-btn:hover {

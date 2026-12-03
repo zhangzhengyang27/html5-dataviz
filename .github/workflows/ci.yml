@@ -34,3 +34,20 @@ jobs:
 
       - name: 构建
         run: pnpm build
+
+      - name: 安装 Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      # 构建产物在 preview 下跑真实路由；之前只跑 dev server，详情页类名漂移没被 CI 拦住
+      - name: 冒烟（真实构建产物）
+        run: |
+          pnpm preview --port 4173 --strictPort > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          if ! curl -sf http://127.0.0.1:4173/ > /dev/null; then
+            cat /tmp/preview.log
+            exit 1
+          fi
+          BASE_URL=http://127.0.0.1:4173 pnpm test:smoke

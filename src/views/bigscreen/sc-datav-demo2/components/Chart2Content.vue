@@ -5,7 +5,7 @@
 
 <script setup lang="ts">
 // @ts-nocheck
-import { ref, onMounted, onUnmounted, inject, watch, computed } from 'vue'
+import { ref, onMounted, onUnmounted, inject, watch } from 'vue'
 import type { Ref } from 'vue'
 import VChart from 'vue-echarts'
 import type { CityData } from '../ScDatavDemo2Page.vue'

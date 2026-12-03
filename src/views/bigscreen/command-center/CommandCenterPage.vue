@@ -450,7 +450,7 @@ onUnmounted(() => {
   color: #b7e1ff;
   font-weight: 500;
   text-align: center;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .complaint-table th:hover {
@@ -462,7 +462,7 @@ onUnmounted(() => {
   padding: 8px;
   border: 1px solid rgba(0, 102, 153, 0.3);
   text-align: center;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .complaint-table tr:nth-child(even) {

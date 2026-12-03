@@ -459,7 +459,7 @@ onUnmounted(() => {
   border: 1px solid rgba(37, 125, 255, 0.2);
   border-radius: 8px;
   box-shadow: inset 0 0 20px rgba(37, 125, 255, 0.05);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .indicator-card:hover {
@@ -535,7 +535,7 @@ onUnmounted(() => {
   padding: 12px 8px;
   background: linear-gradient(135deg, rgba(37, 125, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
   border-radius: 8px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .overview-card:hover {

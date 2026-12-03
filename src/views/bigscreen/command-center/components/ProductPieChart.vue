@@ -70,7 +70,7 @@ onMounted(() => {
         radius: ['30%', '45%'],
         center: ['50%', '50%'],
         itemStyle: {
-          color: (d: any) => productClassColor[d.dataIndex] + '1)',
+          color: (d: { dataIndex: number }) => productClassColor[d.dataIndex] + '1)',
           borderColor: '#032749',
         },
         label: {
@@ -95,7 +95,7 @@ onMounted(() => {
         radius: ['52%', '70%'],
         center: ['50%', '50%'],
         itemStyle: {
-          color: (d: any) => productColor[d.dataIndex],
+          color: (d: { dataIndex: number }) => productColor[d.dataIndex],
           borderColor: '#032749',
         },
         label: {

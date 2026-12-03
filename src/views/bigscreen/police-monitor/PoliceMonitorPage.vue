@@ -346,7 +346,7 @@ onUnmounted(() => {
   padding: 8px 10px;
   background: linear-gradient(135deg, rgba(37, 125, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
   border-radius: 6px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .distribution-item:hover {
@@ -364,7 +364,7 @@ onUnmounted(() => {
   background: linear-gradient(135deg, rgba(15, 23, 50, 0.6) 0%, rgba(10, 18, 40, 0.8) 100%);
   border-radius: 8px;
   border: 1px solid rgba(37, 125, 255, 0.1);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .efficiency-item:hover {
@@ -373,7 +373,7 @@ onUnmounted(() => {
 }
 
 .efficiency-bar {
-  transition: all 0.3s ease;
+  transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 /* 导航按钮 */
@@ -388,7 +388,7 @@ onUnmounted(() => {
   border: 1px solid rgba(0, 180, 255, 0.4);
   border-radius: 4px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   font-weight: 500;
 }
 

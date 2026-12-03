@@ -82,7 +82,14 @@ const trafficWay = [
   { name: '第四季度', value: 40 },
 ]
 
-const pieData = trafficWay.reduce<any[]>((pre, cur, i) => {
+const pieData = trafficWay.reduce<
+  Array<{
+    value: number
+    name: string
+    itemStyle: Record<string, unknown>
+    label?: { show: boolean }
+  }>
+>((pre, cur, i) => {
   pre.push(
     {
       value: cur.value,

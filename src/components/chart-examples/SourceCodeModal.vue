@@ -169,7 +169,11 @@ onBeforeUnmount(() => {
   background: transparent;
   color: rgb(var(--color-text-secondary-rgb));
   cursor: pointer;
-  transition: all 0.15s ease;
+  /* 只过渡真正会变化的属性：all 会把布局属性一起纳入，hover 时触发多余重排 */
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .scm__close:hover {

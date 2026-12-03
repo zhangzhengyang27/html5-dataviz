@@ -138,7 +138,7 @@ function generateMapData() {
 onMounted(() => {
   if (!chartRef.value) return
   chart = echarts.init(chartRef.value)
-  echarts.registerMap('china', chinaJson as any)
+  echarts.registerMap('china', chinaJson as Parameters<typeof echarts.registerMap>[1])
 
   const mapData = generateMapData()
 
@@ -146,7 +146,7 @@ onMounted(() => {
     title: { show: false },
     tooltip: {
       trigger: 'item',
-      formatter: function (params: any) {
+      formatter: function (params: { name: string; value: number[] }) {
         if (typeof params.value[2] === 'undefined') {
           return params.name + ' : ' + params.value
         } else {
@@ -232,7 +232,7 @@ onMounted(() => {
           },
         },
         data: mapData
-          .sort(function (a: any, b: any) {
+          .sort(function (a: { value: number[] }, b: { value: number[] }) {
             return b.value[2] - a.value[2]
           })
           .slice(0, 5),
@@ -262,7 +262,7 @@ onMounted(() => {
         },
         zlevel: 3,
         data: mapData
-          .sort(function (a: any, b: any) {
+          .sort(function (a: { value: number[] }, b: { value: number[] }) {
             return b.value[2] - a.value[2]
           })
           .slice(0, 5),

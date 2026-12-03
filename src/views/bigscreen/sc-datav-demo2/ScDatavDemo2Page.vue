@@ -69,7 +69,7 @@ let cityExtrusionMeshes: THREE.Mesh[] = []
 let labelObjects: CSS2DObject[] = []
 
 // 入场动画完成标志
-let mapPlayComplete = false
+let _mapPlayComplete = false
 
 // 反射镜面相关
 let mirrorPlane: Reflector
@@ -907,7 +907,7 @@ const playEntranceAnimation = () => {
     duration: 2.5,
     ease: 'circ.out',
     onComplete: () => {
-      mapPlayComplete = true
+      _mapPlayComplete = true
       // 显示标签
       labelObjects.forEach((label) => {
         label.visible = true

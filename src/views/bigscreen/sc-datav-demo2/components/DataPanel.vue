@@ -106,7 +106,7 @@
 
 <script setup lang="ts">
 // @ts-nocheck
-import { ref, shallowRef, onMounted, onUnmounted } from 'vue'
+import { shallowRef, onMounted, onUnmounted } from 'vue'
 import { useCompactBigScreen } from '../../composables/useCompactBigScreen'
 import { gsap } from 'gsap'
 import CardFrame from './CardFrame.vue'

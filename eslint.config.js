@@ -13,28 +13,6 @@ export default tseslint.config(
       'public/**',
       // 本地化图表示例（由 server/scripts/gen-echarts-local.ts / gen-charts-local.ts 生成）
       'src/chart-examples/**',
-      // 遗留大屏实现（迁移存量，逐步治理中）；显式列举——
-      // business/report/dashboard 三个业务大屏与根层页面/测试保持 lint 覆盖
-      'src/views/bigscreen/bank-data-viz/**',
-      'src/views/bigscreen/command-center/**',
-      'src/views/bigscreen/components/**',
-      'src/views/bigscreen/cool-data-center/**',
-      'src/views/bigscreen/data-analysis-template/**',
-      'src/views/bigscreen/echarts-vision/**',
-      'src/views/bigscreen/fire-monitor/**',
-      'src/views/bigscreen/ioftv-screen/**',
-      'src/views/bigscreen/logistics-center/**',
-      'src/views/bigscreen/mobile-sales-dashboard/**',
-      'src/views/bigscreen/nature-reserve/**',
-      'src/views/bigscreen/police-monitor/**',
-      'src/views/bigscreen/pressure-vessel/**',
-      'src/views/bigscreen/sales-analysis/**',
-      'src/views/bigscreen/sc-datav-demo0/**',
-      'src/views/bigscreen/sc-datav-demo1/**',
-      'src/views/bigscreen/sc-datav-demo2/**',
-      'src/views/bigscreen/sc-datav-demo3/**',
-      'src/views/bigscreen/smart-center-stats/**',
-      'src/views/bigscreen/tea-traceability/**',
     ],
   },
 
@@ -88,6 +66,15 @@ export default tseslint.config(
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
       ],
+    },
+  },
+
+  // 迁移自第三方的大屏（ioftv-screen）：API/工具层用 any 承载异构接口返回，
+  // 一次性替换成本过高。先降级为 warn，让这些文件进入 lint 视野，新增代码仍会被提示。
+  {
+    files: ['src/views/bigscreen/ioftv-screen/**'],
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'warn',
     },
   },
 

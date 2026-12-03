@@ -48,22 +48,19 @@ const getData = async (regionCode: string) => {
     }
   })
 }
-const getGeojson = (regionCode: string) => {
-  return new Promise<boolean>(async (resolve) => {
-    let mapjson = getMap(regionCode)
-    if (mapjson) {
-      mapjson = mapjson.geoJSON
-      resolve(mapjson)
-    } else {
-      mapjson = await GETNOBASE(`/map-geojson/${regionCode}.json`).then((data) => data)
-      code.value = regionCode
-      registerMap(regionCode, {
-        geoJSON: mapjson as any,
-        specialAreas: {},
-      })
-      resolve(mapjson)
-    }
+/** 取区域 GeoJSON：命中缓存直接返回，否则拉取后注册并复用。
+ * 用 async 函数而不用 new Promise(async ...)：后者抛错会变成未捕获 rejection，
+ * 调用方永远等不到 reject。 */
+const getGeojson = async (regionCode: string): Promise<unknown> => {
+  const cached = getMap(regionCode)
+  if (cached) return cached.geoJSON
+  const mapjson = await GETNOBASE(`/map-geojson/${regionCode}.json`)
+  code.value = regionCode
+  registerMap(regionCode, {
+    geoJSON: mapjson as any,
+    specialAreas: {},
   })
+  return mapjson
 }
 getData(code.value)
 

@@ -34,7 +34,7 @@ function getOption() {
     title: { show: false },
     tooltip: {
       trigger: 'axis',
-      formatter: function (params: any[]) {
+      formatter: function (params: Array<{ name: string; seriesName: string; value: number }>) {
         return (
           params[0].name +
           '<br/>' +

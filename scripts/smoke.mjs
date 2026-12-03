@@ -77,7 +77,7 @@ console.log(`图表详情 canvas 数: ${detailCanvas}, 渲染失败文案: ${ren
 
 // 详情页：「实时预览」标签条已移除；右上保留本地源码入口，不再跳占位 GitHub。
 if ((await page.locator('.chart-panel__head').count()) > 0) failures.push('详情页仍渲染「实时预览」标签条（应已移除）')
-const sourceBtn = page.locator('.title-actions .source-btn')
+const sourceBtn = page.locator('.detail-actions button')
 if ((await sourceBtn.count()) === 0) {
   failures.push('详情页缺少本地「查看源码」入口')
 } else {
@@ -100,7 +100,7 @@ for (const detailPath of ['/charts/three/machineRoom', '/charts/webgl/1-刷底�
   await page.waitForTimeout(1500)
   if ((await page.locator('header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染顶部导航`)
   if ((await page.locator('.detail-header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染页头`)
-  if ((await page.locator('.title-actions').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染按钮组`)
+  if ((await page.locator('.detail-actions').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染按钮组`)
   const codeButton = page.locator('button.immersive-code')
   if ((await codeButton.count()) === 0) {
     failures.push(`${detailPath} 缺少右下角「查看源码」按钮`)

@@ -94,7 +94,7 @@ function updateChart() {
       {
         data: valueArr,
         itemStyle: {
-          color: (arg: any) => {
+          color: (arg: { value: number }) => {
             let targetColorArr = colorArr[2]
             if (arg.value > 300) {
               targetColorArr = colorArr[0]

@@ -49,7 +49,7 @@ function initChart() {
       backgroundColor: 'rgba(10, 18, 40, 0.9)',
       borderColor: 'rgba(37, 125, 255, 0.3)',
       textStyle: { color: '#b7e1ff' },
-      formatter: (params: any) => {
+      formatter: (params: { name: string; value?: number[] }) => {
         return params.name + ' : ' + (params.value?.[2] || params.value || '')
       },
     },
@@ -102,7 +102,7 @@ function screenAdapter() {
 onMounted(async () => {
   // ECharts 5+ 必须先注册地图 GeoJSON，否则 geo/map 组件报 regions 错误
   const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default as any)
+  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
   initChart()
   allData.value = mapData as MapItem[]
   updateChart()

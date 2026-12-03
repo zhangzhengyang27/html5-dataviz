@@ -199,7 +199,7 @@ onUnmounted(() => {
   color: white;
   font-size: 18px;
   text-align: center;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .table-data-row--even {
@@ -226,7 +226,7 @@ onUnmounted(() => {
   border-radius: 50%;
   font-weight: bold;
   font-size: 14px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .rank-badge--1 {
@@ -263,7 +263,7 @@ onUnmounted(() => {
   border-radius: 12px;
   font-size: 14px;
   color: #00d4ff;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .table-data-row:hover .category-tag {
@@ -278,7 +278,7 @@ onUnmounted(() => {
   font-weight: bold;
   color: #00d4ff;
   text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .table-data-row:hover .ratio-value {

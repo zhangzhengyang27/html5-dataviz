@@ -513,7 +513,7 @@ onUnmounted(() => {
   border: 1px solid rgba(37, 125, 255, 0.2);
   border-radius: 8px;
   box-shadow: inset 0 0 20px rgba(37, 125, 255, 0.05);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .indicator-card:hover {
@@ -544,7 +544,7 @@ onUnmounted(() => {
   padding: 10px 12px;
   background: linear-gradient(135deg, rgba(37, 125, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
   border-radius: 8px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .vlr-item:hover {
@@ -553,7 +553,7 @@ onUnmounted(() => {
 
 /* 条形指示器 */
 .bar-indicator {
-  transition: all 0.3s ease;
+  transition: width 0.3s ease, background-color 0.3s ease;
 }
 
 .bar-indicator--yellow {
@@ -604,7 +604,7 @@ onUnmounted(() => {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.3);
   border: 2px solid #257dff;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .timeline-point--active .timeline-dot {
@@ -632,7 +632,7 @@ onUnmounted(() => {
   padding: 6px 12px;
   background: linear-gradient(135deg, rgba(37, 125, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
   border-radius: 6px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .stat-row:hover {
@@ -648,7 +648,7 @@ onUnmounted(() => {
   border-radius: 6px;
   background: rgba(15, 23, 50, 0.6);
   border: 1px solid rgba(37, 125, 255, 0.1);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .alarm-item:hover {
@@ -726,7 +726,7 @@ onUnmounted(() => {
   border: 1px solid rgba(37, 125, 255, 0.15);
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   text-align: left;
   width: 100%;
 }

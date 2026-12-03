@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import BorderBox13 from '@ioftv/components/datav/border-box-13'
-const props = withDefaults(
+withDefaults(
   defineProps<{
     // 标题
     title: number | string

@@ -144,7 +144,7 @@ onMounted(() => {
   height: 8px;
   margin-top: 1px;
   border-radius: 5px;
-  transition: all 0.3s;
+  transition: width 0.3s, background-color 0.3s;
   display: flex;
   justify-content: flex-end;
   align-items: center;

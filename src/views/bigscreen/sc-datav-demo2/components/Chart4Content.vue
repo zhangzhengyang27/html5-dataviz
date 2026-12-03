@@ -97,7 +97,7 @@ onMounted(() => updateItems())
 const animatedValues = ref<Record<number, number>>({})
 const animatedValues2 = ref<Record<number, number>>({})
 
-const animateNumber = (target: number) => {
+const _animateNumber = (target: number) => {
   return target.toLocaleString('en-US', { maximumFractionDigits: 0 })
 }
 
