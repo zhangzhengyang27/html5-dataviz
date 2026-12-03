@@ -92,21 +92,20 @@ const variantClass = computed(() => `app-btn--${props.variant}`)
   transform: scale(0.97);
 }
 
-/* Primary 变体：主色渐变 CTA（padding 沿用 el-button 尺寸体系，随 size 缩放） */
+/* Primary 变体：单一强调色实底 CTA（padding 沿用 el-button 尺寸体系，随 size 缩放）
+ * 不用双色渐变：强调色在 Claude 式系统里只该有一个，渐变会让同一页出现第二种“品牌色”。
+ */
 .app-btn--primary {
-  background: linear-gradient(
-    135deg,
-    rgb(var(--color-primary-rgb)),
-    rgb(var(--color-secondary-rgb, var(--color-primary-rgb)))
-  ) !important;
+  background: rgb(var(--color-primary-rgb)) !important;
   color: #fff !important;
   border: none !important;
-  box-shadow: 0 4px 14px rgb(var(--color-primary-rgb) / 0.4);
+  box-shadow: 0 1px 2px rgb(var(--color-shadow-rgb) / 0.18);
 }
 
 .app-btn--primary:hover {
-  box-shadow: 0 6px 20px rgb(var(--color-primary-rgb) / 0.5);
-  transform: translateY(-1px);
+  /* 系统里没有独立的 hover 色阶，用同色压暗代替，避免凭空多出一个品牌色值 */
+  filter: brightness(0.93);
+  box-shadow: 0 2px 6px rgb(var(--color-shadow-rgb) / 0.24);
 }
 
 .app-btn--primary:active {

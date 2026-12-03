@@ -82,7 +82,7 @@ function handleRetry() {
           :class="['empty-state__icon', { 'empty-state__icon--spin': isLoading }]"
         />
       </div>
-      <h3 class="empty-state__title">{{ title || config.title }}</h3>
+      <h2 class="empty-state__title">{{ title || config.title }}</h2>
       <p
         v-if="descriptionHtml || description || config.description"
         class="empty-state__description"

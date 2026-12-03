@@ -60,10 +60,13 @@ const tableData = [
 </script>
 
 <style scoped>
-/* 主背景 */
+/* 主背景：原实现引用了不存在的 /shared-assets/bigscreen/bg.jpg（dev 会被 SPA
+   fallback 成 HTML，图片静默解码失败）。改为纯 CSS 分层渐变，零资源依赖且离线可用。 */
 .data-analysis-bg {
-  background: #000d4a url(/shared-assets/bigscreen/bg.jpg) center center;
-  background-size: cover;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(0, 122, 255, 0.22), transparent 70%),
+    radial-gradient(900px 520px at 50% 110%, rgba(0, 212, 255, 0.1), transparent 70%),
+    linear-gradient(180deg, #001246 0%, #000d4a 45%, #000a38 100%);
   position: relative;
 }
 
@@ -91,10 +94,15 @@ const tableData = [
   }
 }
 
-/* 头部样式 */
+/* 头部：同理，head_bg.png 不存在，用中线光带代替贴图 */
 .header-section {
-  background: url(/shared-assets/bigscreen/head_bg.png) no-repeat center center;
-  background-size: 100% 100%;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 122, 255, 0.14) 50%,
+      transparent 100%
+    );
   position: relative;
   overflow: hidden;
 }
@@ -212,7 +220,7 @@ const tableData = [
 /* 饼图标签 */
 .gauge-label {
   text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .gauge-label:hover {
@@ -249,7 +257,7 @@ const tableData = [
   border-bottom: 1px solid rgba(73, 188, 247, 0.3);
   color: #49bcf7;
   font-weight: 500;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .data-table thead th:hover {
@@ -258,7 +266,7 @@ const tableData = [
 }
 
 .data-table tbody tr {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -278,7 +286,7 @@ const tableData = [
   padding: 10px;
   color: rgba(255, 255, 255, 0.6);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
 .data-table tbody tr:hover td {

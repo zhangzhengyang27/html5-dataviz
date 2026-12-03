@@ -7,7 +7,6 @@ import type { ListFilterState } from '@/types/ui'
 import { useResourceFetch } from '@/composables/useResourceFetch'
 import { useListFilter } from '@/composables/useListFilter'
 import { usePagination } from '@/composables/usePagination'
-import { useFocusTrap, useScrollLock } from '@/composables/useOverlay'
 import TreeSidebar from '@/components/layout/TreeSidebar.vue'
 import type { TreeNode } from '@/components/layout/TreeSidebar.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
@@ -15,6 +14,9 @@ import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
 import SkeletonGrid from '@/components/layout/SkeletonGrid.vue'
 import Pagination from '@/components/layout/Pagination.vue'
+import ChartCard from './chart-library/ChartCard.vue'
+import ChartLibraryHeader from './chart-library/ChartLibraryHeader.vue'
+import MobileCategorySheet from './chart-library/MobileCategorySheet.vue'
 import { groupContiguousBy } from '@/utils/group-contiguous'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 import { CHART_LIBRARY_COUNTS } from '@/config/chartLibraryCounts'
@@ -38,14 +40,9 @@ const DEFAULT_CATEGORY_ICON = 'apps'
 
 // 移动端分类抽屉：侧栏在 <900px 会挤爆布局（390px 实测视口被撑到 557px），
 // 改为底部 sheet 承载同一个 TreeSidebar，桌面端保持原样。
+// 底部 sheet 的焦点陷阱与滚动锁在 MobileCategorySheet 内部；
+// 页面只保留开关状态，onDeactivated 仍负责在 keep-alive 切走时关掉它。
 const mobileFilterOpen = ref(false)
-const mobileFilterPanel = ref<HTMLElement | null>(null)
-const mobileFilterClose = ref<HTMLButtonElement | null>(null)
-
-// 底部 sheet 打开时锁背景滚动并管理焦点；页面被 keep-alive 切走时
-// onDeactivated 会关掉 sheet，useScrollLock 统一释放，避免返回首页后 body 仍锁死。
-useScrollLock(mobileFilterOpen)
-useFocusTrap(mobileFilterPanel, mobileFilterOpen, mobileFilterClose)
 
 const CATEGORY_ICONS: Record<string, string> = {
   折线图: 'show-chart',
@@ -690,6 +687,8 @@ onDeactivated(() => {
   <div class="chart-library-shell">
     <!-- 图表库不存在（已下线，如 d3） -->
     <div v-if="!isValidLibrary" class="chart-library-invalid">
+      <!-- 无有效库时页面没有 H1，补一个仅供读屏的页面级标题，避免大纲从 H2 起跳 -->
+      <h1 class="sr-only">图表库</h1>
       <EmptyState type="not-found" title="未找到该图表库" description="该图表库已被移除">
         <template #action>
           <AppButton variant="primary" @click="router.push('/charts/echarts')">
@@ -785,83 +784,19 @@ onDeactivated(() => {
         </div>
 
         <div class="chart-library-page">
-          <!-- ─── GSAP 风格 Header：仅"全部分类"展示（选中分类时由 sub-header 承接，避免每级菜单都重复大头部） ─── -->
-          <header v-if="!filters.category" class="chart-library-header">
-            <div class="chart-library-header__brand">
-              <div class="chart-library-header__icon">
-                {{ meta.name.charAt(0).toUpperCase() }}
-              </div>
-              <div class="chart-library-header__title-wrap">
-                <h1 class="chart-library-header__title">{{ meta.name }} 图表库</h1>
-                <p class="chart-library-header__desc">{{ meta.description }}</p>
-              </div>
-            </div>
-
-            <div class="chart-library-header__actions">
-              <div class="chart-library-header__search">
-                <AppIcon icon="ms:search" :size="18" class="chart-library-header__search-icon" />
-                <input
-                  v-model="filters.search"
-                  type="text"
-                  class="chart-library-header__search-input"
-                  placeholder="搜索图表、标签..."
-                />
-                <button
-                  v-if="filters.search"
-                  class="chart-library-header__search-clear"
-                  aria-label="清空搜索"
-                  @click="filters.search = ''"
-                >
-                  <AppIcon icon="ms:close" :size="14" />
-                </button>
-              </div>
-
-              <div class="chart-library-header__stats">
-                <div class="chart-library-header__stat">
-                  <span class="chart-library-header__stat-value">{{ total }}</span>
-                  <span class="chart-library-header__stat-label">个示例</span>
-                </div>
-                <div class="chart-library-header__stat">
-                  <span class="chart-library-header__stat-value">{{ visibleCategories.length }}</span>
-                  <span class="chart-library-header__stat-label">个分类</span>
-                </div>
-                <div class="chart-library-header__stat">
-                  <span class="chart-library-header__stat-value">{{ meta.name }}</span>
-                  <span class="chart-library-header__stat-label">图表库</span>
-                </div>
-              </div>
-            </div>
-          </header>
-
-          <!-- ─── 子分类标题 ─── -->
-          <div v-if="filters.category" class="chart-library-sub-header">
-            <div class="chart-library-sub-header__icon">
-              <AppIcon :icon="`ms:${getCategoryIcon(filters.category)}`" :size="22" />
-            </div>
-            <h2 class="chart-library-sub-header__title">{{ filters.category }}</h2>
-            <span class="chart-library-sub-header__count">{{ total }} 个示例</span>
-            <!-- 分类态的紧凑搜索（大头部只在"全部"展示，搜索能力在此承接） -->
-            <div class="chart-library-sub-header__search">
-              <AppIcon icon="ms:search" :size="15" class="chart-library-sub-header__search-icon" />
-              <input
-                v-model="filters.search"
-                type="text"
-                class="chart-library-sub-header__search-input"
-                :placeholder="`在 ${filters.category} 中搜索...`"
-              />
-              <button
-                v-if="filters.search"
-                class="chart-library-sub-header__search-clear"
-                aria-label="清空搜索"
-                @click="filters.search = ''"
-              >
-                <AppIcon icon="ms:close" :size="13" />
-              </button>
-            </div>
-          </div>
+          <!-- 页头：全部分类时是大头部，选中分类后自动收成子标题条 -->
+          <ChartLibraryHeader
+            v-model:search="filters.search"
+            :name="meta.name"
+            :description="meta.description"
+            :total="total"
+            :category-count="visibleCategories.length"
+            :category="filters.category"
+            :category-icon="getCategoryIcon(filters.category)"
+          />
 
           <!-- Loading skeleton -->
-          <SkeletonGrid v-if="loading && examples.length === 0" :count="10" />
+          <SkeletonGrid v-if="loading && examples.length === 0" :count="12" />
 
           <!-- Error -->
           <EmptyState
@@ -876,6 +811,8 @@ onDeactivated(() => {
           <EmptyState v-else-if="examples.length === 0" type="empty" title="未找到匹配的图表" />
 
           <template v-else>
+            <!-- 卡片标题是 H3，这里补一个不可见的 H2 承接层级，读屏大纲不再 H1→H3 跳级 -->
+            <h2 class="sr-only">{{ filters.category || meta.name }} 示例列表</h2>
             <div class="chart-grid">
               <template v-for="row in listRows" :key="row.kind === 'header' ? `h-${row.key}` : row.example.id">
                 <div v-if="row.kind === 'header'" class="category-section-header">
@@ -883,35 +820,16 @@ onDeactivated(() => {
                   <span class="category-section-header__name">{{ row.key }}</span>
                   <span class="category-section-header__count">{{ row.count }} 个示例</span>
                 </div>
-                <RouterLink
+                <ChartCard
                   v-else
-                  class="chart-item"
                   :to="getChartExampleRoute(row.example)"
-                >
-                  <article class="chart-card">
-                    <div class="chart-card__preview">
-                      <div v-if="failedThumbnails.has(row.example.id)" class="chart-card__placeholder">
-                        <AppIcon icon="ms:insert_chart" :size="34" />
-                        <span>示例图待补</span>
-                      </div>
-                      <img
-                        v-else
-                        :src="getThumbSrc(row.example)"
-                        :alt="row.example.title"
-                        class="chart-card__thumb"
-                        loading="lazy"
-                        @error="handleThumbError(row.example.id)"
-                      />
-                    </div>
-                  </article>
-                  <div class="chart-item__meta">
-                    <h3 class="chart-item__title card-title">{{ row.example.title }}</h3>
-                    <p v-if="row.example.titleEn" class="chart-item__subtitle">{{ row.example.titleEn }}</p>
-                    <p v-else-if="row.example.description" class="chart-item__subtitle">
-                      {{ row.example.description }}
-                    </p>
-                  </div>
-                </RouterLink>
+                  :title="row.example.title"
+                  :title-en="row.example.titleEn"
+                  :description="row.example.description"
+                  :thumb-src="getThumbSrc(row.example)"
+                  :thumb-failed="failedThumbnails.has(row.example.id)"
+                  @thumb-error="handleThumbError(row.example.id)"
+                />
               </template>
             </div>
 
@@ -930,48 +848,15 @@ onDeactivated(() => {
     </template>
 
     <!-- 移动端分类底部 sheet：桌面侧栏 <900px 隐藏后，这里提供同一棵分类树 -->
-    <Teleport to="body">
-      <Transition name="mobile-filter">
-        <div v-if="mobileFilterOpen" class="mobile-filter" @click.self="mobileFilterOpen = false">
-          <aside
-            ref="mobileFilterPanel"
-            class="mobile-filter__panel"
-            role="dialog"
-            aria-modal="true"
-            aria-label="图表分类"
-            tabindex="-1"
-          >
-            <header class="mobile-filter__head">
-              <div>
-                <p class="mobile-filter__eyebrow">{{ meta.name }}</p>
-                <h2 class="mobile-filter__title">图表分类</h2>
-              </div>
-              <button
-                ref="mobileFilterClose"
-                type="button"
-                class="mobile-filter__close"
-                aria-label="关闭分类"
-                @click="mobileFilterOpen = false"
-              >
-                <AppIcon icon="ms:close" :size="20" />
-              </button>
-            </header>
-            <TreeSidebar
-              class="mobile-filter__tree"
-              :items="sidebarItems"
-              :active-id="activeSidebarId"
-              mode="flat"
-              :show-all="true"
-              all-id="all"
-              all-label="全部"
-              :all-icon="`ms:${DEFAULT_CATEGORY_ICON}`"
-              :all-count="sidebarAllCount"
-              @select="handleSidebarSelect"
-            />
-          </aside>
-        </div>
-      </Transition>
-    </Teleport>
+    <MobileCategorySheet
+      v-model:open="mobileFilterOpen"
+      :items="sidebarItems"
+      :active-id="activeSidebarId"
+      :all-count="sidebarAllCount"
+      :all-icon="DEFAULT_CATEGORY_ICON"
+      :library-name="meta.name"
+      @select="handleSidebarSelect"
+    />
   </div>
 </template>
 
@@ -1042,16 +927,18 @@ onDeactivated(() => {
 .chart-library-sections {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   align-self: flex-start;
   max-width: calc(100% - 2 * var(--page-padding-x));
   margin: 18px var(--page-padding-x) 0;
-  padding: 4px;
-  border: 1px solid rgb(var(--color-border-glass-rgb) / 0.16);
-  border-radius: 999px;
-  background: rgb(var(--color-surface-rgb) / 0.72);
-  box-shadow: var(--shadow-xs);
-  backdrop-filter: blur(14px);
+  padding: 0;
+  /* 胶囊容器换成发丝下划线：与首页筛选条一致，避免“药丸 tab”这一通用套路 */
+  border: 0;
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
@@ -1066,31 +953,31 @@ onDeactivated(() => {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  padding: 6px 13px;
+  padding: 9px 12px;
+  margin-bottom: -1px;
   border: 0;
-  border-radius: 999px;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
   background: transparent;
-  color: rgb(var(--color-text-secondary-rgb) / 0.78);
+  color: rgb(var(--color-text-secondary-rgb));
   font: inherit;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .chart-library-sections__tab:hover {
   color: rgb(var(--color-text-rgb));
-  background: rgb(var(--color-surface-variant-rgb) / 0.6);
 }
 
 .chart-library-sections__tab.is-active {
-  color: rgb(var(--color-primary-rgb));
-  background: rgb(var(--color-primary-rgb) / 0.16);
-  box-shadow: inset 0 0 0 1px rgb(var(--color-primary-rgb) / 0.28);
+  color: rgb(var(--color-text-rgb));
+  border-bottom-color: rgb(var(--color-primary-rgb));
 }
 
 .chart-library-sections__count {
@@ -1106,257 +993,6 @@ onDeactivated(() => {
   background:
     radial-gradient(circle at top right, rgb(var(--color-primary-rgb) / 0.04) 0%, transparent 40%),
     linear-gradient(180deg, transparent 0%, rgb(var(--color-surface-dim-rgb) / 0.3) 100%);
-}
-
-/* ─── GSAP 风格 Header ─── */
-.chart-library-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-  padding: 24px 0;
-  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.15);
-}
-
-.chart-library-header__brand {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.chart-library-header__icon {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(
-    135deg,
-    rgb(var(--color-primary-rgb)),
-    rgb(var(--color-secondary-rgb))
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: white;
-  box-shadow: 0 4px 16px rgb(var(--color-primary-rgb) / 0.3);
-}
-
-.chart-library-header__title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.chart-library-header__title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 700;
-  background: linear-gradient(
-    135deg,
-    rgb(var(--color-primary-rgb)),
-    rgb(var(--color-secondary-rgb))
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.chart-library-header__desc {
-  margin: 0;
-  font-size: 0.85rem;
-  color: rgb(var(--color-text-secondary-rgb));
-  max-width: 420px;
-  line-height: 1.5;
-}
-
-.chart-library-header__actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-  flex: 1;
-  min-width: 280px;
-}
-
-.chart-library-header__search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  max-width: 420px;
-}
-
-.chart-library-header__search-icon {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: rgb(var(--color-text-secondary-rgb));
-  pointer-events: none;
-}
-
-.chart-library-header__search-input {
-  width: 100%;
-  height: 42px;
-  padding: 0 42px 0 44px;
-  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
-  border-radius: var(--radius);
-  background: rgb(var(--color-surface-rgb));
-  color: rgb(var(--color-text-rgb));
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-}
-
-.chart-library-header__search-input:focus {
-  outline: none;
-  border-color: rgb(var(--color-primary-rgb));
-  box-shadow: 0 0 0 3px rgb(var(--color-primary-rgb) / 0.15);
-}
-
-.chart-library-header__search-input::placeholder {
-  color: rgb(var(--color-text-secondary-rgb));
-}
-
-.chart-library-header__search-clear {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
-  border: none;
-  border-radius: 50%;
-  background: rgb(var(--color-text-secondary-rgb) / 0.15);
-  color: rgb(var(--color-text-rgb));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.chart-library-header__search-clear:hover {
-  background: rgb(var(--color-primary-rgb) / 0.2);
-  color: rgb(var(--color-primary-rgb));
-}
-
-.chart-library-header__stats {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.chart-library-header__stat {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.chart-library-header__stat-value {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: rgb(var(--color-primary-rgb));
-}
-
-.chart-library-header__stat-label {
-  font-size: 0.85rem;
-  color: rgb(var(--color-text-secondary-rgb));
-}
-
-/* ─── Sub-category Header ─── */
-.chart-library-sub-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 28px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.12);
-}
-
-/* 分类态紧凑搜索：占据剩余空间靠右，规格小于"全部"态的大头部搜索 */
-.chart-library-sub-header__search {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-  width: 260px;
-}
-
-.chart-library-sub-header__search-icon {
-  position: absolute;
-  left: 12px;
-  color: rgb(var(--color-text-secondary-rgb));
-  pointer-events: none;
-}
-
-.chart-library-sub-header__search-input {
-  width: 100%;
-  height: 34px;
-  padding: 0 32px 0 34px;
-  border: 1px solid rgb(var(--color-text-rgb) / 0.08);
-  border-radius: var(--radius);
-  background: rgb(var(--color-surface-rgb));
-  color: rgb(var(--color-text-rgb));
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-}
-
-.chart-library-sub-header__search-input:focus {
-  outline: none;
-  border-color: rgb(var(--color-primary-rgb) / 0.5);
-}
-
-.chart-library-sub-header__search-clear {
-  position: absolute;
-  right: 8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border: none;
-  border-radius: 50%;
-  background: rgb(var(--color-text-rgb) / 0.08);
-  color: rgb(var(--color-text-secondary-rgb));
-  cursor: pointer;
-}
-
-.chart-library-sub-header__icon {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(
-    135deg,
-    rgb(var(--color-primary-rgb)),
-    rgb(var(--color-secondary-rgb))
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  flex-shrink: 0;
-  box-shadow: 0 4px 16px rgb(var(--color-primary-rgb) / 0.3);
-}
-
-.chart-library-sub-header__title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: rgb(var(--color-text-rgb));
-}
-
-.chart-library-sub-header__count {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: rgb(var(--color-text-secondary-rgb));
-  margin-left: auto;
 }
 
 /* ─── Chart Grid ─── */
@@ -1391,177 +1027,17 @@ onDeactivated(() => {
   color: rgb(var(--color-text-rgb) / 0.5);
 }
 
-.chart-item {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  /* 整项是 RouterLink：标题/标签也在链接内，保留鼠标与键盘可达性 */
-  color: inherit;
-  text-decoration: none;
-  border-radius: var(--radius-lg);
-}
-
-.chart-item:focus-visible {
-  outline: none;
-}
-
-.chart-item:focus-visible .chart-card {
-  outline: 2px solid rgb(var(--color-primary-rgb) / 0.75);
-  outline-offset: 3px;
-}
-
-.chart-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-lg);
-  background: rgb(var(--color-surface-rgb));
-  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
-  overflow: hidden;
-  cursor: pointer;
-  transition:
-    transform var(--duration-smooth) var(--ease-spring),
-    box-shadow var(--duration-smooth) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out);
-}
-
-.chart-item:hover .chart-card,
-.chart-item:focus-visible .chart-card {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: rgb(var(--color-primary-rgb) / 0.25);
-}
-
-.chart-card__preview {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: rgb(var(--color-surface-rgb));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.chart-card__thumb {
-  width: 100%;
-  height: 100%;
-  /* antv 缩略图为超宽横幅（3.6:1~4.7:1），contain 会上下留大片空白，改用 cover 铺满裁剪 */
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.3s ease;
-}
-
-.chart-item:hover .chart-card__thumb,
-.chart-item:focus-visible .chart-card__thumb {
-  transform: scale(1.05);
-}
-
-.chart-card__placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  background:
-    radial-gradient(circle at 50% 30%, rgb(var(--color-primary-rgb) / 0.08), transparent 60%),
-    rgb(var(--color-surface-bright-rgb));
-  color: rgb(var(--color-text-secondary-rgb) / 0.55);
-}
-
-/* 暗色下缩略图多是白底截图，轻微压亮度，避免整片网格刺眼 */
-:global(.dark) .chart-card__thumb {
-  filter: brightness(0.9);
-}
-
-.chart-item__meta {
-  padding: 0 4px;
-}
-
 /* ─── Responsive ─── */
-@media (max-width: 768px) {
-  .chart-library-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .chart-library-header__actions {
-    width: 100%;
-    align-items: stretch;
-    min-width: auto;
-  }
-
-  .chart-library-header__search {
-    max-width: none;
-  }
-
-  .chart-library-header__stats {
-    justify-content: flex-start;
-  }
-}
-
 @media (max-width: 480px) {
   .chart-library-sections {
     margin-top: 14px;
+    /* 窄屏下 tab 必然横向溢出，用渐隐提示“还能往右滑”，避免像被硬截断 */
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
   }
 
   .chart-library-sections__tab {
-    padding: 6px 11px;
-  }
-
-  .chart-library-header {
-    padding: 18px 0;
-  }
-
-  .chart-library-header__icon {
-    width: 42px;
-    height: 42px;
-    font-size: 1.25rem;
-  }
-
-  .chart-library-header__title {
-    font-size: 1.3rem;
-  }
-
-  .chart-library-header__stats {
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-}
-
-.chart-item__title {
-  margin: 0 0 3px;
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.chart-item__subtitle {
-  margin: 0;
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  color: rgb(var(--color-text-secondary-rgb));
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (max-width: 480px) {
-  /* 390px 下 24 张 ECharts 卡有 5 个标题溢出；两行截断比单行省略更可读 */
-  .chart-item__title {
-    display: -webkit-box;
-    white-space: normal;
-    overflow: hidden;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    line-clamp: 2;
+    padding: 8px 11px;
   }
 }
 
@@ -1570,102 +1046,6 @@ onDeactivated(() => {
   display: none;
 }
 
-.mobile-filter {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: flex-end;
-  background: rgb(0 0 0 / 0.42);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-
-.mobile-filter__panel {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: min(84dvh, 720px);
-  max-height: 84dvh;
-  padding: 8px 8px calc(12px + env(safe-area-inset-bottom));
-  background: rgb(var(--color-surface-rgb));
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -24px 60px rgb(var(--color-shadow-rgb) / 0.24);
-}
-
-.mobile-filter__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 12px 10px;
-  border-bottom: 1px solid rgb(var(--color-border-glass-rgb) / 0.14);
-}
-
-.mobile-filter__eyebrow {
-  margin: 0 0 2px;
-  font-size: 0.72rem;
-  color: rgb(var(--color-text-secondary-rgb) / 0.7);
-}
-
-.mobile-filter__title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: rgb(var(--color-text-rgb));
-}
-
-.mobile-filter__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: none;
-  border-radius: 10px;
-  background: rgb(var(--color-border-glass-rgb) / 0.08);
-  color: rgb(var(--color-text-secondary-rgb));
-  cursor: pointer;
-}
-
-/* 复用桌面 TreeSidebar，但去掉侧栏固定宽度/边框/滚动，交给 sheet 控制 */
-.mobile-filter__tree {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.mobile-filter__tree :deep(.tree-sidebar) {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  border-right: none;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.mobile-filter-enter-active,
-.mobile-filter-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.mobile-filter-enter-active .mobile-filter__panel,
-.mobile-filter-leave-active .mobile-filter__panel {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.mobile-filter-enter-from,
-.mobile-filter-leave-to {
-  opacity: 0;
-}
-
-.mobile-filter-enter-from .mobile-filter__panel,
-.mobile-filter-leave-to .mobile-filter__panel {
-  transform: translateY(100%);
-}
 
 @media (max-width: 900px) {
   .chart-library-sidebar {
@@ -1726,15 +1106,6 @@ onDeactivated(() => {
   .chart-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mobile-filter-enter-active,
-  .mobile-filter-leave-active,
-  .mobile-filter-enter-active .mobile-filter__panel,
-  .mobile-filter-leave-active .mobile-filter__panel {
-    transition: none;
   }
 }
 </style>

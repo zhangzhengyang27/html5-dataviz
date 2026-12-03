@@ -109,41 +109,21 @@ function goExamples() {
 }
 
 .not-found-code {
-  margin: 0 0 var(--space-4);
-  font-family: var(--font-heading);
+  margin: 0 0 var(--space-6);
+  /* 衬线数字 + 单一强调色：与首页大标题同一套排印，且不靠渐变/光晕撑场面 */
+  font-family: var(--font-display);
   font-size: clamp(8rem, 18vw, 14rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 0.9;
-  letter-spacing: -0.05em;
-  background: linear-gradient(
-    135deg,
-    rgb(var(--color-primary-rgb)) 0%,
-    rgb(var(--color-secondary-rgb)) 50%,
-    rgb(var(--color-primary-rgb)) 100%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 8px 32px rgb(var(--color-primary-rgb) / 0.3));
-  animation: not-found-shimmer 6s ease-in-out infinite;
-}
-
-@keyframes not-found-shimmer {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  letter-spacing: -0.06em;
+  color: rgb(var(--color-primary-rgb) / 0.9);
 }
 
 .not-found-title {
   margin: 0 0 var(--space-4);
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: rgb(var(--color-text-rgb));
 }

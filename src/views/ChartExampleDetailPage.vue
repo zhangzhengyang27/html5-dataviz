@@ -190,8 +190,17 @@ onErrorCaptured((err) => {
       <AppIcon icon="ms:arrow_back" :size="18" />
     </button>
 
-    <!-- Loading（首次加载，消除白屏） -->
-    <EmptyState v-if="loading && !example" type="loading" compact />
+    <!-- Loading：非沉浸态用与详情同构的骨架，避免居中转圈带来的布局跳动 -->
+    <div v-if="loading && !example && !immersive" class="detail-skeleton" aria-hidden="true">
+      <div class="detail-skeleton__bar detail-skeleton__bar--crumb" />
+      <div class="detail-skeleton__bar detail-skeleton__bar--title" />
+      <div class="detail-skeleton__bar detail-skeleton__bar--meta" />
+      <div class="detail-skeleton__stage" />
+      <p class="detail-skeleton__hint">正在加载示例…</p>
+    </div>
+
+    <!-- 沉浸态没有页头，骨架会失去参照，保留转圈 -->
+    <EmptyState v-else-if="loading && !example" type="loading" compact />
 
     <!-- 404 / Error State（分开措辞：404 给“未找到”，真实异常才叫加载失败） -->
     <EmptyState
@@ -241,60 +250,51 @@ onErrorCaptured((err) => {
 
       <!-- ── Header（沉浸态不渲染）────────────────────────────────── -->
       <header v-if="!immersive" class="detail-header">
-        <el-breadcrumb class="detail-breadcrumb" separator="/">
-          <el-breadcrumb-item :to="{ path: '/' }">
-            <AppIcon icon="ms:query_stats" :size="14" />
-            数据可视化
-          </el-breadcrumb-item>
-          <el-breadcrumb-item :to="libraryListBackPath(library) ?? { name: 'ChartLibrary', params: { library } }">
-            {{ libraryName }} 图表库
-          </el-breadcrumb-item>
-          <el-breadcrumb-item>{{ example.title }}</el-breadcrumb-item>
-        </el-breadcrumb>
-
-        <div class="title-row">
-          <AppButton variant="text" size="small" class="back-btn" @click="goBack">
+        <div class="detail-top">
+          <button type="button" class="detail-back" aria-label="返回图表库" @click="goBack">
             <AppIcon icon="ms:arrow_back" :size="16" />
-            返回
-          </AppButton>
+          </button>
 
-          <div class="title-wrap">
-            <h1 class="detail-title">{{ example.title }}</h1>
-            <div class="meta-row">
-              <span v-if="example.category" class="meta-pill meta-pill--category">
-                <AppIcon icon="ms:category" :size="12" />
-                {{ example.category }}
-              </span>
-              <span
-                v-if="difficultyMeta"
-                class="meta-pill"
-                :class="`meta-pill--${difficultyMeta.tone}`"
-              >
-                {{ difficultyMeta.label }}
-              </span>
-              <span
-                v-for="tag in (example.tags ?? []).slice(0, 4)"
-                :key="tag"
-                class="meta-pill meta-pill--tag"
-              >
-                #{{ tag }}
-              </span>
-            </div>
-          </div>
-
-          <div class="title-actions">
-            <AppButton
-              v-if="hasSource"
-              variant="glass"
-              size="small"
-              class="source-btn"
-              @click="sourceOpen = true"
+          <el-breadcrumb class="detail-breadcrumb" separator="/">
+            <el-breadcrumb-item :to="{ path: '/' }">数据可视化</el-breadcrumb-item>
+            <el-breadcrumb-item
+              :to="libraryListBackPath(library) ?? { name: 'ChartLibrary', params: { library } }"
             >
+              {{ libraryName }}
+            </el-breadcrumb-item>
+            <el-breadcrumb-item>{{ example.title }}</el-breadcrumb-item>
+          </el-breadcrumb>
+
+          <div class="detail-actions">
+            <!-- 示例来自 Apache ECharts / AntV 等开源项目，出处是合规要求也是可用性信息 -->
+            <a
+              v-if="example.sourceUrl"
+              class="source-link"
+              :href="example.sourceUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              来源
+              <AppIcon icon="ms:link" :size="13" />
+            </a>
+            <AppButton v-if="hasSource" variant="glass" size="small" @click="sourceOpen = true">
               <AppIcon icon="ms:code" :size="15" />
               查看源码
             </AppButton>
           </div>
         </div>
+
+        <h1 class="detail-title">{{ example.title }}</h1>
+        <p v-if="example.titleEn" class="detail-subtitle">{{ example.titleEn }}</p>
+
+        <ul class="detail-meta">
+          <li>{{ libraryName }}</li>
+          <li v-if="example.category">{{ example.category }}</li>
+          <li v-if="difficultyMeta" :class="`detail-meta--${difficultyMeta.tone}`">
+            {{ difficultyMeta.label }}
+          </li>
+          <li v-for="tag in (example.tags ?? []).slice(0, 4)" :key="tag">#{{ tag }}</li>
+        </ul>
       </header>
 
       <!-- ── Main：单列布局，预览优先 ─────────────────────────────────── -->
@@ -334,6 +334,80 @@ onErrorCaptured((err) => {
 </template>
 
 <style scoped>
+/* 骨架屏：形状与真实详情页一致（面包屑 / 标题 / 元信息 / 画布），
+   加载完成时不产生跳变；用背景位移做微光，不触发布局动画 */
+.detail-skeleton {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 24px 50px;
+  box-sizing: border-box;
+}
+
+.detail-skeleton__bar,
+.detail-skeleton__stage {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-surface-variant-rgb)) 25%,
+    rgb(var(--color-surface-variant-high-rgb)) 37%,
+    rgb(var(--color-surface-variant-rgb)) 63%
+  );
+  background-size: 400% 100%;
+  animation: sk-shimmer 1.4s ease infinite;
+}
+
+.detail-skeleton__bar {
+  height: 12px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.detail-skeleton__bar--crumb {
+  width: 220px;
+  height: 10px;
+}
+
+.detail-skeleton__bar--title {
+  width: min(460px, 52%);
+  height: 34px;
+  margin-top: 34px;
+}
+
+.detail-skeleton__bar--meta {
+  width: min(300px, 40%);
+  height: 10px;
+  margin-top: 16px;
+}
+
+.detail-skeleton__stage {
+  height: clamp(420px, 62vh, 720px);
+  margin-top: 26px;
+  border-radius: var(--radius-lg);
+}
+
+.detail-skeleton__hint {
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: rgb(var(--color-text-secondary-rgb) / 0.7);
+}
+
+@keyframes sk-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-skeleton__bar,
+  .detail-skeleton__stage {
+    animation: none;
+  }
+}
+
 .detail-page {
   max-width: 1280px;
   margin: 0 auto;
@@ -341,117 +415,123 @@ onErrorCaptured((err) => {
   box-sizing: border-box;
 }
 
-/* ── Header ──────────────────────────────────────────────────────────────── */
+/* ── Header：左对齐的编辑式层级，替代原先“面包屑左 / 标题居中 / 按钮右”的三套轴 ── */
 .detail-header {
   flex-shrink: 0;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.09);
+}
+
+.detail-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgb(var(--color-text-rgb) / 0.12);
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--color-text-secondary-rgb));
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.detail-back:hover {
+  color: rgb(var(--color-primary-rgb));
+  border-color: rgb(var(--color-primary-rgb) / 0.45);
+  background: rgb(var(--color-primary-rgb) / 0.07);
 }
 
 .detail-breadcrumb {
-  margin-bottom: 12px;
+  min-width: 0;
+  margin-bottom: 0;
 }
 
-.title-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+.detail-actions {
+  display: flex;
   align-items: center;
   gap: 16px;
 }
 
-.title-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-self: end;
-}
-
-.source-btn {
-  white-space: nowrap;
-}
-
-.back-btn {
-  color: rgb(var(--color-text-secondary-rgb));
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.back-btn:hover {
-  color: rgb(var(--color-primary-rgb));
-  transform: translateX(-2px);
-}
-
-.title-wrap {
-  min-width: 0;
-  text-align: center;
-}
-
-.detail-title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: rgb(var(--color-text-rgb));
-  background: linear-gradient(
-    135deg,
-    rgb(var(--color-text-rgb)) 0%,
-    rgb(var(--color-text-rgb) / 0.85) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.meta-pill {
+.source-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 11px;
-  border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.5);
-  background: rgb(var(--m3-surface-container-low-rgb));
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(var(--color-text-secondary-rgb));
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.source-link:hover {
+  color: rgb(var(--color-primary-rgb));
+  border-bottom-color: rgb(var(--color-primary-rgb) / 0.5);
+}
+
+.detail-title {
+  margin: 26px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  color: rgb(var(--color-text-rgb));
+}
+
+.detail-subtitle {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgb(var(--color-text-secondary-rgb) / 0.75);
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   color: rgb(var(--color-text-secondary-rgb));
 }
 
-.meta-pill--category {
-  border-color: rgb(var(--color-primary-rgb) / 0.35);
-  background: rgb(var(--color-primary-rgb) / 0.1);
-  color: rgb(var(--color-primary-rgb));
+.detail-meta li + li::before {
+  content: '·';
+  margin: 0 8px;
+  color: rgb(var(--color-text-secondary-rgb) / 0.5);
 }
 
-.meta-pill--success {
-  border-color: rgb(var(--color-success-rgb) / 0.35);
-  background: rgb(var(--color-success-rgb) / 0.1);
+.detail-meta--success {
   color: rgb(var(--color-success-rgb));
 }
 
-.meta-pill--error {
-  border-color: rgb(var(--color-error-rgb) / 0.35);
-  background: rgb(var(--color-error-rgb) / 0.1);
+.detail-meta--error {
   color: rgb(var(--color-error-rgb));
 }
 
-.meta-pill--tag {
-  opacity: 0.85;
+.detail-meta--primary {
+  color: rgb(var(--color-primary-rgb));
 }
 
 /* ── Main：单列，预览优先 ────────────────────────────────────────────────── */
@@ -580,23 +660,23 @@ onErrorCaptured((err) => {
 
 /* ── 响应式 ──────────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
-  /* 移动端面包屑占两行且价值低，让位给标题与源码入口 */
+  /* 移动端面包屑占两行且价值低，让位给标题与操作 */
   .detail-breadcrumb {
     display: none;
   }
 
-  .title-row {
+  .detail-top {
     grid-template-columns: auto 1fr;
-    row-gap: 10px;
+    row-gap: 12px;
   }
 
-  .title-actions {
+  .detail-actions {
     grid-column: 1 / -1;
     justify-self: start;
   }
 
   .detail-title {
-    white-space: normal;
+    font-size: 1.6rem;
   }
 
   .chart-panel {

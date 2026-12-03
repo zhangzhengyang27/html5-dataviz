@@ -101,7 +101,8 @@ defineExpose({
 
 .app-input :deep(.el-input__inner::placeholder),
 .app-input :deep(.el-textarea__inner::placeholder) {
-  color: rgb(var(--color-text-secondary-rgb) / 0.5);
+  /* 0.5 在白底上只有约 2.5:1，低于 4.5:1 的正文对比度门槛；0.9 兼顾“弱于正文”与可读 */
+  color: rgb(var(--color-text-secondary-rgb) / 0.9);
 }
 
 /* type="search" 时隐藏浏览器自带清除按钮，避免与调用方自定义清除控件重复 */

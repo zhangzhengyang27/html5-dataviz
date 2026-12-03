@@ -8,21 +8,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ------------------------------------------------------------------
- * Xiaoye UI / PrimeUI 补充状态变体
- * ------------------------------------------------------------------
- * 项目使用 unstyled + PT 模式，大量使用了 p-*: 前缀语法。
- * tailwindcss-primeui 已经覆盖了大部分 p-*: 变体，
- * 这里做一些补充注册。
- * ------------------------------------------------------------------ */
-
-/* 补充变体 */
-@custom-variant p-highlight (&[data-p-highlight="true"], &[data-p~="highlight"]);
-@custom-variant p-expanded (&[data-p-expanded="true"], &[data-p~="expanded"]);
-@custom-variant p-complete (&[data-p-complete="true"], &[data-p~="complete"]);
-@custom-variant p-transition (&[data-p~="transition"]);
-@custom-variant not-p-active (&:not([data-p-active="true"]):not([data-p~="active"]));
-
 @theme inline {
   --color-primary: rgb(var(--color-primary-rgb));
   --color-primary-container: rgb(var(--color-primary-container-rgb));
@@ -63,6 +48,11 @@
   --font-mono:
     'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
     monospace;
+  /* 展示级衬线：中文落到系统宋体，拉丁落到 Georgia。
+     只用于首页大标题等“编辑感”场景，正文仍用 Inter，避免整站长衬线影响可读性。 */
+  --font-display:
+    Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun',
+    serif;
 
   /* Material 3 扩展令牌（v2 - Stitch 重设计）
    * 使用方式：rgb(var(--m3-*-rgb))
@@ -126,28 +116,30 @@
    * :root 仅作为 JS 执行前的兜底，避免深浅混色
    */
   :root {
-    --color-primary-rgb: 192 193 255;
-    --color-primary-container-rgb: 128 131 255;
-    --color-secondary-rgb: 208 188 255;
-    --color-secondary-container-rgb: 87 27 193;
-    --color-tertiary-rgb: 255 183 131;
-    --color-tertiary-container-rgb: 217 119 33;
-    --color-surface-rgb: 19 19 24;
-    --color-surface-dim-rgb: 14 14 19;
-    --color-surface-bright-rgb: 27 27 32;
-    --color-surface-bright-2-rgb: 31 31 37;
-    --color-surface-variant-rgb: 42 41 47;
-    --color-surface-variant-high-rgb: 53 52 58;
-    --color-background-rgb: 10 10 15;
-    --color-surface-glass-rgb: 255 255 255;
-    --color-surface-glass-alpha: 0.03;
-    --color-border-glass-rgb: 255 255 255;
+    /* 品牌色板取自 HagiCode × Claude 设计系统（parchment / ivory / terracotta）。
+       深浅两套都是暖中性，避免紫蓝渐变的 AI 套路；红色仅用于 error。 */
+    --color-primary-rgb: 217 119 87;
+    --color-primary-container-rgb: 201 100 66;
+    --color-secondary-rgb: 168 165 156;
+    --color-secondary-container-rgb: 107 104 97;
+    --color-tertiary-rgb: 232 230 220;
+    --color-tertiary-container-rgb: 180 176 166;
+    --color-surface-rgb: 31 30 28;
+    --color-surface-dim-rgb: 20 19 17;
+    --color-surface-bright-rgb: 38 37 35;
+    --color-surface-bright-2-rgb: 43 42 39;
+    --color-surface-variant-rgb: 43 42 38;
+    --color-surface-variant-high-rgb: 52 50 45;
+    --color-background-rgb: 24 23 21;
+    --color-surface-glass-rgb: 245 244 237;
+    --color-surface-glass-alpha: 0.04;
+    --color-border-glass-rgb: 245 244 237;
     --color-border-glass-alpha: 0.1;
-    --color-text-rgb: 224 224 230;
-    --color-text-secondary-rgb: 180 180 190;
-    --color-success-rgb: 34 197 94;
-    --color-error-rgb: 239 68 68;
-    --color-warning-rgb: 245 158 11;
+    --color-text-rgb: 245 244 237;
+    --color-text-secondary-rgb: 168 165 156;
+    --color-success-rgb: 134 176 140;
+    --color-error-rgb: 224 122 114;
+    --color-warning-rgb: 214 164 99;
     --color-accent-pink-rgb: 244 114 182;
     --color-accent-rose-rgb: 219 39 119;
     --color-accent-sky-rgb: 56 189 248;
@@ -348,27 +340,27 @@
   }
 
   .dark {
-    /* Dark Theme */
-    --color-primary-rgb: 192 193 255;
-    --color-primary-container-rgb: 128 131 255;
-    --color-secondary-rgb: 208 188 255;
-    --color-secondary-container-rgb: 87 27 193;
-    --color-tertiary-rgb: 255 183 131;
-    --color-tertiary-container-rgb: 217 119 33;
-    --color-surface-rgb: 19 19 24;
-    --color-surface-dim-rgb: 14 14 19;
-    --color-surface-bright-rgb: 27 27 32;
-    --color-surface-bright-2-rgb: 31 31 37;
-    --color-surface-variant-rgb: 42 41 47;
-    --color-surface-variant-high-rgb: 53 52 58;
-    --color-background-rgb: 10 10 15;
-    --color-surface-glass-rgb: 255 255 255;
-    --color-border-glass-rgb: 255 255 255;
-    --color-text-rgb: 224 224 230;
-    --color-text-secondary-rgb: 180 180 190;
-    --color-success-rgb: 34 197 94;
-    --color-error-rgb: 239 68 68;
-    --color-warning-rgb: 245 158 11;
+    /* Dark Theme（暖黑 + 珊瑚，与 :root 同源） */
+    --color-primary-rgb: 217 119 87;
+    --color-primary-container-rgb: 201 100 66;
+    --color-secondary-rgb: 168 165 156;
+    --color-secondary-container-rgb: 107 104 97;
+    --color-tertiary-rgb: 232 230 220;
+    --color-tertiary-container-rgb: 180 176 166;
+    --color-surface-rgb: 31 30 28;
+    --color-surface-dim-rgb: 20 19 17;
+    --color-surface-bright-rgb: 38 37 35;
+    --color-surface-bright-2-rgb: 43 42 39;
+    --color-surface-variant-rgb: 43 42 38;
+    --color-surface-variant-high-rgb: 52 50 45;
+    --color-background-rgb: 24 23 21;
+    --color-surface-glass-rgb: 245 244 237;
+    --color-border-glass-rgb: 245 244 237;
+    --color-text-rgb: 245 244 237;
+    --color-text-secondary-rgb: 168 165 156;
+    --color-success-rgb: 134 176 140;
+    --color-error-rgb: 224 122 114;
+    --color-warning-rgb: 214 164 99;
     --color-accent-pink-rgb: 244 114 182;
     --color-accent-rose-rgb: 219 39 119;
     --color-accent-sky-rgb: 56 189 248;
@@ -380,41 +372,41 @@
     --color-accent-purple-rgb: 147 51 234;
     --color-accent-indigo-rgb: 79 70 229;
     --color-shadow-rgb: 0 0 0;
-    --color-surface-glass-alpha: 0.03;
+    --color-surface-glass-alpha: 0.04;
     --color-border-glass-alpha: 0.1;
 
-    /* Material 3 dark 覆盖（与 :root 一致，仅做语义明确） */
-    --m3-surface-container-lowest-rgb: 17 17 22;
-    --m3-surface-container-low-rgb: 23 23 28;
-    --m3-surface-container-rgb: 27 27 32;
-    --m3-surface-container-high-rgb: 36 36 43;
-    --m3-surface-container-highest-rgb: 46 46 53;
-    --m3-outline-rgb: 110 110 122;
-    --m3-outline-variant-rgb: 56 56 64;
+    /* Material 3 dark 覆盖（暖中性容器层级） */
+    --m3-surface-container-lowest-rgb: 18 17 16;
+    --m3-surface-container-low-rgb: 26 25 23;
+    --m3-surface-container-rgb: 31 30 28;
+    --m3-surface-container-high-rgb: 42 41 38;
+    --m3-surface-container-highest-rgb: 53 51 47;
+    --m3-outline-rgb: 143 139 130;
+    --m3-outline-variant-rgb: 61 58 53;
   }
 
   /* 浅色模式：与现有 useTheme composable 的 `.light` class 配套 */
   .light {
-    --color-primary-rgb: 99 102 241;
-    --color-primary-container-rgb: 79 70 229;
-    --color-secondary-rgb: 168 85 247;
-    --color-secondary-container-rgb: 147 51 234;
-    --color-tertiary-rgb: 249 115 22;
-    --color-tertiary-container-rgb: 234 88 12;
-    --color-surface-rgb: 255 255 255;
-    --color-surface-dim-rgb: 248 248 252;
+    --color-primary-rgb: 201 100 66;
+    --color-primary-container-rgb: 169 79 45;
+    --color-secondary-rgb: 135 134 127;
+    --color-secondary-container-rgb: 107 106 99;
+    --color-tertiary-rgb: 48 48 46;
+    --color-tertiary-container-rgb: 31 31 29;
+    --color-surface-rgb: 250 249 245;
+    --color-surface-dim-rgb: 239 236 227;
     --color-surface-bright-rgb: 255 255 255;
-    --color-surface-bright-2-rgb: 252 252 255;
-    --color-surface-variant-rgb: 244 244 250;
-    --color-surface-variant-high-rgb: 235 235 242;
-    --color-background-rgb: 250 250 253;
+    --color-surface-bright-2-rgb: 253 252 248;
+    --color-surface-variant-rgb: 240 238 230;
+    --color-surface-variant-high-rgb: 232 230 220;
+    --color-background-rgb: 245 244 237;
     --color-surface-glass-rgb: 255 255 255;
-    --color-border-glass-rgb: 15 23 42;
-    --color-text-rgb: 15 23 42;
-    --color-text-secondary-rgb: 71 85 105;
-    --color-success-rgb: 22 163 74;
-    --color-error-rgb: 220 38 38;
-    --color-warning-rgb: 217 119 6;
+    --color-border-glass-rgb: 20 20 19;
+    --color-text-rgb: 20 20 19;
+    --color-text-secondary-rgb: 94 93 89;
+    --color-success-rgb: 77 124 79;
+    --color-error-rgb: 181 51 51;
+    --color-warning-rgb: 168 117 42;
     --color-accent-blue-rgb: 37 99 235;
     --color-accent-green-rgb: 22 163 74;
     --color-accent-purple-rgb: 147 51 234;
@@ -426,16 +418,18 @@
     --color-accent-cyan-rgb: 8 145 178;
     --color-accent-rose-rgb: 225 29 72;
     --color-surface-glass-alpha: 0.7;
-    --color-border-glass-alpha: 0.08;
+    --color-border-glass-alpha: 0.1;
+    /* 暖调阴影：纯黑投影在奶油底上会发灰，改用棕褐色降低“塑料感” */
+    --color-shadow-rgb: 62 48 39;
 
-    /* Material 3 light — 主色调染色的表面层 */
+    /* Material 3 light — 暖中性容器层级 */
     --m3-surface-container-lowest-rgb: 255 255 255;
-    --m3-surface-container-low-rgb: 247 247 250;
-    --m3-surface-container-rgb: 241 241 245;
-    --m3-surface-container-high-rgb: 232 232 238;
-    --m3-surface-container-highest-rgb: 216 216 223;
-    --m3-outline-rgb: 118 118 128;
-    --m3-outline-variant-rgb: 200 197 208;
+    --m3-surface-container-low-rgb: 247 245 240;
+    --m3-surface-container-rgb: 240 238 230;
+    --m3-surface-container-high-rgb: 232 230 220;
+    --m3-surface-container-highest-rgb: 221 217 203;
+    --m3-outline-rgb: 138 135 126;
+    --m3-outline-variant-rgb: 216 211 198;
   }
 
   *,
@@ -1033,85 +1027,6 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-  }
-
-  /* Stitch 风格混合渐变（primary → secondary）
-   * 用于 Hero 标题后段，强化视觉冲击
-   */
-  .text-gradient-mixed {
-    background: linear-gradient(
-      135deg,
-      rgb(var(--color-primary-rgb)),
-      rgb(var(--color-secondary-rgb))
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  /* Hero 浮动发光球（Stitch topic_hub_refined_hero_motion）
-   * 用绝对定位 + 模糊 + 动画，制造"发光圆球漂浮"的视觉冲击
-   */
-  .hero-shape {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    filter: blur(40px);
-    opacity: 0.5;
-    will-change: transform;
-    z-index: 0;
-  }
-
-  .hero-shape--primary {
-    background: radial-gradient(
-      circle,
-      rgb(var(--color-primary-rgb) / 0.6) 0%,
-      rgb(var(--color-primary-rgb) / 0.2) 50%,
-      transparent 70%
-    );
-  }
-
-  .hero-shape--secondary {
-    background: radial-gradient(
-      circle,
-      rgb(var(--color-secondary-rgb) / 0.6) 0%,
-      rgb(var(--color-secondary-rgb) / 0.2) 50%,
-      transparent 70%
-    );
-  }
-
-  .hero-shape--tertiary {
-    background: radial-gradient(
-      circle,
-      rgb(var(--color-tertiary-rgb) / 0.6) 0%,
-      rgb(var(--color-tertiary-rgb) / 0.2) 50%,
-      transparent 70%
-    );
-  }
-
-  @keyframes hero-shape-float {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    33% {
-      transform: translate3d(40px, -30px, 0) scale(1.05);
-    }
-    66% {
-      transform: translate3d(-30px, 40px, 0) scale(0.95);
-    }
-  }
-
-  .hero-shape--float-1 {
-    animation: hero-shape-float 14s ease-in-out infinite;
-  }
-
-  .hero-shape--float-2 {
-    animation: hero-shape-float 18s ease-in-out infinite reverse;
-  }
-
-  .hero-shape--float-3 {
-    animation: hero-shape-float 22s ease-in-out infinite;
   }
 
   /* Eyebrow 圆点（Stitch 设计细节）

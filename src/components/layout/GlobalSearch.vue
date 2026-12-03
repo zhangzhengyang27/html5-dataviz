@@ -399,7 +399,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onGlobalKeydown))
 }
 
 .gsearch__input::placeholder {
-  color: rgb(var(--color-text-secondary-rgb) / 0.55);
+  /* 同 AppInput：占位符也要满足正文对比度 */
+  color: rgb(var(--color-text-secondary-rgb) / 0.9);
 }
 
 .gsearch__esc {

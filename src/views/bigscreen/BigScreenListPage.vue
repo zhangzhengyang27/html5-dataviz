@@ -203,6 +203,8 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
 
         <!-- Grid -->
         <div v-else class="bigscreen-grid">
+          <!-- 卡片标题是 H3，补一个不可见 H2 承接层级 -->
+          <h2 class="sr-only">大屏模板列表</h2>
           <article
             v-for="item in filteredItems"
             :key="item.id"
@@ -228,9 +230,10 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
                 :size="56"
                 class="bigscreen-card__cover-icon"
               />
-              <span class="bigscreen-card__category">{{ item.category }}</span>
             </div>
             <div class="bigscreen-card__body">
+              <!-- 分类从缩略图上的胶囊角标移到正文：不再遮挡大屏最有信息量的右下角 -->
+              <span class="bigscreen-card__category">{{ item.category }}</span>
               <h3 class="bigscreen-card__title card-title-lg">{{ item.title }}</h3>
               <p class="bigscreen-card__desc">{{ item.description }}</p>
             </div>
@@ -348,7 +351,7 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
 .bigscreen-card {
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: rgb(var(--color-surface-rgb) / 0.85);
   border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
   overflow: hidden;
@@ -361,7 +364,7 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
 
 .bigscreen-card:hover,
 .bigscreen-card:focus-visible {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
   border-color: rgb(var(--color-primary-rgb) / 0.25);
 }
@@ -400,24 +403,19 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
 }
 
 .bigscreen-card__category {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgb(var(--color-surface-rgb) / 0.85);
-  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  color: rgb(var(--color-text-secondary-rgb) / 0.9);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--color-primary-rgb));
 }
 
 .bigscreen-card__body {
-  padding: 18px 20px 20px;
+  padding: 16px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   flex: 1;
 }
 

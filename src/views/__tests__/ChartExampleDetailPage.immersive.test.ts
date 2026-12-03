@@ -88,7 +88,7 @@ describe('ChartExampleDetailPage 沉浸态（three）', () => {
     const { wrapper, router, pushSpy } = await mountPageAt('/charts/three/machineRoom')
 
     expect(wrapper.find('.detail-header').exists(), '沉浸态不得渲染页头').toBe(false)
-    expect(wrapper.find('.title-actions').exists(), '沉浸态不得渲染下载/刷新/全屏按钮组').toBe(false)
+    expect(wrapper.find('.detail-actions').exists(), '沉浸态不得渲染下载/刷新/全屏按钮组').toBe(false)
     expect(wrapper.find('.chart-panel__head').exists(), '沉浸态不得渲染「实时预览」标签条').toBe(false)
 
     // 源码入口不再依赖占位 GitHub 仓库：直接打开本地源码弹窗
@@ -111,7 +111,7 @@ describe('ChartExampleDetailPage 现状保持（echarts）', () => {
 
     expect(wrapper.find('.detail-header').exists()).toBe(true)
     // 2026-12：四按钮组仍保持精简，只新增按需加载的「查看源码」
-    expect(wrapper.find('.title-actions').text()).toContain('查看源码')
+    expect(wrapper.find('.detail-actions').text()).toContain('查看源码')
     expect(wrapper.find('.chart-panel__head').exists(), '「实时预览」标签条应已移除').toBe(false)
     expect(wrapper.find('a.immersive-code').exists()).toBe(false)
     expect(wrapper.find('button.immersive-back').exists()).toBe(false)

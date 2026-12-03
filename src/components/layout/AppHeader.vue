@@ -421,6 +421,7 @@ onBeforeUnmount(() => {
 }
 
 .app-header__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -439,9 +440,20 @@ onBeforeUnmount(() => {
   background: rgb(var(--color-border-glass-rgb) / 0.08);
 }
 
+/* 激活态改成下划线：色块胶囊在首屏会形成第二个“按钮”，与页面内的下划线 tab 语言也不一致 */
 .app-header__link--active {
-  color: rgb(var(--color-primary-rgb));
-  background: rgb(var(--color-primary-rgb) / 0.1);
+  color: rgb(var(--color-text-rgb));
+  background: transparent;
+}
+
+.app-header__link--active::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 1px;
+  height: 1.5px;
+  background: rgb(var(--color-primary-rgb));
 }
 
 /* ── 图表库下拉 ─────────────────────────────────────────────────────────── */

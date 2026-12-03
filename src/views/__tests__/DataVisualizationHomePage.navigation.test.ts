@@ -34,7 +34,7 @@ async function mountHome() {
 describe('首页模块卡导航', () => {
   it('存在可点击的模块卡', async () => {
     const { wrapper } = await mountHome()
-    const cards = wrapper.findAll('.dataviz-home__card')
+    const cards = wrapper.findAll('.home-card')
     expect(cards.length).toBeGreaterThan(0)
     const enabled = cards.filter((c) => c.attributes('aria-disabled') !== 'true')
     expect(enabled.length).toBeGreaterThan(0)
@@ -42,7 +42,7 @@ describe('首页模块卡导航', () => {
 
   it('每张可用卡片的跳转都必须命中真实路由表（不得落入 404 catch-all）', async () => {
     const { pushSpy, wrapper, router } = await mountHome()
-    const cards = wrapper.findAll('.dataviz-home__card')
+    const cards = wrapper.findAll('.home-card')
     const enabled = cards.filter((c) => c.attributes('aria-disabled') !== 'true')
 
     for (const card of enabled) {
@@ -59,7 +59,7 @@ describe('首页模块卡导航', () => {
 
   it('模块卡与 5 个图表库一一对应，跳转路径正确（大屏 + 5 库）', async () => {
     const { pushSpy, wrapper, router } = await mountHome()
-    const cards = wrapper.findAll('.dataviz-home__card')
+    const cards = wrapper.findAll('.home-card')
     const enabled = cards.filter((c) => c.attributes('aria-disabled') !== 'true')
 
     const pushedPaths: string[] = []

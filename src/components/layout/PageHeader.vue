@@ -125,15 +125,10 @@ function handleBack() {
 }
 
 .page-header--elevated {
-  padding: var(--space-8) var(--space-6) var(--space-5);
-  border-radius: var(--radius-xl);
-  background: rgb(var(--m3-surface-container-rgb) / 0.65);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.4);
-  box-shadow:
-    0 8px 32px rgb(var(--color-shadow-rgb) / 0.08),
-    inset 0 1px 0 rgb(var(--color-text-rgb) / 0.04);
+  /* 由“悬浮玻璃卡”改为编辑式页头：只留发丝分隔线，让标题与内容本身承担视觉分量。
+     卡片化大头部是模板化 AI 页面的典型特征，也会在页面顶部形成一块无信息的色块。 */
+  padding: 0 0 var(--space-5);
+  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.1);
 }
 
 /* ─── Breadcrumb ────────────────────────────────────────────────────────── */
@@ -176,10 +171,10 @@ function handleBack() {
   gap: var(--space-3);
   flex-wrap: wrap;
   margin: 0 0 var(--space-2);
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: rgb(var(--color-text-rgb));
 }

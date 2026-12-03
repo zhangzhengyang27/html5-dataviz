@@ -36,7 +36,7 @@ withDefaults(
 <style scoped>
 .skeleton-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
   width: 100%;
   margin-bottom: 40px;
