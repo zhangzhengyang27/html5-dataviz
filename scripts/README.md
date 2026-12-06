@@ -31,6 +31,7 @@
 - `slim-chart-json.mjs`、`gen-three-prune-report.mjs`、`health-three.mjs`
 
 它们记录的是某次迁移的具体处置步骤，依赖当时的目录快照，**不要在新流程里复用**；需要重跑时先读实现确认前提。
+其中 `sweep-fallback.mjs`、`slim-chart-json.mjs`、`repair-antv-fallback.mjs` 的作用对象（echarts/antv 示例数据）已于 2026-12-06 下架。
 
 ## 4. 本地排查脚本（不纳入版本管理）
 

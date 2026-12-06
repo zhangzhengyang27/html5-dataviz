@@ -10,14 +10,10 @@ upstream copyright and license notices.
 Primary upstream sources
 ------------------------
 
-Apache ECharts examples and assets
+Apache ECharts (library and map assets)
   License: Apache License 2.0
   Source: https://github.com/apache/echarts
   Docs:   https://echarts.apache.org/
-
-AntV G2Plot examples
-  License: MIT
-  Source: https://github.com/antvis/G2Plot
 
 three.js examples and assets
   License: MIT
