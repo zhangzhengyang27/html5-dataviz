@@ -101,7 +101,8 @@ for (const detailPath of ['/charts/three/machineRoom', '/charts/webgl/1-刷底�
   if ((await page.locator('header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染顶部导航`)
   if ((await page.locator('.detail-header').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染页头`)
   if ((await page.locator('.detail-actions').count()) > 0) failures.push(`${detailPath} 沉浸态仍渲染按钮组`)
-  const codeButton = page.locator('button.immersive-code')
+  // 源码入口在右下角工具条（ExampleToolbar immersive 态）里；独立的 .immersive-code 按钮已移除
+  const codeButton = page.locator('.tb--immersive button.tb__btn[title="查看源码"]')
   if ((await codeButton.count()) === 0) {
     failures.push(`${detailPath} 缺少右下角「查看源码」按钮`)
   } else {
