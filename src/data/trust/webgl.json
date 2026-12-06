@@ -1,0 +1,257 @@
+[
+  {
+    "library": "webgl",
+    "id": "1-刷底色",
+    "title": "刷底色",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "12-风起",
+    "title": "风起",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "12-魔方",
+    "title": "魔方",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "12-函数",
+    "title": "函数",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "grids",
+    "title": "重复网格",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "Metaball",
+    "title": "元球融合",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "covid-dynamic",
+    "title": "疫情动态",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "phong",
+    "title": "Phong 光照圆环",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "video",
+    "title": "视频",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "canvas-circles",
+    "title": "Canvas2D 圆点性能",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "b-globe",
+    "title": "TopoJSON 3D 地球",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "3-多姿多彩的画布",
+    "title": "多姿多彩的画布",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "5-综合变换",
+    "title": "综合变换",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "16-纹理转场",
+    "title": "纹理转场",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  },
+  {
+    "library": "webgl",
+    "id": "15-渐变的画布",
+    "title": "渐变的画布",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "原生 WebGL",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以上游示例仓库为准"
+  }
+]

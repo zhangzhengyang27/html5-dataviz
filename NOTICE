@@ -1,0 +1,41 @@
+DevCanvas Dataviz
+Copyright (c) 2026 DevCanvas Dataviz contributors
+
+This repository contains original application code plus example code, data,
+and static assets adapted from third-party open-source projects. The MIT
+license in LICENSE applies only to original DevCanvas Dataviz code. Third-party
+materials remain under their upstream licenses; when redistributing, keep the
+upstream copyright and license notices.
+
+Primary upstream sources
+------------------------
+
+Apache ECharts examples and assets
+  License: Apache License 2.0
+  Source: https://github.com/apache/echarts
+  Docs:   https://echarts.apache.org/
+
+AntV G2Plot examples
+  License: MIT
+  Source: https://github.com/antvis/G2Plot
+
+three.js examples and assets
+  License: MIT
+  Source: https://github.com/mrdoob/three.js
+
+CesiumJS examples and assets
+  License: Apache License 2.0
+  Source: https://github.com/CesiumGS/cesium
+
+WebGL / OGL examples
+  License: follow the upstream notice of each example
+  Source: the source URL recorded in the example metadata
+
+Business dashboard templates
+  License: follow the upstream notice of each template
+  Source: the source or author metadata recorded with each template
+
+Some examples carry their own copyright header or an additional upstream
+notice. Those notices take precedence over this summary. If an example's
+provenance is unclear, do not assume it is covered by the MIT license; verify
+with the upstream project before redistribution.

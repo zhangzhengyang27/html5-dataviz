@@ -20,7 +20,9 @@
     "icons:subset": "python3 scripts/subset_icons.py",
     "counts:sync": "node scripts/gen-chart-counts.mjs",
     "sitemap": "tsx scripts/gen-sitemap.ts",
-    "assets:audit": "node scripts/audit-public-assets.mjs"
+    "assets:audit": "node scripts/audit-public-assets.mjs",
+    "eval:search": "tsx scripts/eval-search.ts",
+    "validate:trust": "tsx scripts/validate-trust.ts"
   },
   "dependencies": {
     "3d-tiles-renderer": "^0.5.3",

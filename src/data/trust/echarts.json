@@ -1,0 +1,362 @@
+[
+  {
+    "library": "echarts",
+    "id": "area-basic",
+    "title": "基础面积图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=area-basic",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "bar-animation-delay",
+    "title": "柱状图动画延迟",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-animation-delay",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "bar-histogram",
+    "title": "直方图（自定义系列）",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bar-histogram",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "boxplot-light-velocity",
+    "title": "基础盒须图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=boxplot-light-velocity",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "bubble-gradient",
+    "title": "气泡图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=bubble-gradient",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "calendar-charts",
+    "title": "日历图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=calendar-charts",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "candlestick-brush",
+    "title": "K 线图刷选",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=candlestick-brush",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "chord-minAngle",
+    "title": "和弦图 minAngle",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=chord-minAngle",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "data-transform-multiple-pie",
+    "title": "分割数据到数个饼图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=data-transform-multiple-pie",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "funnel-align",
+    "title": "漏斗图(对比)",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=funnel-align",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gauge-barometer",
+    "title": "气压表",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gauge-barometer",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "geo-choropleth-scatter",
+    "title": "地理坐标系上的等值区划图和散点图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=geo-choropleth-scatter",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-animating-contour-on-globe",
+    "title": "地球等值线动画",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-animating-contour-on-globe",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-bar3d-dataset",
+    "title": "使用 dataset 为三维柱状图设置数据",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-bar3d-dataset",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-flowGL-noise",
+    "title": "直角坐标系上的向量场",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-flowGL-noise",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-geo3d-with-different-height",
+    "title": "Geo3D with Different Height",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-geo3d-with-different-height",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-graphgl-gpu-layout",
+    "title": "GraphGL - GPU 布局",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-graphgl-gpu-layout",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-line3d-orthographic",
+    "title": "三维折线图 - 正交投影",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-line3d-orthographic",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-lines3d-airline-on-globe",
+    "title": "Airline on Globe",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-lines3d-airline-on-globe",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "echarts",
+    "id": "gl-linesGL-ny",
+    "title": "LinesGL - 实时交互的纽约街道可视化",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "6.1.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://echarts.apache.org/examples/zh/editor.html?c=gl-linesGL-ny",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  }
+]

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
+import TrustBadge from '@/components/common/TrustBadge.vue'
+import type { TrustRecord } from '@/types/trust'
 
 /**
  * 图表库卡片：缩略图 + 标题 + 英文名。
@@ -13,6 +15,8 @@ defineProps<{
   description?: string
   thumbSrc: string
   thumbFailed: boolean
+  /** 只有进入 Top 100 审计的示例才有记录；列表不伪造“已验证” */
+  trust?: TrustRecord | null
 }>()
 
 defineEmits<{
@@ -35,6 +39,12 @@ defineEmits<{
           class="chart-card__thumb"
           loading="lazy"
           @error="$emit('thumb-error')"
+        />
+        <TrustBadge
+          v-if="trust"
+          class="chart-card__trust"
+          :record="trust"
+          overlay
         />
       </div>
     </article>
@@ -100,6 +110,14 @@ defineEmits<{
   justify-content: center;
 }
 
+.chart-card__trust {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  /* 卡片整体是 RouterLink：徽章只做信息展示，不抢点击与键盘焦点 */
+  pointer-events: none;
+}
+
 .chart-card__thumb {
   width: 100%;
   height: 100%;
@@ -110,7 +128,15 @@ defineEmits<{
 }
 
 .chart-item:hover .chart-card__thumb,
-.chart-item:focus-visible .chart-card__thumb {
+.chart-item:focus-visible .chart-card__trust {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  /* 卡片整体是 RouterLink：徽章只做信息展示，不抢点击与键盘焦点 */
+  pointer-events: none;
+}
+
+.chart-card__thumb {
   transform: scale(1.05);
 }
 
@@ -131,7 +157,15 @@ defineEmits<{
 }
 
 /* 暗色下缩略图多是白底截图，轻微压亮度，避免整片网格刺眼 */
-:global(.dark) .chart-card__thumb {
+:global(.dark) .chart-card__trust {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  /* 卡片整体是 RouterLink：徽章只做信息展示，不抢点击与键盘焦点 */
+  pointer-events: none;
+}
+
+.chart-card__thumb {
   filter: brightness(0.9);
 }
 

@@ -4,6 +4,7 @@ import type {
   FindChartExamplesQuery,
   PaginatedChartExampleListResult,
 } from '@/types/chart-examples'
+import { isVerified } from '@/data/trust'
 
 /**
  * 各库数据集按需加载：JSON 不再静态 import（曾把 ~20MB 打进 base chunk）。
@@ -53,6 +54,8 @@ export async function getChartExamples(
     // 非 three 库的分区是“分类集合”而不是条目字段：UI 只把 group 写进 URL，
     // 请求时展开成 categories 传给 API，避免为每个库再造一套 section 字段。
     if (query.categories?.length && !query.categories.includes(item.category)) return false
+    // 可信筛选在分页前执行，total 与页数才是全库口径；只筛当前页会误导用户。
+    if (query.verifiedOnly && !isVerified(query.library, item.id)) return false
     if (keyword) {
       const haystack =
         `${item.title} ${item.titleEn ?? ''} ${item.description ?? ''} ${(item.tags ?? []).join(' ')}`.toLowerCase()
@@ -107,4 +110,17 @@ export async function getChartCategories(
       .map(([category, count]) => ({ category, count }))
       .sort((a, b) => b.count - a.count),
   }
+}
+
+/**
+ * 全局搜索专用：一次加载 5 个库的完整元数据，用于跨库排序。
+ *
+ * 只在打开 ⌘K 搜索面板时调用；列表页仍按库懒加载，避免把 1,332 条明细
+ * 塞进首页。5 个 JSON 合计 gzip 约 74KB，属于可接受的面板级开销。
+ */
+export async function getAllChartExamples(): Promise<ChartExample[]> {
+  const sets = await Promise.all(
+    Object.keys(DATASET_LOADERS).map((library) => loadLibrary(library))
+  )
+  return sets.flat()
 }

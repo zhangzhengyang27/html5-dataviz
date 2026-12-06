@@ -4,7 +4,7 @@ import { createMemoryHistory, createRouter, type Router } from 'vue-router'
 import { routes } from '@/router/routes'
 
 // three/webgl 详情沉浸态：整页即示例——无页头（面包屑/标题/按钮组）、
-// 右下角「查看代码」直链 GitHub 源文件（本地 SFC 精确路径）、左上角悬浮返回。
+// 右下角工具条只保留截图/源码、左上角悬浮返回。
 // echarts 详情（非沉浸）：2026-10-14 UI 精简后按钮组与「实时预览」标签条已移除，
 // 沉浸控件仍不渲染。
 
@@ -91,10 +91,13 @@ describe('ChartExampleDetailPage 沉浸态（three）', () => {
     expect(wrapper.find('.detail-actions').exists(), '沉浸态不得渲染下载/刷新/全屏按钮组').toBe(false)
     expect(wrapper.find('.chart-panel__head').exists(), '沉浸态不得渲染「实时预览」标签条').toBe(false)
 
-    // 源码入口不再依赖占位 GitHub 仓库：直接打开本地源码弹窗
-    const codeButton = wrapper.find('button.immersive-code')
-    expect(codeButton.exists(), '右下角应渲染「查看源码」').toBe(true)
-    expect(codeButton.text()).toContain('查看源码')
+    // 沉浸态工具条：截图 + 源码，不再依赖占位 GitHub 仓库
+    const toolbar = wrapper.find('.tb--immersive')
+    expect(toolbar.exists(), '右下角应渲染沉浸态工具条').toBe(true)
+    const buttons = toolbar.findAll('.tb__btn')
+    expect(buttons).toHaveLength(2)
+    expect(buttons[0].attributes('title')).toContain('导出当前画面')
+    expect(buttons[1].attributes('title')).toContain('查看源码')
 
     const backButton = wrapper.find('button.immersive-back')
     expect(backButton.exists(), '左上角应渲染悬浮返回钮').toBe(true)
@@ -113,7 +116,7 @@ describe('ChartExampleDetailPage 现状保持（echarts）', () => {
     // 2026-12：四按钮组仍保持精简，只新增按需加载的「查看源码」
     expect(wrapper.find('.detail-actions').text()).toContain('查看源码')
     expect(wrapper.find('.chart-panel__head').exists(), '「实时预览」标签条应已移除').toBe(false)
-    expect(wrapper.find('a.immersive-code').exists()).toBe(false)
+    expect(wrapper.find('.tb--immersive').exists()).toBe(false)
     expect(wrapper.find('button.immersive-back').exists()).toBe(false)
   })
 })

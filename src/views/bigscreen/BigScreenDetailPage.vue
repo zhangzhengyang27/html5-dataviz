@@ -8,6 +8,8 @@ import AppButton from '@/components/common/AppButton.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import BigScreenLoading from './components/BigScreenLoading.vue'
 import BigScreenLoadError from './components/BigScreenLoadError.vue'
+import TrustBadge from '@/components/common/TrustBadge.vue'
+import { getTrust } from '@/data/trust'
 import {
   BIGSCREEN_FIT_KEY,
   BIGSCREEN_FIT_LABELS,
@@ -51,6 +53,10 @@ const screenId = computed(() => route.params.id as string)
 const currentScreen = computed(() => bigscreenList.find((s) => s.id === screenId.value))
 
 const isValidScreen = computed(() => !!currentScreen.value)
+
+const screenTrust = computed(() =>
+  currentScreen.value ? getTrust('bigscreen', currentScreen.value.id) : undefined
+)
 
 // report 布局不套 1920×1080 演示画布，交给文档流滚动。
 const isReportLayout = computed(() => currentScreen.value?.layout === 'report')
@@ -295,6 +301,13 @@ onUnmounted(() => {
             {{ isFullscreen ? '退出全屏' : '全屏' }}
           </button>
         </div>
+        <TrustBadge
+          v-if="screenTrust"
+          class="bigscreen-trust"
+          :record="screenTrust"
+          size="md"
+          overlay
+        />
         <div v-if="showRotateHint" class="bigscreen-rotate-hint">
           建议横屏观看 · 大屏为 16:9 画布
         </div>
@@ -391,6 +404,14 @@ onUnmounted(() => {
   font-variant-numeric: tabular-nums;
 }
 
+.bigscreen-trust {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  pointer-events: auto;
+  opacity: 0.86;
+}
+
 .bigscreen-rotate-hint {
   position: absolute;
   top: 14px;
@@ -430,6 +451,11 @@ onUnmounted(() => {
   这里收紧间距和内边距，保证单手横屏前也能完整点到四个入口。
 */
 @media (max-width: 480px) {
+  .bigscreen-trust {
+    top: 12px;
+    right: 12px;
+  }
+
   .bigscreen-actions {
     left: 8px;
     right: 8px;
@@ -444,7 +470,7 @@ onUnmounted(() => {
     font-size: 11px;
   }
 
-  .bigscreen-rotate-hint {
+.bigscreen-rotate-hint {
     max-width: calc(100vw - 24px);
     white-space: normal;
     text-align: center;

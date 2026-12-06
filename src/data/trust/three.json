@@ -1,0 +1,342 @@
+[
+  {
+    "library": "three",
+    "id": "tank",
+    "title": "坦克",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "customGeo",
+    "title": "自定义几何体",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "meshPhysicalMaterialTest",
+    "title": "物理材质",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "directionalLightShadowTest",
+    "title": "平行光阴影",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "3-DragControls",
+    "title": "拖拽",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "1-Animation",
+    "title": "Three.js 动画入门",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "memory01",
+    "title": "内存管理01",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "1-EffectComposer",
+    "title": "EffectComposer",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "1-CannonWithFloor",
+    "title": "CannonWithFloor",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "1-BasicTriangle",
+    "title": "原生 WebGL：基础三角形",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "webxr_ar_camera_access",
+    "title": "AR：相机访问",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "webgpu_animation_retargeting",
+    "title": "动画：骨骼重定向",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "machineRoom",
+    "title": "机房展示",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "universe",
+    "title": "宇宙",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "svg_lines",
+    "title": "SVG：矢量线条",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "three",
+    "id": "meshStandardMaterialTest",
+    "title": "标准材质",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "lensflareTest",
+    "title": "镜头光晕示例",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "4-TransformControls",
+    "title": "变换控制器",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "2-KeyframeAnimation",
+    "title": "关键帧动画",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "three",
+    "id": "memory02",
+    "title": "内存管理02",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "0.186.1",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  }
+]

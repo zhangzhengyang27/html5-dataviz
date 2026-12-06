@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
 import { bigscreenList, type BigScreenConfig } from '@/config/bigscreenData'
@@ -11,6 +11,8 @@ import type { TreeNode } from '@/components/layout/TreeSidebar.vue'
 import PageHeader from '@/components/layout/PageHeader.vue'
 import SearchFilterBar from '@/components/layout/SearchFilterBar.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
+import TrustBadge from '@/components/common/TrustBadge.vue'
+import { getTrust } from '@/data/trust'
 
 defineOptions({
   name: 'BigScreenListPage',
@@ -22,6 +24,25 @@ interface BigScreenFilters extends ListFilterState {
 }
 
 const router = useRouter()
+
+// 大屏只有 22 个，可信筛选直接在客户端做；图表库有分页，才需要进 API。
+const verifiedOnly = ref(
+  new URLSearchParams(window.location.search).get('verified') === '1'
+)
+const availableVerified = computed(
+  () => bigscreenList.filter((item) => getTrust('bigscreen', item.id)).length
+)
+watch(verifiedOnly, (on) => {
+  const params = new URLSearchParams(window.location.search)
+  if (on) params.set('verified', '1')
+  else params.delete('verified')
+  const qs = params.toString()
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
+  )
+})
 
 const { filters, debouncedFilters } = useListFilter<BigScreenFilters>({
   initial: {
@@ -74,6 +95,7 @@ const filteredItems = computed<BigScreenConfig[]>(() => {
   if (!list) return []
   const query = debouncedFilters.value.search.trim().toLowerCase()
   return list.filter((item) => {
+    if (verifiedOnly.value && !getTrust('bigscreen', item.id)) return false
     const matchCategory = !filters.category || item.category === filters.category
     const matchSearch =
       !query ||
@@ -201,8 +223,25 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
           title="未找到匹配的大屏模板"
         />
 
+        <template v-else>
+        <!-- 可信筛选：与图表库同一口径，只保留进入审计且自动冒烟通过的大屏 -->
+        <div v-if="availableVerified > 0" class="bigscreen-trust-filter">
+          <button
+            type="button"
+            class="bigscreen-trust-filter__toggle"
+            :class="{ 'is-active': verifiedOnly }"
+            :aria-pressed="verifiedOnly"
+            @click="verifiedOnly = !verifiedOnly"
+          >
+            <AppIcon :icon="verifiedOnly ? 'ms:check_circle' : 'ms:science'" :size="14" />
+            只看已验证
+            <span>{{ availableVerified }}</span>
+          </button>
+          <span class="bigscreen-trust-filter__hint">自动冒烟通过，不代表设计评审</span>
+        </div>
+
         <!-- Grid -->
-        <div v-else class="bigscreen-grid">
+        <div class="bigscreen-grid">
           <!-- 卡片标题是 H3，补一个不可见 H2 承接层级 -->
           <h2 class="sr-only">大屏模板列表</h2>
           <article
@@ -230,6 +269,11 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
                 :size="56"
                 class="bigscreen-card__cover-icon"
               />
+              <TrustBadge
+                class="bigscreen-card__trust"
+                :record="getTrust('bigscreen', item.id)"
+                overlay
+              />
             </div>
             <div class="bigscreen-card__body">
               <!-- 分类从缩略图上的胶囊角标移到正文：不再遮挡大屏最有信息量的右下角 -->
@@ -239,6 +283,7 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
             </div>
           </article>
         </div>
+        </template>
       </div>
     </main>
   </div>
@@ -372,6 +417,61 @@ function onCardKeydown(e: KeyboardEvent, id: string) {
 .bigscreen-card:focus-visible {
   outline: 2px solid rgb(var(--color-primary-rgb) / 0.6);
   outline-offset: 2px;
+}
+
+.bigscreen-trust-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+}
+
+.bigscreen-trust-filter__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid rgb(var(--color-text-rgb) / 0.14);
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--color-text-secondary-rgb));
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.bigscreen-trust-filter__toggle:hover {
+  color: rgb(var(--color-text-rgb));
+  border-color: rgb(var(--color-text-rgb) / 0.24);
+}
+
+.bigscreen-trust-filter__toggle.is-active {
+  color: rgb(var(--color-success-rgb));
+  border-color: rgb(var(--color-success-rgb) / 0.4);
+  background: rgb(var(--color-success-rgb) / 0.1);
+}
+
+.bigscreen-trust-filter__toggle span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+.bigscreen-trust-filter__hint {
+  font-size: 0.64rem;
+  color: rgb(var(--color-text-secondary-rgb) / 0.66);
+}
+
+.bigscreen-card__trust {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  /* 卡片是整块点击区：徽章只读，不抢 click / Enter */
+  pointer-events: none;
 }
 
 .bigscreen-card__preview {

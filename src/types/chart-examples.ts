@@ -40,6 +40,8 @@ export interface FindChartExamplesQuery {
   search?: string
   /** three 库专用：example（缺省）/ course / xr */
   section?: 'example' | 'webgpu' | 'course' | 'xr'
+  /** 只看已通过自动冒烟的示例（trust 索引中 runtimeStatus=ok） */
+  verifiedOnly?: boolean
 }
 
 export interface PaginatedChartExampleListResult {

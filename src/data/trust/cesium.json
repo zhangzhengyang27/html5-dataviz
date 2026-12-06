@@ -1,0 +1,257 @@
+[
+  {
+    "library": "cesium",
+    "id": "switchView",
+    "title": "视角切换",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "degraded",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "自动审计未在 8s 内确认画布，待人工复核"
+  },
+  {
+    "library": "cesium",
+    "id": "defaultLayer",
+    "title": "默认图层",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "cz-radar",
+    "title": "雷达扫描",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "fire",
+    "title": "粒子（火焰）",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "img",
+    "title": "影像",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "computerAngle",
+    "title": "计算方位角",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "instanceRender",
+    "title": "实例化渲染",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "degraded",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "自动审计未在 8s 内确认画布，待人工复核"
+  },
+  {
+    "library": "cesium",
+    "id": "cameraView",
+    "title": "记录视角",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "degraded",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "自动审计未在 8s 内确认画布，待人工复核"
+  },
+  {
+    "library": "cesium",
+    "id": "coordLayer",
+    "title": "坐标参考",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "degraded",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "自动审计未在 8s 内确认画布，待人工复核"
+  },
+  {
+    "library": "cesium",
+    "id": "dynamicWall",
+    "title": "动态围墙",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "ripple",
+    "title": "水波纹",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "night",
+    "title": "夜间",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "transformControls",
+    "title": "Cesium 3D 变换控制器",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "broken",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "真实运行时错误：设备不支持 per-instance 顶点纹理，Cesium 已停止渲染"
+  },
+  {
+    "library": "cesium",
+    "id": "globeMap",
+    "title": "地球贴图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "cesium",
+    "id": "autoRotate",
+    "title": "自动旋转",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "degraded",
+    "libVersion": "1.142.0",
+    "license": "Apache-2.0",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "自动审计未在 8s 内确认画布，待人工复核"
+  }
+]

@@ -11,6 +11,17 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/DataVisualizationHomePage.vue'),
     meta: { title: '数据可视化' },
   },
+  // 任务型集合：首页“按场景找”的落地页
+  {
+    path: '/collections',
+    redirect: { path: '/#scenarios' },
+  },
+  {
+    path: '/collections/:id',
+    name: 'CollectionPage',
+    component: () => import('@/views/CollectionPage.vue'),
+    meta: { title: '场景集合' },
+  },
   // 大屏展示
   {
     path: '/bigscreen',

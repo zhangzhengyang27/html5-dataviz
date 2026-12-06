@@ -1,0 +1,358 @@
+[
+  {
+    "library": "antv",
+    "id": "antv-line-basic",
+    "title": "基础折线图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-area-basic-basic-gradients",
+    "title": "area basic basic-gradients",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/area/basic/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-column-basic",
+    "title": "基础柱状图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-pie-basic",
+    "title": "基础饼图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-scatter-basic",
+    "title": "散点图",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-case-advanced-associate-filter",
+    "title": "case advanced associate-filter",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/case/advanced/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-component-annotation-image-annotation",
+    "title": "component annotation image-annotation",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/component/annotation/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-component-label-custom-label",
+    "title": "component label custom-label",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/component/label/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-component-legend-legend-flippage",
+    "title": "component legend legend-flippage",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/component/legend/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-component-tooltip-html-tooltip",
+    "title": "component tooltip html-tooltip",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/component/tooltip/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dual-axes-column-line-column-line",
+    "title": "dual-axes column-line column-line",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/column-line/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dual-axes-dual-line-custom-dual-line",
+    "title": "dual-axes dual-line custom-dual-line",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/dual-line/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dual-axes-grouped-column-line-custom-grouped-column-line",
+    "title": "dual-axes grouped-column-line custom-grouped-column-line",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/grouped-column-line/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dual-axes-grouped-stacked-line-stacked-grouped-column-line",
+    "title": "dual-axes grouped-stacked-line stacked-grouped-column-line",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/grouped-stacked-line/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dual-axes-stacked-column-line-custom-stacked-column-line",
+    "title": "dual-axes stacked-column-line custom-stacked-column-line",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dual-axes/stacked-column-line/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dynamic-plots-animation-easing-effects",
+    "title": "dynamic-plots animation easing-effects",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dynamic-plots/animation/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dynamic-plots-basic-dynamic-column",
+    "title": "dynamic-plots basic dynamic-column",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dynamic-plots/basic/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-dynamic-plots-brush-advanced-brush1",
+    "title": "dynamic-plots brush advanced-brush1",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/dynamic-plots/brush/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-general-events-conversion-tag-with-link",
+    "title": "general events conversion-tag-with-link",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/general/events/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  },
+  {
+    "library": "antv",
+    "id": "antv-heatmap-basic-basic",
+    "title": "heatmap basic basic",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "2.4.35",
+    "license": "MIT",
+    "bundleSizeKb": null,
+    "sourceUrl": "https://github.com/antvis/g2plot/tree/master/site/examples/heatmap/basic/demo",
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": ""
+  }
+]

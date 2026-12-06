@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
+import ScenarioGrid from '@/components/home/ScenarioGrid.vue'
 import { bigscreenList } from '@/config/bigscreenData'
 import { CHART_LIBRARIES } from '@/config/chartLibraries'
 import { CHART_LIBRARY_COUNTS } from '@/config/chartLibraryCounts'
@@ -164,6 +165,8 @@ const filteredModules = computed(() => {
     </header>
 
     <main class="home-main">
+      <ScenarioGrid />
+
       <div class="home-main__head">
         <h2 class="home-main__title">模块索引</h2>
 

@@ -24,6 +24,7 @@ import { CHART_LIBRARY_SECTIONS, fitCategoryToGroup } from '@/config/chartLibrar
 import { webglCategoryOrder } from '@/chart-examples/webgl-manifest'
 import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
 import { threeCategoryOrder } from '@/chart-examples/three-manifest'
+import { getTrust, verifiedCount } from '@/data/trust'
 
 /** 库元数据：从共享注册表派生（导航下拉与本页单一真源） */
 const LIBRARY_META: Record<
@@ -348,6 +349,12 @@ function normalizeCategoryForActiveGroup() {
 
 const initialPageSize = 24
 
+// “只看已验证”是库级筛选，必须在 API 分页前执行；只筛当前页会让总数和页数失真。
+const verifiedOnly = ref(
+  new URLSearchParams(window.location.search).get('verified') === '1'
+)
+const availableVerified = computed(() => verifiedCount(library.value))
+
 // ─── 数据承载 ref（由 useResourceFetch onSuccess 写入） ───
 const examples = ref<ChartExample[]>([])
 const total = ref(0)
@@ -397,6 +404,7 @@ const {
       categories: activeGroupCategories.value,
       search: debouncedFilters.value.search.trim() || undefined,
       section: sectionForQuery.value,
+      verifiedOnly: verifiedOnly.value || undefined,
     })
     return {
       examples: response.data,
@@ -406,7 +414,7 @@ const {
   },
   {
     immediate: false,
-    watch: [library, page, () => filters.category, () => activeGroup.value],
+    watch: [library, page, () => filters.category, () => activeGroup.value, verifiedOnly],
     onSuccess: (data) => {
       examples.value = data.examples
       total.value = data.total
@@ -442,6 +450,27 @@ watch(
   }
 )
 
+// 可信筛选切换：回到第一页；URL 用 verified=1 记录，刷新/分享仍生效。
+watch(verifiedOnly, (on) => {
+  const params = new URLSearchParams(window.location.search)
+  if (on) {
+    params.set('verified', '1')
+  } else {
+    params.delete('verified')
+  }
+  const qs = params.toString()
+  window.history.replaceState(
+    null,
+    '',
+    `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
+  )
+  if (page.value !== 1) {
+    setPage(1)
+  } else {
+    void refreshExamples()
+  }
+})
+
 // library 切换时：重置 search + category（等价于原 watch library 中 searchQuery.value='' + activeCategory.value=''），
 // 并重新加载分类元数据。
 watch(library, () => {
@@ -453,6 +482,8 @@ watch(library, () => {
   }
   // 非 three 库按 URL 恢复分区；切库后先落到“全部”
   activeGroup.value = readLibraryGroup(library.value)
+  // 切到没有审计记录的库时自动关闭筛选，避免用户面对空列表却找不到原因
+  if (verifiedCount(library.value) === 0) verifiedOnly.value = false
   if (!isValidLibrary.value) return
   void loadCategories()
   // page 重置若触发 useResourceFetch watch 会自动加载；否则显式刷新
@@ -795,6 +826,22 @@ onDeactivated(() => {
             :category-icon="getCategoryIcon(filters.category)"
           />
 
+          <!-- 可信筛选：只展示进入 Top 100 且自动冒烟通过的示例 -->
+          <div v-if="availableVerified > 0" class="trust-filter">
+            <button
+              type="button"
+              class="trust-filter__toggle"
+              :class="{ 'is-active': verifiedOnly }"
+              :aria-pressed="verifiedOnly"
+              @click="verifiedOnly = !verifiedOnly"
+            >
+              <AppIcon :icon="verifiedOnly ? 'ms:check_circle' : 'ms:science'" :size="14" />
+              只看已验证
+              <span class="trust-filter__count">{{ availableVerified }}</span>
+            </button>
+            <span class="trust-filter__hint">自动冒烟通过，不代表设计评审</span>
+          </div>
+
           <!-- Loading skeleton -->
           <SkeletonGrid v-if="loading && examples.length === 0" :count="12" />
 
@@ -828,6 +875,7 @@ onDeactivated(() => {
                   :description="row.example.description"
                   :thumb-src="getThumbSrc(row.example)"
                   :thumb-failed="failedThumbnails.has(row.example.id)"
+                  :trust="getTrust(library, row.example.id)"
                   @thumb-error="handleThumbError(row.example.id)"
                 />
               </template>
@@ -987,6 +1035,54 @@ onDeactivated(() => {
   font-variant-numeric: tabular-nums;
 }
 
+.trust-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+}
+
+.trust-filter__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid rgb(var(--color-text-rgb) / 0.14);
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(var(--color-text-secondary-rgb));
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.trust-filter__toggle:hover {
+  color: rgb(var(--color-text-rgb));
+  border-color: rgb(var(--color-text-rgb) / 0.24);
+}
+
+.trust-filter__toggle.is-active {
+  color: rgb(var(--color-success-rgb));
+  border-color: rgb(var(--color-success-rgb) / 0.4);
+  background: rgb(var(--color-success-rgb) / 0.1);
+}
+
+.trust-filter__count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+.trust-filter__hint {
+  font-size: 0.64rem;
+  color: rgb(var(--color-text-secondary-rgb) / 0.66);
+}
+
 .chart-library-page {
   flex: 1;
   padding: 28px var(--page-padding-x) 48px;
@@ -1092,8 +1188,16 @@ onDeactivated(() => {
     white-space: nowrap;
   }
 
-  .chart-library-page {
+.chart-library-page {
     padding: 20px 16px 40px;
+  }
+
+  .trust-filter {
+    margin-bottom: 12px;
+  }
+
+  .trust-filter__hint {
+    display: none;
   }
 
   .chart-grid {

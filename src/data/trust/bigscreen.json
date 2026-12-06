@@ -1,0 +1,172 @@
+[
+  {
+    "library": "bigscreen",
+    "id": "business-dashboard",
+    "title": "业务数据可视化大屏",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "report-dashboard",
+    "title": "报表数据可视化大屏",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "dashboard",
+    "title": "大数据可视化平台",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "cool-data-center",
+    "title": "酷炫智能大屏数据中心",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "smart-center-stats",
+    "title": "大屏数据智慧中心统计",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "人工复检：SVG/冷启动场景渲染正常"
+  },
+  {
+    "library": "bigscreen",
+    "id": "pressure-vessel",
+    "title": "压力容器大屏",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "police-monitor",
+    "title": "警务综合监控管理平台",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "bank-data-viz",
+    "title": "银行数据可视化",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "fire-monitor",
+    "title": "翼兴消防监控",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  },
+  {
+    "library": "bigscreen",
+    "id": "tea-traceability",
+    "title": "茶叶种植大数据溯源平台",
+    "verifiedAt": "2026-12-06",
+    "verifiedBy": "automated",
+    "runtimeStatus": "ok",
+    "libVersion": "多库组合",
+    "license": "上游示例",
+    "bundleSizeKb": null,
+    "a11y": {
+      "keyboard": false,
+      "contrast": "unchecked",
+      "colorBlindSafe": false
+    },
+    "notes": "许可以各模板上游仓库为准"
+  }
+]
