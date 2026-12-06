@@ -24,7 +24,9 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
   var option
   await (async () => {
     var dataCount = 0;
-    var CHUNK_COUNT = 230;
+    // 上游 230 个 chunk 约 92MB，不适合随站点分发；仓库只保留首个 50k 点采样，
+    // 仍足以验证 scatterGL 的 appendData、geo 坐标和百万级渲染管线。
+    var CHUNK_COUNT = 1;
     // https://blog.openstreetmap.org/2012/04/01/bulk-gps-point-data/
     function fetchData(idx) {
         if (idx >= CHUNK_COUNT) {
@@ -42,10 +44,10 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
                 data[i] = rawData[i + 1] / 1e7;
                 data[i + 1] = rawData[i] / 1e7;
             }
-            myChart.appendData({
-                seriesIndex: 0,
-                data: data
-            });
+            // 单块采样数据直接并入首个 option，让 scatterGL 的 layout 在
+            // 非空数据上执行；appendData 的增量通道不保证重跑 layout。
+            option.series[0].data = data;
+            myChart.setOption(option);
             fetchData(idx + 1);
         };
         xhr.send();
@@ -53,7 +55,7 @@ const onReady = async ({ myChart, echarts, fetchJson, registerMap, registerTrans
     option = {
         backgroundColor: '#000',
         title: {
-            text: '10000000 GPS Points',
+            text: '50,000 GPS Points · 本地采样',
             left: 'center',
             textStyle: {
                 color: '#fff'

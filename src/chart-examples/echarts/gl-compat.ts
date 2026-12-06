@@ -59,6 +59,22 @@ function layoutPoints(series: SeriesLike, key: 'points'): void {
   data.setLayout(key, points)
 }
 
+function layoutScatterGL(series: SeriesLike): void {
+  const coord = series.coordinateSystem
+  const data = series.getData?.()
+  if (!coord || !data || data.count() === 0) return
+  if (data.getItemLayout(0) != null) return
+  const dims = (coord.dimensions ?? ['lng', 'lat']).slice(0, 2)
+  if (dims.length < 2) return
+  const points = new Float32Array(data.count() * 2)
+  data.each(dims, (x, y, _z, idx) => {
+    const pt = coord.dataToPoint?.([x, y]) ?? [x, y]
+    points[idx * 2] = pt[0]
+    points[idx * 2 + 1] = pt[1]
+  })
+  data.setLayout('points', points)
+}
+
 function layoutLines3D(series: SeriesLike): void {
   const coord = series.coordinateSystem
   const data = series.getData?.()
@@ -153,6 +169,7 @@ export function installEchartsGlCompatLayouts(): void {
     })
     // scatter3D / surface 在 ECharts 6 下同样会因 GL 布局注册晚于 init 而
     // 丢失 points 布局；这里补一份坐标转换后的 typed array。
+    ecModel.eachSeriesByType('scatterGL', (series) => layoutScatterGL(series))
     ecModel.eachSeriesByType('scatter3D', (series) => layoutPoints(series, 'points'))
     ecModel.eachSeriesByType('line3D', (series) => layoutPoints(series, 'points'))
     ecModel.eachSeriesByType('surface', (series) => layoutPoints(series, 'points'))
