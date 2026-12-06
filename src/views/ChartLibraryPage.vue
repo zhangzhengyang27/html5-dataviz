@@ -107,9 +107,14 @@ let savedScrollPosition = 0
 const route = useRoute()
 const router = useRouter()
 
+// 列表页在 keep-alive 下常驻：进入详情路由后 route.params.library 为空，
+// library 会回落到默认库。此时组件已不在列表路由上，任何状态复位或 URL 改写
+// 都属于越权——曾把用户带进详情后抹掉 history.state 并清掉「只看已验证」筛选。
+const isListRoute = computed(() => route.name === 'ChartLibrary')
+
 const library = computed<string>(() => {
   const lib = route.params.library
-  return typeof lib === 'string' && lib ? lib : 'echarts'
+  return typeof lib === 'string' && lib ? lib : 'three'
 })
 
 // ─── three 库分区（示例 / WebGPU / 课程 / XR）───
@@ -171,6 +176,8 @@ const isValidLibrary = computed(() => !!LIBRARY_META[library.value])
 watch(
   meta,
   (value) => {
+    // 详情路由期间不抢 document.title（由详情页负责）
+    if (!isListRoute.value) return
     document.title = LIBRARY_META[library.value]
       ? `${value.name} 图表库 - DevCanvas Dataviz`
       : '未找到图表库 - DevCanvas Dataviz'
@@ -360,6 +367,7 @@ watch(
 
 // 可信筛选切换：回到第一页；URL 用 verified=1 记录，刷新/分享仍生效。
 watch(verifiedOnly, (on) => {
+  if (!isListRoute.value) return
   const params = new URLSearchParams(window.location.search)
   if (on) {
     params.set('verified', '1')
@@ -382,6 +390,8 @@ watch(verifiedOnly, (on) => {
 // library 切换时：重置 search + category（等价于原 watch library 中 searchQuery.value='' + activeCategory.value=''），
 // 并重新加载分类元数据。
 watch(library, () => {
+  // 详情路由期间的回落值不触发任何复位/加载
+  if (!isListRoute.value) return
   filters.search = ''
   filters.category = ''
   // 离开 three 时把分区复位，避免下次进入时停留在 WebGPU/课程/XR 却没有 URL 标记
@@ -406,7 +416,7 @@ watch(library, () => {
 // 不依赖 route.query：useListFilter 用 history.replaceState 写 q/cat，router 不会感知；
 // 这里同样用 replaceState，避免在浏览器历史里堆积每次 tab 点击。
 watch(activeGroup, (group) => {
-  if (library.value === 'three') return
+  if (!isListRoute.value || library.value === 'three') return
   const params = new URLSearchParams(window.location.search)
   if (group === 'all') {
     params.delete('group')
@@ -431,7 +441,7 @@ watch(activeGroup, (group) => {
 
 // three 分区切换：清空搜索/分类、回第一页，并把 section 写进 URL（刷新可恢复）。
 watch(threeSection, (section) => {
-  if (library.value !== 'three') return
+  if (!isListRoute.value || library.value !== 'three') return
   const params = new URLSearchParams(window.location.search)
   if (section === 'example') {
     params.delete('section')
