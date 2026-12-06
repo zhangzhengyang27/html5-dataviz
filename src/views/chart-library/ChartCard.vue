@@ -121,7 +121,7 @@ defineEmits<{
 .chart-card__thumb {
   width: 100%;
   height: 100%;
-  /* antv 缩略图为超宽横幅（3.6:1~4.7:1），contain 会上下留大片空白，改用 cover 铺满裁剪 */
+  /* 多数缩略图是 3:2 ~ 16:10 的横图，contain 会在上下留白边，改用 cover 铺满裁剪 */
   object-fit: cover;
   object-position: center;
   transition: transform 0.3s ease;
