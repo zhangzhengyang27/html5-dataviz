@@ -4,12 +4,15 @@ import {
   computed,
   watch,
   onErrorCaptured,
+  onBeforeUnmount,
+  onMounted,
   shallowRef,
   defineAsyncComponent,
 } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import ExampleToolbar from '@/components/chart-examples/ExampleToolbar.vue'
 import TrustBadge from '@/components/common/TrustBadge.vue'
+import TrustPanel from '@/components/chart-examples/TrustPanel.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
@@ -66,6 +69,39 @@ const localComp = computed(() => localExample.value?.component ?? null)
 const sourceFilePath = computed(() => localExample.value?.path ?? null)
 // 工具条截图时从舞台里找画布
 const stageEl = ref<HTMLElement | null>(null)
+
+// 可信面板：点右上角徽章展开。徽章与面板同在 .immersive-trust 内，
+// 面板用 v-if 直接显隐（不用 Transition：内嵌浏览器在后台会冻结 rAF，过渡永不结束）。
+const trustOpen = ref(false)
+const trustToggleEl = ref<HTMLButtonElement | null>(null)
+
+function toggleTrust() {
+  trustOpen.value = !trustOpen.value
+}
+
+/** 点击徽章与面板之外的区域关闭 */
+function closeTrust(e: MouseEvent) {
+  if (!(e.target instanceof Element) || !e.target.closest('.immersive-trust')) {
+    trustOpen.value = false
+  }
+}
+
+function onTrustKeydown(e: KeyboardEvent) {
+  // 源码弹窗打开时 Esc 归弹窗处理
+  if (e.key !== 'Escape' || !trustOpen.value || sourceOpen.value) return
+  trustOpen.value = false
+  trustToggleEl.value?.focus()
+}
+
+onMounted(() => {
+  document.addEventListener('click', closeTrust)
+  document.addEventListener('keydown', onTrustKeydown)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', closeTrust)
+  document.removeEventListener('keydown', onTrustKeydown)
+})
 
 // 源码查看：本地 SFC 的源码文本
 const sourceOpen = ref(false)
@@ -138,6 +174,13 @@ watch(
   { immediate: true }
 )
 
+watch(
+  () => route.fullPath,
+  () => {
+    trustOpen.value = false
+  }
+)
+
 // 本地 SFC 直挂路径没有沙箱链的错误捕获：setup/render 抛错（如残缺示例的数据引用）
 // 会让整卡白屏。就地转为错误面板（详情页 EmptyState 分支对 error 有统一呈现）。
 onErrorCaptured((err) => {
@@ -184,8 +227,20 @@ onErrorCaptured((err) => {
 
     <!-- 沉浸态：整页即示例 -->
     <div v-else-if="example" class="detail-page">
-      <!-- 可信徽章固定在右上角，不遮挡画布交互 -->
-      <TrustBadge v-if="trust" class="immersive-trust" :record="trust" size="md" overlay />
+      <!-- 可信徽章固定在右上角，不遮挡画布交互；点击展开可信信息面板 -->
+      <div v-if="trust" class="immersive-trust">
+        <button
+          ref="trustToggleEl"
+          class="immersive-trust-toggle"
+          type="button"
+          :aria-expanded="trustOpen"
+          aria-haspopup="dialog"
+          @click="toggleTrust"
+        >
+          <TrustBadge :record="trust" size="md" overlay />
+        </button>
+        <TrustPanel v-if="trustOpen" class="immersive-trust-panel" :record="trust" />
+      </div>
 
       <!-- 已知坏掉的示例不能只留黑屏：给出原因与“可用的下一步” -->
       <div v-if="trust?.runtimeStatus === 'broken'" class="runtime-issue" role="status">
@@ -236,12 +291,35 @@ onErrorCaptured((err) => {
 </template>
 
 <style scoped>
-/* 右上角徽章 */
+/* 右上角徽章 + 展开的可信面板。层级高于下方的失效提示条（同为 fixed） */
 .immersive-trust {
   position: fixed;
   top: 16px;
   right: 18px;
-  z-index: 30;
+  z-index: 40;
+}
+
+.immersive-trust-toggle {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.immersive-trust-toggle:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-rgb) / 0.75);
+  outline-offset: 2px;
+}
+
+.immersive-trust-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: min(360px, calc(100vw - 36px));
+  box-shadow: 0 12px 32px rgb(var(--color-shadow-rgb) / 0.2);
 }
 
 .runtime-issue {

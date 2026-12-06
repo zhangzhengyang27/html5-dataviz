@@ -1,7 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { mount } from '@vue/test-utils'
-import { createMemoryHistory, createRouter, type Router } from 'vue-router'
-import { routes } from '@/router/routes'
+import { mountPageAt } from './support/mountChartDetailPage'
 
 // three/webgl/cesium 详情沉浸态：整页即示例——无页头（面包屑/标题/按钮组）、
 // 右下角工具条只保留截图/源码、左上角悬浮返回。
@@ -44,24 +42,6 @@ vi.mock('@/composables/useLocalExample', () => ({
       : null
   ),
 }))
-
-async function buildRouterAt(path: string): Promise<Router> {
-  const router = createRouter({ history: createMemoryHistory(), routes })
-  await router.push(path)
-  await router.isReady()
-  return router
-}
-
-// 经 <router-view/> 挂载（而非直挂页面组件）：显式路由记录的 props 函数
-// 才会真正注入 library，完整覆盖真实导航路径
-async function mountPageAt(path: string) {
-  const router = await buildRouterAt(path)
-  const pushSpy = vi.spyOn(router, 'push').mockResolvedValue(undefined)
-  const wrapper = mount({ template: '<router-view />' }, { global: { plugins: [router] } })
-  await vi.dynamicImportSettled()
-  await new Promise((r) => setTimeout(r, 0))
-  return { wrapper, router, pushSpy }
-}
 
 describe('ChartExampleDetailPage 沉浸态（three）', () => {
   it('整页即示例：无页头按钮组，右下角工具条只剩截图/源码，左上角悬浮返回', async () => {

@@ -126,13 +126,13 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+/* 浮在示例画布之上的面板：底色接近不透明，避免明亮的场景透出来影响可读性 */
 .trust-panel {
-  margin: 0 0 20px;
   padding: 14px 16px 12px;
   border: 1px solid rgb(var(--color-text-rgb) / 0.1);
   border-left: 2px solid rgb(var(--color-text-rgb) / 0.18);
   border-radius: var(--radius-md);
-  background: rgb(var(--color-surface-rgb) / 0.66);
+  background: rgb(var(--color-surface-rgb) / 0.97);
 }
 
 .trust-panel--success {
@@ -176,9 +176,10 @@ onBeforeUnmount(() => {
   color: rgb(var(--color-text-rgb));
 }
 
+/* 面板宽度固定在 360px 左右（见详情页 .immersive-trust-panel），字段排两栏 */
 .trust-panel__grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 0.7fr 0.7fr;
+  grid-template-columns: 1fr 1fr;
   gap: 12px 18px;
   margin: 12px 0 0;
 }
@@ -274,23 +275,5 @@ onBeforeUnmount(() => {
   font-size: 0.6rem;
   line-height: 1.5;
   color: rgb(var(--color-text-secondary-rgb) / 0.7);
-}
-
-@media (max-width: 760px) {
-  .trust-panel__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 14px;
-  }
-}
-
-@media (max-width: 420px) {
-  .trust-panel {
-    padding: 12px 12px 10px;
-  }
-
-  .trust-panel__grid {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
 }
 </style>
