@@ -516,10 +516,10 @@ const sidebarAllCount = computed(() => visibleCategories.value.reduce((sum, c) =
 
 const errorMessage = computed(() => fetchError.value?.message ?? '加载图表库失败')
 
-// ─── 缩略图 fallback（保留原响应式 Set 逻辑） ───
+// ─── 缩略图（保留原响应式 Set 逻辑） ───
+/** 无封面的条目返回空串，由卡片直接显示占位图标，不再拼缩略图地址去撞 404 */
 function getThumbSrc(example: ChartExample): string {
-  if (example.thumbnail) return example.thumbnail
-  return `/chart-thumbs/${example.id}.webp`
+  return example.thumbnail ?? ''
 }
 
 function handleThumbError(exampleId: string) {
@@ -782,7 +782,7 @@ onDeactivated(() => {
                   :title-en="row.example.titleEn"
                   :description="row.example.description"
                   :thumb-src="getThumbSrc(row.example)"
-                  :thumb-failed="failedThumbnails.has(row.example.id)"
+                  :thumb-failed="!row.example.thumbnail || failedThumbnails.has(row.example.id)"
                   :trust="getTrust(library, row.example.id)"
                   @thumb-error="handleThumbError(row.example.id)"
                 />

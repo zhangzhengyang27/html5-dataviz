@@ -2,7 +2,7 @@
 /**
  * 缩略图批量转换 PNG → WebP。
  *
- * 背景：public/chart-thumbs（79MB，单图最大 3.8MB）等缩略图目录体积过大，
+ * 背景：缩略图目录体积曾一度过大（早期 public/chart-thumbs 有 79MB，单图最大 3.8MB），
  * 列表页网格是全站流量入口。统一转为宽度 640（覆盖 2x DPR）、质量 78 的 WebP，
  * 保留透明通道；转换后删除原 PNG（--prune）。
  *
@@ -14,7 +14,7 @@ import sharp from 'sharp'
 
 const TARGET_WIDTH = 640
 const QUALITY = 78
-const DIRS = ['public/chart-thumbs', 'public/echarts-thumbs', 'public/bigscreen-thumbnails', 'public/example-thumbs']
+const DIRS = ['public/bigscreen-thumbnails', 'public/example-thumbs']
 const prune = process.argv.includes('--prune')
 
 const KB = 1024

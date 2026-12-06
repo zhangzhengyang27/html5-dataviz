@@ -31,8 +31,6 @@ const OUT_LIST = process.argv.includes('--list')
 // 运行时按变量拼路径、静态分析无法证伪的目录：只报告，不建议自动删除
 const DYNAMIC_PREFIXES = [
   'external-examples/3d-file-server/map/', // {z}/{x}/{y}.png 瓦片金字塔
-  'echarts-data/data/asset/data/links-ny/', // links_ny_${idx}.bin
-  'echarts-data/data/asset/data/gps/', // gps_${idx}.bin
   'map-geojson/', // ${regionCode}.json
   'threejs-official/fonts/', // 字体切换器按 fontName 拼接文件名
   'threejs-official/models/3mf/', // 3MF 示例按 GUI 选项拼 asset + '.3mf'
