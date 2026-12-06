@@ -60,7 +60,6 @@ export default defineConfig({
           if (id.includes('echarts-gl')) return 'echarts-gl-vendor'
           if (id.includes('/echarts') || id.includes('vue-echarts') || id.includes('@echarts-x'))
             return 'echarts-vendor'
-          if (id.includes('@antv')) return 'antv-vendor'
           // cesium npm 包子集（cesium-transform-controls 的裸 'cesium' 导入，与 curio
           // 行为一致不经 shim）独立成懒加载 chunk，仅 TransformControlsExample 页面加载
           if (id.includes('/cesium')) return 'cesium-vendor'

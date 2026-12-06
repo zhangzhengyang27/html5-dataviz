@@ -17,9 +17,6 @@ vi.mock('@/components/common/AppButton.vue', () => ({
     emits: ['click'],
   },
 }))
-vi.mock('@/components/chart-examples/ChartExampleRenderer.vue', () => ({
-  default: { name: 'ChartExampleRenderer', template: '<div class="renderer-stub" />' },
-}))
 vi.mock('@/components/layout/EmptyState.vue', () => ({
   default: { name: 'EmptyState', template: '<div class="empty-stub" />' },
 }))
@@ -42,7 +39,6 @@ vi.mock('@/composables/useLocalExample', () => ({
             category: '教学',
             tags: [],
             loaderKind: 'local',
-            componentCode: '',
           },
         }
       : null
@@ -68,20 +64,19 @@ async function mountPageAt(path: string) {
 }
 
 describe('ChartExampleDetailPage 沉浸态（three）', () => {
-  it('整页即示例：无页头按钮组，右下角「查看代码」直链 GitHub 源文件，左上角悬浮返回', async () => {
+  it('整页即示例：无页头按钮组，右下角工具条只剩截图/源码，左上角悬浮返回', async () => {
     const { wrapper, router, pushSpy } = await mountPageAt('/charts/three/machineRoom')
 
     expect(wrapper.find('.detail-header').exists(), '沉浸态不得渲染页头').toBe(false)
     expect(wrapper.find('.detail-actions').exists(), '沉浸态不得渲染下载/刷新/全屏按钮组').toBe(false)
     expect(wrapper.find('.chart-panel__head').exists(), '沉浸态不得渲染「实时预览」标签条').toBe(false)
 
-    // 沉浸态工具条：截图 + 源码，不再依赖占位 GitHub 仓库
-    const toolbar = wrapper.find('.tb--immersive')
-    expect(toolbar.exists(), '右下角应渲染沉浸态工具条').toBe(true)
+    // 右下角工具条：截图 + 源码。详情页只剩沉浸态一种形态，工具条不再区分沉浸/非沉浸
+    expect(wrapper.find('.tb--immersive').exists(), '工具条不应再有沉浸态修饰类').toBe(false)
+    const toolbar = wrapper.find('.tb')
+    expect(toolbar.exists(), '右下角应渲染工具条').toBe(true)
     const buttons = toolbar.findAll('.tb__btn')
-    expect(buttons).toHaveLength(2)
-    expect(buttons[0].attributes('title')).toContain('导出当前画面')
-    expect(buttons[1].attributes('title')).toContain('查看源码')
+    expect(buttons.map((b) => b.attributes('title'))).toEqual(['导出当前画面', '查看源码'])
 
     const backButton = wrapper.find('button.immersive-back')
     expect(backButton.exists(), '左上角应渲染悬浮返回钮').toBe(true)

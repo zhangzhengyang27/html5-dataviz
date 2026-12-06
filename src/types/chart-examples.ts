@@ -5,7 +5,6 @@ export interface ChartExample {
   titleEn?: string
   description?: string
   category: string
-  optionCode?: string
   loaderKind: string
   tags: string[]
   difficulty?: string
@@ -14,8 +13,6 @@ export interface ChartExample {
   status: string
   requiresGl: boolean
   requiresMap: boolean
-  initCode?: string
-  componentCode?: string
   thumbnail?: string | null
   /** three 库专用：列表分区；缺省视为 example（主库） */
   section?: 'example' | 'webgpu' | 'course' | 'xr'

@@ -1,12 +1,10 @@
 /**
- * 图表导出：PNG / SVG / 复制文本。
+ * 示例截图（PNG）。
  *
- * 优先走 ECharts 实例的 getDataURL；AntV、Three、WebGL、Cesium 则
- * 退化为读取画布。画布未开启 preserveDrawingBuffer 时可能拿到空白图，
- * 调用方需要把这个限制如实告诉用户，不能假装导出成功。
+ * 三个库（three / webgl / cesium）都是直接读画布。WebGL 画布默认不保留绘图缓冲，
+ * 点击时直接 toDataURL 可能拿到空白图，所以等下一帧渲染完再读；
+ * 拿到空白图时如实返回失败原因，不能假装导出成功。
  */
-
-import type { EChartsType } from 'echarts'
 
 export type ExportResult =
   | { ok: true; filename: string }
@@ -38,65 +36,6 @@ export function downloadDataUrl(dataUrl: string, filename: string): void {
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)
-}
-
-export function downloadText(text: string, filename: string, mime = 'text/plain;charset=utf-8'): void {
-  const blob = new Blob([text], { type: mime })
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = filename
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-  URL.revokeObjectURL(url)
-}
-
-export async function copyText(text: string): Promise<boolean> {
-  if (!text) return false
-  try {
-    await navigator.clipboard.writeText(text)
-    return true
-  } catch {
-    // 非 HTTPS / 权限被拒时，退回 execCommand；不把一次复制失败升级成页面错误
-    try {
-      const textarea = document.createElement('textarea')
-      textarea.value = text
-      textarea.style.position = 'fixed'
-      textarea.style.opacity = '0'
-      document.body.appendChild(textarea)
-      textarea.select()
-      const ok = document.execCommand('copy')
-      document.body.removeChild(textarea)
-      return ok
-    } catch {
-      return false
-    }
-  }
-}
-
-/**
- * vue-echarts 的外层是 <x-vue-echarts>，真正的 ECharts 实例挂在内部
- * .echarts-host（带 _echarts_instance_ 属性）上；直接对自定义元素调用
- * getInstanceByDom 会永远拿不到实例，数据替换/导出全部失效。
- */
-export function findEchartsRoot(stage: HTMLElement | null): HTMLElement | null {
-  if (!stage) return null
-  return (
-    (stage.querySelector('.echarts-host') as HTMLElement | null) ??
-    (stage.querySelector('[_echarts_instance_]') as HTMLElement | null) ??
-    (stage.querySelector('[data-echarts-root]') as HTMLElement | null) ??
-    (stage.querySelector('.echart-demo__chart') as HTMLElement | null)
-  )
-}
-
-export async function findEchartsInstance(
-  stage: HTMLElement | null
-): Promise<EChartsType | null> {
-  const root = findEchartsRoot(stage)
-  if (!root) return null
-  const { getInstanceByDom } = await import('echarts')
-  return getInstanceByDom(root) ?? null
 }
 
 export function findCanvas(stage: HTMLElement | null): HTMLCanvasElement | null {
@@ -200,8 +139,7 @@ async function isProbablyBlank(dataUrl: string): Promise<boolean> {
 }
 
 /**
- * PNG 导出。ECharts 明确要求保留绘图缓冲；其他库直接读 canvas。
- * 返回失败原因而不是抛异常，工具栏可以就地显示。
+ * PNG 导出（截图）。返回失败原因而不是抛异常，工具条可以就地显示。
  */
 export async function exportPng(
   stage: HTMLElement | null,
@@ -209,25 +147,10 @@ export async function exportPng(
   backgroundColor: string
 ): Promise<ExportResult> {
   const filename = exportFilename(options, 'png')
-  const chart = await findEchartsInstance(stage)
-  if (chart) {
-    try {
-      const dataUrl = chart.getDataURL({
-        type: 'png',
-        pixelRatio: options.pixelRatio ?? 2,
-        backgroundColor,
-      })
-      if (!dataUrl || dataUrl === 'data:,') throw new Error('画布为空')
-      downloadDataUrl(dataUrl, filename)
-      return { ok: true, filename }
-    } catch (e) {
-      return { ok: false, reason: e instanceof Error ? e.message : '导出 PNG 失败' }
-    }
-  }
 
   const canvas = findCanvas(stage)
   if (!canvas) {
-    // Three 的 SVG 示例仍应能截图：序列化 SVG 后栅格化，而不是直接报“没有画布”
+    // SVG 渲染的示例仍应能截图：序列化 SVG 后栅格化，而不是直接报“没有画布”
     const svg = findSvg(stage)
     if (!svg) return { ok: false, reason: '当前示例没有可导出的画布' }
     try {
@@ -250,42 +173,5 @@ export async function exportPng(
     return { ok: true, filename }
   } catch {
     return { ok: false, reason: '浏览器拒绝读取画布，请检查跨域纹理或截图权限' }
-  }
-}
-
-/**
- * SVG 导出：用同一份 option 在离屏容器里以 SVG 渲染器重绘。
- * 不能直接把 ECharts 的 canvas 转 SVG；重绘还能保证不受当前画布像素比影响。
- */
-export async function exportSvg(
-  stage: HTMLElement | null,
-  options: ExportOptions,
-  backgroundColor: string
-): Promise<ExportResult> {
-  const filename = exportFilename(options, 'svg')
-  const source = await findEchartsInstance(stage)
-  if (!source) return { ok: false, reason: 'SVG 导出仅支持 ECharts 示例' }
-  const option = source.getOption()
-  const echarts = await import('echarts')
-  const el = document.createElement('div')
-  el.style.cssText =
-    'position:fixed;left:-10000px;top:0;width:1200px;height:800px;pointer-events:none;'
-  document.body.appendChild(el)
-  let renderer: EChartsType | null = null
-  try {
-    renderer = echarts.init(el, undefined, { renderer: 'svg' })
-    renderer.setOption(
-      { ...option, backgroundColor, animation: false } as Record<string, unknown>,
-      true
-    )
-    const dataUrl = renderer.getDataURL({ type: 'svg', backgroundColor })
-    if (!dataUrl || dataUrl === 'data:,') throw new Error('SVG 画布为空')
-    downloadDataUrl(dataUrl, filename)
-    return { ok: true, filename }
-  } catch (e) {
-    return { ok: false, reason: e instanceof Error ? e.message : '导出 SVG 失败' }
-  } finally {
-    renderer?.dispose()
-    el.remove()
   }
 }

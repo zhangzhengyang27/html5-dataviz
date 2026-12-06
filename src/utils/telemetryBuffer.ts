@@ -26,8 +26,6 @@ export const ALLOWED_PAYLOAD_KEYS = new Set([
   'ok',
   'reason',
   'from',
-  'to',
-  'count',
 ])
 
 export function sanitizePayload(

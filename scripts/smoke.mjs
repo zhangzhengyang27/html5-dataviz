@@ -85,7 +85,7 @@ for (const detailPath of [
   console.log(`${detailPath} canvas 数: ${detailCanvas}, 渲染失败文案: ${renderFailCount}`)
 
   // 源码入口在右下角工具条里；独立的 .immersive-code 按钮已移除
-  const codeButton = page.locator('.tb--immersive button.tb__btn[title="查看源码"]')
+  const codeButton = page.locator('.tb button.tb__btn[title="查看源码"]')
   if ((await codeButton.count()) === 0) {
     failures.push(`${detailPath} 缺少右下角「查看源码」按钮`)
   } else if (MODAL_CHECK_PATHS.has(detailPath)) {

@@ -35,6 +35,10 @@ describe('telemetryBuffer', () => {
     expect(ALLOWED_PAYLOAD_KEYS.has('query')).toBe(true)
   })
 
+  it('白名单不再包含已下架事件（换数据 / 配色）专用的字段', () => {
+    expect([...ALLOWED_PAYLOAD_KEYS].filter((key) => key === 'count' || key === 'to')).toEqual([])
+  })
+
   it('环形缓冲最多保留 200 条', () => {
     for (let index = 0; index < 205; index += 1) {
       pushEvent({

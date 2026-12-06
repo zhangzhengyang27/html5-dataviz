@@ -14,7 +14,7 @@ export interface LocalExample {
   component: Component
   /** SFC 源码文本（?raw） */
   source: string
-  /** glob key：仓库内路径（/src/chart-examples/...），供「查看代码」直链 GitHub */
+  /** glob key：仓库内路径（/src/chart-examples/...），用于源码弹窗的文件名 */
   path: string
   /** 由 manifest 元信息合成的示例对象 */
   example: ChartExample
@@ -24,7 +24,7 @@ function findLocalModule(
   id: string
 ): { loader: () => Promise<Component>; srcLoader: () => Promise<string>; path: string } | null {
   const file = `${id}.vue`
-  // 优先精确匹配：{library}/{id}.vue（避免 chartjs/antv/apexcharts 的 xx-{id}.vue 误命中）
+  // 优先精确匹配：{library}/{id}.vue（避免 xxx-{id}.vue 误命中）
   for (const k of Object.keys(localModules)) {
     if (k.endsWith('/' + file)) {
       return {
@@ -49,7 +49,7 @@ function findLocalModule(
 
 /**
  * 解析本地图表示例。命中返回组件 + 源码 + 仓库路径；未命中（库不存在/条目不在
- * manifest/无对应 SFC 文件）返回 null，由调用方走 JSON 兜底链路。
+ * manifest/无对应 SFC 文件）返回 null，由调用方按「未找到示例」处理。
  */
 export async function resolveLocalExample(
   library: string,
@@ -72,7 +72,6 @@ export async function resolveLocalExample(
       category: meta?.category ?? '',
       tags: meta?.tags ?? [],
       loaderKind: 'local',
-      componentCode: source,
       // three 库：资产根路径注入（ASSET_HOST/FILE_HOST/HOST），组件经 props.example.globals 拼接
       globals: meta?.globals,
     } as ChartExample,
