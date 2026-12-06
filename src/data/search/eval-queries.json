@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "P0-1 搜索评估集：6 个任务场景 × 10 条查询；expect 为 Top-10 命中条件，全部字段 AND。",
+  "description": "P0-1 搜索评估集：3 个任务场景共 28 条查询；expect 为 Top-10 命中条件，全部字段 AND。2026-12-06 echarts/antv 示例下架后：移除经营汇报、关系网络、教学示例三个场景的 30 条；地理态势/3D 展示里依赖 echarts 内容的 6 条，4 条改预期（见 note）、2 条退役（见 retired）。",
   "queries": [
     {
       "scenario": "监控大屏",
@@ -86,98 +86,22 @@
       }
     },
     {
-      "scenario": "经营汇报",
-      "query": "销售额月度趋势折线图",
-      "expect": {
-        "category": "折线图"
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "同比环比柱状图",
-      "expect": {
-        "category": "柱状图"
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "产品销售占比饼图",
-      "expect": {
-        "category": "饼图"
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "品类排名条形图",
-      "expect": {
-        "category": "柱状图"
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "利润构成瀑布图",
-      "expect": {
-        "titleIncludes": "瀑布"
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "预算执行仪表盘",
-      "expect": {
-        "category": "仪表盘"
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "季度营收堆叠面积图",
-      "expect": {
-        "categoryAny": [
-          "折线图",
-          "面积图"
-        ]
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "客户转化漏斗图",
-      "expect": {
-        "categoryAny": [
-          "漏斗图",
-          "funnel"
-        ]
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "渠道对比雷达图",
-      "expect": {
-        "categoryAny": [
-          "雷达图",
-          "radar"
-        ]
-      }
-    },
-    {
-      "scenario": "经营汇报",
-      "query": "地区销售排行柱状图",
-      "expect": {
-        "category": "柱状图"
-      }
-    },
-    {
       "scenario": "地理态势",
       "query": "全国销售分布地图",
       "expect": {
-        "requiresMap": true,
-        "titleIncludes": "全国"
-      }
+        "type": "bigscreen",
+        "titleIncludes": "销售"
+      },
+      "note": "2026-12-06 echarts/antv 示例下架后改预期，原 expect：{\"requiresMap\":true,\"titleIncludes\":\"全国\"}"
     },
     {
       "scenario": "地理态势",
       "query": "省市热力地图",
       "expect": {
-        "category": "地图"
-      }
+        "type": "bigscreen",
+        "titleIncludes": "四川地图"
+      },
+      "note": "2026-12-06 echarts/antv 示例下架后改预期，原 expect：{\"category\":\"地图\"}"
     },
     {
       "scenario": "地理态势",
@@ -189,20 +113,12 @@
     },
     {
       "scenario": "地理态势",
-      "query": "城市空气质量气泡图",
-      "expect": {
-        "titleIncludes": "空气质量"
-      }
-    },
-    {
-      "scenario": "地理态势",
       "query": "中国地图散点图",
       "expect": {
-        "categoryAny": [
-          "地图",
-          "GL 散点图"
-        ]
-      }
+        "library": "webgl",
+        "titleIncludes": "地图"
+      },
+      "note": "2026-12-06 echarts/antv 示例下架后改预期，原 expect：{\"categoryAny\":[\"地图\",\"GL 散点图\"]}"
     },
     {
       "scenario": "地理态势",
@@ -237,83 +153,6 @@
       }
     },
     {
-      "scenario": "地理态势",
-      "query": "SVG 地图示例",
-      "expect": {
-        "titleIncludes": "地图（SVG）"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "人物关系图谱",
-      "expect": {
-        "category": "关系图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "力导向关系图",
-      "expect": {
-        "category": "关系图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "桑基流向图",
-      "expect": {
-        "category": "桑基图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "组织架构树图",
-      "expect": {
-        "category": "树图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "矩形树图占比",
-      "expect": {
-        "category": "矩形树图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "旭日图层级",
-      "expect": {
-        "category": "旭日图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "和弦图关系",
-      "expect": {
-        "category": "和弦图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "知识图谱网络",
-      "expect": {
-        "category": "关系图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "动态关系图节点",
-      "expect": {
-        "category": "关系图"
-      }
-    },
-    {
-      "scenario": "关系网络",
-      "query": "关系图谱示例",
-      "expect": {
-        "category": "关系图"
-      }
-    },
-    {
       "scenario": "3D展示",
       "query": "3D 风力发电机",
       "expect": {
@@ -339,8 +178,10 @@
       "scenario": "3D展示",
       "query": "三维柱状图",
       "expect": {
-        "category": "3D 柱状图"
-      }
+        "library": "webgl",
+        "titleIncludes": "柱状图"
+      },
+      "note": "2026-12-06 echarts/antv 示例下架后改预期，原 expect：{\"category\":\"3D 柱状图\"}"
     },
     {
       "scenario": "3D展示",
@@ -385,78 +226,24 @@
       "expect": {
         "category": "GLSL 着色器语言"
       }
-    },
+    }
+  ],
+  "retired": [
     {
-      "scenario": "教学示例",
-      "query": "基础折线图",
+      "scenario": "地理态势",
+      "query": "城市空气质量气泡图",
       "expect": {
-        "titleIncludes": "基础折线图"
-      }
+        "titleIncludes": "空气质量"
+      },
+      "reason": "期望命中 echarts 的空气质量气泡图（titleIncludes 空气质量），示例已下架，现存 3D 库与大屏无对应内容。"
     },
     {
-      "scenario": "教学示例",
-      "query": "基础柱状图",
-      "expect": {
-        "titleIncludes": "基础柱状图"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "ECharts 基础示例",
-      "expect": {
-        "library": "echarts",
-        "titleIncludes": "基础"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "AntV 基础饼图",
-      "expect": {
-        "library": "antv",
-        "titleIncludes": "基础饼图"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "Three.js 基础入门",
-      "expect": {
-        "category": "基础入门"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "WebGL 三角形绘制",
-      "expect": {
-        "category": "WebGL 入门与绘制"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "Cesium 视角切换",
-      "expect": {
-        "titleIncludes": "视角切换"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "SVG 地图绘制",
+      "scenario": "地理态势",
+      "query": "SVG 地图示例",
       "expect": {
         "titleIncludes": "地图（SVG）"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "仪表盘基础示例",
-      "expect": {
-        "category": "仪表盘"
-      }
-    },
-    {
-      "scenario": "教学示例",
-      "query": "散点图入门",
-      "expect": {
-        "category": "散点图"
-      }
+      },
+      "reason": "期望命中 echarts 的「地图（SVG）」，示例已下架，现存 3D 库与大屏无对应内容。"
     }
   ]
 }

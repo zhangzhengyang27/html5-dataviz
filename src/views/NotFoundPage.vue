@@ -14,7 +14,7 @@ function goHome() {
 }
 
 function goExamples() {
-  router.push('/charts/echarts')
+  router.push('/charts/three')
 }
 </script>
 

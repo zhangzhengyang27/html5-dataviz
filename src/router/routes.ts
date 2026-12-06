@@ -39,7 +39,7 @@ export const routes: RouteRecordRaw[] = [
   // 图表库
   {
     path: '/charts',
-    redirect: { path: '/charts/echarts' },
+    redirect: { path: '/charts/three' },
   },
   {
     path: '/charts/:library',
@@ -47,9 +47,11 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/ChartLibraryPage.vue'),
     meta: { title: '图表库', keepAliveComponent: 'ChartLibraryPage' },
   },
-  // three/webgl 详情页沉浸式（整页示例，无顶部导航）：显式记录须先于通用记录，
+  // three/webgl/cesium 详情页沉浸式（整页示例，无顶部导航）：
   // meta.hideHeader 驱动 App.vue 卸载 AppHeader（与大屏详情同机制）。
   // 静态段路径没有 :library 参数，用 props 函数显式注入库名。
+  // 2026-12-06 echarts/antv 示例下架后不再有通用的 /charts/:library/:id 记录：
+  // 已下架库的详情地址由 catch-all 落入 NotFound。
   {
     path: '/charts/three/:id',
     name: 'ChartExampleDetailThree',
@@ -70,13 +72,6 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/ChartExampleDetailPage.vue'),
     meta: { title: '图表示例详情', hideHeader: true },
     props: (route) => ({ library: 'cesium', id: String(route.params.id) }),
-  },
-  {
-    path: '/charts/:library/:id',
-    name: 'ChartExampleDetail',
-    component: () => import('@/views/ChartExampleDetailPage.vue'),
-    meta: { title: '图表示例详情' },
-    props: true,
   },
   // 历史兼容：原独立大屏入口重定向到统一大屏详情
   {

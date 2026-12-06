@@ -9,13 +9,11 @@ import { isVerified } from '@/data/trust'
 /**
  * 各库数据集按需加载：JSON 不再静态 import（曾把 ~20MB 打进 base chunk）。
  * 首次访问某库时才拉取对应 chunk，并缓存 Promise。
- * 库白名单为 echarts / antv / three / webgl / cesium；apexcharts、chartjs、d3 已于 2026-10 删除（渲染器从未实现，数据残缺）。
- * three（2026-10-04 迁入）/ cesium（2026-10-14 迁入）：全量本地 SFC，数据仅作列表元信息，渲染走详情页本地方案 B。
+ * 库白名单为 three / webgl / cesium；apexcharts、chartjs、d3 已于 2026-10 删除，
+ * echarts / antv 示例已于 2026-12-06 下架（依赖库本身保留，大屏仍在用）。
+ * 三个库都是全量本地 SFC，数据仅作列表元信息，渲染走详情页本地方案 B。
  */
 const DATASET_LOADERS: Record<string, () => Promise<ChartExample[]>> = {
-  antv: () => import('@/data/charts/antv.json').then((m) => m.default as unknown as ChartExample[]),
-  echarts: () =>
-    import('@/data/charts/echarts.json').then((m) => m.default as unknown as ChartExample[]),
   three: () => import('@/data/charts/three.json').then((m) => m.default as unknown as ChartExample[]),
   webgl: () => import('@/data/charts/webgl.json').then((m) => m.default as unknown as ChartExample[]),
   cesium: () =>
@@ -48,7 +46,7 @@ export async function getChartExamples(
   const keyword = query.search?.trim().toLowerCase() ?? ''
   const filtered = library.filter((item) => {
     // three 库的课程 / XR 与主库分开展示；缺省 section 视为 example，
-    // 保证 echarts/antv/webgl/cesium 等没有该字段的库行为不变。
+    // 保证 webgl/cesium 等没有该字段的库行为不变。
     if (query.section && (item.section ?? 'example') !== query.section) return false
     if (query.category && item.category !== query.category) return false
     // 非 three 库的分区是“分类集合”而不是条目字段：UI 只把 group 写进 URL，
@@ -77,7 +75,7 @@ export async function getChartExamples(
 
 /**
  * 按 id 查单条。传入 library 时只加载该库数据集（详情页已知库，避免全库扫描）；
- * 省略时与原实现一致，按 antv → echarts 顺序扫描。
+ * 省略时按 three → webgl → cesium 的顺序扫描。
  */
 /** 与网络/解析错误区分：详情页据此显示“未找到”而不是“加载失败” */
 export class ChartExampleNotFoundError extends Error {
@@ -113,10 +111,10 @@ export async function getChartCategories(
 }
 
 /**
- * 全局搜索专用：一次加载 5 个库的完整元数据，用于跨库排序。
+ * 全局搜索专用：一次加载 3 个库的完整元数据，用于跨库排序。
  *
- * 只在打开 ⌘K 搜索面板时调用；列表页仍按库懒加载，避免把 1,332 条明细
- * 塞进首页。5 个 JSON 合计 gzip 约 74KB，属于可接受的面板级开销。
+ * 只在打开 ⌘K 搜索面板时调用；列表页仍按库懒加载，避免把 835 条明细
+ * 塞进首页。JSON 合计 gzip 体积小于原先 5 个库时的 74KB，属于可接受的面板级开销。
  */
 export async function getAllChartExamples(): Promise<ChartExample[]> {
   const sets = await Promise.all(

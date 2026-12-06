@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import echartsData from '@/data/charts/echarts.json'
+import threeData from '@/data/charts/three.json'
 import { TRUST_RECORDS, getTrust, isVerified, verifiedCount } from '@/data/trust'
 import { getChartExamples } from '@/api/chart-examples'
 
@@ -10,7 +10,7 @@ describe('trust index', () => {
   })
 
   it('区分已验证与已知问题', () => {
-    expect(verifiedCount('echarts')).toBe(20)
+    expect(verifiedCount('three')).toBe(20)
     const broken = TRUST_RECORDS.filter((item) => item.runtimeStatus === 'broken')
     expect(broken.map((item) => `${item.library}/${item.id}`)).toEqual([
       'cesium/transformControls',
@@ -22,12 +22,12 @@ describe('trust index', () => {
 
 describe('verifiedOnly filter', () => {
   it('在分页前过滤，total 使用全库口径', async () => {
-    const all = await getChartExamples({ library: 'echarts', page: 1, limit: 5 })
-    expect(all.pagination.total).toBe(echartsData.length)
+    const all = await getChartExamples({ library: 'three', page: 1, limit: 5 })
+    expect(all.pagination.total).toBe(threeData.length)
     expect(all.pagination.total).toBeGreaterThan(20)
 
     const verified = await getChartExamples({
-      library: 'echarts',
+      library: 'three',
       page: 1,
       limit: 5,
       verifiedOnly: true,
@@ -35,12 +35,12 @@ describe('verifiedOnly filter', () => {
     expect(verified.pagination.total).toBe(20)
     expect(verified.pagination.totalPages).toBe(4)
     expect(verified.data).toHaveLength(5)
-    expect(verified.data.every((item) => isVerified('echarts', item.id))).toBe(true)
+    expect(verified.data.every((item) => isVerified('three', item.id))).toBe(true)
   })
 
   it('未收录示例不会被当作已验证', () => {
-    const untracked = echartsData.find((item) => !getTrust('echarts', item.id))
+    const untracked = threeData.find((item) => !getTrust('three', item.id))
     expect(untracked).toBeTruthy()
-    expect(isVerified('echarts', untracked!.id)).toBe(false)
+    expect(isVerified('three', untracked!.id)).toBe(false)
   })
 })

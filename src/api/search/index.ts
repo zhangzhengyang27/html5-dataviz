@@ -53,7 +53,7 @@ export function toBigScreenSearchItem(item: BigScreenConfig): SearchItem {
 let cache: Promise<SearchItem[]> | null = null
 
 /**
- * 搜索面板专用索引：22 条大屏 + 1,332 条图表示例。
+ * 搜索面板专用索引：22 条大屏 + 835 条图表示例。
  * 只在首次打开 ⌘K 时加载；失败时清空缓存，允许下次重试。
  */
 export function loadSearchItems(): Promise<SearchItem[]> {
@@ -86,7 +86,7 @@ function applyStrictFilters(
   if (intent.strictOutput && intent.output) {
     apply((item) => item.type === intent.output)
   }
-  // 库名是强信号：即使用户没说“只要 ECharts”，提到 ECharts/地球/Cesium
+  // 库名是强信号：即使用户没说“只要 Three”，提到 Three/地球/Cesium
   // 也先把候选收窄到对应库；若收窄后为空，apply 会保留上一步结果。
   if (intent.libraries.length > 0) {
     apply((item) => intent.libraries.includes(item.library))

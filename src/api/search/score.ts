@@ -3,8 +3,8 @@ import type { SearchHit, SearchIntent, SearchItem } from './types'
 
 const THREE_LIBS = new Set(['three', 'webgl', 'cesium'])
 
-/** 同分时的库优先序：主库优先，避免“基础折线图”被 AntV 同名条目压在 ECharts 前面。 */
-const LIBRARY_ORDER = ['bigscreen', 'echarts', 'antv', 'three', 'webgl', 'cesium']
+/** 同分时的库优先序：大屏优先，其次按 three → webgl → cesium。 */
+const LIBRARY_ORDER = ['bigscreen', 'three', 'webgl', 'cesium']
 
 function fieldScore(
   item: SearchItem,

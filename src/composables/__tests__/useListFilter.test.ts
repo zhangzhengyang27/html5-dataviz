@@ -4,7 +4,7 @@ import { useListFilter } from '../useListFilter'
 
 describe('useListFilter URL 同步', () => {
   beforeEach(() => {
-    window.history.replaceState(null, '', '/charts/echarts')
+    window.history.replaceState(null, '', '/charts/three')
     vi.useFakeTimers()
   })
 
@@ -14,16 +14,16 @@ describe('useListFilter URL 同步', () => {
   })
 
   it('从 URL query 恢复初始筛选状态', () => {
-    window.history.replaceState(null, '', '/charts/echarts?q=饼图&cat=饼图')
+    window.history.replaceState(null, '', '/charts/three?q=地球&cat=地球')
     const { filters, debouncedFilters } = useListFilter<{ search: string; category: string }>({
       initial: { search: '', category: '' },
       syncUrl: true,
       urlKeys: { search: 'q', category: 'cat' },
     })
-    expect(filters.search).toBe('饼图')
-    expect(filters.category).toBe('饼图')
+    expect(filters.search).toBe('地球')
+    expect(filters.category).toBe('地球')
     // debouncedFilters 立即可用恢复值，首屏查询不空转
-    expect(debouncedFilters.value.search).toBe('饼图')
+    expect(debouncedFilters.value.search).toBe('地球')
   })
 
   it('筛选变化经防抖后写回 URL；清空时移除对应参数', async () => {

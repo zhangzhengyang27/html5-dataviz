@@ -5,7 +5,7 @@
  * - terms 只写用户可能输入的说法，不写“正确术语”本身之外的长句；
  * - categories / tags 必须来自 src/data/charts/*.json 或 bigscreenData 的真实值，
  *   否则只会产生“看起来有规则、实际不加分”的死规则；
- * - strict* 只给明确词（“大屏”“地图”“ECharts”），模糊词只加分不过滤。
+ * - strict* 只给明确词（“大屏”“地图”“Three.js”），模糊词只加分不过滤。
  */
 export interface SynonymGroup {
   id: string
@@ -183,20 +183,6 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
     tags: ['动画', '动效', '粒子'],
   },
   {
-    id: 'echarts',
-    label: 'ECharts',
-    terms: ['echarts', 'e-charts', 'echarts5'],
-    libraries: ['echarts'],
-    strictLibraries: true,
-  },
-  {
-    id: 'antv',
-    label: 'AntV',
-    terms: ['antv', 'g2', 'g2plot', 'g2-plot'],
-    libraries: ['antv'],
-    strictLibraries: true,
-  },
-  {
     id: 'three',
     label: 'Three.js',
     terms: ['three', 'three.js', 'threejs'],
@@ -230,7 +216,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
     id: 'earth',
     label: '地球',
     terms: ['地球', '地球仪', '三维地球', '数字地球'],
-    libraries: ['cesium', 'echarts'],
+    libraries: ['cesium'],
     requiresGl: true,
   },
   {

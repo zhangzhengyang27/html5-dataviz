@@ -177,14 +177,10 @@ function go(item: SearchItem) {
     void router.push({ name: 'BigScreenDetail', params: { id: item.id } })
     return
   }
+  // 三个库都有各自的沉浸式命名路由；通用详情路由已随 echarts/antv 示例下架移除
   const routeName = IMMERSIVE_ROUTES[item.library]
   if (routeName) {
     void router.push({ name: routeName, params: { id: item.id } })
-  } else {
-    void router.push({
-      name: 'ChartExampleDetail',
-      params: { library: item.library, id: item.id },
-    })
   }
 }
 

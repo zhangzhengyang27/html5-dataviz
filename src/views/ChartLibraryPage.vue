@@ -26,7 +26,7 @@ import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
 import { threeCategoryOrder } from '@/chart-examples/three-manifest'
 import { getTrust, verifiedCount } from '@/data/trust'
 
-/** 库元数据：从共享注册表派生（导航下拉与本页单一真源） */
+/** 库元数据：从共享注册表派生（导航与本页单一真源） */
 const LIBRARY_META: Record<
   string,
   { name: string; title: string; description: string }
@@ -46,95 +46,6 @@ const DEFAULT_CATEGORY_ICON = 'apps'
 const mobileFilterOpen = ref(false)
 
 const CATEGORY_ICONS: Record<string, string> = {
-  折线图: 'show-chart',
-  柱状图: 'bar-chart',
-  饼图: 'pie-chart',
-  散点图: 'scatter-plot',
-  地图: 'public',
-  '3D 地图': 'pin-drop',
-  地球仪: 'public',
-  雷达图: 'radar',
-  K线图: 'candlestick-chart',
-  盒须图: 'inventory-2',
-  热力图: 'grid-3x3',
-  关系图: 'fork-right',
-  树图: 'account-tree',
-  矩形树图: 'apps',
-  旭日图: 'wb-sunny',
-  桑基图: 'swap-horiz',
-  漏斗图: 'filter-alt',
-  仪表盘: 'speed',
-  象形柱图: 'bar-chart',
-  主题河流图: 'water',
-  平行坐标: 'align-horizontal-left',
-  日历坐标: 'calendar-today',
-  数据集: 'storage',
-  自定义系列: 'draw',
-  动画: 'play-arrow',
-  交互: 'ads-click',
-  分析: 'search',
-  层级: 'layers',
-  标注: 'label',
-  文章: 'description',
-  '3D 柱状图': 'inventory-2',
-  '3D 曲面图': 'inventory-2',
-  '3D 散点图': 'adjust',
-  '3D 路径图': 'route',
-  '3D 折线图': 'show-chart',
-  '3D 地理坐标': 'public',
-  'GL 关系图': 'hub',
-  'GL 散点图': 'scatter-plot',
-  'GL 路径图': 'route',
-  粒子流图: 'auto-awesome',
-  图形组件: 'widgets',
-  和弦图: 'donut-large',
-  // ── AntV / G2Plot 分类图标（与 echarts 共用映射，超出部分在此补充） ──
-  案例: 'folder',
-  面积图: 'area-chart',
-  玫瑰图: 'local-florist',
-  gauge: 'speed',
-  venn: 'donut-large',
-  pattern: 'texture',
-  sunburst: 'wb-sunny',
-  'multi-view': 'grid-view',
-  'radial-bar': 'radar',
-  annotation: 'draw',
-  stock: 'candlestick-chart',
-  brush: 'brush',
-  facet: 'grid-on',
-  'word-cloud': 'cloud',
-  liquid: 'water-drop',
-  'column-line': 'stacked-bar-chart',
-  box: 'inventory-2',
-  basic: 'bar-chart',
-  通用: 'apps',
-  legend: 'legend-toggle',
-  sankey: 'swap-horiz',
-  'circle-packing': 'circle',
-  bullet: 'speed',
-  'tiny-area': 'timeline',
-  violin: 'graphic-eq',
-  association: 'hub',
-  'grouped-column-line': 'bar-chart',
-  'bidirectional-bar': 'swap-horiz',
-  'stacked-column-line': 'bar-chart',
-  'dual-line': 'show-chart',
-  waterfall: 'waterfall-chart',
-  histogram: 'bar-chart',
-  treemap: 'account-tree',
-  'custom-shape': 'draw',
-  'tiny-column': 'bar-chart',
-  'custom-pattern': 'texture',
-  chord: 'donut-large',
-  'tiny-line': 'show-chart',
-  'ring-progress': 'progress-activity',
-  progress: 'progress-activity',
-  'grouped-stacked-line': 'show-chart',
-  tooltip: 'info',
-  animation: 'play-arrow',
-  funnel: 'filter-alt',
-  radar: 'radar',
-  label: 'label',
   // ── webgl 语义分类（2026-10-07 分类归并，gen-webgl-registry.mjs NEW_CATEGORIES）──
   'WebGL 入门与绘制': 'draw',
   '矩阵变换与三维世界': 'view-in-ar',
@@ -268,8 +179,7 @@ watch(
 )
 
 // 沉浸态库必须走各自的命名路由：它们带 meta.hideHeader。
-// 统一 push 'ChartExampleDetail' 会命中通用路由（无 hideHeader），导致从列表进入时
-// 全局头部与沉浸层同时出现，且沉浸态返回键被头部遮住。
+// 通用详情路由已随 echarts/antv 示例下架移除，三个库都在这张表里。
 const IMMERSIVE_DETAIL_ROUTES: Record<string, string> = {
   three: 'ChartExampleDetailThree',
   webgl: 'ChartExampleDetailWebGL',
@@ -283,10 +193,8 @@ function getChartExampleRoute(example: ChartExample) {
   if (immersiveName) {
     return { name: immersiveName, params: { id: example.id } }
   }
-  return {
-    name: 'ChartExampleDetail',
-    params: { library: library.value, id: example.id },
-  }
+  // 未知库不会出现在列表里；真出现时退回列表页，不让路由解析抛错
+  return { name: 'ChartLibrary', params: { library: library.value } }
 }
 
 // ─── 分类元数据（侧边栏数据源，独立于示例加载） ───
@@ -722,8 +630,8 @@ onDeactivated(() => {
       <h1 class="sr-only">图表库</h1>
       <EmptyState type="not-found" title="未找到该图表库" description="该图表库已被移除">
         <template #action>
-          <AppButton variant="primary" @click="router.push('/charts/echarts')">
-            浏览 ECharts 示例
+          <AppButton variant="primary" @click="router.push('/charts/three')">
+            浏览 Three.js 示例
           </AppButton>
         </template>
       </EmptyState>
