@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import antv from '../antv.json'
-import echarts from '../echarts.json'
 import three from '../three.json'
 import webgl from '../webgl.json'
 import cesium from '../cesium.json'
-import { echartsLocalManifest, antvLocalManifest, threeLocalManifest, webglLocalManifest, cesiumLocalManifest } from '@/chart-examples/manifest'
+import { threeLocalManifest, webglLocalManifest, cesiumLocalManifest } from '@/chart-examples/manifest'
 
 const FILES = [
-  { library: 'antv', data: antv, expected: 240 },
-  { library: 'echarts', data: echarts, expected: 257 },
   { library: 'three', data: three, expected: 625 },
   { library: 'webgl', data: webgl, expected: 150 },
   { library: 'cesium', data: cesium, expected: 60 },
@@ -39,8 +35,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 1332（echarts 257 + antv 240 + three 625 + webgl 150 + cesium 60）', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(1332)
+  it('总数为 835（three 625 + webgl 150 + cesium 60）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(835)
   })
 
   it('每条记录包含全部元数据 key', () => {
@@ -76,7 +72,7 @@ describe('静态图表数据', () => {
         }
       }
     }
-    for (const meta of [...echartsLocalManifest, ...antvLocalManifest, ...threeLocalManifest, ...webglLocalManifest, ...cesiumLocalManifest]) {
+    for (const meta of [...threeLocalManifest, ...webglLocalManifest, ...cesiumLocalManifest]) {
       expect(meta.title, `manifest ${meta.id}`).not.toMatch(/\$\{/)
     }
   })

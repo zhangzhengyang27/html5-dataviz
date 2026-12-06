@@ -1,9 +1,8 @@
 /**
  * 可信数据索引：按库拆 JSON，避免单个文件随内容增长后难以 review。
- * 仅覆盖 Top 100 代表性示例；未收录不等于“不可用”，只表示尚未审计。
+ * 仅覆盖 Top 60 代表性示例（三个 3D 库 50 条 + 大屏 10 条）；
+ * 未收录不等于“不可用”，只表示尚未审计。
  */
-import echarts from './echarts.json'
-import antv from './antv.json'
 import three from './three.json'
 import webgl from './webgl.json'
 import cesium from './cesium.json'
@@ -11,8 +10,6 @@ import bigscreen from './bigscreen.json'
 import type { TrustIndexEntry, TrustRecord } from '@/types/trust'
 
 const RAW: Record<string, TrustRecord[]> = {
-  echarts: echarts as TrustRecord[],
-  antv: antv as TrustRecord[],
   three: three as TrustRecord[],
   webgl: webgl as TrustRecord[],
   cesium: cesium as TrustRecord[],

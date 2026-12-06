@@ -4,9 +4,14 @@ import { TRUST_RECORDS, getTrust, isVerified, verifiedCount } from '@/data/trust
 import { getChartExamples } from '@/api/chart-examples'
 
 describe('trust index', () => {
-  it('覆盖 Top 100 且 key 唯一', () => {
-    expect(TRUST_RECORDS).toHaveLength(100)
-    expect(new Set(TRUST_RECORDS.map((item) => item.key)).size).toBe(100)
+  it('覆盖 Top 60（三个 3D 库各 20 / 15 / 15 + 10 个大屏）且 key 唯一', () => {
+    expect(TRUST_RECORDS).toHaveLength(60)
+    expect(new Set(TRUST_RECORDS.map((item) => item.key)).size).toBe(60)
+    const byLibrary = new Map<string, number>()
+    for (const item of TRUST_RECORDS) {
+      byLibrary.set(item.library, (byLibrary.get(item.library) ?? 0) + 1)
+    }
+    expect(Object.fromEntries(byLibrary)).toEqual({ three: 20, webgl: 15, cesium: 15, bigscreen: 10 })
   })
 
   it('区分已验证与已知问题', () => {

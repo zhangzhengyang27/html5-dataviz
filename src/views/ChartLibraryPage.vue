@@ -734,7 +734,7 @@ onDeactivated(() => {
             :category-icon="getCategoryIcon(filters.category)"
           />
 
-          <!-- 可信筛选：只展示进入 Top 100 且自动冒烟通过的示例 -->
+          <!-- 可信筛选：只展示进入 Top 60 且自动冒烟通过的示例 -->
           <div v-if="availableVerified > 0" class="trust-filter">
             <button
               type="button"

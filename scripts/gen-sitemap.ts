@@ -12,7 +12,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { bigscreenList } from '../src/config/bigscreenData'
 
-const LIBRARIES = ['echarts', 'antv', 'three', 'webgl', 'cesium'] as const
+const LIBRARIES = ['three', 'webgl', 'cesium'] as const
 
 function escapeXml(value: string): string {
   return value.replace(/[<>&'"]/g, (char) => {

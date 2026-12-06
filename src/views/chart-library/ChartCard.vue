@@ -15,7 +15,7 @@ defineProps<{
   description?: string
   thumbSrc: string
   thumbFailed: boolean
-  /** 只有进入 Top 100 审计的示例才有记录；列表不伪造“已验证” */
+  /** 只有进入 Top 60 审计的示例才有记录；列表不伪造“已验证” */
   trust?: TrustRecord | null
 }>()
 

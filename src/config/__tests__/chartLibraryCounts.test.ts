@@ -3,8 +3,8 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CHART_LIBRARY_COUNTS } from '../chartLibraryCounts'
 
-/** 对外口径：首页、SEO、README 都只认这一个总数 */
-const PUBLIC_TOTAL = 1332
+/** 对外口径：首页、SEO、README 都只认这一个总数（three 四段 625 + webgl 150 + cesium 60） */
+const PUBLIC_TOTAL = 835
 
 describe('图表计数口径', () => {
   it('各库计数之和等于对外口径', () => {
