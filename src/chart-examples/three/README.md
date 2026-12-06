@@ -14,7 +14,7 @@
 
 分区结果：主库非 WebGPU **400**（官方 248 + 第三方 150 + 其他 2）、WebGPU **100**、课程 **105**、XR **20**，合计 **625**。列表页由三个 tab 改为「示例 400 / WebGPU 100 / 课程 105 / XR 20」，URL 支持 `?section=webgpu|course|xr`。
 
-数据侧仍只改 `three.json` + `three-manifest.ts`；物理清理删除 **219 个下架组件 + 219 张 per-id 缩略图（6.39 MB）**。`misc_controls_fly.vue` 因存在用户未提交修改而保留在磁盘，但已从数据清单下架。逐条清单见 `docs/three-second-prune-2026-12-02.csv`，汇总报告见 `docs/THREE-SECOND-PRUNE-2026-12-02.html`。
+数据侧仍只改 `three.json` + `three-manifest.ts`；物理清理删除 **219 个下架组件 + 219 张 per-id 缩略图（6.39 MB）**。`misc_controls_fly.vue` 因存在用户未提交修改而保留在磁盘，但已从数据清单下架（2026-12-06 该修改处置完毕，文件已删除）。逐条清单见 `docs/three-second-prune-2026-12-02.csv`，汇总报告见 `docs/THREE-SECOND-PRUNE-2026-12-02.html`。
 
 ## 2026-12-02 首轮瘦身：971 → 845（主库 690 + 课程 129 + XR 26）
 
@@ -25,7 +25,7 @@
 - **B · 20 条同题材合并**：snow/fence/radar/gsap/fire 等同题材多稿，保留信息量最大的一版（这批代码并不重复，是编辑取舍）。
 - **C · 155 条单独分区**：课程 129（`three-project` 105 + `threejs-lesson` 24）与 WebXR 26 保留，数据上加 `section: 'course' | 'xr'`，列表页用「示例 / 课程 / XR」三个 tab 分开；第二轮再拆出 WebGPU，并把课程/XR 压到 105/20。
 
-数据侧只改 `three.json` 与 `three-manifest.ts`；物理清理只删“按 id 一对一”的文件：**125 个下架组件 + 214 张 per-id 缩略图/截图（约 4.8 MB）**，`webaudio_sandbox.vue` 因有用户未提交修改而保留。共享贴图、模型、HDR、字体与 `3d-file-server` 未动（可能被保留示例跨条目引用，需运行时请求画像才能安全裁剪）。清单与逐条理由见 `docs/THREE-PRUNE-LIST-2026-12-02.html` / `.csv`，执行脚本：
+数据侧只改 `three.json` 与 `three-manifest.ts`；物理清理只删“按 id 一对一”的文件：**125 个下架组件 + 214 张 per-id 缩略图/截图（约 4.8 MB）**，`webaudio_sandbox.vue` 因有用户未提交修改而保留（2026-12-06 已删除）。共享贴图、模型、HDR、字体与 `3d-file-server` 未动（可能被保留示例跨条目引用，需运行时请求画像才能安全裁剪）。清单与逐条理由见 `docs/THREE-PRUNE-LIST-2026-12-02.html` / `.csv`，执行脚本：
 
 ```bash
 node scripts/prune-three-library.mjs --dry-run   # 按已确认 CSV 预演，带口径断言
