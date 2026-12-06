@@ -127,16 +127,9 @@ defineEmits<{
   transition: transform 0.3s ease;
 }
 
+/* 缩放只在 hover / 键盘聚焦时发生：预览框 overflow hidden，放大的图被裁切形成推近效果 */
 .chart-item:hover .chart-card__thumb,
-.chart-item:focus-visible .chart-card__trust {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  /* 卡片整体是 RouterLink：徽章只做信息展示，不抢点击与键盘焦点 */
-  pointer-events: none;
-}
-
-.chart-card__thumb {
+.chart-item:focus-visible .chart-card__thumb {
   transform: scale(1.05);
 }
 
