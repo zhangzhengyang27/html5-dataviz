@@ -79,7 +79,8 @@ function toggleTrust() {
   trustOpen.value = !trustOpen.value
 }
 
-/** 点击徽章与面板之外的区域关闭 */
+/** 点击徽章与面板之外的区域关闭。capture 阶段监听：工具条按钮带 @click.stop，
+ *  冒泡到不了 document；capture 让关闭先于 stop 执行（点「源码」时面板随之收起）。 */
 function closeTrust(e: MouseEvent) {
   if (!(e.target instanceof Element) || !e.target.closest('.immersive-trust')) {
     trustOpen.value = false
@@ -94,12 +95,12 @@ function onTrustKeydown(e: KeyboardEvent) {
 }
 
 onMounted(() => {
-  document.addEventListener('click', closeTrust)
+  document.addEventListener('click', closeTrust, true)
   document.addEventListener('keydown', onTrustKeydown)
 })
 
 onBeforeUnmount(() => {
-  document.removeEventListener('click', closeTrust)
+  document.removeEventListener('click', closeTrust, true)
   document.removeEventListener('keydown', onTrustKeydown)
 })
 
@@ -227,14 +228,19 @@ onErrorCaptured((err) => {
 
     <!-- 沉浸态：整页即示例 -->
     <div v-else-if="example" class="detail-page">
-      <!-- 可信徽章固定在右上角，不遮挡画布交互；点击展开可信信息面板 -->
-      <div v-if="trust" class="immersive-trust">
+      <!-- 可信徽章固定在右上角，不遮挡画布交互；点击展开可信信息面板。
+           层级压过示例自带的调试面板（lil-gui 默认 z-index 1001、tank 自己的 40）；
+           源码弹窗（z-index 1000）打开时整组隐藏，避免浮层盖住弹窗遮罩。 -->
+      <div
+        v-if="trust"
+        class="immersive-trust"
+        :class="{ 'immersive-trust--hidden': sourceOpen }"
+      >
         <button
           ref="trustToggleEl"
           class="immersive-trust-toggle"
           type="button"
           :aria-expanded="trustOpen"
-          aria-haspopup="dialog"
           @click="toggleTrust"
         >
           <TrustBadge :record="trust" size="md" overlay />
@@ -291,12 +297,17 @@ onErrorCaptured((err) => {
 </template>
 
 <style scoped>
-/* 右上角徽章 + 展开的可信面板。层级高于下方的失效提示条（同为 fixed） */
+/* 右上角徽章 + 展开的可信面板。1010 压过示例调试面板（lil-gui 1001）；
+   高于源码弹窗（1000），但弹窗打开时整组 display:none（见 --hidden） */
 .immersive-trust {
   position: fixed;
   top: 16px;
   right: 18px;
-  z-index: 40;
+  z-index: 1010;
+}
+
+.immersive-trust--hidden {
+  display: none;
 }
 
 .immersive-trust-toggle {

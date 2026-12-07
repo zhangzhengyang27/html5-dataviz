@@ -19,6 +19,8 @@ vi.mock('@/components/common/AppButton.vue', () => ({
 vi.mock('@/components/layout/EmptyState.vue', () => ({
   default: { name: 'EmptyState', template: '<div class="empty-stub" />' },
 }))
+// 源码弹窗不 mock：手写 .vue mock 会被 Vue 探查模块命名空间属性（__isTeleport 等）炸掉；
+// 真实组件在 happy-dom 下可正常挂载（Shiki 同理），sourceOpen 用隐藏类断言
 
 const RECORD: TrustRecord = {
   library: 'cesium',
@@ -101,6 +103,19 @@ describe('沉浸页可信面板', () => {
     document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
     expect(wrapper.find('.immersive-trust-panel').exists()).toBe(false)
+  })
+
+  it('点工具条「源码」：面板先收起（capture 外点关闭），源码弹窗打开', async () => {
+    const wrapper = await openDetail(RECORD.id)
+    await wrapper.find('button.immersive-trust-toggle').trigger('click')
+    expect(wrapper.find('.immersive-trust-panel').exists()).toBe(true)
+
+    // 工具条按钮带 @click.stop，冒泡到不了 document；capture 阶段的 closeTrust 仍要收起面板
+    await wrapper.find('.tb button.tb__btn[title="查看源码"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.immersive-trust-panel').exists()).toBe(false)
+    // sourceOpen=true 的证据：整组徽章隐藏（弹窗打开期间不浮在遮罩上）
+    expect(wrapper.find('.immersive-trust.immersive-trust--hidden').exists()).toBe(true)
   })
 
   it('没有可信记录时不渲染可点的徽章', async () => {

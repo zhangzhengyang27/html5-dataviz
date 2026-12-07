@@ -105,6 +105,23 @@ for (const detailPath of [
 }
 console.log('沉浸详情页检查完成（导航/页头/按钮组、canvas、源码弹窗）')
 
+// 可信徽章不得被示例自带的调试面板遮挡：lil-gui 默认钉在右上角（z-index 1001），
+// tank 的场景图开关面板也钉在同一角。elementFromPoint 验证徽章中心点真的可点。
+{
+  await page.goto(BASE + '/charts/three/tank', { waitUntil: 'networkidle', timeout: 60000 })
+  await page.waitForSelector('button.immersive-trust-toggle', { timeout: 30000 })
+  await page.waitForTimeout(1500)
+  const hit = await page.evaluate(() => {
+    const btn = document.querySelector('button.immersive-trust-toggle')
+    if (!btn) return 'missing'
+    const r = btn.getBoundingClientRect()
+    const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+    return el === btn || btn.contains(el) ? 'hit' : `covered by ${el?.className ?? el?.tagName}`
+  })
+  if (hit !== 'hit') failures.push(`/charts/three/tank 可信徽章被遮挡: ${hit}`)
+  console.log(`/charts/three/tank 可信徽章命中: ${hit}`)
+}
+
 if (externalRequests.length) {
   failures.push(`检测到运行时外链请求（内网部署会失败）:\n  ${externalRequests.slice(0, 5).join('\n  ')}`)
 }
