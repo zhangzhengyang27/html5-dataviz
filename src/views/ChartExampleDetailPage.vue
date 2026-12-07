@@ -160,14 +160,17 @@ async function loadExample(id: string) {
     if (seq !== loadSeq) return
     error.value = e instanceof Error ? e.message : '加载示例失败'
   } finally {
-    if (seq !== loadSeq) return
-    loading.value = false
-    // 路由守卫只能给出静态“图表示例详情”，这里补上可检索的具体标题
-    document.title = example.value
-      ? `${example.value.title} - DevCanvas Dataviz`
-      : notFound.value
-        ? '示例不存在 - DevCanvas Dataviz'
-        : '加载失败 - DevCanvas Dataviz'
+    // 只有最新一次加载负责收尾；finally 里不能 return（no-unsafe-finally），
+    // 过期请求用条件包裹跳过
+    if (seq === loadSeq) {
+      loading.value = false
+      // 路由守卫只能给出静态“图表示例详情”，这里补上可检索的具体标题
+      document.title = example.value
+        ? `${example.value.title} - DevCanvas Dataviz`
+        : notFound.value
+          ? '示例不存在 - DevCanvas Dataviz'
+          : '加载失败 - DevCanvas Dataviz'
+    }
   }
 }
 
