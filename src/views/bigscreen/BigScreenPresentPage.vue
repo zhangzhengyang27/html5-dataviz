@@ -85,7 +85,15 @@ async function requestFullscreenOnEntry() {
 }
 
 async function toggleFullscreen() {
-  // Task 4 实现
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen()
+    } else {
+      await document.exitFullscreen()
+    }
+  } catch {
+    // 浏览器拒绝全屏（权限 / 策略）时保持原样
+  }
 }
 
 // ── 键盘状态机（规格 §3.3）──

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineAsyncComponent } from 'vue'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { createMemoryHistory, createRouter, type Router } from 'vue-router'
@@ -23,6 +23,10 @@ vi.mock('@/config/bigscreenComponents', () => {
   }
 })
 
+// 直挂组件不随路由导航卸载：逐个记录并在 afterEach 卸载，
+// 否则 keydown 监听器跨用例累积（一次按键触发 N 个旧实例的处理器）
+const mounted: VueWrapper[] = []
+
 async function mountPresent(
   path: string
 ): Promise<{ wrapper: VueWrapper; router: Router }> {
@@ -30,9 +34,15 @@ async function mountPresent(
   await router.push(path)
   await router.isReady()
   const wrapper = mount(BigScreenPresentPage, { global: { plugins: [router] } })
+  mounted.push(wrapper)
   await flushPromises()
   return { wrapper, router }
 }
+
+afterEach(() => {
+  while (mounted.length) mounted.pop()!.unmount()
+  document.title = ''
+})
 
 const FIRST_ID = bigscreenList[0]!.id
 const KEY_IDS = bigscreenList.map((s) => s.id)
@@ -161,5 +171,99 @@ describe('键盘状态机', () => {
     await flushPromises()
     expect(router.currentRoute.value.params.id).toBe(KEY_IDS[1])
     input.remove()
+  })
+})
+
+// Fullscreen API 在 happy-dom 下按需伪造；用完恢复
+function mockFullscreen() {
+  let current: Element | null = null
+  Object.defineProperty(document, 'fullscreenElement', {
+    configurable: true,
+    get: () => current,
+  })
+  document.documentElement.requestFullscreen = vi.fn(async () => {
+    current = document.documentElement
+  }) as typeof document.documentElement.requestFullscreen
+  document.exitFullscreen = vi.fn(async () => {
+    current = null
+  }) as typeof document.exitFullscreen
+  return {
+    restore: () => {
+      current = null
+      // @ts-expect-error 测试后清理自定义 getter
+      delete (document as Partial<Document>).fullscreenElement
+      vi.restoreAllMocks()
+    },
+  }
+}
+
+describe('全屏状态机', () => {
+  it('进入放映即请求全屏（借入口点击留下的手势）', async () => {
+    const fs = mockFullscreen()
+    const reqSpy = vi.spyOn(document.documentElement, 'requestFullscreen')
+    await mountPresent(`/bigscreen/${KEY_IDS[1]}/present`)
+    expect(reqSpy).toHaveBeenCalledTimes(1)
+    fs.restore()
+  })
+
+  it('请求被拒绝时静默降级，不报错', async () => {
+    Object.defineProperty(document, 'fullscreenElement', {
+      configurable: true,
+      get: () => null,
+    })
+    document.documentElement.requestFullscreen = vi.fn(async () => {
+      throw new Error('NotAllowedError')
+    }) as typeof document.documentElement.requestFullscreen
+    const { wrapper } = await mountPresent(`/bigscreen/${KEY_IDS[1]}/present`)
+    await flushPromises()
+    expect(wrapper.find('.screen-stub').exists()).toBe(true)
+    vi.restoreAllMocks()
+    // @ts-expect-error 清理
+    delete (document as Partial<Document>).fullscreenElement
+  })
+
+  it('F 切换全屏；全屏中第一次 Esc 只退全屏；抑制窗口后的 Esc 退放映', async () => {
+    const fs = mockFullscreen()
+    const { wrapper, router } = await mountPresent(`/bigscreen/${KEY_IDS[1]}/present`)
+    const reqSpy = vi.mocked(document.documentElement.requestFullscreen)
+    // 入口已请求过一次全屏（current = documentElement），F 是 toggle：第一次按下先退出
+    await fireKey('f')
+    expect(document.exitFullscreen).toHaveBeenCalledTimes(1)
+    expect(reqSpy).toHaveBeenCalledTimes(1)
+
+    // 再按 F：重新进入全屏
+    await fireKey('f')
+    expect(reqSpy).toHaveBeenCalledTimes(2)
+
+    // 全屏态下 Esc 只退全屏，不退放映
+    await fireKey('Escape')
+    expect(document.exitFullscreen).toHaveBeenCalledTimes(2)
+    expect(router.currentRoute.value.name).toBe('BigScreenPresent')
+
+    // 350ms 抑制窗口内：第二个 Esc 不触发退出
+    await fireKey('Escape')
+    expect(router.currentRoute.value.name).toBe('BigScreenPresent')
+
+    // 窗口过后：退放映
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    await fireKey('Escape')
+    await vi.waitFor(
+      () => {
+        expect(router.currentRoute.value.name).toBe('BigScreenDetail')
+      },
+      { timeout: 10_000 }
+    )
+    wrapper.unmount()
+    fs.restore()
+  })
+
+  it('卸载时若仍处于全屏则一并退出（onUnmounted 兜底，覆盖非 Esc 退出路径）', async () => {
+    const fs = mockFullscreen()
+    const { wrapper } = await mountPresent(`/bigscreen/${KEY_IDS[1]}/present`)
+    // 入口请求已把 mock 的 current 置为 documentElement（处于全屏态）
+    expect(document.exitFullscreen).not.toHaveBeenCalled()
+    wrapper.unmount()
+    expect(document.exitFullscreen).toHaveBeenCalledTimes(1)
+    fs.restore()
   })
 })
