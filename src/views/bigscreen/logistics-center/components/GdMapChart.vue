@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as echarts from 'echarts'
+import { useMapGeoJson } from '@/composables/useMapGeoJson'
 
 interface MapDataItem {
   name: string
@@ -14,12 +15,15 @@ const props = defineProps<{
 const chartRef = ref<HTMLElement | null>(null)
 let chartInstance: echarts.ECharts | null = null
 
+// 面板数据是广东省市级名称，必须配省级（440000）地图；
+// 此前误用全国 china.json，市级名称一个都匹配不上（2026-12 审计修正）
+const { geoJson, load: loadGdMap } = useMapGeoJson('广东', '/map-geojson/440000.json')
+
 async function initChart() {
   if (!chartRef.value) return
 
-  // 动态导入中国地图数据
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('中国', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
+  if (!geoJson.value) await loadGdMap()
+  if (!geoJson.value) return
 
   chartInstance = echarts.init(chartRef.value)
 
@@ -52,7 +56,7 @@ async function initChart() {
       {
         name: '数据名称',
         type: 'map',
-        map: '中国',
+        map: '广东',
         selectedMode: 'multiple',
         tooltip: {
           trigger: 'item',
@@ -90,7 +94,9 @@ watch(
   () => props.data,
   () => {
     if (chartInstance) {
-      chartInstance.clear()
+      // dispose 后重建，避免对已有实例的 DOM 重复 echarts.init 触发警告
+      chartInstance.dispose()
+      chartInstance = null
       initChart()
     }
   },

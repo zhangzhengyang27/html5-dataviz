@@ -77,6 +77,8 @@ const complaintData = ref({
 
 // 刷新数据
 function refreshData() {
+  // 投诉表的表头日期此前从未被赋值（2026-12 审计修正）
+  complaintData.value.currentDate = new Date().toLocaleDateString('zh-CN')
   // 年进度条
   let maxg = Math.round(Math.random() * 500) + 400
   let n1 = Math.round(Math.random() * (maxg - 100)) + 100

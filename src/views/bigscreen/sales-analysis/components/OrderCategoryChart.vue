@@ -34,7 +34,8 @@ onMounted(() => {
         top: '46.5%',
         textStyle: {
           fontSize: 16,
-          color: '#3C4353',
+          // 原 demo 浅底深字未适配，深色底上近不可见（2026-12 审计修正）
+          color: '#d3d6dd',
           fontStyle: 'normal',
           fontWeight: '400',
           fontFamily: 'PingFangSC-Regular,PingFang SC;',

@@ -41,55 +41,39 @@ const alarmList = ref([
   { level: 'info', msg: 'GGSN-02 流量统计已上报', time: '20:30:00' },
 ])
 
+// VLR / A 口两组指标的条形序列此前是逐字复制的两份（2026-12 审计去重）：
+// 值与bars 形态一致，仅面板标题不同，抽成工厂生成
+function makeIndicatorData(): { label: string; value: string; bars: string[] }[] {
+  return [
+    {
+      label: '上月平均值',
+      value: '448875',
+      bars: Array(24)
+        .fill('gray')
+        .map((_, i) => (i === 12 ? 'red' : 'gray')),
+    },
+    {
+      label: '昨日语音网络接通率',
+      value: '448875',
+      bars: Array(24)
+        .fill('yellow')
+        .map((_, i) => (i >= 14 ? 'red' : 'yellow')),
+    },
+    {
+      label: '今日语音网络接通率',
+      value: '448875',
+      bars: Array(24)
+        .fill('gray')
+        .map((_, i) => (i >= 13 && i <= 17 ? 'red' : 'gray')),
+    },
+  ]
+}
+
 // VLR 数据
-const vlrData = ref([
-  {
-    label: '上月平均值',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i === 12 ? 'red' : 'gray')),
-  },
-  {
-    label: '昨日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('yellow')
-      .map((_, i) => (i >= 14 ? 'red' : 'yellow')),
-  },
-  {
-    label: '今日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i >= 13 && i <= 17 ? 'red' : 'gray')),
-  },
-])
+const vlrData = ref(makeIndicatorData())
 
 // A 口数据
-const aPortData = ref([
-  {
-    label: '上月平均值',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i === 12 ? 'red' : 'gray')),
-  },
-  {
-    label: '昨日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('yellow')
-      .map((_, i) => (i >= 14 ? 'red' : 'yellow')),
-  },
-  {
-    label: '今日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i >= 13 && i <= 17 ? 'red' : 'gray')),
-  },
-])
+const aPortData = ref(makeIndicatorData())
 
 // ECharts 图表
 const vlrChartRef = ref<HTMLElement>()
