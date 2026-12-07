@@ -38,7 +38,8 @@
 ### 3.1 路由与入口
 
 - `routes.ts` 新增：`path: '/bigscreen/:id/present'`，`name: 'BigScreenPresent'`，
-  `meta.hideHeader: true`，`props` 注入 `id`（与现有沉浸路由同一模式）。
+  `meta.hideHeader: true`。页面从 `route.params.id` 读取 id（与详情页同模式，
+  不走 props 注入）。
 - 入口：`BigScreenDetailPage.vue` 的 Teleport 按钮组（返回 / 适配 / 链接 / 全屏）末尾新增
   「演示」按钮（`ms:slideshow` 图标），点击 `router.push` 到 present 路由并携带当前
   `fit` query。列表页不加入口（保持列表干净）。

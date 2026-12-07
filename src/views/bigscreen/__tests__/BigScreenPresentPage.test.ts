@@ -266,4 +266,53 @@ describe('全屏状态机', () => {
     expect(document.exitFullscreen).toHaveBeenCalledTimes(1)
     fs.restore()
   })
+
+  it('速查浮层点击页面任意处也会关闭（规格 §3.3）', async () => {
+    const { wrapper } = await mountPresent(`/bigscreen/${KEY_IDS[1]}/present`)
+    await fireKey('?')
+    expect(wrapper.find('.present-cheat').exists()).toBe(true)
+    document.body.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true }))
+    await flushPromises()
+    expect(wrapper.find('.present-cheat').exists()).toBe(false)
+  })
+
+  it('Ctrl+F / Cmd+F 不触发全屏切换（只有裸 F 才是放映快捷键）', async () => {
+    const fs = mockFullscreen()
+    const { router } = await mountPresent(`/bigscreen/${KEY_IDS[1]}/present`)
+    const before = vi.mocked(document.documentElement.requestFullscreen).mock.calls.length
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, bubbles: true })
+    )
+    await flushPromises()
+    expect(vi.mocked(document.documentElement.requestFullscreen).mock.calls.length).toBe(before)
+    expect(document.exitFullscreen).not.toHaveBeenCalled()
+    expect(router.currentRoute.value.name).toBe('BigScreenPresent')
+    fs.restore()
+  })
+
+  it('原生退出全屏后放映保持：同一次 Esc 不得连退两层（fullscreenchange 武装）', async () => {
+    const fs = mockFullscreen()
+    const { router } = await mountPresent(`/bigscreen/${KEY_IDS[1]}/present`)
+    // 入口请求已进入全屏；模拟浏览器原生退出（不经我们的 exitFullscreen 分支）：
+    // 直接把 fullscreenElement 置空并派发 fullscreenchange，随后才送达 Esc 键
+    Object.defineProperty(document, 'fullscreenElement', {
+      configurable: true,
+      get: () => null,
+    })
+    document.dispatchEvent(new Event('fullscreenchange'))
+    await flushPromises()
+    await fireKey('Escape')
+    // 关键断言：仍在放映（只退了全屏），而不是连放映一起退出
+    expect(router.currentRoute.value.name).toBe('BigScreenPresent')
+    // 抑制窗口后正常退出放映
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    await fireKey('Escape')
+    await vi.waitFor(
+      () => {
+        expect(router.currentRoute.value.name).toBe('BigScreenDetail')
+      },
+      { timeout: 10_000 }
+    )
+    fs.restore()
+  })
 })

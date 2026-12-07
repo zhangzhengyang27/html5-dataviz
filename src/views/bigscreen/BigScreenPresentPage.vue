@@ -156,7 +156,18 @@ async function exitToDetail() {
 // 全屏中的第一次 Esc 只退全屏；浏览器原生退出也发 Esc，用抑制窗口防重复
 let ignoreEscUntil = 0
 
+// 原生退出全屏（不经我们的 exitFullscreen 分支）也会发 Esc，且送达时
+// fullscreenElement 已为 null：监听 fullscreenchange 在全屏→窗口切换时武装
+// 抑制窗口，避免同一次 Esc 连退全屏与放映（与详情页同一模式）
+function onFullscreenChange() {
+  if (!document.fullscreenElement) {
+    ignoreEscUntil = Date.now() + 350
+  }
+}
+
 async function handleKeydown(event: KeyboardEvent) {
+  // 路由守卫兜底：监听器只在放映路由生效（规格 §3.3）
+  if (route.name !== 'BigScreenPresent') return
   const target = event.target as HTMLElement | null
   if (
     target &&
@@ -187,7 +198,13 @@ async function handleKeydown(event: KeyboardEvent) {
     goPrev()
     return
   }
-  if (event.key === 'f' || event.key === 'F') {
+  // 只有裸 F 才是放映快捷键；Ctrl/Cmd+F 交还给浏览器查找
+  if (
+    (event.key === 'f' || event.key === 'F') &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.altKey
+  ) {
     event.preventDefault()
     await toggleFullscreen()
     return
@@ -211,11 +228,16 @@ async function handleKeydown(event: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+  // 速查浮层的「点击关闭」：任何 pointerdown 都收起（录屏前点一下即净屏）
+  window.addEventListener('pointerdown', hideCheat)
+  document.addEventListener('fullscreenchange', onFullscreenChange)
   void requestFullscreenOnEntry()
 })
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('pointerdown', hideCheat)
+  document.removeEventListener('fullscreenchange', onFullscreenChange)
   if (cheatTimer) window.clearTimeout(cheatTimer)
   try {
     if (document.fullscreenElement) void document.exitFullscreen()

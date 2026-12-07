@@ -55,6 +55,7 @@ pnpm sitemap     # 单独生成 sitemap；需 SITE_URL
 - **运行时零外链**：字体/图标/monaco/GeoJSON/图片全部本地化（内网部署硬前提）；smoke 会断言任意跨 origin 请求为 0。字体为 Inter/Space Grotesk/JetBrains Mono 的 Latin 子集（SIL OFL），位于 `public/fonts/`，许可见 `public/fonts/NOTICE.md` 与 `OFL.txt`。
 - **Element Plus 按需**：统一用 `AppButton`/`AppInput` 等封装，单组件从 `element-plus/es/components/*` 深导入；`vite.config.ts` 不把 element-plus 整包塞进入口 vendor。
 - **大屏缩放**：统一使用 `components/datav/DatavContainer`（1920×1080 基准 transform scale）。
+- **大屏放映**：`/bigscreen/:id/present` 提供绝对纯净的单屏放映（无站点 UI），`→`/`←` 切换、`F` 全屏、`Esc` 退出、`?` 快捷键速查；入口在详情页按钮组。
 - **主题**：`useTheme` 提供暗/亮切换（头部按钮），RGB 变量令牌定义在 `assets/main.css`。
 - **可信徽章**：Top 60 示例有自动冒烟结论，列表卡片直接显示，详情页点右上角徽章展开；口径与限制见 `docs/TRUST.md`。未审计示例不显示徽章。
 - **迁移存量豁免**：`src/views/bigscreen/**`（除 business/report/dashboard）与 `src/chart-examples/**` 为脚本生成或遗留实现，eslint 豁免、逐步治理中。
