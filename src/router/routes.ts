@@ -36,6 +36,12 @@ export const routes: RouteRecordRaw[] = [
     meta: { title: '大屏详情', hideHeader: true },
     props: true,
   },
+  {
+    path: '/bigscreen/:id/present',
+    name: 'BigScreenPresent',
+    component: () => import('@/views/bigscreen/BigScreenPresentPage.vue'),
+    meta: { title: '大屏放映', hideHeader: true },
+  },
   // 图表库
   {
     path: '/charts',
