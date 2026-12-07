@@ -38,7 +38,16 @@ const DYNAMIC_PREFIXES = [
   'threejs-official/models/fbx/', // FBX 模型通过目录 + 名称加载，贴图可能被二进制内部引用
 ]
 // 站点策略文件：即使没有字面量引用也必须保留
-const KEEP_FILES = new Set(['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-cover.png', 'robots.txt'])
+const KEEP_FILES = new Set([
+  'favicon.ico',
+  'favicon.svg',
+  'apple-touch-icon.png',
+  'og-cover.png',
+  'robots.txt',
+  // 许可与署名文件：无代码引用属预期
+  'fonts/NOTICE.md',
+  'threejs-official/models/gltf/LeePerrySmith/LeePerrySmith_License.txt',
+])
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
