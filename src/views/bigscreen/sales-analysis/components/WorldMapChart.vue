@@ -1,17 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
+import worldGeoJson from '@/assets/geo/world.json'
 
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-let handleResize: (() => void) | null = null
-
-// 在顶层注册 onUnmounted，避免 async setup 中的生命周期警告
-onUnmounted(() => {
-  if (handleResize) window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
-})
+echarts.registerMap('world', worldGeoJson as unknown as Parameters<typeof echarts.registerMap>[1])
 
 const timelineData = [
   {
@@ -91,209 +82,194 @@ const timelineData = [
   },
 ]
 
-onMounted(async () => {
-  if (!chartRef.value) return
-
-  // 注册世界地图
-  const worldGeoJson = await import('@/assets/geo/world.json')
-  echarts.registerMap('world', worldGeoJson.default as unknown as Parameters<typeof echarts.registerMap>[1])
-
-  chartInstance = echarts.init(chartRef.value)
-
-  const option: echarts.EChartsCoreOption = {
-    baseOption: {
-      animationDurationUpdate: 1000,
-      animationEasingUpdate: 'quinticInOut',
-      timeline: {
-        orient: 'vertical',
-        autoPlay: true,
-        inverse: true,
-        playInterval: 5000,
-        left: null as unknown as string,
-        right: 5,
-        top: 20,
-        bottom: 20,
-        width: 46,
-        height: null as unknown as number,
+const option: echarts.EChartsCoreOption = {
+  baseOption: {
+    animationDurationUpdate: 1000,
+    animationEasingUpdate: 'quinticInOut',
+    timeline: {
+      orient: 'vertical',
+      autoPlay: true,
+      inverse: true,
+      playInterval: 5000,
+      left: null as unknown as string,
+      right: 5,
+      top: 20,
+      bottom: 20,
+      width: 46,
+      height: null as unknown as number,
+      label: {
+        normal: {
+          textStyle: { color: '#ddd' },
+        },
+        emphasis: {
+          textStyle: { color: '#fff' },
+        },
+      },
+      symbol: 'none',
+      lineStyle: { color: '#555' },
+      checkpointStyle: {
+        color: '#bbb',
+        borderColor: '#777',
+        borderWidth: 1,
+      },
+      controlStyle: {
+        showNextBtn: false,
+        showPrevBtn: false,
+        normal: {
+          color: '#666',
+          borderColor: '#666',
+        },
+        emphasis: {
+          color: '#aaa',
+          borderColor: '#aaa',
+        },
+      },
+      data: timelineData.map((ele) => ele.time),
+      // 收敛到 v5 官方 timeline 类型：遗留键名（normal/emphasis 嵌套等）由运行时兼容
+    } as echarts.TimelineComponentOption,
+    tooltip: {
+      formatter: function (params: unknown) {
+        const p = params as { data?: { value: (string | number)[] } }
+        if (p.data && 'value' in p.data) {
+          return p.data.value[2] + ': ' + p.data.value[0]
+        }
+        return ''
+      },
+    },
+    grid: {
+      left: '12%',
+      right: '45%',
+      top: '70%',
+      bottom: 20,
+    },
+    xAxis: {},
+    yAxis: {},
+    series: [
+      {
+        id: 'map',
+        type: 'map',
+        map: 'world',
+        top: '10%',
+        bottom: '25%',
+        left: 10,
+        itemStyle: {
+          normal: {
+            areaColor: '#323c48',
+            borderColor: '#404a59',
+          },
+          emphasis: {
+            label: { show: true },
+            areaColor: 'rgba(255,255,255, 0.5)',
+          },
+        },
+        data: [],
+      },
+      {
+        id: 'bar',
+        type: 'bar',
+        tooltip: { show: false },
+        label: {
+          normal: {
+            show: true,
+            position: 'right',
+            textStyle: { color: '#ddd' },
+          },
+        },
+        data: [],
+      },
+      {
+        id: 'pie',
+        type: 'pie',
+        radius: ['8%', '20%'],
+        center: ['75%', '85%'],
+        roseType: 'radius',
+        tooltip: {
+          formatter: '{b} {d}%',
+        },
+        data: [],
         label: {
           normal: {
             textStyle: { color: '#ddd' },
           },
-          emphasis: {
-            textStyle: { color: '#fff' },
-          },
         },
-        symbol: 'none',
-        lineStyle: { color: '#555' },
-        checkpointStyle: {
-          color: '#bbb',
-          borderColor: '#777',
-          borderWidth: 1,
-        },
-        controlStyle: {
-          showNextBtn: false,
-          showPrevBtn: false,
+        labelLine: {
           normal: {
-            color: '#666',
-            borderColor: '#666',
-          },
-          emphasis: {
-            color: '#aaa',
-            borderColor: '#aaa',
+            lineStyle: { color: '#ddd' },
           },
         },
-        data: timelineData.map((ele) => ele.time),
-        // 收敛到 v5 官方 timeline 类型：遗留键名（normal/emphasis 嵌套等）由运行时兼容
-      } as echarts.TimelineComponentOption,
-      tooltip: {
-        formatter: function (params: unknown) {
-          const p = params as { data?: { value: (string | number)[] } }
-          if (p.data && 'value' in p.data) {
-            return p.data.value[2] + ': ' + p.data.value[0]
-          }
-          return ''
+        itemStyle: {
+          normal: {
+            borderColor: 'rgba(0,0,0,0.3)',
+            borderWidth: 1,
+          },
         },
       },
-      grid: {
-        left: '12%',
-        right: '45%',
-        top: '70%',
-        bottom: 20,
+    ],
+  },
+  options: [] as echarts.EChartsCoreOption[],
+}
+
+for (let i = 0; i < timelineData.length; i++) {
+  const data = timelineData[i].data
+  let restPercent = 100
+  let restValue = 0
+  data.forEach((ele) => {
+    restPercent = restPercent - (ele.value[1] as number)
+  })
+  restValue = (data[0].value[0] as number) * (restPercent / (data[0].value[1] as number))
+
+  const opt: echarts.EChartsCoreOption = {
+    visualMap: [
+      {
+        dimension: 0,
+        left: 10,
+        itemWidth: 12,
+        min: data[9].value[0] as number,
+        max: data[0].value[0] as number,
+        text: ['High', 'Low'],
+        textStyle: { color: '#ddd' },
+        inRange: {
+          color: ['lightskyblue', 'yellow', 'orangered', 'red'],
+        },
       },
-      xAxis: {},
-      yAxis: {},
-      series: [
-        {
-          id: 'map',
-          type: 'map',
-          map: 'world',
-          top: '10%',
-          bottom: '25%',
-          left: 10,
-          itemStyle: {
-            normal: {
-              areaColor: '#323c48',
-              borderColor: '#404a59',
-            },
-            emphasis: {
-              label: { show: true },
-              areaColor: 'rgba(255,255,255, 0.5)',
-            },
-          },
-          data: [],
-        },
-        {
-          id: 'bar',
-          type: 'bar',
-          tooltip: { show: false },
-          label: {
-            normal: {
-              show: true,
-              position: 'right',
-              textStyle: { color: '#ddd' },
-            },
-          },
-          data: [],
-        },
-        {
-          id: 'pie',
-          type: 'pie',
-          radius: ['8%', '20%'],
-          center: ['75%', '85%'],
-          roseType: 'radius',
-          tooltip: {
-            formatter: '{b} {d}%',
-          },
-          data: [],
-          label: {
-            normal: {
-              textStyle: { color: '#ddd' },
-            },
-          },
-          labelLine: {
-            normal: {
-              lineStyle: { color: '#ddd' },
-            },
-          },
-          itemStyle: {
-            normal: {
-              borderColor: 'rgba(0,0,0,0.3)',
-              borderWidth: 1,
-            },
-          },
-        },
-      ],
+    ],
+    xAxis: {
+      type: 'value',
+      boundaryGap: [0, 0.1],
+      axisLabel: { show: false },
     },
-    options: [] as echarts.EChartsCoreOption[],
-  }
-
-  for (let i = 0; i < timelineData.length; i++) {
-    const data = timelineData[i].data
-    let restPercent = 100
-    let restValue = 0
-    data.forEach((ele) => {
-      restPercent = restPercent - (ele.value[1] as number)
-    })
-    restValue = (data[0].value[0] as number) * (restPercent / (data[0].value[1] as number))
-
-    const opt: echarts.EChartsCoreOption = {
-      visualMap: [
-        {
-          dimension: 0,
-          left: 10,
-          itemWidth: 12,
-          min: data[9].value[0] as number,
-          max: data[0].value[0] as number,
-          text: ['High', 'Low'],
-          textStyle: { color: '#ddd' },
-          inRange: {
-            color: ['lightskyblue', 'yellow', 'orangered', 'red'],
-          },
-        },
-      ],
-      xAxis: {
-        type: 'value',
-        boundaryGap: [0, 0.1],
-        axisLabel: { show: false },
+    yAxis: {
+      type: 'category',
+      axisLabel: {
+        textStyle: { color: '#ddd' },
       },
-      yAxis: {
-        type: 'category',
-        axisLabel: {
-          textStyle: { color: '#ddd' },
-        },
-        data: data.map((ele) => ele.value[2] as string).reverse(),
+      data: data.map((ele) => ele.value[2] as string).reverse(),
+    },
+    series: [
+      {
+        id: 'map',
+        data: data as unknown as echarts.SeriesOption['data'],
       },
-      series: [
-        {
-          id: 'map',
-          data: data as unknown as echarts.SeriesOption['data'],
-        },
-        {
-          id: 'bar',
-          data: data.map((ele) => ele.value[0]).sort((a, b) => (a as number) - (b as number)),
-        },
-        {
-          id: 'pie',
-          data: [
-            ...data.map((ele) => ({
-              name: ele.value[2] as string,
-              value: ele.value,
-            })),
-            { name: '其他国家', value: restValue },
-          ] as unknown as echarts.SeriesOption['data'],
-        },
-      ],
-    }
-    ;(option.options as echarts.EChartsCoreOption[]).push(opt)
+      {
+        id: 'bar',
+        data: data.map((ele) => ele.value[0]).sort((a, b) => (a as number) - (b as number)),
+      },
+      {
+        id: 'pie',
+        data: [
+          ...data.map((ele) => ({
+            name: ele.value[2] as string,
+            value: ele.value,
+          })),
+          { name: '其他国家', value: restValue },
+        ] as unknown as echarts.SeriesOption['data'],
+      },
+    ],
   }
-
-  chartInstance.setOption(option)
-
-  handleResize = () => chartInstance?.resize()
-  window.addEventListener('resize', handleResize)
-})
+  ;(option.options as echarts.EChartsCoreOption[]).push(opt)
+}
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart class="w-full h-full" :option="option" autoresize />
 </template>
