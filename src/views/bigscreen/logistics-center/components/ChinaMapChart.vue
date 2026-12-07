@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import * as echarts from 'echarts'
-import chinaGeoJson from '@/assets/geo/china.json'
+import type { SeriesOption } from 'echarts'
+import { registerChinaMap } from '@/utils/register-china-map'
 
 interface GeoCoordMap {
   [key: string]: [number, number]
@@ -18,7 +18,7 @@ const props = defineProps<{
   geoCoordMap: GeoCoordMap
 }>()
 
-echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
+registerChinaMap()
 
 const planePath = 'pin'
 
@@ -72,7 +72,7 @@ function formtVData(geoData: GeoCoordMap, data: GeoCoordItem[], srcNam: string) 
 }
 
 const option = computed(() => {
-  const sData: echarts.SeriesOption[] = []
+  const sData: SeriesOption[] = []
 
   if (props.type === 2) {
     sData.push({

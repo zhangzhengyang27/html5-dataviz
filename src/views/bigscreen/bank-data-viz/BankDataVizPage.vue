@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, defineComponent, h, computed } from 'vue'
-import * as echarts from 'echarts'
-import chinaGeoJson from '@/assets/geo/china.json'
+import { registerChinaMap } from '@/utils/register-china-map'
 import { VChart } from '@/utils/v-chart'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
@@ -136,7 +135,7 @@ const mapData = [
 // 图表注册与通用包装
 // ==========================================
 
-echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
+registerChinaMap()
 
 function defineChart(option: Record<string, unknown>) {
   return defineComponent({

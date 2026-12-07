@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import * as echarts from 'echarts'
-import chinaJson from '@/assets/geo/china.json'
+import { registerChinaMap } from '@/utils/register-china-map'
 
 const geoCoordMap: Record<string, number[]> = {
   上海: [121.4648, 31.2891],
@@ -131,7 +130,7 @@ function generateMapData() {
   return mapData
 }
 
-echarts.registerMap('china', chinaJson as Parameters<typeof echarts.registerMap>[1])
+registerChinaMap()
 
 const mapData = generateMapData()
 

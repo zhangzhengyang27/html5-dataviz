@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import chinaGeoJson from '@/assets/geo/china.json'
-import * as echarts from 'echarts'
+import { registerChinaMap } from '@/utils/register-china-map'
 
-echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
+registerChinaMap()
 
 // 城市数据
 const cityData = [
@@ -39,73 +38,73 @@ const cityData = [
 ]
 
 const option = {
-    tooltip: {
-      trigger: 'item',
+  tooltip: {
+    trigger: 'item',
+  },
+  geo: {
+    map: 'china',
+    label: {
+      emphasis: { show: false },
     },
-    geo: {
-      map: 'china',
+    roam: false,
+    itemStyle: {
+      normal: {
+        areaColor: '#4c60ff',
+        borderColor: '#000f4c',
+      },
+      emphasis: {
+        areaColor: '#293fff',
+      },
+    },
+  },
+  series: [
+    {
+      name: '报警数量',
+      type: 'scatter',
+      coordinateSystem: 'geo',
+      data: cityData.map((item) => ({
+        name: item.name,
+        value: [item.value, item.value],
+      })),
+      symbolSize: (val: number[]) => (val[2] || 10) / 20,
       label: {
-        emphasis: { show: false },
-      },
-      roam: false,
-      itemStyle: {
         normal: {
-          areaColor: '#4c60ff',
-          borderColor: '#000f4c',
+          formatter: '{b}',
+          position: 'right',
+          show: false,
         },
-        emphasis: {
-          areaColor: '#293fff',
-        },
+        emphasis: { show: true },
+      },
+      itemStyle: {
+        normal: { color: '#ecf500' },
       },
     },
-    series: [
-      {
-        name: '报警数量',
-        type: 'scatter',
-        coordinateSystem: 'geo',
-        data: cityData.map((item) => ({
+    {
+      name: 'Top 5',
+      type: 'effectScatter',
+      coordinateSystem: 'geo',
+      data: cityData
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 5)
+        .map((item) => ({
           name: item.name,
           value: [item.value, item.value],
         })),
-        symbolSize: (val: number[]) => (val[2] || 10) / 20,
-        label: {
-          normal: {
-            formatter: '{b}',
-            position: 'right',
-            show: false,
-          },
-          emphasis: { show: true },
-        },
-        itemStyle: {
-          normal: { color: '#ecf500' },
+      symbolSize: (val: number[]) => (val[2] || 10) / 10,
+      showEffectOn: 'render',
+      rippleEffect: { brushType: 'stroke' },
+      hoverAnimation: true,
+      itemStyle: {
+        normal: {
+          color: '#f75749',
+          shadowBlur: 10,
+          shadowColor: '#333',
         },
       },
-      {
-        name: 'Top 5',
-        type: 'effectScatter',
-        coordinateSystem: 'geo',
-        data: cityData
-          .sort((a, b) => b.value - a.value)
-          .slice(0, 5)
-          .map((item) => ({
-            name: item.name,
-            value: [item.value, item.value],
-          })),
-        symbolSize: (val: number[]) => (val[2] || 10) / 10,
-        showEffectOn: 'render',
-        rippleEffect: { brushType: 'stroke' },
-        hoverAnimation: true,
-        itemStyle: {
-          normal: {
-            color: '#f75749',
-            shadowBlur: 10,
-            shadowColor: '#333',
-          },
-        },
-        zlevel: 1,
-      },
-    ],
-  }
+      zlevel: 1,
+    },
+  ],
+}
 </script>
 
 <template>

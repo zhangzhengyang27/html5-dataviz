@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import * as echarts from 'echarts'
-import chinaGeoJson from '@/assets/geo/china.json'
+import { registerChinaMap } from '@/utils/register-china-map'
 import mapData from '../data/map.json'
 
 interface MapItem {
@@ -10,7 +9,7 @@ interface MapItem {
 
 const allData = mapData as MapItem[]
 
-echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
+registerChinaMap()
 
 const legendArr = allData.map((item) => item.name)
 const seriesArr = allData.map((item) => ({
