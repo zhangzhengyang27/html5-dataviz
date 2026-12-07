@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick, defineComponent, h } from 'vue'
+import { ref, onMounted, onUnmounted, defineComponent, h, computed } from 'vue'
 import * as echarts from 'echarts'
+import chinaGeoJson from '@/assets/geo/china.json'
+import { VChart } from '@/utils/v-chart'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
@@ -131,31 +133,16 @@ const mapData = [
 ]
 
 // ==========================================
-// ECharts 初始化工具函数
+// 图表注册与通用包装
 // ==========================================
 
-function useChart(elRef: () => HTMLDivElement | null, initFn: (chart: echarts.ECharts) => void) {
-  let chartInstance: echarts.ECharts | null = null
-  let handleResize: (() => void) | null = null
+echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
 
-  onMounted(async () => {
-    const chinaGeoJson = await import('@/assets/geo/china.json')
-    echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
-
-    nextTick(() => {
-      const el = elRef()
-      if (!el) return
-      chartInstance = echarts.init(el)
-      initFn(chartInstance)
-      handleResize = () => chartInstance?.resize()
-      window.addEventListener('resize', handleResize)
-    })
-  })
-
-  onUnmounted(() => {
-    if (handleResize) window.removeEventListener('resize', handleResize)
-    chartInstance?.dispose()
-    chartInstance = null
+function defineChart(option: Record<string, unknown>) {
+  return defineComponent({
+    setup() {
+      return () => h(VChart, { class: 'w-full h-full', option, autoresize: true })
+    },
   })
 }
 
@@ -164,458 +151,349 @@ function useChart(elRef: () => HTMLDivElement | null, initFn: (chart: echarts.EC
 // ==========================================
 
 // 1. 水平柱状图
-const HorizontalBarChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: { text: '基金投资', left: 'left', textStyle: { fontSize: 12, color: '#fff' } },
-          tooltip: { trigger: 'item', formatter: '{b}: {c} 亿元' },
-          grid: { left: '5%', bottom: '2%', containLabel: true },
-          xAxis: {
-            name: '亿元',
-            type: 'value',
-            min: 0,
-            max: 100,
-            nameTextStyle: { color: '#3690be' },
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.8)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          yAxis: {
-            type: 'category',
-            data: horizontalBarData.yAxis,
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.8)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          series: [{ type: 'bar', label: { show: true }, data: horizontalBarData.series }],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const HorizontalBarChart = defineChart({
+  title: { text: '基金投资', left: 'left', textStyle: { fontSize: 12, color: '#fff' } },
+  tooltip: { trigger: 'item', formatter: '{b}: {c} 亿元' },
+  grid: { left: '5%', bottom: '2%', containLabel: true },
+  xAxis: {
+    name: '亿元',
+    type: 'value',
+    min: 0,
+    max: 100,
+    nameTextStyle: { color: '#3690be' },
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.8)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
   },
+  yAxis: {
+    type: 'category',
+    data: horizontalBarData.yAxis,
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.8)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  series: [{ type: 'bar', label: { show: true }, data: horizontalBarData.series }],
 })
 
 // 2. 漏斗图
-const FunnelChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: {
-            text: '基金投资项目评级分析',
-            left: 'left',
-            textStyle: { fontSize: 12, color: '#fff' },
-          },
-          tooltip: { trigger: 'item', formatter: '{b} : {c}' },
-          series: [
-            {
-              type: 'funnel',
-              left: '15%',
-              top: '20%',
-              width: '55%',
-              height: '65%',
-              sort: 'ascending',
-              label: { position: 'right', color: 'rgba(255,255,255,.8)' },
-              data: funnelData,
-            },
-          ],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const FunnelChart = defineChart({
+  title: {
+    text: '基金投资项目评级分析',
+    left: 'left',
+    textStyle: { fontSize: 12, color: '#fff' },
   },
+  tooltip: { trigger: 'item', formatter: '{b} : {c}' },
+  series: [
+    {
+      type: 'funnel',
+      left: '15%',
+      top: '20%',
+      width: '55%',
+      height: '65%',
+      sort: 'ascending',
+      label: { position: 'right', color: 'rgba(255,255,255,.8)' },
+      data: funnelData,
+    },
+  ],
 })
 
 // 3. 饼图
-const PieSourceChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: {
-            text: '风险监测预警-经营风险',
-            left: 'center',
-            top: 0,
-            textStyle: { fontSize: 12, color: '#fff' },
-          },
-          tooltip: { trigger: 'item', formatter: '{a} <br/>{b} : {c} ({d}%)' },
-          legend: {
-            top: '75%',
-            itemWidth: 10,
-            itemHeight: 10,
-            textStyle: { color: 'rgba(255,255,255,.5)' },
-          },
-          series: [
-            {
-              type: 'pie',
-              radius: '50%',
-              center: ['50%', '40%'],
-              label: { show: false },
-              data: pieSourceData,
-              emphasis: {
-                itemStyle: { shadowBlur: 10, shadowOffsetX: 0, shadowColor: 'rgba(0,0,0,.5)' },
-              },
-            },
-          ],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const PieSourceChart = defineChart({
+  title: {
+    text: '风险监测预警-经营风险',
+    left: 'center',
+    top: 0,
+    textStyle: { fontSize: 12, color: '#fff' },
   },
+  tooltip: { trigger: 'item', formatter: '{a} <br/>{b} : {c} ({d}%)' },
+  legend: {
+    top: '75%',
+    itemWidth: 10,
+    itemHeight: 10,
+    textStyle: { color: 'rgba(255,255,255,.5)' },
+  },
+  series: [
+    {
+      type: 'pie',
+      radius: '50%',
+      center: ['50%', '40%'],
+      label: { show: false },
+      data: pieSourceData,
+      emphasis: {
+        itemStyle: { shadowBlur: 10, shadowOffsetX: 0, shadowColor: 'rgba(0,0,0,.5)' },
+      },
+    },
+  ],
 })
 
 // 4. 玫瑰图
-const PieRoseChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: {
-            text: '风险监测预警-负债企业分析',
-            left: 'left',
-            textStyle: { fontSize: 12, color: '#fff' },
-          },
-          tooltip: { trigger: 'item', formatter: '{a} <br/>{b} : {c} ({d}%)' },
-          legend: {
-            orient: 'vertical',
-            top: '75%',
-            itemWidth: 10,
-            itemHeight: 10,
-            textStyle: { color: 'rgba(255,255,255,.5)' },
-          },
-          series: [
-            {
-              type: 'pie',
-              roseType: 'radius',
-              radius: ['5%', '50%'],
-              center: ['50%', '40%'],
-              label: { show: false },
-              data: pieRoseData,
-              emphasis: {
-                itemStyle: { shadowBlur: 10, shadowOffsetX: 0, shadowColor: 'rgba(0,0,0,.5)' },
-              },
-            },
-          ],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const PieRoseChart = defineChart({
+  title: {
+    text: '风险监测预警-负债企业分析',
+    left: 'left',
+    textStyle: { fontSize: 12, color: '#fff' },
   },
+  tooltip: { trigger: 'item', formatter: '{a} <br/>{b} : {c} ({d}%)' },
+  legend: {
+    orient: 'vertical',
+    top: '75%',
+    itemWidth: 10,
+    itemHeight: 10,
+    textStyle: { color: 'rgba(255,255,255,.5)' },
+  },
+  series: [
+    {
+      type: 'pie',
+      roseType: 'radius',
+      radius: ['5%', '50%'],
+      center: ['50%', '40%'],
+      label: { show: false },
+      data: pieRoseData,
+      emphasis: {
+        itemStyle: { shadowBlur: 10, shadowOffsetX: 0, shadowColor: 'rgba(0,0,0,.5)' },
+      },
+    },
+  ],
 })
 
 // 5. 折线图（visualMap）
-const LineVisualMapChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: {
-            text: '股票市值实时监测',
-            left: 'left',
-            textStyle: { fontSize: 12, color: '#fff' },
-          },
-          tooltip: { trigger: 'item', formatter: '{a} <br/>{b}: {c} ({d}%)' },
-          grid: { left: '3%', right: '3%', bottom: '3%', top: '25%', containLabel: true },
-          xAxis: {
-            name: '名称',
-            type: 'category',
-            data: lineVisualMapData.map((d) => d.name),
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          yAxis: {
-            name: '亿元',
-            type: 'value',
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          visualMap: {
-            top: 'top',
-            left: 'right',
-            textStyle: { color: 'rgba(255,255,255,.8)' },
-            pieces: [
-              { gt: 0, lte: 100, color: '#FF0000' },
-              { gt: 100, lte: 800, color: '#FFA500' },
-              { gt: 800, lte: 900, color: '#2E8B57' },
-            ],
-          },
-          series: [
-            {
-              name: '年龄分布',
-              type: 'line',
-              markPoint: {
-                data: [
-                  { type: 'max', name: 'Max' },
-                  { type: 'min', name: 'Min' },
-                ],
-              },
-              markLine: { data: [{ type: 'average', name: 'Avg' }] },
-              data: lineVisualMapData.map((d) => d.value),
-            },
-          ],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const LineVisualMapChart = defineChart({
+  title: {
+    text: '股票市值实时监测',
+    left: 'left',
+    textStyle: { fontSize: 12, color: '#fff' },
   },
+  tooltip: { trigger: 'item', formatter: '{a} <br/>{b}: {c} ({d}%)' },
+  grid: { left: '3%', right: '3%', bottom: '3%', top: '25%', containLabel: true },
+  xAxis: {
+    name: '名称',
+    type: 'category',
+    data: lineVisualMapData.map((d) => d.name),
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  yAxis: {
+    name: '亿元',
+    type: 'value',
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  visualMap: {
+    top: 'top',
+    left: 'right',
+    textStyle: { color: 'rgba(255,255,255,.8)' },
+    pieces: [
+      { gt: 0, lte: 100, color: '#FF0000' },
+      { gt: 100, lte: 800, color: '#FFA500' },
+      { gt: 800, lte: 900, color: '#2E8B57' },
+    ],
+  },
+  series: [
+    {
+      name: '年龄分布',
+      type: 'line',
+      markPoint: {
+        data: [
+          { type: 'max', name: 'Max' },
+          { type: 'min', name: 'Min' },
+        ],
+      },
+      markLine: { data: [{ type: 'average', name: 'Avg' }] },
+      data: lineVisualMapData.map((d) => d.value),
+    },
+  ],
 })
 
 // 6. 柱状图（ROA）
-const BarROAChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: { text: '决策运行监督', left: 'left', textStyle: { fontSize: 12, color: '#fff' } },
-          tooltip: { trigger: 'item', formatter: '{b}: {c}' },
-          grid: { left: '3%', right: '4%', bottom: '10%', top: '30%', containLabel: true },
-          xAxis: {
-            name: '名称',
-            type: 'category',
-            data: barROAData.xAxis,
-            nameTextStyle: { color: 'rgba(255,255,255,.8)' },
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          yAxis: {
-            name: '数量（个）',
-            type: 'value',
-            nameTextStyle: { color: 'rgba(255,255,255,.8)' },
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          series: [
-            {
-              type: 'bar',
-              showBackground: true,
-              backgroundStyle: { color: 'rgba(180,180,180,0.2)' },
-              data: barROAData.series,
-            },
-          ],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const BarROAChart = defineChart({
+  title: { text: '决策运行监督', left: 'left', textStyle: { fontSize: 12, color: '#fff' } },
+  tooltip: { trigger: 'item', formatter: '{b}: {c}' },
+  grid: { left: '3%', right: '4%', bottom: '10%', top: '30%', containLabel: true },
+  xAxis: {
+    name: '名称',
+    type: 'category',
+    data: barROAData.xAxis,
+    nameTextStyle: { color: 'rgba(255,255,255,.8)' },
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
   },
+  yAxis: {
+    name: '数量（个）',
+    type: 'value',
+    nameTextStyle: { color: 'rgba(255,255,255,.8)' },
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  series: [
+    {
+      type: 'bar',
+      showBackground: true,
+      backgroundStyle: { color: 'rgba(180,180,180,0.2)' },
+      data: barROAData.series,
+    },
+  ],
 })
 
 // 7. 面积图
-const LineAreaChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: { text: '股权运作', left: 'left', textStyle: { fontSize: 12, color: '#fff' } },
-          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          grid: { left: '3%', right: '3%', bottom: '3%', top: '25%', containLabel: true },
-          xAxis: {
-            type: 'category',
-            boundaryGap: false,
-            data: lineAreaData.xAxis,
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          yAxis: {
-            type: 'value',
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          series: [{ data: lineAreaData.series, type: 'line', areaStyle: {} }],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const LineAreaChart = defineChart({
+  title: { text: '股权运作', left: 'left', textStyle: { fontSize: 12, color: '#fff' } },
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: '3%', right: '3%', bottom: '3%', top: '25%', containLabel: true },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    data: lineAreaData.xAxis,
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
   },
+  yAxis: {
+    type: 'value',
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  series: [{ data: lineAreaData.series, type: 'line', areaStyle: {} }],
 })
 
 // 8. 堆叠柱状图
-const BarStackedChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: {
-            text: '资本监管-产权',
-            left: 'left',
-            textStyle: { fontSize: 12, color: '#fff' },
-          },
-          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-          legend: { data: barStackedLegend, textStyle: { color: 'rgba(255,255,255,.8)' } },
-          grid: { left: '3%', right: '4%', top: '35%', bottom: '10%', containLabel: true },
-          xAxis: {
-            type: 'value',
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          yAxis: {
-            type: 'category',
-            data: barStackedCategories,
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          series: barStackedLegend.map((name, i) => ({
-            name,
-            type: 'bar' as const,
-            stack: 'total',
-            label: { show: true },
-            emphasis: { focus: 'series' as const },
-            data: barStackedData[i],
-          })),
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const BarStackedChart = defineChart({
+  title: {
+    text: '资本监管-产权',
+    left: 'left',
+    textStyle: { fontSize: 12, color: '#fff' },
   },
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: barStackedLegend, textStyle: { color: 'rgba(255,255,255,.8)' } },
+  grid: { left: '3%', right: '4%', top: '35%', bottom: '10%', containLabel: true },
+  xAxis: {
+    type: 'value',
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  yAxis: {
+    type: 'category',
+    data: barStackedCategories,
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  series: barStackedLegend.map((name, i) => ({
+    name,
+    type: 'bar' as const,
+    stack: 'total',
+    label: { show: true },
+    emphasis: { focus: 'series' as const },
+    data: barStackedData[i],
+  })),
 })
 
 // 9. 标记线柱状图
-const BarMarkLineChart = defineComponent({
-  setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          title: {
-            text: '风险监测预警-投资风险',
-            left: 'left',
-            textStyle: { fontSize: 12, color: '#fff' },
-          },
-          tooltip: { trigger: 'item', formatter: '{a} <br/>{b}: {c} ({d}%)' },
-          grid: { left: '3%', right: '15%', bottom: '3%', top: '30%', containLabel: true },
-          xAxis: {
-            type: 'category',
-            data: barMarkLineData.map((d) => d.name),
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          yAxis: {
-            type: 'value',
-            axisLabel: { color: 'rgba(255,255,255,.8)' },
-            axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
-            splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
-          },
-          series: [
-            {
-              name: '年龄分布',
-              type: 'bar',
-              markLine: {
-                silent: true,
-                lineStyle: { color: 'red' },
-                label: { color: 'rgba(255,255,255,.8)' },
-                data: [{ yAxis: 4000 }, { yAxis: 5000 }],
-              },
-              data: barMarkLineData,
-            },
-          ],
-        })
-      }
-    )
-    return () => h('div', { ref: chartRef, class: 'w-full h-full' })
+const BarMarkLineChart = defineChart({
+  title: {
+    text: '风险监测预警-投资风险',
+    left: 'left',
+    textStyle: { fontSize: 12, color: '#fff' },
   },
+  tooltip: { trigger: 'item', formatter: '{a} <br/>{b}: {c} ({d}%)' },
+  grid: { left: '3%', right: '15%', bottom: '3%', top: '30%', containLabel: true },
+  xAxis: {
+    type: 'category',
+    data: barMarkLineData.map((d) => d.name),
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  yAxis: {
+    type: 'value',
+    axisLabel: { color: 'rgba(255,255,255,.8)' },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,.2)' } },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,.1)' } },
+  },
+  series: [
+    {
+      name: '年龄分布',
+      type: 'bar',
+      markLine: {
+        silent: true,
+        lineStyle: { color: 'red' },
+        label: { color: 'rgba(255,255,255,.8)' },
+        data: [{ yAxis: 4000 }, { yAxis: 5000 }],
+      },
+      data: barMarkLineData,
+    },
+  ],
 })
 
 // 10. 中国地图
 const ChinaMapChart = defineComponent({
   setup() {
-    const chartRef = ref<HTMLDivElement | null>(null)
     const currentSection = ref<'confirmAdd' | 'confirm' | 'nowConfirm'>('confirm')
+    const sectionNames = { confirmAdd: '新增金额', confirm: '累计金额', nowConfirm: '现有金额' }
 
     function getMapData(section: 'confirmAdd' | 'confirm' | 'nowConfirm') {
       return mapData.map((item) => ({ name: item.name, value: item[section] }))
     }
 
-    useChart(
-      () => chartRef.value,
-      (chart) => {
-        chart.setOption({
-          tooltip: {
-            trigger: 'item',
-            formatter: (params: unknown) => {
-              const p = params as { seriesName: string; name: string; value: number }
-              return `${p.seriesName}<br>${p.name} : ${p.value}万`
-            },
+    const option = computed(() => ({
+      tooltip: {
+        trigger: 'item',
+        formatter: (params: unknown) => {
+          const p = params as { seriesName: string; name: string; value: number }
+          return `${p.seriesName}<br>${p.name} : ${p.value}万`
+        },
+      },
+      visualMap: {
+        type: 'piecewise',
+        splitNumber: 5,
+        pieces: [
+          { gt: 10000 },
+          { gt: 1000, lte: 9999 },
+          { gt: 500, lte: 999 },
+          { gt: 100, lte: 499 },
+          { gt: 10, lte: 99 },
+          { gt: 1, lte: 9 },
+          { lte: 0 },
+        ],
+        textStyle: { color: '#fff' },
+        top: 'bottom',
+      },
+      geo: [
+        {
+          map: 'china',
+          layoutCenter: ['50%', '50%'],
+          zoom: 1,
+          roam: true,
+          layoutSize: '100%',
+          selectedMode: 'single',
+          label: { emphasis: { show: false } },
+          itemStyle: {
+            shadowColor: 'black',
+            shadowBlur: 10,
+            shadowOffsetX: 2,
+            shadowOffsetY: 2,
           },
-          visualMap: {
-            type: 'piecewise',
-            splitNumber: 5,
-            pieces: [
-              { gt: 10000 },
-              { gt: 1000, lte: 9999 },
-              { gt: 500, lte: 999 },
-              { gt: 100, lte: 499 },
-              { gt: 10, lte: 99 },
-              { gt: 1, lte: 9 },
-              { lte: 0 },
-            ],
-            textStyle: { color: '#fff' },
-            top: 'bottom',
-          },
-          geo: [
-            {
-              map: 'china',
-              layoutCenter: ['50%', '50%'],
-              zoom: 1,
-              roam: true,
-              layoutSize: '100%',
-              selectedMode: 'single',
-              label: { emphasis: { show: false } },
-              itemStyle: {
-                shadowColor: 'black',
-                shadowBlur: 10,
-                shadowOffsetX: 2,
-                shadowOffsetY: 2,
-              },
-              emphasis: { itemStyle: { borderWidth: 3, borderColor: 'purple' } },
-            },
-          ],
-          series: {
-            name: '累计金额',
-            type: 'map',
-            coordinateSystem: 'geo',
-            geoIndex: 0,
-            zoom: 1.2,
-            roam: true,
-            data: getMapData('confirm'),
-          },
-        })
-      }
-    )
+          emphasis: { itemStyle: { borderWidth: 3, borderColor: 'purple' } },
+        },
+      ],
+      series: {
+        name: sectionNames[currentSection.value],
+        type: 'map',
+        coordinateSystem: 'geo',
+        geoIndex: 0,
+        zoom: 1.2,
+        roam: true,
+        data: getMapData(currentSection.value),
+      },
+    }))
 
     function updateMap(section: 'confirmAdd' | 'confirm' | 'nowConfirm') {
       currentSection.value = section
-      const names = { confirmAdd: '新增金额', confirm: '累计金额', nowConfirm: '现有金额' }
-      chartRef.value &&
-        echarts.getInstanceByDom(chartRef.value)?.setOption({
-          series: { name: names[section], data: getMapData(section) },
-        })
     }
 
     return () =>
@@ -658,7 +536,7 @@ const ChinaMapChart = defineComponent({
             '现有金额'
           ),
         ]),
-        h('div', { ref: chartRef, class: 'flex-1 min-h-0' }),
+        h(VChart, { class: 'flex-1 min-h-0', option: option.value, autoresize: true }),
       ])
   },
 })
