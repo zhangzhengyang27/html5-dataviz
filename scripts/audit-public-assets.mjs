@@ -31,8 +31,6 @@ const OUT_LIST = process.argv.includes('--list')
 // 运行时按变量拼路径、静态分析无法证伪的目录：只报告，不建议自动删除
 const DYNAMIC_PREFIXES = [
   'external-examples/3d-file-server/map/', // {z}/{x}/{y}.png 瓦片金字塔
-  'echarts-data/data/asset/data/links-ny/', // links_ny_${idx}.bin
-  'echarts-data/data/asset/data/gps/', // gps_${idx}.bin
   'map-geojson/', // ${regionCode}.json
   'threejs-official/fonts/', // 字体切换器按 fontName 拼接文件名
   'threejs-official/models/3mf/', // 3MF 示例按 GUI 选项拼 asset + '.3mf'
@@ -40,7 +38,16 @@ const DYNAMIC_PREFIXES = [
   'threejs-official/models/fbx/', // FBX 模型通过目录 + 名称加载，贴图可能被二进制内部引用
 ]
 // 站点策略文件：即使没有字面量引用也必须保留
-const KEEP_FILES = new Set(['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'og-cover.png', 'robots.txt'])
+const KEEP_FILES = new Set([
+  'favicon.ico',
+  'favicon.svg',
+  'apple-touch-icon.png',
+  'og-cover.png',
+  'robots.txt',
+  // 许可与署名文件：无代码引用属预期
+  'fonts/NOTICE.md',
+  'threejs-official/models/gltf/LeePerrySmith/LeePerrySmith_License.txt',
+])
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

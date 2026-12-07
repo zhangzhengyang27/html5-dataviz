@@ -52,10 +52,8 @@ function chartRoute(item: CollectionItem) {
   if (item.library === 'cesium') {
     return { name: 'ChartExampleDetailCesium', params: { id: item.id } }
   }
-  return {
-    name: 'ChartExampleDetail',
-    params: { library: item.library, id: item.id },
-  }
+  // 通用详情路由已随 echarts/antv 示例下架移除：未知库退回该库的列表页，不让路由解析抛错
+  return { name: 'ChartLibrary', params: { library: item.library } }
 }
 
 async function hydrate(target: Collection | undefined): Promise<void> {

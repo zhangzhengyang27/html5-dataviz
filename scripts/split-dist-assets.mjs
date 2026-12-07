@@ -39,7 +39,6 @@ const HEAVY_DIRS = [
   'threejs-official',
   'external-examples',
   'three-project',
-  'echarts-data',
   'graphics',
   'sc-datav',
   'map-geojson',

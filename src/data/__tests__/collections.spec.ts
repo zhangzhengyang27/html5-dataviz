@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { COLLECTIONS } from '../collections'
 import { bigscreenList } from '@/config/bigscreenData'
 
-const LIBRARIES = ['echarts', 'antv', 'three', 'webgl', 'cesium'] as const
+const LIBRARIES = ['three', 'webgl', 'cesium'] as const
 
 function loadLibrary(library: string): Array<{ id: string; title: string }> {
   const file = resolve(process.cwd(), 'src/data/charts', `${library}.json`)
@@ -17,10 +17,17 @@ const chartIds = new Map<string, Set<string>>(
 const screenIds = new Set(bigscreenList.map((item) => item.id))
 
 describe('任务型集合数据', () => {
-  it('包含 6 个集合、40+ 个条目', () => {
-    expect(COLLECTIONS).toHaveLength(6)
+  it('包含 5 个集合、35+ 个条目', () => {
+    // 关系网络随 echarts/antv 示例下架删除：三个 3D 库里没有严格匹配的关系图示例
+    expect(COLLECTIONS.map((collection) => collection.id)).toEqual([
+      'monitoring',
+      'reporting',
+      'geo',
+      'three-d',
+      'learning',
+    ])
     const total = COLLECTIONS.reduce((sum, collection) => sum + collection.items.length, 0)
-    expect(total).toBeGreaterThanOrEqual(40)
+    expect(total).toBeGreaterThanOrEqual(35)
   })
 
   it('每个集合 6–8 个条目，且理由不为空', () => {
@@ -49,6 +56,20 @@ describe('任务型集合数据', () => {
             true
           )
         }
+      }
+    }
+  })
+
+  it('图表条目能经详情页同一条解析链找到本地组件', async () => {
+    // 详情页不读 JSON，而是经 useLocalExample 查本地 manifest 与 SFC 文件；
+    // 两边不一致时集合卡片能显示、点进去却是「未找到示例」
+    const { resolveLocalExample } = await import('@/composables/useLocalExample')
+    for (const collection of COLLECTIONS) {
+      for (const item of collection.items) {
+        if (item.type !== 'chart') continue
+        const found = await resolveLocalExample(item.library, item.id)
+        expect(found, `详情页无法解析 ${item.library}/${item.id}`).not.toBeNull()
+        expect(found?.source.length, `源码为空 ${item.library}/${item.id}`).toBeGreaterThan(0)
       }
     }
   })

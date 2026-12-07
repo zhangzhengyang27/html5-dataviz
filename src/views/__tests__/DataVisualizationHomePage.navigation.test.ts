@@ -7,15 +7,6 @@ import DataVisualizationHomePage from '../DataVisualizationHomePage.vue'
 vi.mock('@/components/common/AppIcon.vue', () => ({
   default: { name: 'AppIcon', template: '<i />' },
 }))
-vi.mock('@/components/common/CategoryChips.vue', () => ({
-  default: {
-    name: 'CategoryChips',
-    props: ['items', 'modelValue'],
-    emits: ['update:modelValue'],
-    template: '<div />',
-  },
-}))
-
 async function buildRouter(): Promise<Router> {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')
@@ -57,7 +48,7 @@ describe('首页模块卡导航', () => {
     }
   })
 
-  it('模块卡与 5 个图表库一一对应，跳转路径正确（大屏 + 5 库）', async () => {
+  it('模块卡与大屏 + 3 个图表库一一对应，跳转路径正确', async () => {
     const { pushSpy, wrapper, router } = await mountHome()
     const cards = wrapper.findAll('.home-card')
     const enabled = cards.filter((c) => c.attributes('aria-disabled') !== 'true')
@@ -68,14 +59,13 @@ describe('首页模块卡导航', () => {
       const target = pushSpy.mock.calls.at(-1)?.[0]
       pushedPaths.push(router.resolve(target!).path)
     }
-    // 数据驱动派生：大屏卡 + chartLibraries 全部 5 库（echarts/antv/three/webgl/cesium）
-    expect(pushedPaths).toEqual([
-      '/bigscreen',
-      '/charts/echarts',
-      '/charts/antv',
-      '/charts/three',
-      '/charts/webgl',
-      '/charts/cesium',
-    ])
+    // 数据驱动派生：大屏卡 + chartLibraries 全部 3 库（three/webgl/cesium）
+    expect(pushedPaths).toEqual(['/bigscreen', '/charts/three', '/charts/webgl', '/charts/cesium'])
+  })
+
+  it('Hero 统计：示例 835（three 四段 + webgl + cesium）、图表库 3', async () => {
+    const { wrapper } = await mountHome()
+    const values = wrapper.findAll('.home-hero__stats dd').map((dd) => dd.text())
+    expect(values).toEqual(['835', '3', '22'])
   })
 })

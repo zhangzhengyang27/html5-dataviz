@@ -26,7 +26,7 @@ import { cesiumCategoryOrder } from '@/chart-examples/cesium-manifest'
 import { threeCategoryOrder } from '@/chart-examples/three-manifest'
 import { getTrust, verifiedCount } from '@/data/trust'
 
-/** 库元数据：从共享注册表派生（导航下拉与本页单一真源） */
+/** 库元数据：从共享注册表派生（导航与本页单一真源） */
 const LIBRARY_META: Record<
   string,
   { name: string; title: string; description: string }
@@ -46,95 +46,6 @@ const DEFAULT_CATEGORY_ICON = 'apps'
 const mobileFilterOpen = ref(false)
 
 const CATEGORY_ICONS: Record<string, string> = {
-  折线图: 'show-chart',
-  柱状图: 'bar-chart',
-  饼图: 'pie-chart',
-  散点图: 'scatter-plot',
-  地图: 'public',
-  '3D 地图': 'pin-drop',
-  地球仪: 'public',
-  雷达图: 'radar',
-  K线图: 'candlestick-chart',
-  盒须图: 'inventory-2',
-  热力图: 'grid-3x3',
-  关系图: 'fork-right',
-  树图: 'account-tree',
-  矩形树图: 'apps',
-  旭日图: 'wb-sunny',
-  桑基图: 'swap-horiz',
-  漏斗图: 'filter-alt',
-  仪表盘: 'speed',
-  象形柱图: 'bar-chart',
-  主题河流图: 'water',
-  平行坐标: 'align-horizontal-left',
-  日历坐标: 'calendar-today',
-  数据集: 'storage',
-  自定义系列: 'draw',
-  动画: 'play-arrow',
-  交互: 'ads-click',
-  分析: 'search',
-  层级: 'layers',
-  标注: 'label',
-  文章: 'description',
-  '3D 柱状图': 'inventory-2',
-  '3D 曲面图': 'inventory-2',
-  '3D 散点图': 'adjust',
-  '3D 路径图': 'route',
-  '3D 折线图': 'show-chart',
-  '3D 地理坐标': 'public',
-  'GL 关系图': 'hub',
-  'GL 散点图': 'scatter-plot',
-  'GL 路径图': 'route',
-  粒子流图: 'auto-awesome',
-  图形组件: 'widgets',
-  和弦图: 'donut-large',
-  // ── AntV / G2Plot 分类图标（与 echarts 共用映射，超出部分在此补充） ──
-  案例: 'folder',
-  面积图: 'area-chart',
-  玫瑰图: 'local-florist',
-  gauge: 'speed',
-  venn: 'donut-large',
-  pattern: 'texture',
-  sunburst: 'wb-sunny',
-  'multi-view': 'grid-view',
-  'radial-bar': 'radar',
-  annotation: 'draw',
-  stock: 'candlestick-chart',
-  brush: 'brush',
-  facet: 'grid-on',
-  'word-cloud': 'cloud',
-  liquid: 'water-drop',
-  'column-line': 'stacked-bar-chart',
-  box: 'inventory-2',
-  basic: 'bar-chart',
-  通用: 'apps',
-  legend: 'legend-toggle',
-  sankey: 'swap-horiz',
-  'circle-packing': 'circle',
-  bullet: 'speed',
-  'tiny-area': 'timeline',
-  violin: 'graphic-eq',
-  association: 'hub',
-  'grouped-column-line': 'bar-chart',
-  'bidirectional-bar': 'swap-horiz',
-  'stacked-column-line': 'bar-chart',
-  'dual-line': 'show-chart',
-  waterfall: 'waterfall-chart',
-  histogram: 'bar-chart',
-  treemap: 'account-tree',
-  'custom-shape': 'draw',
-  'tiny-column': 'bar-chart',
-  'custom-pattern': 'texture',
-  chord: 'donut-large',
-  'tiny-line': 'show-chart',
-  'ring-progress': 'progress-activity',
-  progress: 'progress-activity',
-  'grouped-stacked-line': 'show-chart',
-  tooltip: 'info',
-  animation: 'play-arrow',
-  funnel: 'filter-alt',
-  radar: 'radar',
-  label: 'label',
   // ── webgl 语义分类（2026-10-07 分类归并，gen-webgl-registry.mjs NEW_CATEGORIES）──
   'WebGL 入门与绘制': 'draw',
   '矩阵变换与三维世界': 'view-in-ar',
@@ -196,9 +107,14 @@ let savedScrollPosition = 0
 const route = useRoute()
 const router = useRouter()
 
+// 列表页在 keep-alive 下常驻：进入详情路由后 route.params.library 为空，
+// library 会回落到默认库。此时组件已不在列表路由上，任何状态复位或 URL 改写
+// 都属于越权——曾把用户带进详情后抹掉 history.state 并清掉「只看已验证」筛选。
+const isListRoute = computed(() => route.name === 'ChartLibrary')
+
 const library = computed<string>(() => {
   const lib = route.params.library
-  return typeof lib === 'string' && lib ? lib : 'echarts'
+  return typeof lib === 'string' && lib ? lib : 'three'
 })
 
 // ─── three 库分区（示例 / WebGPU / 课程 / XR）───
@@ -260,6 +176,8 @@ const isValidLibrary = computed(() => !!LIBRARY_META[library.value])
 watch(
   meta,
   (value) => {
+    // 详情路由期间不抢 document.title（由详情页负责）
+    if (!isListRoute.value) return
     document.title = LIBRARY_META[library.value]
       ? `${value.name} 图表库 - DevCanvas Dataviz`
       : '未找到图表库 - DevCanvas Dataviz'
@@ -268,8 +186,7 @@ watch(
 )
 
 // 沉浸态库必须走各自的命名路由：它们带 meta.hideHeader。
-// 统一 push 'ChartExampleDetail' 会命中通用路由（无 hideHeader），导致从列表进入时
-// 全局头部与沉浸层同时出现，且沉浸态返回键被头部遮住。
+// 通用详情路由已随 echarts/antv 示例下架移除，三个库都在这张表里。
 const IMMERSIVE_DETAIL_ROUTES: Record<string, string> = {
   three: 'ChartExampleDetailThree',
   webgl: 'ChartExampleDetailWebGL',
@@ -283,10 +200,8 @@ function getChartExampleRoute(example: ChartExample) {
   if (immersiveName) {
     return { name: immersiveName, params: { id: example.id } }
   }
-  return {
-    name: 'ChartExampleDetail',
-    params: { library: library.value, id: example.id },
-  }
+  // 未知库不会出现在列表里；真出现时退回列表页，不让路由解析抛错
+  return { name: 'ChartLibrary', params: { library: library.value } }
 }
 
 // ─── 分类元数据（侧边栏数据源，独立于示例加载） ───
@@ -361,12 +276,7 @@ const total = ref(0)
 
 // 已知资源缺口：不发起注定 404 的图片请求，直接显示“示例图待补”。
 // 后续补图时从该集合移除对应 id 即可；运行期其它 404 仍由 @error 进入同一占位态。
-const KNOWN_MISSING_THUMBNAILS = new Set([
-  'gl-bar3d-music-visualization',
-  'gl-graphgl-gpu-layout',
-  'points-lines-index',
-  'webgpu_particles_soft',
-])
+const KNOWN_MISSING_THUMBNAILS = new Set(['webgpu_particles_soft'])
 
 // 跟踪缩略图加载失败的示例 id，用于响应式渲染占位符（替代直接 DOM 操作）
 const failedThumbnails = ref<Set<string>>(new Set(KNOWN_MISSING_THUMBNAILS))
@@ -452,6 +362,7 @@ watch(
 
 // 可信筛选切换：回到第一页；URL 用 verified=1 记录，刷新/分享仍生效。
 watch(verifiedOnly, (on) => {
+  if (!isListRoute.value) return
   const params = new URLSearchParams(window.location.search)
   if (on) {
     params.set('verified', '1')
@@ -474,6 +385,8 @@ watch(verifiedOnly, (on) => {
 // library 切换时：重置 search + category（等价于原 watch library 中 searchQuery.value='' + activeCategory.value=''），
 // 并重新加载分类元数据。
 watch(library, () => {
+  // 详情路由期间的回落值不触发任何复位/加载
+  if (!isListRoute.value) return
   filters.search = ''
   filters.category = ''
   // 离开 three 时把分区复位，避免下次进入时停留在 WebGPU/课程/XR 却没有 URL 标记
@@ -498,7 +411,7 @@ watch(library, () => {
 // 不依赖 route.query：useListFilter 用 history.replaceState 写 q/cat，router 不会感知；
 // 这里同样用 replaceState，避免在浏览器历史里堆积每次 tab 点击。
 watch(activeGroup, (group) => {
-  if (library.value === 'three') return
+  if (!isListRoute.value || library.value === 'three') return
   const params = new URLSearchParams(window.location.search)
   if (group === 'all') {
     params.delete('group')
@@ -523,7 +436,7 @@ watch(activeGroup, (group) => {
 
 // three 分区切换：清空搜索/分类、回第一页，并把 section 写进 URL（刷新可恢复）。
 watch(threeSection, (section) => {
-  if (library.value !== 'three') return
+  if (!isListRoute.value || library.value !== 'three') return
   const params = new URLSearchParams(window.location.search)
   if (section === 'example') {
     params.delete('section')
@@ -608,10 +521,10 @@ const sidebarAllCount = computed(() => visibleCategories.value.reduce((sum, c) =
 
 const errorMessage = computed(() => fetchError.value?.message ?? '加载图表库失败')
 
-// ─── 缩略图 fallback（保留原响应式 Set 逻辑） ───
+// ─── 缩略图（保留原响应式 Set 逻辑） ───
+/** 无封面的条目返回空串，由卡片直接显示占位图标，不再拼缩略图地址去撞 404 */
 function getThumbSrc(example: ChartExample): string {
-  if (example.thumbnail) return example.thumbnail
-  return `/chart-thumbs/${example.id}.webp`
+  return example.thumbnail ?? ''
 }
 
 function handleThumbError(exampleId: string) {
@@ -722,8 +635,8 @@ onDeactivated(() => {
       <h1 class="sr-only">图表库</h1>
       <EmptyState type="not-found" title="未找到该图表库" description="该图表库已被移除">
         <template #action>
-          <AppButton variant="primary" @click="router.push('/charts/echarts')">
-            浏览 ECharts 示例
+          <AppButton variant="primary" @click="router.push('/charts/three')">
+            浏览 Three.js 示例
           </AppButton>
         </template>
       </EmptyState>
@@ -826,7 +739,7 @@ onDeactivated(() => {
             :category-icon="getCategoryIcon(filters.category)"
           />
 
-          <!-- 可信筛选：只展示进入 Top 100 且自动冒烟通过的示例 -->
+          <!-- 可信筛选：只展示进入 Top 60 且自动冒烟通过的示例 -->
           <div v-if="availableVerified > 0" class="trust-filter">
             <button
               type="button"
@@ -874,7 +787,7 @@ onDeactivated(() => {
                   :title-en="row.example.titleEn"
                   :description="row.example.description"
                   :thumb-src="getThumbSrc(row.example)"
-                  :thumb-failed="failedThumbnails.has(row.example.id)"
+                  :thumb-failed="!row.example.thumbnail || failedThumbnails.has(row.example.id)"
                   :trust="getTrust(library, row.example.id)"
                   @thumb-error="handleThumbError(row.example.id)"
                 />

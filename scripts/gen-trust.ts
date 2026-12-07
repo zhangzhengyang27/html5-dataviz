@@ -1,5 +1,5 @@
 /**
- * 从 Top 100 自动审计结果生成按库拆分的 trust JSON。
+ * 从 Top 60 自动审计结果生成按库拆分的 trust JSON。
  *
  * 审计只验证“页面能打开、图形节点出现、无渲染失败文案”，
  * 不冒充设计评审；因此 verifiedBy 固定为 automated。
@@ -47,8 +47,6 @@ const libraryMeta: Record<
   string,
   { version: string; license: string; note?: string }
 > = {
-  echarts: { version: '6.1.0', license: 'Apache-2.0' },
-  antv: { version: '2.4.35', license: 'MIT' },
   three: { version: '0.186.1', license: 'MIT' },
   webgl: { version: '原生 WebGL', license: '上游示例', note: '许可以上游示例仓库为准' },
   cesium: { version: '1.142.0', license: 'Apache-2.0' },

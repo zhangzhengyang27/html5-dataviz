@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppIcon from '@/components/common/AppIcon.vue'
 import GlobalSearch from '@/components/layout/GlobalSearch.vue'
@@ -17,11 +17,6 @@ const headerVisible = computed(() => !route.meta.hideHeader)
 const themeIcon = computed(() => (theme.value === 'dark' ? 'ms:light_mode' : 'ms:dark_mode'))
 const themeLabel = computed(() => (theme.value === 'dark' ? '切换到亮色主题' : '切换到暗黑主题'))
 
-// ─── 图表库下拉 ─────────────────────────────────────────────────────────────
-const libMenuOpen = ref(false)
-const libTriggerRef = ref<HTMLButtonElement | null>(null)
-const libMenuRef = ref<HTMLElement | null>(null)
-
 // ─── 移动端导航抽屉 ─────────────────────────────────────────────────────────
 // 900px 以下顶部导航横向溢出（390px 实测右边界 758px），改为汉堡菜单；
 // 用 Teleport + 自身样式而不是 el-drawer，避免为一个小面板引入整套 overlay 依赖。
@@ -29,10 +24,8 @@ const mobileNavOpen = ref(false)
 const mobileNavPanel = ref<HTMLElement | null>(null)
 const mobileNavClose = ref<HTMLButtonElement | null>(null)
 
-/** 每个库固定一个图标：移动端列表密度高，逐库配置 icon 收益不大 */
+/** 每个库固定一个图标：桌面导航与移动端列表共用 */
 const LIB_ICONS: Record<string, string> = {
-  echarts: 'ms:bar_chart',
-  antv: 'ms:pie_chart',
   three: 'ms:view_in_ar',
   webgl: 'ms:grid_on',
   cesium: 'ms:public',
@@ -50,98 +43,18 @@ function closeMobileNav() {
   mobileNavOpen.value = false
 }
 
-/** 库按导航形态分组：下拉组收进"图表库"，standalone 组渲染为顶级导航项（如 Three.js） */
-const dropdownLibs = CHART_LIBRARIES.filter((l) => l.nav !== 'standalone')
-const standaloneLibs = CHART_LIBRARIES.filter((l) => l.nav === 'standalone')
-
-const currentLibId = computed(() =>
-  route.path.startsWith('/charts') ? String(route.params.library ?? '') : ''
-)
-
-/** "图表库"高亮：处于 charts 路由且当前库属于下拉组（/charts/three 归 Three.js 顶级项） */
-const chartsActive = computed(
-  () => route.path.startsWith('/charts') && dropdownLibs.some((l) => l.id === currentLibId.value)
-)
-
-function isCurrentLib(id: string): boolean {
-  return chartsActive.value && currentLibId.value === id
-}
-
-function isStandaloneActive(id: string): boolean {
+/** 列表页与详情页（/charts/:library/:id）都归属同一个库 */
+function isLibraryActive(id: string): boolean {
   return route.path.startsWith(`/charts/${id}`)
 }
 
-function toggleLibMenu() {
-  libMenuOpen.value = !libMenuOpen.value
-  if (libMenuOpen.value) void nextTick(() => focusLibItem(0))
-}
-
-function focusLibItem(index: number): void {
-  const items = libMenuRef.value?.querySelectorAll<HTMLButtonElement>('.app-header__lib-item')
-  if (!items?.length) return
-  items[(index + items.length) % items.length]?.focus()
-}
-
-function closeLibMenu(restoreFocus = false): void {
-  libMenuOpen.value = false
-  if (restoreFocus) void nextTick(() => libTriggerRef.value?.focus())
-}
-
-function onLibTriggerKeydown(event: KeyboardEvent): void {
-  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-    event.preventDefault()
-    libMenuOpen.value = true
-    void nextTick(() => focusLibItem(event.key === 'ArrowUp' ? -1 : 0))
-  } else if (event.key === 'Escape') {
-    closeLibMenu()
-  }
-}
-
-function onLibMenuKeydown(event: KeyboardEvent): void {
-  if (event.key === 'Escape') {
-    event.preventDefault()
-    closeLibMenu(true)
-    return
-  }
-  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
-  event.preventDefault()
-  const items = Array.from(
-    libMenuRef.value?.querySelectorAll<HTMLButtonElement>('.app-header__lib-item') ?? []
-  )
-  if (!items.length) return
-  const current = items.indexOf(document.activeElement as HTMLButtonElement)
-  const next =
-    event.key === 'ArrowDown'
-      ? (current + 1 + items.length) % items.length
-      : (current - 1 + items.length) % items.length
-  items[next]?.focus()
-}
-
-function goLibrary(id: string) {
-  libMenuOpen.value = false
-  if (currentLibId.value === id) return
-  router.push({ name: 'ChartLibrary', params: { library: id } })
-}
-
-function onDocClick(e: MouseEvent) {
-  if (libMenuOpen.value && !(e.target as HTMLElement).closest('.app-header__lib-dropdown')) {
-    libMenuOpen.value = false
-  }
-}
-
 function onRouteChange() {
-  libMenuOpen.value = false
   closeMobileNav()
 }
 
-// Esc 优先关闭最上层的库下拉；移动端抽屉由自身焦点陷阱 + 这里兜底
+// 焦点陷阱只管 Tab 循环，Esc 关闭抽屉在这里兜底
 function onKeydown(e: KeyboardEvent) {
-  if (e.key !== 'Escape') return
-  if (libMenuOpen.value) {
-    closeLibMenu(true)
-    return
-  }
-  closeMobileNav()
+  if (e.key === 'Escape') closeMobileNav()
 }
 
 // afterEach 的注销函数必须保存并在卸载时调用：AppHeader 随 hideHeader 反复挂载/卸载，
@@ -149,9 +62,8 @@ function onKeydown(e: KeyboardEvent) {
 let unregisterRouteHook: (() => void) | null = null
 
 onMounted(() => {
-  document.addEventListener('click', onDocClick)
   document.addEventListener('keydown', onKeydown)
-  // 路由变化（含切库/进详情）时收起下拉
+  // 路由变化（前进/后退）时收起抽屉
   unregisterRouteHook = router.afterEach(onRouteChange)
 })
 
@@ -161,7 +73,6 @@ useScrollLock(mobileNavOpen)
 useFocusTrap(mobileNavPanel, mobileNavOpen, mobileNavClose)
 
 onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocClick)
   document.removeEventListener('keydown', onKeydown)
   unregisterRouteHook?.()
   unregisterRouteHook = null
@@ -186,66 +97,15 @@ onBeforeUnmount(() => {
             首页
           </RouterLink>
 
-          <!-- 图表库：下拉切换已开放的图表库 -->
-          <div class="app-header__lib-dropdown">
-            <button
-              ref="libTriggerRef"
-              type="button"
-              class="app-header__link app-header__lib-trigger"
-              :class="{ 'app-header__link--active': chartsActive }"
-              aria-haspopup="menu"
-              :aria-expanded="libMenuOpen"
-              @click="toggleLibMenu"
-              @keydown="onLibTriggerKeydown"
-            >
-              <AppIcon icon="ms:bar_chart" :size="16" />
-              图表库
-              <AppIcon
-                icon="ms:expand_more"
-                :size="15"
-                class="app-header__lib-caret"
-                :class="{ 'app-header__lib-caret--open': libMenuOpen }"
-              />
-            </button>
-            <Transition name="lib-menu">
-              <div
-                ref="libMenuRef"
-                v-if="libMenuOpen"
-                class="app-header__lib-menu"
-                role="menu"
-                @keydown="onLibMenuKeydown"
-              >
-                <button
-                  v-for="lib in dropdownLibs"
-                  :key="lib.id"
-                  type="button"
-                  role="menuitem"
-                  class="app-header__lib-item"
-                  :class="{ 'app-header__lib-item--current': isCurrentLib(lib.id) }"
-                  @click="goLibrary(lib.id)"
-                >
-                  <span class="app-header__lib-badge">{{ lib.name.charAt(0).toUpperCase() }}</span>
-                  <span class="app-header__lib-name">{{ lib.name }}</span>
-                  <AppIcon
-                    v-if="isCurrentLib(lib.id)"
-                    icon="ms:check"
-                    :size="16"
-                    class="app-header__lib-check"
-                  />
-                </button>
-              </div>
-            </Transition>
-          </div>
-
-          <!-- 独立导航库（如 Three.js）：顶级入口，不进图表库下拉 -->
+          <!-- 三个图表库并列为顶级导航项 -->
           <RouterLink
-            v-for="lib in standaloneLibs"
+            v-for="lib in CHART_LIBRARIES"
             :key="lib.id"
             :to="`/charts/${lib.id}`"
             class="app-header__link"
-            :class="{ 'app-header__link--active': isStandaloneActive(lib.id) }"
+            :class="{ 'app-header__link--active': isLibraryActive(lib.id) }"
           >
-            <AppIcon icon="ms:view_in_ar" :size="16" />
+            <AppIcon :icon="libIcon(lib.id)" :size="16" />
             {{ lib.name }}
           </RouterLink>
 
@@ -454,117 +314,6 @@ onBeforeUnmount(() => {
   bottom: 1px;
   height: 1.5px;
   background: rgb(var(--color-primary-rgb));
-}
-
-/* ── 图表库下拉 ─────────────────────────────────────────────────────────── */
-.app-header__lib-dropdown {
-  position: relative;
-}
-
-.app-header__lib-trigger {
-  cursor: pointer;
-  font-family: inherit;
-  border: none;
-  background: transparent;
-}
-
-.app-header__lib-caret {
-  transition: transform 0.2s ease;
-  margin-left: -2px;
-}
-
-.app-header__lib-caret--open {
-  transform: rotate(180deg);
-}
-
-.app-header__lib-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  min-width: 180px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgb(var(--color-border-glass-rgb) / var(--color-border-glass-alpha, 1));
-  background: rgb(var(--color-surface-rgb) / 0.96);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 32px rgb(var(--color-shadow-rgb) / 0.16);
-  z-index: 60;
-}
-
-.app-header__lib-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border: none;
-  border-radius: var(--radius-sm, 8px);
-  background: transparent;
-  font-family: inherit;
-  font-size: 0.875rem;
-  color: rgb(var(--color-text-secondary-rgb));
-  cursor: pointer;
-  text-align: left;
-  transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.app-header__lib-item:hover {
-  color: rgb(var(--color-text-rgb));
-  background: rgb(var(--color-border-glass-rgb) / 0.08);
-}
-
-.app-header__lib-item--current {
-  color: rgb(var(--color-primary-rgb));
-  background: rgb(var(--color-primary-rgb) / 0.1);
-}
-
-.app-header__lib-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: rgb(var(--color-primary-rgb));
-  background: rgb(var(--color-primary-rgb) / 0.12);
-}
-
-.app-header__lib-name {
-  flex: 1;
-}
-
-.app-header__lib-check {
-  color: rgb(var(--color-primary-rgb));
-}
-
-/* 下拉过渡（纯 CSS，rAF 冻结环境下功能不受影响） */
-.lib-menu-enter-active,
-.lib-menu-leave-active {
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
-}
-
-.lib-menu-enter-from,
-.lib-menu-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lib-menu-enter-active,
-  .lib-menu-leave-active {
-    transition: none;
-  }
 }
 
 /* ── 移动端导航 ──────────────────────────────────────────────────────────── */

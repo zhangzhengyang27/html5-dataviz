@@ -1,7 +1,7 @@
 /**
  * P0-1 搜索评估脚本。
  *
- * 不引入 LLM 或外部服务：用 60 条固定查询检查 Top-10 命中率、零结果率与
+ * 不引入 LLM 或外部服务：用固定查询集检查 Top-10 命中率、零结果率与
  * 客户端检索延迟，作为 Gate 1 的可重复基线。运行：pnpm eval:search
  */
 import { loadSearchItems, searchItems } from '../src/api/search'
@@ -56,7 +56,7 @@ for (const entry of cases) {
   }
 }
 
-// 延迟：先热身，再对 60 条查询跑 10 轮，取 p95（纯客户端计算，不含网络）。
+// 延迟：先热身，再对评估集全部查询跑 10 轮，取 p95（纯客户端计算，不含网络）。
 for (let i = 0; i < 2; i += 1) {
   for (const entry of cases) searchItems(items, entry.query)
 }

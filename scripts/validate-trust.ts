@@ -23,7 +23,7 @@ interface RecordShape {
 const root = resolve(import.meta.dirname, '..')
 const dir = resolve(root, 'src/data/trust')
 const chartIds = new Map<string, Set<string>>()
-for (const library of ['echarts', 'antv', 'three', 'webgl', 'cesium']) {
+for (const library of ['three', 'webgl', 'cesium']) {
   const data = JSON.parse(
     readFileSync(resolve(root, `src/data/charts/${library}.json`), 'utf8')
   ) as Array<{ id: string }>
@@ -73,7 +73,7 @@ for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
   }
 }
 
-if (total < 100) errors.push(`trust 记录只有 ${total} 条，Top 100 尚未覆盖`)
+if (total < 60) errors.push(`trust 记录只有 ${total} 条，Top 60 尚未覆盖`)
 if (errors.length) {
   console.error(`validate-trust: ${errors.length} 个问题`)
   for (const error of errors.slice(0, 40)) console.error(`  - ${error}`)

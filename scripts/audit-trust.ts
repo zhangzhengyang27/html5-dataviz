@@ -1,5 +1,5 @@
 /**
- * Top 100 可信度审计：用真实浏览器逐页打开代表性示例，记录
+ * Top 60 可信度审计：用真实浏览器逐页打开代表性示例，记录
  * 是否渲染出 canvas、是否出现渲染失败文案、console/page error。
  *
  * 结果只作为“自动冒烟”证据，不等同于人工设计评审；因此 UI 上
@@ -17,7 +17,7 @@ interface ChartItem {
   sourceUrl?: string | null
 }
 
-type Library = 'echarts' | 'antv' | 'three' | 'webgl' | 'cesium' | 'bigscreen'
+type Library = 'three' | 'webgl' | 'cesium' | 'bigscreen'
 
 interface Target {
   library: Library
@@ -64,8 +64,8 @@ function pickDiverse(items: ChartItem[], count: number): ChartItem[] {
 }
 
 const targets: Target[] = []
-for (const library of ['echarts', 'antv', 'three', 'webgl', 'cesium'] as const) {
-  const count = library === 'echarts' || library === 'antv' || library === 'three' ? 20 : 15
+for (const library of ['three', 'webgl', 'cesium'] as const) {
+  const count = library === 'three' ? 20 : 15
   for (const item of pickDiverse(load(library), count)) {
     targets.push({
       library,

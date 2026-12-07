@@ -1,9 +1,9 @@
 /**
- * 非 three 图表库的列表分区。
+ * 非 three 图表库（webgl / cesium）的列表分区。
  *
- * 为什么不在数据里加 section 字段：四个库的示例已经带稳定的语义分类，
+ * 为什么不在数据里加 section 字段：这两个库的示例已经带稳定的语义分类，
  * 分区只是“把若干分类归成一组”的展示层概念。用分类集合映射可以避免
- * 941 条数据迁移、manifest 重生成和详情页字段扩散；URL 只暴露 group id。
+ * 数据迁移、manifest 重生成和详情页字段扩散；URL 只暴露 group id。
  *
  * 约束：每个库的 categories 必须恰好覆盖该库全部分类，不能重复；
  * 单测会守住这一点，防止新增分类后从某个 tab 里“消失”。
@@ -31,115 +31,6 @@ export function fitCategoryToGroup(
 }
 
 export const CHART_LIBRARY_SECTIONS: Record<string, ChartLibrarySection[]> = {
-  echarts: [
-    {
-      id: 'basic',
-      label: '基础图表',
-      categories: [
-        '柱状图',
-        '折线图',
-        '散点图',
-        '饼图',
-        '仪表盘',
-        '雷达图',
-        '盒须图',
-        '漏斗图',
-        '热力图',
-        'K线图',
-        '象形柱图',
-        '日历坐标',
-        '数据集',
-        '主题河流图',
-        '图形组件',
-      ],
-    },
-    {
-      id: 'relation',
-      label: '关系层级',
-      categories: ['矩阵图', '关系图', '桑基图', '旭日图', '树图', '矩形树图', '和弦图', '平行坐标'],
-    },
-    {
-      id: 'geo3d',
-      label: '地理 3D',
-      categories: [
-        '地图',
-        '3D 柱状图',
-        '3D 曲面图',
-        '地球仪',
-        '3D 散点图',
-        '3D 路径图',
-        '3D 地图',
-        '3D 地理坐标',
-        '粒子流图',
-        'GL 关系图',
-        'GL 散点图',
-        '3D 折线图',
-        'GL 路径图',
-      ],
-    },
-    {
-      id: 'custom',
-      label: '自定义',
-      categories: ['自定义系列'],
-    },
-  ],
-  antv: [
-    {
-      id: 'basic',
-      label: '基础统计',
-      categories: ['柱状图', '折线图', '面积图', '饼图', '散点图', '玫瑰图', '热力图', 'radar', 'histogram'],
-    },
-    {
-      id: 'relation',
-      label: '关系层级',
-      categories: ['venn', 'sunburst', 'circle-packing', 'sankey', 'chord', 'word-cloud'],
-    },
-    {
-      id: 'advanced',
-      label: '进阶图表',
-      categories: [
-        'gauge',
-        'funnel',
-        'liquid',
-        'bullet',
-        'box',
-        'violin',
-        'waterfall',
-        'radial-bar',
-        'bidirectional-bar',
-        'tiny-area',
-        'tiny-column',
-        'tiny-line',
-        'progress',
-        'ring-progress',
-        'stock',
-      ],
-    },
-    {
-      id: 'component',
-      label: '组件案例',
-      categories: [
-        '案例',
-        'pattern',
-        'annotation',
-        'legend',
-        '通用',
-        'column-line',
-        'brush',
-        'multi-view',
-        'dual-line',
-        'grouped-column-line',
-        'stacked-column-line',
-        'basic',
-        'custom-pattern',
-        'custom-shape',
-        'label',
-        'tooltip',
-        'grouped-stacked-line',
-        'animation',
-      ],
-    },
-  ],
   webgl: [
     {
       id: 'course',

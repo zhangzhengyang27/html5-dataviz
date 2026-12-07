@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, onUnmounted, watch, ref, provide } from 'vue'
+import { computed, onMounted, onUnmounted, watch, ref, provide } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { bigscreenList } from '@/config/bigscreenData'
-import { bigscreenComponentMap as componentMap } from '@/config/bigscreenComponents'
+import { getBigscreenAsyncComponent } from '@/config/bigscreenComponents'
 import EmptyState from '@/components/layout/EmptyState.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
-import BigScreenLoading from './components/BigScreenLoading.vue'
-import BigScreenLoadError from './components/BigScreenLoadError.vue'
 import TrustBadge from '@/components/common/TrustBadge.vue'
 import { getTrust } from '@/data/trust'
 import {
@@ -15,6 +13,8 @@ import {
   BIGSCREEN_FIT_LABELS,
   BIGSCREEN_FIT_MODES,
   parseBigScreenFitMode,
+  persistFitMode,
+  readStoredFitMode,
   toBigScreenFitQuery,
   type BigScreenFitMode,
 } from '@/components/datav/fit'
@@ -25,28 +25,6 @@ defineOptions({
 
 const route = useRoute()
 const router = useRouter()
-
-// 预构建异步组件缓存，避免每次 computed 重新创建
-const asyncComponents = new Map<string, ReturnType<typeof defineAsyncComponent>>()
-
-function getAsyncComponent(id: string) {
-  let comp = asyncComponents.get(id)
-  if (!comp) {
-    const loader = componentMap[id]
-    if (!loader) return null
-    // delay=0：首帧就显示深色加载壳，避免等待 chunk 期间出现白底。
-    comp = defineAsyncComponent({
-      loader,
-      loadingComponent: BigScreenLoading,
-      errorComponent: BigScreenLoadError,
-      delay: 0,
-      // chunk 加载不能无限等；15s 后进入失败态，给用户重新加载/返回的出口。
-      timeout: 15_000,
-    })
-    asyncComponents.set(id, comp)
-  }
-  return comp
-}
 
 const screenId = computed(() => route.params.id as string)
 
@@ -61,29 +39,9 @@ const screenTrust = computed(() =>
 // report 布局不套 1920×1080 演示画布，交给文档流滚动。
 const isReportLayout = computed(() => currentScreen.value?.layout === 'report')
 
-const FIT_STORAGE_KEY = 'bigscreen-fit-mode'
-
-const readStoredFitMode = (): BigScreenFitMode => {
-  try {
-    const saved = localStorage.getItem(FIT_STORAGE_KEY)
-    return BIGSCREEN_FIT_MODES.includes(saved as BigScreenFitMode)
-      ? (saved as BigScreenFitMode)
-      : 'contain'
-  } catch {
-    return 'contain'
-  }
-}
-
-const persistFitMode = (mode: BigScreenFitMode) => {
-  try {
-    localStorage.setItem(FIT_STORAGE_KEY, mode)
-  } catch {
-    // 隐私模式下 localStorage 可能不可写；不阻断演示。
-  }
-}
-
 // URL 里的 fit 优先于本地偏好：分享链接应该恢复发送者看到的适配方式。
 // 没有 fit 参数时沿用本人上次选择，保持日常使用连续。
+// 偏好读写抽在 datav/fit.ts（放映页共用同一份）。
 const initialQueryFitMode = parseBigScreenFitMode(route.query.fit)
 const fitMode = ref<BigScreenFitMode>(initialQueryFitMode ?? readStoredFitMode())
 if (initialQueryFitMode) persistFitMode(initialQueryFitMode)
@@ -206,11 +164,22 @@ watch(
 
 const currentScreenComponent = computed(() => {
   if (!isValidScreen.value) return null
-  return getAsyncComponent(screenId.value)
+  return getBigscreenAsyncComponent(screenId.value, 'chrome')
 })
 
 function goBack() {
   router.push({ name: 'BigScreenList' })
+}
+
+// 进入放映：携带当前 fit（放映页沿用同一适配偏好）；全屏请求由放映页
+// onMounted 借本点击残留的用户手势发起
+function startPresent() {
+  const queryFit = toBigScreenFitQuery(fitMode.value)
+  void router.push({
+    name: 'BigScreenPresent',
+    params: { id: screenId.value },
+    query: queryFit ? { fit: queryFit } : {},
+  })
 }
 
 // 大屏页会隐藏全局头部；必须自己提供出口。Esc 是演示/全屏场景的通用退出键。
@@ -299,6 +268,16 @@ onUnmounted(() => {
           >
             <AppIcon :icon="isFullscreen ? 'ms:fullscreen-exit' : 'ms:fullscreen'" :size="15" />
             {{ isFullscreen ? '退出全屏' : '全屏' }}
+          </button>
+          <button
+            v-if="isValidScreen"
+            class="bigscreen-control bigscreen-present"
+            type="button"
+            title="进入放映：纯净画面，→ 切换，Esc 退出；进入时会请求全屏"
+            @click="startPresent"
+          >
+            <AppIcon icon="ms:slideshow" :size="15" />
+            演示
           </button>
         </div>
         <TrustBadge

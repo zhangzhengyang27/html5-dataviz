@@ -5,7 +5,7 @@
  * - terms 只写用户可能输入的说法，不写“正确术语”本身之外的长句；
  * - categories / tags 必须来自 src/data/charts/*.json 或 bigscreenData 的真实值，
  *   否则只会产生“看起来有规则、实际不加分”的死规则；
- * - strict* 只给明确词（“大屏”“地图”“ECharts”），模糊词只加分不过滤。
+ * - strict* 只给明确词（“大屏”“地图”“Three.js”），模糊词只加分不过滤。
  */
 export interface SynonymGroup {
   id: string
@@ -22,11 +22,18 @@ export interface SynonymGroup {
   requiresGl?: boolean
   strictGl?: boolean
   difficulty?: string
+  /**
+   * 形态 / 风格 / 平台类修饰词（大屏、深色、3D、库名等）：查询里的“定语”而非
+   * “主题”。意图解析会把这类词与内容主题词分开，打分时主题词命中标题才有
+   * 大额加分，修饰词不参与主题判定。
+   */
+  modifier?: true
 }
 
 export const SYNONYM_GROUPS: SynonymGroup[] = [
   {
     id: 'bigscreen',
+    modifier: true,
     label: '大屏',
     terms: ['大屏', '看板', '驾驶舱', '监控中心', '指挥中心', '展厅', '大屏模板', '数据大屏'],
     output: 'bigscreen',
@@ -34,6 +41,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'bigscreen-report',
+    modifier: true,
     label: '汇报场景',
     terms: ['汇报', '演示', '经营分析', '月报', '周报', '管理驾驶舱'],
     output: 'bigscreen',
@@ -166,12 +174,14 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'realtime',
+    modifier: true,
     label: '实时',
     terms: ['实时', '动态', '滚动', '刷新', '监控'],
     tags: ['实时', '动态', '监控'],
   },
   {
     id: 'dark',
+    modifier: true,
     label: '深色',
     terms: ['深色', '暗色', '暗黑', '黑色', '科技感', '酷炫', '赛博'],
     tags: ['深色', '暗色', '科技感', '酷炫'],
@@ -183,21 +193,8 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
     tags: ['动画', '动效', '粒子'],
   },
   {
-    id: 'echarts',
-    label: 'ECharts',
-    terms: ['echarts', 'e-charts', 'echarts5'],
-    libraries: ['echarts'],
-    strictLibraries: true,
-  },
-  {
-    id: 'antv',
-    label: 'AntV',
-    terms: ['antv', 'g2', 'g2plot', 'g2-plot'],
-    libraries: ['antv'],
-    strictLibraries: true,
-  },
-  {
     id: 'three',
+    modifier: true,
     label: 'Three.js',
     terms: ['three', 'three.js', 'threejs'],
     libraries: ['three'],
@@ -212,6 +209,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'webgl',
+    modifier: true,
     label: 'WebGL',
     terms: ['webgl', 'web gl', 'glsl', '着色器', 'shader'],
     libraries: ['webgl'],
@@ -221,6 +219,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'cesium',
+    modifier: true,
     label: 'Cesium',
     terms: ['cesium'],
     libraries: ['cesium'],
@@ -230,11 +229,15 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
     id: 'earth',
     label: '地球',
     terms: ['地球', '地球仪', '三维地球', '数字地球'],
-    libraries: ['cesium', 'echarts'],
+    // 宽松偏向三个 3D 库（soft boost，非 strict）：three 粒子地球、webgl TopoJSON 地球、
+    // cesium 全球类条目在「地球」类查询里都吃 +2 意图分；此前只锁 cesium，导致
+    // three/webgl 的地球示例永远排不进来
+    libraries: ['three', 'webgl', 'cesium'],
     requiresGl: true,
   },
   {
     id: '3d',
+    modifier: true,
     label: '3D',
     terms: ['3d', '三维', '立体'],
     requiresGl: true,
@@ -247,6 +250,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'gl',
+    modifier: true,
     label: 'GL',
     terms: ['gl', 'gpu', 'webgpu'],
     requiresGl: true,
@@ -290,6 +294,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'mobile',
+    modifier: true,
     label: '移动端',
     terms: ['移动端', '手机', '小屏', 'h5'],
     tags: ['移动端', '手机', 'H5'],
@@ -308,6 +313,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'teaching',
+    modifier: true,
     label: '入门/教学',
     terms: ['入门', '基础', '教学', '学习', '教程', '示例', '新手'],
     difficulty: 'beginner',
@@ -315,6 +321,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'advanced',
+    modifier: true,
     label: '进阶',
     terms: ['进阶', '高级', '复杂', '性能', '优化'],
     difficulty: 'advanced',

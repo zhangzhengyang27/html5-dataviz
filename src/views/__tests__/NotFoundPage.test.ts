@@ -26,10 +26,10 @@ describe('NotFoundPage', () => {
     expect(pushMock).toHaveBeenCalledWith('/')
   })
 
-  it('第二个 CTA 跳转新站图表库 /charts/echarts', async () => {
+  it('第二个 CTA 跳转新站图表库 /charts/three', async () => {
     const wrapper = mount(NotFoundPage)
     const buttons = wrapper.findAll('button')
     await buttons[1]!.trigger('click')
-    expect(pushMock).toHaveBeenCalledWith('/charts/echarts')
+    expect(pushMock).toHaveBeenCalledWith('/charts/three')
   })
 })

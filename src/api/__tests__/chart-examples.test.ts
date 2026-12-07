@@ -3,25 +3,25 @@ import { getChartCategories, getChartExample, getChartExamples } from '../chart-
 
 describe('静态图表访问层', () => {
   it('getChartExamples 按 library 过滤并分页', async () => {
-    const result = await getChartExamples({ library: 'echarts', page: 1, limit: 20 })
-    expect(result.pagination.total).toBe(257)
+    const result = await getChartExamples({ library: 'webgl', page: 1, limit: 20 })
+    expect(result.pagination.total).toBe(150)
     expect(result.data).toHaveLength(20)
-    expect(result.data.every((item) => item.library === 'echarts')).toBe(true)
-    expect(result.pagination.totalPages).toBe(13)
+    expect(result.data.every((item) => item.library === 'webgl')).toBe(true)
+    expect(result.pagination.totalPages).toBe(8)
   })
 
   it('getChartExamples 支持翻页（末页余量正确）', async () => {
-    const page1 = await getChartExamples({ library: 'echarts', page: 1, limit: 20 })
-    const page13 = await getChartExamples({ library: 'echarts', page: 13, limit: 20 })
-    expect(page13.data).toHaveLength(257 - 20 * 12)
-    expect(page1.data[0]!.id).not.toBe(page13.data[0]!.id)
+    const page1 = await getChartExamples({ library: 'webgl', page: 1, limit: 20 })
+    const page8 = await getChartExamples({ library: 'webgl', page: 8, limit: 20 })
+    expect(page8.data).toHaveLength(150 - 20 * 7)
+    expect(page1.data[0]!.id).not.toBe(page8.data[0]!.id)
   })
 
   it('category 为精确匹配', async () => {
-    const all = await getChartExamples({ library: 'echarts', page: 1, limit: 1 })
+    const all = await getChartExamples({ library: 'webgl', page: 1, limit: 1 })
     const sample = all.data[0]!.category
     const byCat = await getChartExamples({
-      library: 'echarts',
+      library: 'webgl',
       category: sample,
       page: 1,
       limit: 500,
@@ -30,7 +30,7 @@ describe('静态图表访问层', () => {
     expect(byCat.data.every((item) => item.category === sample)).toBe(true)
   })
 
-  it('categories 集合过滤（四库分区展开）', async () => {
+  it('categories 集合过滤（分区展开）', async () => {
     const hit = await getChartExamples({
       library: 'webgl',
       categories: ['生成艺术'],
@@ -42,29 +42,34 @@ describe('静态图表访问层', () => {
   })
 
   it('search 不区分大小写匹配 title 与 description', async () => {
-    const hit = await getChartExamples({ library: 'echarts', search: 'BAR', page: 1, limit: 500 })
+    const all = await getChartExamples({ library: 'webgl', page: 1, limit: 500 })
+    // 取标题去掉首字后的子串：验证的是子串匹配，不是整标题相等
+    const keyword = all.data[0]!.title.slice(1).toLowerCase()
+    expect(keyword.length).toBeGreaterThan(0)
+    const hit = await getChartExamples({ library: 'webgl', search: keyword.toUpperCase(), page: 1, limit: 500 })
     expect(hit.pagination.total).toBeGreaterThan(0)
     expect(
-      hit.data.every(
-        (item) =>
-          item.title.toLowerCase().includes('bar') ||
-          (item.description ?? '').toLowerCase().includes('bar')
+      hit.data.every((item) =>
+        [item.title, item.titleEn ?? '', item.description ?? '', ...(item.tags ?? [])]
+          .join(' ')
+          .toLowerCase()
+          .includes(keyword)
       )
     ).toBe(true)
   })
 
   it('getChartExample 按 id 返回单条，不存在时抛错', async () => {
-    const all = await getChartExamples({ library: 'antv', page: 1, limit: 1 })
+    const all = await getChartExamples({ library: 'webgl', page: 1, limit: 1 })
     const one = await getChartExample(all.data[0]!.id)
     expect(one.id).toBe(all.data[0]!.id)
     await expect(getChartExample('nonexistent-id-xyz')).rejects.toThrow()
   })
 
   it('getChartExample 传入 library 时只在该库内查找', async () => {
-    const all = await getChartExamples({ library: 'echarts', page: 1, limit: 1 })
-    const hit = await getChartExample(all.data[0]!.id, 'echarts')
+    const all = await getChartExamples({ library: 'webgl', page: 1, limit: 1 })
+    const hit = await getChartExample(all.data[0]!.id, 'webgl')
     expect(hit.id).toBe(all.data[0]!.id)
-    expect(hit.library).toBe('echarts')
+    expect(hit.library).toBe('webgl')
   })
 
   it('未知 library 返回空集（与原 filterLibrary 语义一致）', async () => {
@@ -75,10 +80,20 @@ describe('静态图表访问层', () => {
     expect(cats.data).toHaveLength(0)
   })
 
+  it('已下架的库（echarts / antv）按未知库处理，返回空集', async () => {
+    for (const library of ['echarts', 'antv']) {
+      const result = await getChartExamples({ library, page: 1, limit: 20 })
+      expect(result.data).toHaveLength(0)
+      expect(result.pagination.total).toBe(0)
+      const cats = await getChartCategories(library)
+      expect(cats.data).toHaveLength(0)
+    }
+  })
+
   it('getChartCategories 返回分类计数且与明细一致', async () => {
-    const { data: cats } = await getChartCategories('echarts')
+    const { data: cats } = await getChartCategories('webgl')
     const total = cats.reduce((sum, c) => sum + c.count, 0)
-    expect(total).toBe(257)
+    expect(total).toBe(150)
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 
@@ -111,19 +126,20 @@ describe('静态图表访问层', () => {
   })
 
   it('page/limit 钳制与原后端一致（page≥1，limit≤200）', async () => {
-    const page1 = await getChartExamples({ library: 'echarts', page: 1, limit: 200 })
-    const page0 = await getChartExamples({ library: 'echarts', page: 0, limit: 200 })
+    const page1 = await getChartExamples({ library: 'three', page: 1, limit: 200 })
+    const page0 = await getChartExamples({ library: 'three', page: 0, limit: 200 })
     expect(page0.pagination.page).toBe(1)
     expect(page0.data[0]!.id).toBe(page1.data[0]!.id)
 
-    const clamped = await getChartExamples({ library: 'echarts', page: 1, limit: 500 })
+    const clamped = await getChartExamples({ library: 'three', page: 1, limit: 500 })
     expect(clamped.data).toHaveLength(200)
     expect(clamped.pagination.limit).toBe(200)
-    expect(clamped.pagination.totalPages).toBe(2)
+    expect(clamped.pagination.totalPages).toBe(4)
   })
 
-  it('search 覆盖 tags（与原后端 ILIKE 语义一致）', async () => {    // 从数据中找一个仅出现在 tags、不被 title/titleEn/description 覆盖的关键词
-    const all = await getChartExamples({ library: 'echarts', page: 1, limit: 500 })
+  it('search 覆盖 tags（与原后端 ILIKE 语义一致）', async () => {
+    // 从数据中找一个仅出现在 tags、不被 title/titleEn/description 覆盖的关键词
+    const all = await getChartExamples({ library: 'webgl', page: 1, limit: 500 })
     const tagOnly = all.data
       .flatMap((item) => item.tags ?? [])
       .find(
@@ -136,7 +152,7 @@ describe('静态图表访问层', () => {
       )
     expect(tagOnly).toBeTruthy()
     const hit = await getChartExamples({
-      library: 'echarts',
+      library: 'webgl',
       search: tagOnly as string,
       page: 1,
       limit: 500,

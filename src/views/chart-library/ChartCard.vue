@@ -15,7 +15,7 @@ defineProps<{
   description?: string
   thumbSrc: string
   thumbFailed: boolean
-  /** 只有进入 Top 100 审计的示例才有记录；列表不伪造“已验证” */
+  /** 只有进入 Top 60 审计的示例才有记录；列表不伪造“已验证” */
   trust?: TrustRecord | null
 }>()
 
@@ -121,22 +121,15 @@ defineEmits<{
 .chart-card__thumb {
   width: 100%;
   height: 100%;
-  /* antv 缩略图为超宽横幅（3.6:1~4.7:1），contain 会上下留大片空白，改用 cover 铺满裁剪 */
+  /* 多数缩略图是 3:2 ~ 16:10 的横图，contain 会在上下留白边，改用 cover 铺满裁剪 */
   object-fit: cover;
   object-position: center;
   transition: transform 0.3s ease;
 }
 
+/* 缩放只在 hover / 键盘聚焦时发生：预览框 overflow hidden，放大的图被裁切形成推近效果 */
 .chart-item:hover .chart-card__thumb,
-.chart-item:focus-visible .chart-card__trust {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  /* 卡片整体是 RouterLink：徽章只做信息展示，不抢点击与键盘焦点 */
-  pointer-events: none;
-}
-
-.chart-card__thumb {
+.chart-item:focus-visible .chart-card__thumb {
   transform: scale(1.05);
 }
 
@@ -157,15 +150,7 @@ defineEmits<{
 }
 
 /* 暗色下缩略图多是白底截图，轻微压亮度，避免整片网格刺眼 */
-:global(.dark) .chart-card__trust {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  /* 卡片整体是 RouterLink：徽章只做信息展示，不抢点击与键盘焦点 */
-  pointer-events: none;
-}
-
-.chart-card__thumb {
+:global(.dark) .chart-card__thumb {
   filter: brightness(0.9);
 }
 

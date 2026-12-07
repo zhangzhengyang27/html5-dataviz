@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { loadSearchItems, searchItems } from '../index'
 import { parseIntent } from '../intent'
-import { searchItems } from '../index'
 import { normalizeText, splitQueryTerms } from '../normalize'
 import type { SearchItem } from '../types'
 
@@ -8,7 +8,7 @@ function makeItem(overrides: Partial<SearchItem>): SearchItem {
   return {
     id: 'sample',
     type: 'chart',
-    library: 'echarts',
+    library: 'webgl',
     title: '示例',
     category: '折线图',
     tags: [],
@@ -53,12 +53,13 @@ describe('意图解析', () => {
     expect(intent.strictGl).toBe(true)
   })
 
-  it('“ECharts 堆叠面积图”锁定 ECharts 库并识别面积/趋势分类', () => {
-    const intent = parseIntent('ECharts 堆叠面积图')
-    expect(intent.libraries).toContain('echarts')
-    expect(intent.strictLibraries).toBe(true)
-    expect(intent.categories).toContain('面积图')
-    expect(intent.residual).toContain('堆叠')
+  it('点名已下架的 ECharts / AntV 时不再锁定库', () => {
+    for (const query of ['ECharts 堆叠面积图', 'AntV 基础饼图']) {
+      const intent = parseIntent(query)
+      expect(intent.libraries, query).not.toContain('echarts')
+      expect(intent.libraries, query).not.toContain('antv')
+      expect(intent.strictLibraries, query).toBe(false)
+    }
   })
 })
 
@@ -84,7 +85,7 @@ describe('跨库排序', () => {
   const lineChart = makeItem({
     id: 'line-basic',
     type: 'chart',
-    library: 'echarts',
+    library: 'webgl',
     title: '基础折线图',
     category: '折线图',
     tags: ['折线图'],
@@ -92,12 +93,57 @@ describe('跨库排序', () => {
   const stackChart = makeItem({
     id: 'area-stack',
     type: 'chart',
-    library: 'echarts',
+    library: 'webgl',
     title: '堆叠面积图',
     category: '面积图',
     tags: ['面积图', '堆叠'],
   })
   const items = [salesScreen, businessScreen, lineChart, stackChart]
+
+  it('搜索已下架的库名不抛错：不锁定库，库名本身也不算命中', () => {
+    for (const query of ['echarts', 'antv']) {
+      const result = searchItems(items, query)
+      expect(result.total, query).toBe(0)
+      expect(result.intent.libraries, query).toEqual([])
+    }
+  })
+
+  it('真实索引只含 22 个大屏 + 835 条 3D 示例；搜已下架的库名不抛错，命中都来自现存库且文本里真的含查询词', async () => {
+    const real = await loadSearchItems()
+    expect(real.filter((item) => item.type === 'bigscreen')).toHaveLength(22)
+    expect(real.filter((item) => item.type === 'chart')).toHaveLength(835)
+
+    const residualGrams = ['堆叠', '叠柱', '柱状', '状图', '堆叠柱', '叠柱状', '柱状图']
+    const cases: Array<[string, string[]]> = [
+      ['echarts', ['echarts']],
+      ['antv', ['antv']],
+      ['ECharts 堆叠柱状图', ['echarts', ...residualGrams]],
+    ]
+    for (const [query, words] of cases) {
+      const result = searchItems(real, query)
+      // 已下架的库不再作为过滤条件
+      expect(result.intent.libraries, query).toEqual([])
+      for (const hit of result.hits) {
+        expect(['bigscreen', 'three', 'webgl', 'cesium'], query).toContain(hit.item.library)
+        const text = [
+          hit.item.title,
+          hit.item.titleEn ?? '',
+          hit.item.description ?? '',
+          hit.item.category,
+          ...hit.item.tags,
+          // 引擎按设计也会用 id / library 做子串匹配（如 pieCharts 含 echarts）
+          hit.item.id,
+          hit.item.library,
+        ]
+          .join(' ')
+          .toLowerCase()
+        // 命中必须来自文本里的查询词（或其残余词），不能只是因为库名
+        expect(words.some((word) => text.includes(word)), `${query} → ${hit.item.library}/${hit.item.id}`).toBe(
+          true
+        )
+      }
+    }
+  })
 
   it('“销售大屏”把大屏排在图表前', () => {
     const result = searchItems(items, '销售大屏')
@@ -185,5 +231,29 @@ describe('意图与残余词的门控', () => {
     })
     const result = searchItems([treemap, sunburst], '旭日图层级')
     expect(result.hits[0]?.item.id).toBe('sunburst')
+  })
+
+  it('“3D 地球模型”：主题（地球）命中优先于只匹配修饰词（模型）的通用结果', () => {
+    const globe = makeItem({
+      id: 'points-earth',
+      library: 'three',
+      title: '粒子地球',
+      category: '动画与粒子',
+      tags: ['粒子/点云'],
+      requiresGl: true,
+    })
+    const loader = makeItem({
+      id: 'gltf-loader',
+      library: 'three',
+      title: 'GLTF 模型加载',
+      category: '加载与资源',
+      tags: ['GLTF模型加载'],
+      requiresGl: true,
+    })
+    const result = searchItems([loader, globe], '3D 地球模型')
+    expect(result.hits[0]?.item.id, '主题命中的地球条目应排在只含“模型”的通用条目前').toBe(
+      'points-earth'
+    )
+    expect(result.intent.consumedTerms).toContain('地球')
   })
 })

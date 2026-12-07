@@ -14,10 +14,10 @@ const TOTAL = 60
 
 function makeExamples(n: number) {
   return Array.from({ length: n }, (_, i) => ({
-    id: `echarts-${i + 1}`,
-    library: 'echarts',
+    id: `webgl-${i + 1}`,
+    library: 'webgl',
     title: `示例${i + 1}`,
-    category: '柱状图',
+    category: '生成艺术',
     loaderKind: 'local',
     tags: [],
     sortOrder: i,
@@ -29,18 +29,13 @@ function makeExamples(n: number) {
   }))
 }
 
-async function mountPage(library = 'echarts') {
+async function mountPage(library = 'webgl') {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
       { path: '/charts/:library', name: 'ChartLibrary', component: ChartLibraryPage },
-      // 列表卡片现在是整项 RouterLink，测试路由必须能解析详情目标
-      {
-        path: '/charts/:library/:id',
-        name: 'ChartExampleDetail',
-        component: { template: '<div />' },
-      },
-      // three/webgl/cesium 用沉浸式详情路由名，列表页 RouterLink 需要能解析
+      // 列表卡片现在是整项 RouterLink，测试路由必须能解析详情目标；
+      // 三个库都用沉浸式详情路由名（通用详情路由已随 echarts/antv 下架移除）
       {
         path: '/charts/three/:id',
         name: 'ChartExampleDetailThree',
@@ -67,7 +62,7 @@ async function mountPage(library = 'echarts') {
 
 describe('ChartLibraryPage 分页交互', () => {
   beforeEach(() => {
-    window.history.replaceState(null, '', '/charts/echarts')
+    window.history.replaceState(null, '', '/charts/webgl')
     vi.mocked(getChartExamples).mockReset()
     vi.mocked(getChartCategories).mockReset()
     vi.mocked(getChartExamples).mockImplementation(async (query) => {
@@ -81,7 +76,7 @@ describe('ChartLibraryPage 分页交互', () => {
       }
     })
     vi.mocked(getChartCategories).mockResolvedValue({
-      data: [{ category: '柱状图', count: TOTAL }],
+      data: [{ category: '生成艺术', count: TOTAL }],
     })
   })
 
@@ -105,7 +100,7 @@ describe('ChartLibraryPage 分页交互', () => {
     const wrapper = await mountPage()
     const first = wrapper.find('.chart-item')
     expect(first.element.tagName).toBe('A')
-    expect(first.attributes('href')).toContain('/charts/echarts/echarts-')
+    expect(first.attributes('href')).toContain('/charts/webgl/webgl-')
     expect((first.element as HTMLElement).tabIndex).toBe(0)
     expect(first.find('.chart-item__title').exists()).toBe(true)
     wrapper.unmount()
@@ -124,7 +119,7 @@ describe('ChartLibraryPage 分页交互', () => {
   })
 
   it('URL 带 page 进入时按该页加载（刷新/分享恢复页码）', async () => {
-    window.history.replaceState(null, '', '/charts/echarts?page=3')
+    window.history.replaceState(null, '', '/charts/webgl?page=3')
     const wrapper = await mountPage()
     await flushPromises()
 
@@ -158,27 +153,27 @@ describe('ChartLibraryPage 分页交互', () => {
   })
 
   it('URL 带 group + 不属于该组的 cat 时，按分区全部加载', async () => {
-    window.history.replaceState(null, '', '/charts/echarts?group=geo3d&cat=pie')
+    window.history.replaceState(null, '', '/charts/webgl?group=scene&cat=生成艺术')
     const wrapper = await mountPage()
     await flushPromises()
 
     const last = vi.mocked(getChartExamples).mock.calls.at(-1)?.[0]
-    expect(last?.categories).toEqual(expect.arrayContaining(['地图']))
-    // cat=pie 不在“地理 3D”里，必须清掉，否则 group 与 cat 交集为空
+    expect(last?.categories).toEqual(expect.arrayContaining(['数据可视化应用']))
+    // cat=生成艺术 不在“场景应用”里，必须清掉，否则 group 与 cat 交集为空
     expect(last?.category).toBeUndefined()
     expect(wrapper.find('.chart-library-sub-header').exists()).toBe(false)
     wrapper.unmount()
   })
 
   it('URL 带 group + 组内 cat 时保留分类过滤', async () => {
-    window.history.replaceState(null, '', '/charts/echarts?group=geo3d&cat=地图')
+    window.history.replaceState(null, '', '/charts/webgl?group=scene&cat=数据可视化应用')
     const wrapper = await mountPage()
     await flushPromises()
 
     const last = vi.mocked(getChartExamples).mock.calls.at(-1)?.[0]
-    expect(last?.categories).toEqual(expect.arrayContaining(['地图']))
-    expect(last?.category).toBe('地图')
-    expect(wrapper.find('.chart-library-sub-header__title').text()).toBe('地图')
+    expect(last?.categories).toEqual(expect.arrayContaining(['数据可视化应用']))
+    expect(last?.category).toBe('数据可视化应用')
+    expect(wrapper.find('.chart-library-sub-header__title').text()).toBe('数据可视化应用')
     wrapper.unmount()
   })
 })

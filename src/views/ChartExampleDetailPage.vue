@@ -5,15 +5,14 @@ import {
   watch,
   onErrorCaptured,
   onBeforeUnmount,
+  onMounted,
   shallowRef,
   defineAsyncComponent,
 } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { getChartExample, ChartExampleNotFoundError } from '@/api/chart-examples'
-import ChartExampleRenderer from '@/components/chart-examples/ChartExampleRenderer.vue'
 import ExampleToolbar from '@/components/chart-examples/ExampleToolbar.vue'
-import TrustPanel from '@/components/chart-examples/TrustPanel.vue'
 import TrustBadge from '@/components/common/TrustBadge.vue'
+import TrustPanel from '@/components/chart-examples/TrustPanel.vue'
 import AppIcon from '@/components/common/AppIcon.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import EmptyState from '@/components/layout/EmptyState.vue'
@@ -21,17 +20,14 @@ import type { ChartExample } from '@/types/chart-examples'
 import { LOCAL_LIBRARY_MANIFESTS } from '@/chart-examples/manifest'
 import { resolveLocalExample, type LocalExample } from '@/composables/useLocalExample'
 import { theme as colorTheme } from '@/composables/useTheme'
-import { CHART_LIBRARIES } from '@/config/chartLibraries'
 import { EXAMPLE_TOOLBAR_ENABLED } from '@/config/features'
 import { getTrust } from '@/data/trust'
-import { clearAntVPlots } from '@/chart-examples/antv/plotRegistry'
 
 // 源码弹窗内含 Shiki（highlighter 约 1.3MB），必须按需加载：
 // 不在详情页静态 import，否则每次打开示例都会拉整包语法高亮。
 const SourceCodeModal = defineAsyncComponent(
   () => import('@/components/chart-examples/SourceCodeModal.vue')
 )
-// 确保进入示例详情页时 echarts 已加载（<v-chart> 依赖全局 echarts 实例）
 
 const props = defineProps<{
   library?: string
@@ -40,12 +36,10 @@ const props = defineProps<{
 const route = useRoute()
 const router = useRouter()
 
-const library = computed(() => props.library ?? (route.params.library as string) ?? 'echarts')
-
-/** 面包屑/返回键显示真实库名，AntV 详情不再只写“图表库” */
-const libraryName = computed(
-  () => CHART_LIBRARIES.find((item) => item.id === library.value)?.name ?? library.value
-)
+// 三个库（three / webgl / cesium）的详情页都是沉浸态：整页即示例，
+// 左上角悬浮返回、右上角可信徽章、右下角工具条（截图 / 源码）。
+// 2026-12-06 echarts/antv 示例下架后不再有非沉浸态的页头、面包屑与骨架屏。
+const library = computed(() => props.library ?? (route.params.library as string) ?? 'three')
 
 /**
  * 列表入口优先用 history.back 的原目标（带上 cat/q/page），
@@ -58,22 +52,14 @@ function libraryListBackPath(target: string): string | null {
   return back === `/charts/${target}` || back.startsWith(`/charts/${target}?`) ? back : null
 }
 
-// 沉浸态（three/webgl/cesium）：整页即示例——无页头/按钮组/源码弹窗，右下角「查看代码」
-// 直链 GitHub 源文件，左上角悬浮返回。echarts/antv 详情保持现状（路由侧已 hideHeader）
-const IMMERSIVE_LIBRARIES = new Set(['three', 'webgl', 'cesium'])
-const immersive = computed(() => IMMERSIVE_LIBRARIES.has(library.value))
-// 正常沉浸态路由会隐藏全局头部；保留这个判断只为兜底历史/手动 push 遗漏 meta 的情况，
-// 让悬浮返回键始终避开 64px 头部，不会“看得见页面、点不到返回”。
-const headerVisible = computed(() => !route.meta.hideHeader)
-
 const example = ref<ChartExample | null>(null)
-// 只有进入 Top 100 审计的示例才有可信记录；无记录时不渲染空面板
+// 只有进入审计的示例才有可信记录；无记录时不渲染徽章
 const trust = computed(() =>
   example.value ? getTrust(library.value, example.value.id) : undefined
 )
 const loading = ref(true)
 const error = ref<string | null>(null)
-// 与真正的加载失败分开：404 应显示“未找到”+ 可行动 CTA，而不是红色“加载失败”
+// 与真正的加载失败分开：找不到示例应显示“未找到”+ 可行动 CTA，而不是红色“加载失败”
 const notFound = ref(false)
 
 // 本地渲染分支（组件对象只做整体替换，用 shallowRef 避免被深度代理）
@@ -81,40 +67,46 @@ const localExample = shallowRef<LocalExample | null>(null)
 const localComp = computed(() => localExample.value?.component ?? null)
 // 本地 SFC 在仓库内的真实路径（glob key），用于源码弹窗的文件名
 const sourceFilePath = computed(() => localExample.value?.path ?? null)
-// 本地组件刷新：递增 key 强制重挂载
-const renderKey = ref(0)
-// 工具条需要拿到真实 DOM：stage 用来找 ECharts 实例/画布，panel 用来全屏
+// 工具条截图时从舞台里找画布
 const stageEl = ref<HTMLElement | null>(null)
-const panelEl = ref<HTMLElement | null>(null)
 
-// 离开详情页时清掉登记表，避免 Map 持有已销毁的 G2Plot 实例
-onBeforeUnmount(() => clearAntVPlots())
+// 可信面板：点右上角徽章展开。徽章与面板同在 .immersive-trust 内，
+// 面板用 v-if 直接显隐（不用 Transition：内嵌浏览器在后台会冻结 rAF，过渡永不结束）。
+const trustOpen = ref(false)
+const trustToggleEl = ref<HTMLButtonElement | null>(null)
 
-// ── 难度元信息 ─────────────────────────────────────────────────────────────
-const DIFFICULTY_META: Record<string, { label: string; tone: string }> = {
-  beginner: { label: '入门', tone: 'success' },
-  intermediate: { label: '进阶', tone: 'primary' },
-  advanced: { label: '高级', tone: 'error' },
+function toggleTrust() {
+  trustOpen.value = !trustOpen.value
 }
 
-const difficultyMeta = computed(() => {
-  const d = example.value?.difficulty
-  if (!d) return null
-  return DIFFICULTY_META[d] ?? { label: d, tone: 'default' }
+/** 点击徽章与面板之外的区域关闭。capture 阶段监听：工具条按钮带 @click.stop，
+ *  冒泡到不了 document；capture 让关闭先于 stop 执行（点「源码」时面板随之收起）。 */
+function closeTrust(e: MouseEvent) {
+  if (!(e.target instanceof Element) || !e.target.closest('.immersive-trust')) {
+    trustOpen.value = false
+  }
+}
+
+function onTrustKeydown(e: KeyboardEvent) {
+  // 源码弹窗打开时 Esc 归弹窗处理
+  if (e.key !== 'Escape' || !trustOpen.value || sourceOpen.value) return
+  trustOpen.value = false
+  trustToggleEl.value?.focus()
+}
+
+onMounted(() => {
+  document.addEventListener('click', closeTrust, true)
+  document.addEventListener('keydown', onTrustKeydown)
 })
 
-async function tryLoadLocal(id: string): Promise<boolean> {
-  const found = await resolveLocalExample(library.value, id)
-  if (!found) return false
-  localExample.value = found
-  example.value = found.example
-  return true
-}
+onBeforeUnmount(() => {
+  document.removeEventListener('click', closeTrust, true)
+  document.removeEventListener('keydown', onTrustKeydown)
+})
 
-// 源码查看：本地 SFC 优先，其次 manifest 里的 componentCode；两者都没有则不显示入口
+// 源码查看：本地 SFC 的源码文本
 const sourceOpen = ref(false)
-const sourceCode = computed(() => localExample.value?.source || example.value?.componentCode || '')
-const hasSource = computed(() => !!sourceCode.value.trim())
+const sourceCode = computed(() => localExample.value?.source || '')
 const sourceLanguage = computed(() =>
   /^\s*<template/.test(sourceCode.value) ? 'vue' : 'javascript'
 )
@@ -122,61 +114,69 @@ const sourceFilename = computed(
   () => sourceFilePath.value?.split('/').pop() || `${example.value?.id ?? 'example'}.vue`
 )
 
+/** EmptyState 的 descriptionHtml 走 v-html：URL 片段是用户可构造的输入，必须转义 */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 const notFoundHtml = computed<string>(
-  () => `示例 <code>${route.params.id}</code> 不存在或已被移除。`
+  () => `示例 <code>${escapeHtml(String(route.params.id ?? ''))}</code> 不存在或已被移除。`
 )
 
+// 加载代次：快速切换示例时，慢的旧 resolveLocalExample 不得覆盖新示例的
+// 状态与 document.title（last-request-wins，与 useResourceFetch 同一模式）
+let loadSeq = 0
+
 async function loadExample(id: string) {
+  const seq = ++loadSeq
   loading.value = true
   error.value = null
   notFound.value = false
   // 切示例时先清空旧数据，否则加载期间会继续显示上一个示例
   example.value = null
   localExample.value = null
-  renderKey.value = 0
   try {
-    // 方案 B：本地 .vue 优先，避免依赖后端
     if (!LOCAL_LIBRARY_MANIFESTS[library.value]) {
-      // 该图表库已下线（如 d3），直接 404，避免请求后端残留数据
+      // 该图表库已下线（如 echarts/antv 示例），直接 404
       notFound.value = true
       error.value = '该图表库不存在'
       return
     }
-    // AntV 实例藏在示例 SFC 内部：先装“容器→实例”登记器，再挂载示例。
-    // 失败不阻断示例本身，只让工具条换数据不可用。
-    if (library.value === 'antv') {
-      try {
-        const { installAntVPlotRegistry } = await import(
-          '@/chart-examples/antv/installAntVPlotRegistry'
-        )
-        installAntVPlotRegistry()
-      } catch {
-        // 忽略：示例仍应能正常展示
-      }
-    }
-    if (await tryLoadLocal(id)) return
-    example.value = await getChartExample(id, library.value)
-  } catch (e) {
-    if (e instanceof ChartExampleNotFoundError) {
-      notFound.value = true
+    // 三个库都是本地 SFC：manifest 里查不到或组件文件缺失，都按“未找到示例”处理
+    const found = await resolveLocalExample(library.value, id)
+    if (seq !== loadSeq) return
+    if (found) {
+      localExample.value = found
+      example.value = found.example
     } else {
-      error.value = e instanceof Error ? e.message : '加载示例失败'
+      notFound.value = true
     }
+  } catch (e) {
+    if (seq !== loadSeq) return
+    error.value = e instanceof Error ? e.message : '加载示例失败'
   } finally {
-    loading.value = false
-    // 路由守卫只能给出静态“图表示例详情”，这里补上可检索的具体标题
-    document.title = example.value
-      ? `${example.value.title} - DevCanvas Dataviz`
-      : notFound.value
-        ? '示例不存在 - DevCanvas Dataviz'
-        : '加载失败 - DevCanvas Dataviz'
+    // 只有最新一次加载负责收尾；finally 里不能 return（no-unsafe-finally），
+    // 过期请求用条件包裹跳过
+    if (seq === loadSeq) {
+      loading.value = false
+      // 路由守卫只能给出静态“图表示例详情”，这里补上可检索的具体标题
+      document.title = example.value
+        ? `${example.value.title} - DevCanvas Dataviz`
+        : notFound.value
+          ? '示例不存在 - DevCanvas Dataviz'
+          : '加载失败 - DevCanvas Dataviz'
+    }
   }
 }
 
-// ── 预览操作 ───────────────────────────────────────────────────────────────
 function goBack() {
-  // 库本身不存在时不要跳回同一个 404 路由（/charts/d3 → 又 404）
-  const target = LOCAL_LIBRARY_MANIFESTS[library.value] ? library.value : 'echarts'
+  // 库本身不存在时不要跳回同一个 404 路由
+  const target = LOCAL_LIBRARY_MANIFESTS[library.value] ? library.value : 'three'
   // 正常从列表点进来时 history.back 会恢复列表的 cat/q/page；直接打开详情
   // 则没有可回退的列表，退回库根路径。
   if (libraryListBackPath(target)) {
@@ -196,6 +196,13 @@ watch(
   { immediate: true }
 )
 
+watch(
+  () => route.fullPath,
+  () => {
+    trustOpen.value = false
+  }
+)
+
 // 本地 SFC 直挂路径没有沙箱链的错误捕获：setup/render 抛错（如残缺示例的数据引用）
 // 会让整卡白屏。就地转为错误面板（详情页 EmptyState 分支对 error 有统一呈现）。
 onErrorCaptured((err) => {
@@ -208,28 +215,14 @@ onErrorCaptured((err) => {
 
 <template>
   <div>
-    <!-- 沉浸态返回键提到状态分支之外：加载中也可能停留数秒，期间没有页头，
-         必须始终有一条退路；错误/404 由 EmptyState 自带 CTA，避免出现两个返回。 -->
-    <button
-      v-if="immersive && (loading || example)"
-      class="immersive-back"
-      title="返回列表"
-      @click="goBack"
-    >
+    <!-- 返回键放在状态分支之外：加载中也可能停留数秒，必须始终有一条退路；
+         错误/404 由 EmptyState 自带 CTA，避免出现两个返回。 -->
+    <button v-if="loading || example" class="immersive-back" title="返回列表" @click="goBack">
       <AppIcon icon="ms:arrow_back" :size="18" />
     </button>
 
-    <!-- Loading：非沉浸态用与详情同构的骨架，避免居中转圈带来的布局跳动 -->
-    <div v-if="loading && !example && !immersive" class="detail-skeleton" aria-hidden="true">
-      <div class="detail-skeleton__bar detail-skeleton__bar--crumb" />
-      <div class="detail-skeleton__bar detail-skeleton__bar--title" />
-      <div class="detail-skeleton__bar detail-skeleton__bar--meta" />
-      <div class="detail-skeleton__stage" />
-      <p class="detail-skeleton__hint">正在加载示例…</p>
-    </div>
-
-    <!-- 沉浸态没有页头，骨架会失去参照，保留转圈 -->
-    <EmptyState v-else-if="loading && !example" type="loading" compact />
+    <!-- Loading -->
+    <EmptyState v-if="loading && !example" type="loading" compact />
 
     <!-- 404 / Error State（分开措辞：404 给“未找到”，真实异常才叫加载失败） -->
     <EmptyState
@@ -254,30 +247,30 @@ onErrorCaptured((err) => {
       </template>
     </EmptyState>
 
-    <!-- Detail Page -->
-    <div
-      v-else-if="example"
-      class="detail-page"
-      :class="{
-        'detail-page--immersive': immersive,
-        'detail-page--header-visible': immersive && headerVisible,
-      }"
-    >
-      <!-- 沉浸态：返回键在状态分支外；可信徽章固定在右上角，不遮挡画布交互 -->
-      <TrustBadge
-        v-if="immersive && trust"
-        class="immersive-trust"
-        :record="trust"
-        size="md"
-        overlay
-      />
-
-      <!-- 已知坏掉的沉浸示例不能只留黑屏：给出原因与“可用的下一步” -->
+    <!-- 沉浸态：整页即示例 -->
+    <div v-else-if="example" class="detail-page">
+      <!-- 可信徽章固定在右上角，不遮挡画布交互；点击展开可信信息面板。
+           层级压过示例自带的调试面板（lil-gui 默认 z-index 1001、tank 自己的 40）；
+           源码弹窗（z-index 1000）打开时整组隐藏，避免浮层盖住弹窗遮罩。 -->
       <div
-        v-if="immersive && trust?.runtimeStatus === 'broken'"
-        class="runtime-issue"
-        role="status"
+        v-if="trust"
+        class="immersive-trust"
+        :class="{ 'immersive-trust--hidden': sourceOpen }"
       >
+        <button
+          ref="trustToggleEl"
+          class="immersive-trust-toggle"
+          type="button"
+          :aria-expanded="trustOpen"
+          @click="toggleTrust"
+        >
+          <TrustBadge :record="trust" size="md" overlay />
+        </button>
+        <TrustPanel v-if="trustOpen" class="immersive-trust-panel" :record="trust" />
+      </div>
+
+      <!-- 已知坏掉的示例不能只留黑屏：给出原因与“可用的下一步” -->
+      <div v-if="trust?.runtimeStatus === 'broken'" class="runtime-issue" role="status">
         <AppIcon icon="ms:error" :size="17" />
         <div class="runtime-issue__text">
           <strong>此示例在当前设备无法正常渲染</strong>
@@ -292,106 +285,21 @@ onErrorCaptured((err) => {
         </RouterLink>
       </div>
 
-      <!-- 沉浸态：返回键在状态分支外；工具条固定在右下角，只保留截图/源码 -->
+      <!-- 工具条固定在右下角：截图 / 源码 -->
       <ExampleToolbar
-        v-if="immersive && EXAMPLE_TOOLBAR_ENABLED"
+        v-if="EXAMPLE_TOOLBAR_ENABLED"
         :library="library"
         :example-id="example.id"
-        :title="example.title"
-        :source-code="sourceCode"
         :stage="stageEl"
-        :panel="panelEl"
-        immersive
         @open-source="sourceOpen = true"
-        @reset="renderKey += 1"
       />
 
-      <!-- ── Header（沉浸态不渲染）────────────────────────────────── -->
-      <header v-if="!immersive" class="detail-header">
-        <div class="detail-top">
-          <button type="button" class="detail-back" aria-label="返回图表库" @click="goBack">
-            <AppIcon icon="ms:arrow_back" :size="16" />
-          </button>
-
-          <el-breadcrumb class="detail-breadcrumb" separator="/">
-            <el-breadcrumb-item :to="{ path: '/' }">数据可视化</el-breadcrumb-item>
-            <el-breadcrumb-item
-              :to="libraryListBackPath(library) ?? { name: 'ChartLibrary', params: { library } }"
-            >
-              {{ libraryName }}
-            </el-breadcrumb-item>
-            <el-breadcrumb-item>{{ example.title }}</el-breadcrumb-item>
-          </el-breadcrumb>
-
-          <div class="detail-actions">
-            <!-- 示例来自 Apache ECharts / AntV 等开源项目，出处是合规要求也是可用性信息 -->
-            <a
-              v-if="example.sourceUrl"
-              class="source-link"
-              :href="example.sourceUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              来源
-              <AppIcon icon="ms:link" :size="13" />
-            </a>
-            <AppButton v-if="hasSource" variant="glass" size="small" @click="sourceOpen = true">
-              <AppIcon icon="ms:code" :size="15" />
-              查看源码
-            </AppButton>
-          </div>
-        </div>
-
-        <h1 class="detail-title">{{ example.title }}</h1>
-        <p v-if="example.titleEn" class="detail-subtitle">{{ example.titleEn }}</p>
-
-        <ul class="detail-meta">
-          <li>{{ libraryName }}</li>
-          <li v-if="example.category">{{ example.category }}</li>
-          <li v-if="difficultyMeta" :class="`detail-meta--${difficultyMeta.tone}`">
-            {{ difficultyMeta.label }}
-          </li>
-          <li v-for="tag in (example.tags ?? []).slice(0, 4)" :key="tag">#{{ tag }}</li>
-        </ul>
-      </header>
-
-      <!-- 可信信息：只对已审计示例展示，避免给 1,200+ 未审计示例制造“已认证”错觉 -->
-      <TrustPanel v-if="!immersive && trust" class="detail-trust" :record="trust" />
-
-      <!-- ── Main：单列布局，预览优先 ─────────────────────────────────── -->
       <section class="detail-main">
-        <!-- 实时预览（核心内容，全宽） -->
-        <div ref="panelEl" class="chart-panel">
-          <div
-            ref="stageEl"
-            class="chart-panel__stage"
-            :class="`chart-panel__stage--${library}`"
-          >
-            <!-- :example：three 库示例经 props.example.globals 拼资产根路径（echarts/antv 组件不声明该 prop，透传无副作用） -->
+        <div class="chart-panel">
+          <div ref="stageEl" class="chart-panel__stage">
+            <!-- :example：示例经 props.example.globals 拼资产根路径 -->
             <!-- 主题切换时用 key 强制重建：示例在 onMounted 里 init，实例不会响应 theme prop -->
-            <component
-              :is="localComp"
-              v-if="localComp"
-              :key="`${renderKey}-${colorTheme}`"
-              :example="example"
-            />
-            <ChartExampleRenderer
-              v-else
-              :key="`${renderKey}-${colorTheme}`"
-              :example="example"
-              :show-toolbar="false"
-            />
-            <ExampleToolbar
-              v-if="EXAMPLE_TOOLBAR_ENABLED && !immersive"
-              :library="library"
-              :example-id="example.id"
-              :title="example.title"
-              :source-code="sourceCode"
-              :stage="stageEl"
-              :panel="panelEl"
-              @open-source="sourceOpen = true"
-              @reset="renderKey += 1"
-            />
+            <component :is="localComp" v-if="localComp" :key="colorTheme" :example="example" />
           </div>
         </div>
       </section>
@@ -410,94 +318,42 @@ onErrorCaptured((err) => {
 </template>
 
 <style scoped>
-/* 骨架屏：形状与真实详情页一致（面包屑 / 标题 / 元信息 / 画布），
-   加载完成时不产生跳变；用背景位移做微光，不触发布局动画 */
-.detail-skeleton {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 20px 24px 50px;
-  box-sizing: border-box;
-}
-
-.detail-skeleton__bar,
-.detail-skeleton__stage {
-  background: linear-gradient(
-    90deg,
-    rgb(var(--color-surface-variant-rgb)) 25%,
-    rgb(var(--color-surface-variant-high-rgb)) 37%,
-    rgb(var(--color-surface-variant-rgb)) 63%
-  );
-  background-size: 400% 100%;
-  animation: sk-shimmer 1.4s ease infinite;
-}
-
-.detail-skeleton__bar {
-  height: 12px;
-  border-radius: 4px;
-  margin-bottom: 12px;
-}
-
-.detail-skeleton__bar--crumb {
-  width: 220px;
-  height: 10px;
-}
-
-.detail-skeleton__bar--title {
-  width: min(460px, 52%);
-  height: 34px;
-  margin-top: 34px;
-}
-
-.detail-skeleton__bar--meta {
-  width: min(300px, 40%);
-  height: 10px;
-  margin-top: 16px;
-}
-
-.detail-skeleton__stage {
-  height: clamp(420px, 62vh, 720px);
-  margin-top: 26px;
-  border-radius: var(--radius-lg);
-}
-
-.detail-skeleton__hint {
-  margin: 16px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: rgb(var(--color-text-secondary-rgb) / 0.7);
-}
-
-@keyframes sk-shimmer {
-  0% {
-    background-position: 100% 0;
-  }
-  100% {
-    background-position: 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .detail-skeleton__bar,
-  .detail-skeleton__stage {
-    animation: none;
-  }
-}
-
-.detail-trust {
-  margin-top: -6px;
-}
-
-/* 沉浸态右上角徽章：头顶有全局头部时下移，避免被 64px 导航遮住 */
+/* 右上角徽章 + 展开的可信面板。舞台内的示例 z-index 已被层叠上下文封底
+   （见 .chart-panel__stage）；lil-gui autoPlace / dat.gui 会把面板直接挂到
+   body（fixed, z 1001），站点元素统一取 1100 压过它们。源码弹窗 1200
+   更高，且打开时整组 display:none（见 --hidden）。 */
 .immersive-trust {
   position: fixed;
   top: 16px;
   right: 18px;
-  z-index: 30;
+  z-index: 1100;
 }
 
-.detail-page--header-visible .immersive-trust {
-  top: calc(var(--header-height) + 16px);
+.immersive-trust--hidden {
+  display: none;
+}
+
+.immersive-trust-toggle {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.immersive-trust-toggle:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-rgb) / 0.75);
+  outline-offset: 2px;
+}
+
+.immersive-trust-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: min(360px, calc(100vw - 36px));
+  box-shadow: 0 12px 32px rgb(var(--color-shadow-rgb) / 0.2);
 }
 
 .runtime-issue {
@@ -505,7 +361,7 @@ onErrorCaptured((err) => {
   top: 58px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 30;
+  z-index: 1100;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -561,216 +417,50 @@ onErrorCaptured((err) => {
   border-color: rgb(242 236 226 / 0.45);
 }
 
-@media (max-width: 560px) {
-  .runtime-issue {
-    top: 54px;
-    align-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  .runtime-issue__link {
-    margin-left: 27px;
-  }
-}
-
+/* 整页即示例：画布铺满视口 */
 .detail-page {
-  max-width: 1280px;
   margin: 0 auto;
-  padding: 20px 24px 50px;
-  box-sizing: border-box;
 }
 
-/* ── Header：左对齐的编辑式层级，替代原先“面包屑左 / 标题居中 / 按钮右”的三套轴 ── */
-.detail-header {
-  flex-shrink: 0;
-  margin-bottom: 24px;
-  padding-bottom: 22px;
-  border-bottom: 1px solid rgb(var(--color-text-rgb) / 0.09);
-}
-
-.detail-top {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-}
-
-.detail-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid rgb(var(--color-text-rgb) / 0.12);
-  border-radius: 999px;
-  background: transparent;
-  color: rgb(var(--color-text-secondary-rgb));
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.detail-back:hover {
-  color: rgb(var(--color-primary-rgb));
-  border-color: rgb(var(--color-primary-rgb) / 0.45);
-  background: rgb(var(--color-primary-rgb) / 0.07);
-}
-
-.detail-breadcrumb {
-  min-width: 0;
-  margin-bottom: 0;
-}
-
-.detail-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.source-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgb(var(--color-text-secondary-rgb));
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.source-link:hover {
-  color: rgb(var(--color-primary-rgb));
-  border-bottom-color: rgb(var(--color-primary-rgb) / 0.5);
-}
-
-.detail-title {
-  margin: 26px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-  color: rgb(var(--color-text-rgb));
-}
-
-.detail-subtitle {
-  margin: 8px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: rgb(var(--color-text-secondary-rgb) / 0.75);
-}
-
-.detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: rgb(var(--color-text-secondary-rgb));
-}
-
-.detail-meta li + li::before {
-  content: '·';
-  margin: 0 8px;
-  color: rgb(var(--color-text-secondary-rgb) / 0.5);
-}
-
-.detail-meta--success {
-  color: rgb(var(--color-success-rgb));
-}
-
-.detail-meta--error {
-  color: rgb(var(--color-error-rgb));
-}
-
-.detail-meta--primary {
-  color: rgb(var(--color-primary-rgb));
-}
-
-/* ── Main：单列，预览优先 ────────────────────────────────────────────────── */
 .detail-main {
   display: flex;
   flex-direction: column;
-  gap: 20px;
 }
 
-.split-preview {
-  min-height: 480px;
-}
-
-/* ── 图表面板 ────────────────────────────────────────────────────────────── */
 .chart-panel {
   display: flex;
   flex-direction: column;
-  height: clamp(420px, 62vh, 720px);
-  border-radius: var(--radius-lg);
-  border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.5);
-  background: rgb(var(--m3-surface-container-rgb));
-  overflow: hidden;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.chart-panel:hover {
-  border-color: rgb(var(--m3-outline-variant-rgb) / 0.8);
-  box-shadow: var(--shadow-sm);
+  height: 100vh;
 }
 
 .chart-panel__stage {
   flex: 1;
   min-height: 0;
   position: relative;
-  padding: 12px;
-}
-
-/* ── 沉浸态（three/webgl）：整页即示例 ──────────────────────────────────── */
-.detail-page--immersive {
-  max-width: none;
-  padding: 0;
-}
-
-.detail-page--immersive .chart-panel {
-  height: 100vh;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.detail-page--immersive .chart-panel:hover {
-  border-color: transparent;
-  box-shadow: none;
-}
-
-.detail-page--immersive .chart-panel__stage {
-  padding: 0;
+  /* 独立层叠上下文：示例内部的所有 z-index（lil-gui 1001、个别示例 10000）
+     全部封在这个 z 0 的上下文里，站点的返回钮 / 工具条 / 徽章（fixed, z 40）
+     不再需要逐个追赶示例的 z 值。isolation 兜底，防后续改动破坏上下文。 */
+  z-index: 0;
+  isolation: isolate;
 }
 
 .immersive-back {
   position: fixed;
-  z-index: 30;
+  top: 16px;
+  left: 16px;
+  z-index: 1100;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  width: 44px;
   height: 44px;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 0;
   border: 1px solid rgb(var(--m3-outline-variant-rgb) / 0.4);
+  border-radius: 999px;
   background: rgb(var(--m3-surface-container-rgb) / 0.72);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: rgb(var(--color-text-secondary-rgb));
   cursor: pointer;
   transition:
@@ -779,59 +469,9 @@ onErrorCaptured((err) => {
     background 0.2s ease;
 }
 
-.immersive-back {
-  top: 16px;
-  left: 16px;
-  width: 44px;
-}
-
-/* 兜底：路由 meta 缺失、全局头部仍渲染时，返回键让到头部下方 */
-.detail-page--header-visible .immersive-back {
-  top: calc(var(--header-height, 64px) + 16px);
-}
-
 .immersive-back:hover {
   color: rgb(var(--color-primary-rgb));
   border-color: rgb(var(--color-primary-rgb) / 0.5);
   background: rgb(var(--m3-surface-container-highest-rgb) / 0.85);
-}
-
-/* ── 全屏态 ──────────────────────────────────────────────────────────────── */
-.chart-panel:fullscreen {
-  height: 100vh;
-  width: 100vw;
-  border-radius: 0;
-  border: none;
-  background: rgb(var(--color-background-rgb));
-}
-
-.chart-panel:fullscreen .chart-panel__stage {
-  padding: 24px;
-}
-
-/* ── 响应式 ──────────────────────────────────────────────────────────────── */
-@media (max-width: 640px) {
-  /* 移动端面包屑占两行且价值低，让位给标题与操作 */
-  .detail-breadcrumb {
-    display: none;
-  }
-
-  .detail-top {
-    grid-template-columns: auto 1fr;
-    row-gap: 12px;
-  }
-
-  .detail-actions {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
-  .detail-title {
-    font-size: 1.6rem;
-  }
-
-  .chart-panel {
-    height: clamp(320px, 55vh, 520px);
-  }
 }
 </style>

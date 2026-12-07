@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * 首页“按场景找”：第一次访问的用户不必先理解 5 个库，
- * 直接按任务进入 6 个集合。数据单一真源在 src/data/collections.ts。
+ * 直接按任务进入 5 个集合。数据单一真源在 src/data/collections.ts。
  */
 import { computed } from 'vue'
 import AppIcon from '@/components/common/AppIcon.vue'

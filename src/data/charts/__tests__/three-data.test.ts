@@ -56,7 +56,7 @@ describe('three 库数据一致性', () => {
   })
 
   // curio 上游 threejs-official 的 webgpu_particles_soft 本就无截图（thumbnail 为空），
-  // 列表页会回退 /chart-thumbs/<id>.webp 并 404 到占位图标——把"无封面"变成显式决定
+  // 列表页对无封面的条目直接显示占位图标——把"无封面"变成显式决定
   const THUMBNAIL_EXEMPT = new Set(['webgpu_particles_soft'])
 
   it('每个条目必须有非空 thumbnail（豁免清单除外）', () => {

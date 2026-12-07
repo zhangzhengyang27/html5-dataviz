@@ -45,3 +45,27 @@ export function parseBigScreenFitMode(value: unknown): BigScreenFitMode | null {
 export function toBigScreenFitQuery(mode: BigScreenFitMode): string | undefined {
   return mode === 'contain' ? undefined : mode
 }
+
+/** 本地偏好存储键；详情页与放映页共用同一份偏好。 */
+export const BIGSCREEN_FIT_STORAGE_KEY = 'bigscreen-fit-mode'
+
+/** 读本地偏好；隐私模式或坏值回退 contain。 */
+export function readStoredFitMode(): BigScreenFitMode {
+  try {
+    const saved = localStorage.getItem(BIGSCREEN_FIT_STORAGE_KEY)
+    return BIGSCREEN_FIT_MODES.includes(saved as BigScreenFitMode)
+      ? (saved as BigScreenFitMode)
+      : 'contain'
+  } catch {
+    return 'contain'
+  }
+}
+
+/** 写本地偏好；隐私模式下 localStorage 可能不可写，静默失败不阻断放映。 */
+export function persistFitMode(mode: BigScreenFitMode): void {
+  try {
+    localStorage.setItem(BIGSCREEN_FIT_STORAGE_KEY, mode)
+  } catch {
+    // ignore
+  }
+}

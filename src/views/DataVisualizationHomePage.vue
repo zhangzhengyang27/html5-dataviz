@@ -23,14 +23,12 @@ interface VisualModule {
 
 /** 各图表库的首页装饰信息（icon/tags），数据本体在 chartLibraries + manifest。 */
 const LIBRARY_HOME_META: Record<string, { icon: string; tags: string[] }> = {
-  echarts: { icon: 'ms:bar_chart', tags: ['ECharts', 'GL/3D', '地理可视化'] },
-  antv: { icon: 'ms:insert_chart', tags: ['AntV', 'G2Plot', '关系图'] },
   three: { icon: 'ms:view_in_ar', tags: ['Three.js', 'GLSL', '课程序列'] },
   webgl: { icon: 'ms:grid_on', tags: ['原生 WebGL', '图形学', '创作编码'] },
   cesium: { icon: 'ms:public', tags: ['Cesium', '三维地球', '3D Tiles'] },
 }
 
-/** 库卡片计数来自生成文件：首页不再为 5 个数字加载 415KB manifest。 */
+/** 库卡片计数来自生成文件：首页不为几个数字加载整个 manifest。 */
 const libraryCount = (id: string) => CHART_LIBRARY_COUNTS[id] ?? 0
 
 /** three 由主库 + WebGPU + 课程 + XR 四段组成，卡片上分开写，避免把 400 误读成总量。 */
@@ -73,8 +71,8 @@ const modules: VisualModule[] = [
 ]
 
 /** 全站示例总数（three 的四段不能漏，否则与 meta description 的数字对不上） */
-const totalExamples = computed(
-  () => libraryTotal('echarts') + libraryTotal('antv') + libraryTotal('three') + libraryTotal('webgl') + libraryTotal('cesium')
+const totalExamples = computed(() =>
+  CHART_LIBRARIES.reduce((sum, lib) => sum + libraryTotal(lib.id), 0)
 )
 
 /** Hero 右侧的实例图：取第一张大屏缩略图，作为“成品长什么样”的直观样本 */
@@ -227,7 +225,7 @@ const filteredModules = computed(() => {
     <footer class="home-footer">
       <p class="home-footer__brand">DevCanvas Dataviz · 本地化示例库</p>
       <p class="home-footer__note">
-        示例版权归 ECharts、AntV、Three.js、WebGL 与 Cesium 原作者所有，本项目仅用于学习与展示。
+        示例版权归 Three.js、WebGL 与 Cesium 原作者所有，本项目仅用于学习与展示。
       </p>
     </footer>
   </div>
