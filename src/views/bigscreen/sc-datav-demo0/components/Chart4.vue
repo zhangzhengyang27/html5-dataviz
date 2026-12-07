@@ -1,9 +1,9 @@
 <template>
-  <SeamVirtualScroll :row-height="50" :column="columns" :data="list" class="demo0-table" />
+  <DatavVirtualScroll :row-height="50" :column="columns" :data="list" class="demo0-table" />
 </template>
 
 <script setup lang="ts">
-import SeamVirtualScroll, { type ScrollColumn } from './SeamVirtualScroll.vue'
+import DatavVirtualScroll, { type ScrollColumn } from '@/components/datav/DatavVirtualScroll.vue'
 
 const columns: ScrollColumn[] = [
   { title: '', dataIndex: 'value1' },
