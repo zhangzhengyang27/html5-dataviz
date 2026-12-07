@@ -128,7 +128,12 @@ const notFoundHtml = computed<string>(
   () => `示例 <code>${escapeHtml(String(route.params.id ?? ''))}</code> 不存在或已被移除。`
 )
 
+// 加载代次：快速切换示例时，慢的旧 resolveLocalExample 不得覆盖新示例的
+// 状态与 document.title（last-request-wins，与 useResourceFetch 同一模式）
+let loadSeq = 0
+
 async function loadExample(id: string) {
+  const seq = ++loadSeq
   loading.value = true
   error.value = null
   notFound.value = false
@@ -144,6 +149,7 @@ async function loadExample(id: string) {
     }
     // 三个库都是本地 SFC：manifest 里查不到或组件文件缺失，都按“未找到示例”处理
     const found = await resolveLocalExample(library.value, id)
+    if (seq !== loadSeq) return
     if (found) {
       localExample.value = found
       example.value = found.example
@@ -151,8 +157,10 @@ async function loadExample(id: string) {
       notFound.value = true
     }
   } catch (e) {
+    if (seq !== loadSeq) return
     error.value = e instanceof Error ? e.message : '加载示例失败'
   } finally {
+    if (seq !== loadSeq) return
     loading.value = false
     // 路由守卫只能给出静态“图表示例详情”，这里补上可检索的具体标题
     document.title = example.value

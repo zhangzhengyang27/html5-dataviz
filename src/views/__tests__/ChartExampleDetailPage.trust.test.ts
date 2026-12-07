@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
+import { resolveLocalExample } from '@/composables/useLocalExample'
 import type { TrustRecord } from '@/types/trust'
 import { mountPageAt } from './support/mountChartDetailPage'
 
@@ -141,5 +142,40 @@ describe('沉浸页可信面板', () => {
     const html = stub.props('descriptionHtml') as string
     expect(html).toContain('&lt;b&gt;PROBE&lt;/b&gt;')
     expect(html).not.toContain('<b>PROBE</b>')
+  })
+
+  it('快速切换示例：慢的旧请求不覆盖新示例（last-request-wins）', async () => {
+    let resolveSlow!: (value: unknown) => void
+    const slow = new Promise((resolve) => {
+      resolveSlow = resolve
+    })
+    const makeExample = (id: string, title: string) => ({
+      component: { name: 'StubExample', template: '<div class="stub-example" />' },
+      source: '<template><div /></template>',
+      path: `/src/chart-examples/cesium/${id}.vue`,
+      example: { id, title, description: '', category: '', tags: [], loaderKind: 'local' },
+    })
+    vi.mocked(resolveLocalExample)
+      .mockImplementationOnce(() => slow as Promise<never>)
+      .mockImplementationOnce(async (_library: string, id: string) => makeExample(id, `新示例 ${id}`))
+
+    const { wrapper, router, pushSpy } = await mountPageAt('/charts/cesium/slow-a', { attachTo: document.body })
+    await flushPromises()
+    // 旧请求仍在途，页面处于加载态
+    expect(wrapper.find('.detail-page').exists()).toBe(false)
+
+    // mountPageAt 的 push 是 spy（只记录不导航）；本用例需要真实导航，先恢复
+    pushSpy.mockRestore()
+    await router.push('/charts/cesium/fast-b')
+    await flushPromises()
+    // 沉浸态不渲染标题，加载结果体现在 document.title 上
+    expect(wrapper.find('.detail-page').exists()).toBe(true)
+    expect(document.title).toBe('新示例 fast-b - DevCanvas Dataviz')
+
+    // 旧请求此刻才返回：不得覆盖新示例，也不得改标题
+    resolveSlow(makeExample('slow-a', '慢的旧示例'))
+    await flushPromises()
+    expect(wrapper.find('.detail-page').exists()).toBe(true)
+    expect(document.title).toBe('新示例 fast-b - DevCanvas Dataviz')
   })
 })
