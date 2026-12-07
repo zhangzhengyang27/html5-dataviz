@@ -28,11 +28,16 @@ export function parseIntent(query: string): SearchIntent {
   allTerms.sort((a, b) => b.term.length - a.term.length || a.order - b.order)
 
   const matched = new Map<string, (typeof SYNONYM_GROUPS)[number]>()
+  const consumedTerms: string[] = []
+  const modifierTerms: string[] = []
   for (const entry of allTerms) {
     if (!residual.includes(entry.term)) continue
     const group = SYNONYM_GROUPS.find((candidate) => candidate.id === entry.groupId)
     if (!group) continue
-    matched.set(group.id, group)
+    if (!matched.has(group.id)) {
+      matched.set(group.id, group)
+      ;(group.modifier === true ? modifierTerms : consumedTerms).push(entry.term)
+    }
     residual = residual.split(entry.term).join(' ')
   }
 
@@ -53,6 +58,8 @@ export function parseIntent(query: string): SearchIntent {
     strictGl: groups.some((group) => group.strictGl === true),
     difficulty,
     ruleLabels: uniqueStrings(groups.map((group) => group.label)),
+    consumedTerms: uniqueStrings(consumedTerms),
+    modifierTerms: uniqueStrings(modifierTerms),
     residual: normalizeText(residual),
   }
 }

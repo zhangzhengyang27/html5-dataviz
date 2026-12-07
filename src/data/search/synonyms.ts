@@ -22,11 +22,18 @@ export interface SynonymGroup {
   requiresGl?: boolean
   strictGl?: boolean
   difficulty?: string
+  /**
+   * 形态 / 风格 / 平台类修饰词（大屏、深色、3D、库名等）：查询里的“定语”而非
+   * “主题”。意图解析会把这类词与内容主题词分开，打分时主题词命中标题才有
+   * 大额加分，修饰词不参与主题判定。
+   */
+  modifier?: true
 }
 
 export const SYNONYM_GROUPS: SynonymGroup[] = [
   {
     id: 'bigscreen',
+    modifier: true,
     label: '大屏',
     terms: ['大屏', '看板', '驾驶舱', '监控中心', '指挥中心', '展厅', '大屏模板', '数据大屏'],
     output: 'bigscreen',
@@ -34,6 +41,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'bigscreen-report',
+    modifier: true,
     label: '汇报场景',
     terms: ['汇报', '演示', '经营分析', '月报', '周报', '管理驾驶舱'],
     output: 'bigscreen',
@@ -166,12 +174,14 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'realtime',
+    modifier: true,
     label: '实时',
     terms: ['实时', '动态', '滚动', '刷新', '监控'],
     tags: ['实时', '动态', '监控'],
   },
   {
     id: 'dark',
+    modifier: true,
     label: '深色',
     terms: ['深色', '暗色', '暗黑', '黑色', '科技感', '酷炫', '赛博'],
     tags: ['深色', '暗色', '科技感', '酷炫'],
@@ -184,6 +194,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'three',
+    modifier: true,
     label: 'Three.js',
     terms: ['three', 'three.js', 'threejs'],
     libraries: ['three'],
@@ -198,6 +209,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'webgl',
+    modifier: true,
     label: 'WebGL',
     terms: ['webgl', 'web gl', 'glsl', '着色器', 'shader'],
     libraries: ['webgl'],
@@ -207,6 +219,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'cesium',
+    modifier: true,
     label: 'Cesium',
     terms: ['cesium'],
     libraries: ['cesium'],
@@ -224,6 +237,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: '3d',
+    modifier: true,
     label: '3D',
     terms: ['3d', '三维', '立体'],
     requiresGl: true,
@@ -236,6 +250,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'gl',
+    modifier: true,
     label: 'GL',
     terms: ['gl', 'gpu', 'webgpu'],
     requiresGl: true,
@@ -279,6 +294,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'mobile',
+    modifier: true,
     label: '移动端',
     terms: ['移动端', '手机', '小屏', 'h5'],
     tags: ['移动端', '手机', 'H5'],
@@ -297,6 +313,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'teaching',
+    modifier: true,
     label: '入门/教学',
     terms: ['入门', '基础', '教学', '学习', '教程', '示例', '新手'],
     difficulty: 'beginner',
@@ -304,6 +321,7 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
   },
   {
     id: 'advanced',
+    modifier: true,
     label: '进阶',
     terms: ['进阶', '高级', '复杂', '性能', '优化'],
     difficulty: 'advanced',

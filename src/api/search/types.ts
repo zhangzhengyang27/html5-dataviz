@@ -40,6 +40,14 @@ export interface SearchIntent {
   difficulty?: string
   /** 命中的规则名，用于 UI 上的“意图”解释 */
   ruleLabels: string[]
+  /**
+   * 被内容类同义词组消费掉的查询词（如“地球模型”的“地球”）：查询的语义主题。
+   * 形态/风格/平台类修饰词（大屏、3D、库名等，见 SynonymGroup.modifier）不在此列，
+   * 单独记录在 modifierTerms。打分时主题词命中标题才有大额加分。
+   */
+  consumedTerms: string[]
+  /** 被修饰类同义词组消费掉的查询词；只作记录，不参与主题判定 */
+  modifierTerms: string[]
   /** 去掉意图词后的残余查询，用于字段打分 */
   residual: string
 }

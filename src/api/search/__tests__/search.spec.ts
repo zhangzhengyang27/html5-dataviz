@@ -232,4 +232,28 @@ describe('意图与残余词的门控', () => {
     const result = searchItems([treemap, sunburst], '旭日图层级')
     expect(result.hits[0]?.item.id).toBe('sunburst')
   })
+
+  it('“3D 地球模型”：主题（地球）命中优先于只匹配修饰词（模型）的通用结果', () => {
+    const globe = makeItem({
+      id: 'points-earth',
+      library: 'three',
+      title: '粒子地球',
+      category: '动画与粒子',
+      tags: ['粒子/点云'],
+      requiresGl: true,
+    })
+    const loader = makeItem({
+      id: 'gltf-loader',
+      library: 'three',
+      title: 'GLTF 模型加载',
+      category: '加载与资源',
+      tags: ['GLTF模型加载'],
+      requiresGl: true,
+    })
+    const result = searchItems([loader, globe], '3D 地球模型')
+    expect(result.hits[0]?.item.id, '主题命中的地球条目应排在只含“模型”的通用条目前').toBe(
+      'points-earth'
+    )
+    expect(result.intent.consumedTerms).toContain('地球')
+  })
 })

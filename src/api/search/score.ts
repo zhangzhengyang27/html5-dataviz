@@ -116,8 +116,23 @@ export function scoreItem(
   }
   score += Math.min(3, titleTermScore)
 
-  if (intent.residual && title.includes(intent.residual) && intent.residual.length >= 2) {
+  // 被内容类同义词组消费掉的词（“3D 地球模型”的“地球”）是查询的语义主题
+  // （形态/风格/平台类修饰词在大屏、3D 等组的 modifier 标记下不参与）：标题命中
+  // 给与残余词完整命中同级的一次性加分（+6），保证“粒子地球”压过只含“模型”的
+  // 通用加载器。没有内容主题的查询（“销售大屏”）维持原有打分不变。
+  const subjects = intent.consumedTerms.filter((term) => term.length >= 2)
+  const [primarySubject] = subjects
+  const primaryHit =
+    primarySubject !== undefined && title.includes(primarySubject.toLowerCase())
+  if (primaryHit) {
     score += 6
+    reasons.push(`主题命中“${primarySubject}”`)
+  }
+
+  if (intent.residual && title.includes(intent.residual) && intent.residual.length >= 2) {
+    // 残余词命中但语义主题完全不在标题（“地球模型”只匹配到“模型”的通用加载器）
+    // 时大幅降权：修饰词单独命中远弱于主题命中。
+    score += primaryHit || subjects.length === 0 ? 6 : 1
     reasons.push('标题完整命中')
   } else if (intent.residual && terms.length > 1) {
     const meaningful = terms.filter((term) => term.length >= 2)
