@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
 import * as echarts from 'echarts'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
@@ -97,220 +97,178 @@ const tableData = ref([
   ['孙八', '16', '类别一', '类别二', '类别三'],
 ])
 
-// ECharts 实例
-const barChartRef = ref<HTMLElement>()
-const lineChartRef = ref<HTMLElement>()
-const pieChartRef = ref<HTMLElement>()
-let barChart: echarts.ECharts | null = null
-let lineChart: echarts.ECharts | null = null
-let pieChart: echarts.ECharts | null = null
-
 // 柱状图配置
-const initBarChart = () => {
-  if (!barChartRef.value) return
-  barChart = echarts.init(barChartRef.value)
-  const dataAxis = [
-    '1日',
-    '2日',
-    '3日',
-    '4日',
-    '5日',
-    '6日',
-    '7日',
-    '8日',
-    '9日',
-    '10日',
-    '11日',
-    '12日',
-    '13日',
-    '14日',
-    '15日',
-  ]
-  const data = [220, 182, 191, 234, 290, 330, 310, 123, 442, 321, 90, 149, 210, 122, 200]
-  const yMax = 500
-  const dataShadow = data.map(() => yMax)
+const dataAxis = [
+  '1日',
+  '2日',
+  '3日',
+  '4日',
+  '5日',
+  '6日',
+  '7日',
+  '8日',
+  '9日',
+  '10日',
+  '11日',
+  '12日',
+  '13日',
+  '14日',
+  '15日',
+]
+const data = [220, 182, 191, 234, 290, 330, 310, 123, 442, 321, 90, 149, 210, 122, 200]
+const yMax = 500
+const dataShadow = data.map(() => yMax)
 
-  barChart.setOption({
-    grid: { top: 20, right: 20, bottom: 30, left: 50 },
-    xAxis: {
-      data: dataAxis,
-      axisLabel: {
-        interval: 0,
-        color: '#c3cbde',
-        fontSize: 11,
-      },
-      axisTick: { show: false },
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+const barOption = {
+  grid: { top: 20, right: 20, bottom: 30, left: 50 },
+  xAxis: {
+    data: dataAxis,
+    axisLabel: {
+      interval: 0,
+      color: '#c3cbde',
+      fontSize: 11,
     },
-    yAxis: {
-      type: 'value',
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: { color: '#c3cbde', fontSize: 11 },
-      splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+  },
+  yAxis: {
+    type: 'value',
+    axisLine: { show: false },
+    axisTick: { show: false },
+    axisLabel: { color: '#c3cbde', fontSize: 11 },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
+  },
+  dataZoom: [{ type: 'inside' }],
+  series: [
+    {
+      type: 'bar',
+      itemStyle: { color: 'rgba(255,255,255,0.03)' },
+      barGap: '-100%',
+      barCategoryGap: '40%',
+      data: dataShadow,
+      animation: false,
     },
-    dataZoom: [{ type: 'inside' }],
-    series: [
-      {
-        type: 'bar',
-        itemStyle: { color: 'rgba(255,255,255,0.03)' },
-        barGap: '-100%',
-        barCategoryGap: '40%',
-        data: dataShadow,
-        animation: false,
+    {
+      type: 'bar',
+      itemStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: '#00d4ff' },
+          { offset: 1, color: '#257dff' },
+        ]),
       },
-      {
-        type: 'bar',
+      emphasis: {
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#00d4ff' },
-            { offset: 1, color: '#257dff' },
+            { offset: 0, color: '#00f2fe' },
+            { offset: 1, color: '#4facfe' },
           ]),
         },
-        emphasis: {
-          itemStyle: {
-            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-              { offset: 0, color: '#00f2fe' },
-              { offset: 1, color: '#4facfe' },
-            ]),
-          },
-        },
-        data,
       },
-    ],
-  })
+      data,
+    },
+  ],
 }
 
 // 折线图配置
-const initLineChart = () => {
-  if (!lineChartRef.value) return
-  lineChart = echarts.init(lineChartRef.value)
-  lineChart.setOption({
-    tooltip: { trigger: 'axis' },
-    legend: {
-      textStyle: { color: '#c3cbde', fontSize: 12 },
-      right: '5%',
-      top: 0,
-      data: ['折线一', '折线二'],
-    },
-    grid: { top: 40, right: 20, bottom: 30, left: 50 },
-    xAxis: {
-      type: 'category',
-      boundaryGap: false,
-      axisLabel: { color: '#c3cbde', fontSize: 11 },
-      axisTick: { show: false },
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
-      data: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00'],
-    },
-    yAxis: {
-      type: 'value',
-      axisLine: { show: false },
-      axisTick: { show: false },
-      axisLabel: { color: '#c3cbde', fontSize: 11 },
-      splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
-    },
-    series: [
-      {
-        name: '折线一',
-        type: 'line',
-        smooth: true,
-        data: [280, 102, 191, 134, 390, 230, 210],
-        itemStyle: { color: '#00d4ff' },
-        lineStyle: { color: '#00d4ff', width: 2 },
-        areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(0, 212, 255, 0.3)' },
-            { offset: 1, color: 'rgba(0, 212, 255, 0)' },
-          ]),
-        },
+const lineOption = {
+  tooltip: { trigger: 'axis' },
+  legend: {
+    textStyle: { color: '#c3cbde', fontSize: 12 },
+    right: '5%',
+    top: 0,
+    data: ['折线一', '折线二'],
+  },
+  grid: { top: 40, right: 20, bottom: 30, left: 50 },
+  xAxis: {
+    type: 'category',
+    boundaryGap: false,
+    axisLabel: { color: '#c3cbde', fontSize: 11 },
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+    data: ['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '12:00'],
+  },
+  yAxis: {
+    type: 'value',
+    axisLine: { show: false },
+    axisTick: { show: false },
+    axisLabel: { color: '#c3cbde', fontSize: 11 },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
+  },
+  series: [
+    {
+      name: '折线一',
+      type: 'line',
+      smooth: true,
+      data: [280, 102, 191, 134, 390, 230, 210],
+      itemStyle: { color: '#00d4ff' },
+      lineStyle: { color: '#00d4ff', width: 2 },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: 'rgba(0, 212, 255, 0.3)' },
+          { offset: 1, color: 'rgba(0, 212, 255, 0)' },
+        ]),
       },
-      {
-        name: '折线二',
-        type: 'line',
-        smooth: true,
-        data: [100, 132, 131, 234, 290, 330, 110],
-        itemStyle: { color: '#7b2fff' },
-        lineStyle: { color: '#7b2fff', width: 2 },
-        areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(123, 47, 255, 0.3)' },
-            { offset: 1, color: 'rgba(123, 47, 255, 0)' },
-          ]),
-        },
+    },
+    {
+      name: '折线二',
+      type: 'line',
+      smooth: true,
+      data: [100, 132, 131, 234, 290, 330, 110],
+      itemStyle: { color: '#7b2fff' },
+      lineStyle: { color: '#7b2fff', width: 2 },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: 'rgba(123, 47, 255, 0.3)' },
+          { offset: 1, color: 'rgba(123, 47, 255, 0)' },
+        ]),
       },
-    ],
-  })
+    },
+  ],
 }
 
 // 饼图配置
-const initPieChart = () => {
-  if (!pieChartRef.value) return
-  pieChart = echarts.init(pieChartRef.value)
-  pieChart.setOption({
-    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-    legend: {
-      type: 'scroll',
-      orient: 'vertical',
-      right: 10,
-      top: 'center',
-      textStyle: { color: '#c3cbde', fontSize: 11 },
-      itemWidth: 10,
-      itemHeight: 10,
-    },
-    color: ['#00d4ff', '#f093fb', '#4facfe', '#43e97b', '#fa709a'],
-    series: [
-      {
-        type: 'pie',
-        radius: ['40%', '70%'],
-        center: ['40%', '50%'],
-        avoidLabelOverlap: false,
-        itemStyle: {
-          borderRadius: 6,
-          borderColor: '#0a1128',
-          borderWidth: 2,
-        },
-        label: { show: false },
-        emphasis: {
-          label: { show: true, fontSize: 12, fontWeight: 'bold' },
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)',
-          },
-        },
-        data: [
-          { value: 1548, name: '幽州' },
-          { value: 535, name: '荆州' },
-          { value: 510, name: '兖州' },
-          { value: 634, name: '益州' },
-          { value: 735, name: '西凉' },
-        ],
+const pieOption = {
+  tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+  legend: {
+    type: 'scroll',
+    orient: 'vertical',
+    right: 10,
+    top: 'center',
+    textStyle: { color: '#c3cbde', fontSize: 11 },
+    itemWidth: 10,
+    itemHeight: 10,
+  },
+  color: ['#00d4ff', '#f093fb', '#4facfe', '#43e97b', '#fa709a'],
+  series: [
+    {
+      type: 'pie',
+      radius: ['40%', '70%'],
+      center: ['40%', '50%'],
+      avoidLabelOverlap: false,
+      itemStyle: {
+        borderRadius: 6,
+        borderColor: '#0a1128',
+        borderWidth: 2,
       },
-    ],
-  })
+      label: { show: false },
+      emphasis: {
+        label: { show: true, fontSize: 12, fontWeight: 'bold' },
+        itemStyle: {
+          shadowBlur: 10,
+          shadowOffsetX: 0,
+          shadowColor: 'rgba(0, 0, 0, 0.5)',
+        },
+      },
+      data: [
+        { value: 1548, name: '幽州' },
+        { value: 535, name: '荆州' },
+        { value: 510, name: '兖州' },
+        { value: 634, name: '益州' },
+        { value: 735, name: '西凉' },
+      ],
+    },
+  ],
 }
-
-const handleResize = () => {
-  barChart?.resize()
-  lineChart?.resize()
-  pieChart?.resize()
-}
-
-onMounted(() => {
-  setTimeout(() => {
-    initBarChart()
-    initLineChart()
-    initPieChart()
-  }, 100)
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  barChart?.dispose()
-  lineChart?.dispose()
-  pieChart?.dispose()
-})
 </script>
 
 <template>
@@ -343,7 +301,7 @@ onUnmounted(() => {
             <!-- 左侧柱状图 -->
             <div class="w-[60%] h-full">
               <DatavPanel title="数据柱状图" :border-box="DatavBorderBox" class="flex-1 min-h-0">
-                <div ref="barChartRef" class="w-full h-full" />
+                <v-chart class="w-full h-full" :option="barOption" autoresize />
               </DatavPanel>
             </div>
 
@@ -380,7 +338,7 @@ onUnmounted(() => {
             <!-- 左侧折线图 -->
             <div class="w-[60%] h-full">
               <DatavPanel title="趋势折线图" :border-box="DatavBorderBox" class="flex-1 min-h-0">
-                <div ref="lineChartRef" class="w-full h-full" />
+                <v-chart class="w-full h-full" :option="lineOption" autoresize />
               </DatavPanel>
             </div>
 
@@ -405,7 +363,7 @@ onUnmounted(() => {
           <!-- 饼图 -->
           <div class="flex-1 flex flex-col min-h-0">
             <DatavPanel title="数据情况统计" :border-box="DatavBorderBox" class="flex-1 min-h-0">
-              <div ref="pieChartRef" class="w-full h-full" />
+              <v-chart class="w-full h-full" :option="pieOption" autoresize />
             </DatavPanel>
           </div>
 
@@ -459,7 +417,13 @@ onUnmounted(() => {
   border: 1px solid rgba(37, 125, 255, 0.2);
   border-radius: 8px;
   box-shadow: inset 0 0 20px rgba(37, 125, 255, 0.05);
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .indicator-card:hover {
@@ -535,7 +499,13 @@ onUnmounted(() => {
   padding: 12px 8px;
   background: linear-gradient(135deg, rgba(37, 125, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
   border-radius: 8px;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .overview-card:hover {
