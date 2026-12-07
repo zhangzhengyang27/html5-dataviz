@@ -7,15 +7,6 @@ import DataVisualizationHomePage from '../DataVisualizationHomePage.vue'
 vi.mock('@/components/common/AppIcon.vue', () => ({
   default: { name: 'AppIcon', template: '<i />' },
 }))
-vi.mock('@/components/common/CategoryChips.vue', () => ({
-  default: {
-    name: 'CategoryChips',
-    props: ['items', 'modelValue'],
-    emits: ['update:modelValue'],
-    template: '<div />',
-  },
-}))
-
 async function buildRouter(): Promise<Router> {
   const router = createRouter({ history: createMemoryHistory(), routes })
   await router.push('/')

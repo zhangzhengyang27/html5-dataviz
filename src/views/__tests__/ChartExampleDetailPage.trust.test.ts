@@ -153,7 +153,22 @@ describe('沉浸页可信面板', () => {
       component: { name: 'StubExample', template: '<div class="stub-example" />' },
       source: '<template><div /></template>',
       path: `/src/chart-examples/cesium/${id}.vue`,
-      example: { id, title, description: '', category: '', tags: [], loaderKind: 'local' },
+      example: {
+        id,
+        title,
+        description: '',
+        category: '',
+        tags: [],
+        loaderKind: 'local',
+        library: 'cesium',
+        sortOrder: 0,
+        status: 'published',
+        requiresGl: false,
+        requiresMap: false,
+        thumbnail: null,
+        createdAt: '',
+        updatedAt: '',
+      },
     })
     vi.mocked(resolveLocalExample)
       .mockImplementationOnce(() => slow as Promise<never>)
