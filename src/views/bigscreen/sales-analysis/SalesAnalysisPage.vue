@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
+import { useIntervalUpdate } from '@/composables/useIntervalUpdate'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
@@ -30,7 +31,6 @@ const merchantOrders = ref<MerchantOrder[]>([
 ])
 
 const currentTime = ref('')
-let timer: number | null = null
 
 function updateTime() {
   const now = new Date()
@@ -44,14 +44,8 @@ function updateTime() {
   })
 }
 
-onMounted(() => {
-  updateTime()
-  timer = window.setInterval(updateTime, 1000)
-})
-
-onUnmounted(() => {
-  if (timer) clearInterval(timer)
-})
+// 时钟：useIntervalUpdate 自带首次立即调用与卸载清理
+useIntervalUpdate(updateTime, 1000)
 </script>
 
 <template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed } from 'vue'
+import { useIntervalUpdate } from '@/composables/useIntervalUpdate'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
 import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
@@ -14,7 +15,6 @@ defineOptions({ name: 'LogisticsCenterPage' })
 // 当前时间
 const currentTime = ref('')
 const currentDate = ref('')
-let timer: ReturnType<typeof setInterval> | undefined = undefined
 
 function updateTime() {
   const date = new Date()
@@ -181,14 +181,8 @@ const dutyInfo = ref({
   leader: '李四',
 })
 
-onMounted(() => {
-  updateTime()
-  timer = setInterval(updateTime, 1000)
-})
-
-onUnmounted(() => {
-  clearInterval(timer)
-})
+// 时钟：useIntervalUpdate 自带首次立即调用与卸载清理
+useIntervalUpdate(updateTime, 1000)
 </script>
 
 <style scoped>

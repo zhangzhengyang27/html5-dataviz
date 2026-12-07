@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
+import { useIntervalUpdate } from '@/composables/useIntervalUpdate'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
@@ -19,7 +20,6 @@ defineOptions({ name: 'CommandCenterPage' })
 // 当前时间
 const currentTime = ref('')
 const refreshTime = ref('')
-let timer: number | null = null
 
 function updateTime() {
   const now = new Date()
@@ -137,19 +137,10 @@ function refreshData() {
   }
 }
 
-let refreshTimer: number | null = null
 
-onMounted(() => {
-  updateTime()
-  timer = window.setInterval(updateTime, 1000)
-  refreshData()
-  refreshTimer = window.setInterval(refreshData, 5000)
-})
-
-onUnmounted(() => {
-  if (timer) clearInterval(timer)
-  if (refreshTimer) clearInterval(refreshTimer)
-})
+// 时钟与数据轮询：useIntervalUpdate 自带首次立即调用与卸载清理
+useIntervalUpdate(updateTime, 1000)
+useIntervalUpdate(refreshData, 5000)
 </script>
 
 <template>
