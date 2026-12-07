@@ -1,4 +1,6 @@
-import type { Component } from 'vue'
+import { defineAsyncComponent, type Component } from 'vue'
+import BigScreenLoading from '@/views/bigscreen/components/BigScreenLoading.vue'
+import BigScreenLoadError from '@/views/bigscreen/components/BigScreenLoadError.vue'
 
 /**
  * 大屏 id → 页面组件懒加载器。
@@ -38,4 +40,36 @@ export const bigscreenComponentMap: Record<
   'mobile-sales-dashboard': () =>
     import('@/views/bigscreen/mobile-sales-dashboard/MobileSalesDashboardPage.vue'),
   'ioftv-bigscreen': () => import('@/views/bigscreen/ioftv-screen/IoftvScreenPage.vue'),
+}
+
+const asyncCache = new Map<string, Component>()
+
+/**
+ * 屏组件的异步解析缓存（详情页与放映页共用，避免同一屏重复建包装组件）。
+ * chrome：详情页形态，带加载壳 / 失败态与 15s 超时；
+ * bare：放映页形态，纯净契约——加载期就是空（纯背景色），错误交由详情页排查。
+ * 未知 id 返回 null，由调用方决定展示什么。
+ */
+export function getBigscreenAsyncComponent(
+  id: string,
+  style: 'chrome' | 'bare' = 'chrome'
+): Component | null {
+  const loader = bigscreenComponentMap[id]
+  if (!loader) return null
+  const key = `${style}:${id}`
+  let comp = asyncCache.get(key)
+  if (!comp) {
+    comp =
+      style === 'chrome'
+        ? defineAsyncComponent({
+            loader,
+            loadingComponent: BigScreenLoading,
+            errorComponent: BigScreenLoadError,
+            delay: 0,
+            timeout: 15_000,
+          })
+        : defineAsyncComponent(loader)
+    asyncCache.set(key, comp)
+  }
+  return comp
 }
