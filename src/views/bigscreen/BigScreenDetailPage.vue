@@ -171,6 +171,17 @@ function goBack() {
   router.push({ name: 'BigScreenList' })
 }
 
+// 进入放映：携带当前 fit（放映页沿用同一适配偏好）；全屏请求由放映页
+// onMounted 借本点击残留的用户手势发起
+function startPresent() {
+  const queryFit = toBigScreenFitQuery(fitMode.value)
+  void router.push({
+    name: 'BigScreenPresent',
+    params: { id: screenId.value },
+    query: queryFit ? { fit: queryFit } : {},
+  })
+}
+
 // 大屏页会隐藏全局头部；必须自己提供出口。Esc 是演示/全屏场景的通用退出键。
 async function handleKeydown(event: KeyboardEvent) {
   if (event.key !== 'Escape') return
@@ -257,6 +268,16 @@ onUnmounted(() => {
           >
             <AppIcon :icon="isFullscreen ? 'ms:fullscreen-exit' : 'ms:fullscreen'" :size="15" />
             {{ isFullscreen ? '退出全屏' : '全屏' }}
+          </button>
+          <button
+            v-if="isValidScreen"
+            class="bigscreen-control bigscreen-present"
+            type="button"
+            title="进入放映：纯净画面，→ 切换，Esc 退出；进入时会请求全屏"
+            @click="startPresent"
+          >
+            <AppIcon icon="ms:slideshow" :size="15" />
+            演示
           </button>
         </div>
         <TrustBadge

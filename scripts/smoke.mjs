@@ -122,6 +122,27 @@ console.log('沉浸详情页检查完成（导航/页头/按钮组、canvas、�
   console.log(`/charts/three/tank 可信徽章命中: ${hit}`)
 }
 
+// 大屏放映：纯净契约 + 键盘切换 + Esc 回详情（规格 §3.2/§3.3）
+{
+  await page.goto(BASE + '/bigscreen/sales-analysis/present', {
+    waitUntil: 'networkidle',
+    timeout: 60000,
+  })
+  // 屏组件可能自带页内 <header> 标记；站点导航只认 .app-header
+  if ((await page.locator('.app-header').count()) > 0) failures.push('放映页仍渲染顶部导航')
+  if ((await page.locator('.bigscreen-control').count()) > 0)
+    failures.push('放映页仍渲染站点控制按钮')
+  if ((await page.locator('.trust-badge').count()) > 0) failures.push('放映页仍渲染可信徽章')
+  const urlBefore = page.url()
+  await page.keyboard.press('ArrowRight')
+  await page.waitForTimeout(1500)
+  if (page.url() === urlBefore) failures.push('放映页 ArrowRight 未切换到大屏')
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(800)
+  if (!/\/bigscreen\/[^/]+$/.test(page.url())) failures.push(`Esc 未回详情页: ${page.url()}`)
+  console.log('大屏放映检查完成（纯净契约 / 键盘切换 / Esc 退出）')
+}
+
 if (externalRequests.length) {
   failures.push(`检测到运行时外链请求（内网部署会失败）:\n  ${externalRequests.slice(0, 5).join('\n  ')}`)
 }
