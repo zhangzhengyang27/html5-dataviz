@@ -114,8 +114,18 @@ const sourceFilename = computed(
   () => sourceFilePath.value?.split('/').pop() || `${example.value?.id ?? 'example'}.vue`
 )
 
+/** EmptyState 的 descriptionHtml 走 v-html：URL 片段是用户可构造的输入，必须转义 */
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 const notFoundHtml = computed<string>(
-  () => `示例 <code>${route.params.id}</code> 不存在或已被移除。`
+  () => `示例 <code>${escapeHtml(String(route.params.id ?? ''))}</code> 不存在或已被移除。`
 )
 
 async function loadExample(id: string) {

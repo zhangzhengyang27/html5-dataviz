@@ -17,7 +17,11 @@ vi.mock('@/components/common/AppButton.vue', () => ({
   },
 }))
 vi.mock('@/components/layout/EmptyState.vue', () => ({
-  default: { name: 'EmptyState', template: '<div class="empty-stub" />' },
+  default: {
+    name: 'EmptyState',
+    props: ['type', 'title', 'description', 'descriptionHtml'],
+    template: '<div class="empty-stub">{{ descriptionHtml || description || title }}</div>',
+  },
 }))
 // 源码弹窗不 mock：手写 .vue mock 会被 Vue 探查模块命名空间属性（__isTeleport 等）炸掉；
 // 真实组件在 happy-dom 下可正常挂载（Shiki 同理），sourceOpen 用隐藏类断言
@@ -35,12 +39,16 @@ const RECORD: TrustRecord = {
 }
 
 vi.mock('@/composables/useLocalExample', () => ({
-  resolveLocalExample: vi.fn(async (_library: string, id: string) => ({
-    component: { name: 'StubExample', template: '<div class="stub-example" />' },
-    source: '<template><div /></template>',
-    path: `/src/chart-examples/cesium/${id}.vue`,
-    example: { id, title: id, description: '', category: '', tags: [], loaderKind: 'local' },
-  })),
+  resolveLocalExample: vi.fn(async (_library: string, id: string) => {
+    // 未找到用例：含“<”的 id 视为不存在（正常 id 不会带尖括号）
+    if (id.includes('<')) return null
+    return {
+      component: { name: 'StubExample', template: '<div class="stub-example" />' },
+      source: '<template><div /></template>',
+      path: `/src/chart-examples/cesium/${id}.vue`,
+      example: { id, title: id, description: '', category: '', tags: [], loaderKind: 'local' },
+    }
+  }),
 }))
 
 // 可信数据用 mock：面板行为只取决于「有没有记录」，不应绑定具体哪些 id 进了审计集
@@ -123,5 +131,15 @@ describe('沉浸页可信面板', () => {
     expect(wrapper.find('.detail-page').exists(), '示例本身应正常渲染').toBe(true)
     expect(wrapper.find('button.immersive-trust-toggle').exists()).toBe(false)
     expect(wrapper.find('.immersive-trust').exists()).toBe(false)
+  })
+
+  it('未找到示例：URL 片段转义后才进 descriptionHtml（防 v-html 注入）', async () => {
+    const wrapper = await openDetail(encodeURIComponent('<b>PROBE</b>'))
+    const stub = wrapper.findComponent({ name: 'EmptyState' })
+    expect(stub.exists(), '未找到示例应渲染 EmptyState').toBe(true)
+    expect(stub.props('title')).toBe('未找到示例')
+    const html = stub.props('descriptionHtml') as string
+    expect(html).toContain('&lt;b&gt;PROBE&lt;/b&gt;')
+    expect(html).not.toContain('<b>PROBE</b>')
   })
 })
