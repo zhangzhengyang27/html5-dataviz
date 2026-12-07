@@ -75,21 +75,140 @@ watch(
   { immediate: true }
 )
 
-// ── 全屏（Task 4 扩展）── 进入放映时借入口点击残留的用户手势请求全屏；
-// 被浏览器拒绝（无手势 / 策略）则静默降级为普通标签放映。
+// ── 全屏（Task 4 填充 toggleFullscreen；进入请求在此任务已就位）──
 async function requestFullscreenOnEntry() {
   try {
     await document.documentElement.requestFullscreen()
   } catch {
-    // ignore
+    // 浏览器拒绝（无手势 / 策略）：静默降级为普通标签放映
+  }
+}
+
+async function toggleFullscreen() {
+  // Task 4 实现
+}
+
+// ── 键盘状态机（规格 §3.3）──
+const CHEAT_HIDE_DELAY = 5000
+const cheatVisible = ref(false)
+let cheatTimer: number | null = null
+
+function showCheat() {
+  cheatVisible.value = true
+  if (cheatTimer) window.clearTimeout(cheatTimer)
+  cheatTimer = window.setTimeout(() => {
+    cheatVisible.value = false
+    cheatTimer = null
+  }, CHEAT_HIDE_DELAY)
+}
+
+function hideCheat() {
+  cheatVisible.value = false
+  if (cheatTimer) {
+    window.clearTimeout(cheatTimer)
+    cheatTimer = null
+  }
+}
+
+function navigateTo(index: number) {
+  const target = bigscreenList[index]
+  if (!target) return
+  const queryFit = toBigScreenFitQuery(fitMode.value)
+  void router.push({
+    name: 'BigScreenPresent',
+    params: { id: target.id },
+    query: queryFit ? { fit: queryFit } : {},
+  })
+}
+
+function goNext() {
+  const index = screenIndex.value
+  if (index >= 0 && index < bigscreenList.length - 1) navigateTo(index + 1)
+}
+
+function goPrev() {
+  const index = screenIndex.value
+  if (index > 0) navigateTo(index - 1)
+}
+
+async function exitToDetail() {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen()
+  } catch {
+    // 已退出全屏时可能 reject，忽略
+  }
+  const queryFit = toBigScreenFitQuery(fitMode.value)
+  await router.push({
+    name: 'BigScreenDetail',
+    params: { id: screenId.value },
+    query: queryFit ? { fit: queryFit } : {},
+  })
+}
+
+// 全屏中的第一次 Esc 只退全屏；浏览器原生退出也发 Esc，用抑制窗口防重复
+let ignoreEscUntil = 0
+
+async function handleKeydown(event: KeyboardEvent) {
+  const target = event.target as HTMLElement | null
+  if (
+    target &&
+    (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)
+  ) {
+    return
+  }
+
+  if (event.key === '?') {
+    event.preventDefault()
+    if (cheatVisible.value) hideCheat()
+    else showCheat()
+    return
+  }
+  // 速查可见时，任意其它按键先收起（录屏前按一下即净屏），本次按键不再生效
+  if (cheatVisible.value) {
+    hideCheat()
+    return
+  }
+
+  if (event.key === 'ArrowRight') {
+    event.preventDefault()
+    goNext()
+    return
+  }
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault()
+    goPrev()
+    return
+  }
+  if (event.key === 'f' || event.key === 'F') {
+    event.preventDefault()
+    await toggleFullscreen()
+    return
+  }
+  if (event.key === 'Escape') {
+    if (document.fullscreenElement) {
+      event.preventDefault()
+      try {
+        await document.exitFullscreen()
+      } catch {
+        // 已退出全屏时可能 reject
+      }
+      ignoreEscUntil = Date.now() + 350
+      return
+    }
+    if (Date.now() < ignoreEscUntil) return
+    event.preventDefault()
+    await exitToDetail()
   }
 }
 
 onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
   void requestFullscreenOnEntry()
 })
 
 onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  if (cheatTimer) window.clearTimeout(cheatTimer)
   try {
     if (document.fullscreenElement) void document.exitFullscreen()
   } catch {
@@ -104,6 +223,18 @@ onUnmounted(() => {
     :data-layout="currentScreen?.layout === 'report' ? 'report' : 'screen'"
   >
     <component :is="screenComponent" v-if="screenComponent" />
+    <Transition name="present-cheat">
+      <div v-if="cheatVisible" class="present-cheat" role="dialog" aria-label="放映快捷键">
+        <p class="present-cheat__title">放映快捷键</p>
+        <ul class="present-cheat__list">
+          <li><kbd>→</kbd> 下一个</li>
+          <li><kbd>←</kbd> 上一个</li>
+          <li><kbd>F</kbd> 全屏</li>
+          <li><kbd>Esc</kbd> 退出放映</li>
+          <li><kbd>?</kbd> 本速查（任意键收起）</li>
+        </ul>
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -113,5 +244,61 @@ onUnmounted(() => {
 .bigscreen-present {
   min-height: 100vh;
   background: rgb(var(--color-background-rgb));
+}
+
+/* 速查浮层：唯一的信息载体，按需出现、自动消失；不按 ? 时画面 100% 干净 */
+.present-cheat {
+  position: fixed;
+  left: 50%;
+  bottom: 10vh;
+  transform: translateX(-50%);
+  z-index: 1100;
+  padding: 14px 18px;
+  border: 1px solid rgb(var(--color-border-glass-rgb) / 0.25);
+  border-radius: var(--radius-lg);
+  background: rgb(var(--color-surface-rgb) / 0.96);
+  box-shadow: 0 12px 32px rgb(var(--color-shadow-rgb) / 0.24);
+}
+
+.present-cheat__title {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb));
+}
+
+.present-cheat__list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+  color: rgb(var(--color-text-secondary-rgb));
+}
+
+.present-cheat__list kbd {
+  display: inline-block;
+  min-width: 20px;
+  margin-right: 8px;
+  padding: 1px 5px;
+  border: 1px solid rgb(var(--color-border-glass-rgb) / 0.4);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.present-cheat-enter-active,
+.present-cheat-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.present-cheat-enter-from,
+.present-cheat-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
 }
 </style>
