@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-import * as echarts from 'echarts'
+import { computed } from 'vue'
 import DatavPanel from '@/components/datav/DatavPanel.vue'
 import DatavBorderBox from '@/components/datav/DatavBorderBox.vue'
 import DatavDecorations from '@/components/datav/DatavDecorations.vue'
@@ -17,12 +16,10 @@ const props = defineProps<{
 const { codeType, timeRange, stats, currentData, setCodeType, setTimeRange, setActiveMetric } =
   useTeaTraceData(props.data)
 
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-
 const dateLabels = ['2019', '2020', '2021', '2022', '2023']
 
-function createLineOption(data: number[]) {
+const option = computed(() => {
+  const data = currentData.value
   return {
     grid: { show: false, top: '7%', right: '3%', bottom: '20%', left: '8%' },
     xAxis: {
@@ -49,28 +46,6 @@ function createLineOption(data: number[]) {
       },
     ],
   }
-}
-
-function handleResize() {
-  chartInstance?.resize()
-}
-
-onMounted(() => {
-  if (chartRef.value) {
-    chartInstance = echarts.init(chartRef.value)
-    chartInstance.setOption(createLineOption(currentData.value))
-  }
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
-})
-
-watch(currentData, (val) => {
-  chartInstance?.setOption({ series: [{ data: val }] })
 })
 
 const metricColors = ['#4B7EFE', '#00FFEA', '#FEC31D']
@@ -163,7 +138,7 @@ const metrics = ['code', 'sales', 'trace'] as const
         </div>
       </div>
       <!-- 折线图 -->
-      <div ref="chartRef" class="w-full h-[131px]" />
+      <v-chart class="w-full h-[131px]" :option="option" autoresize />
     </div>
   </DatavPanel>
 </template>

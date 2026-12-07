@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import * as echarts from 'echarts'
-import type { ECharts } from 'echarts'
+import { useIntervalUpdate } from '@/composables/useIntervalUpdate'
 import stockData from '../data/stock.json'
 
 interface StockItem {
@@ -10,11 +10,8 @@ interface StockItem {
   sales: number
 }
 
-const chartRef = ref<HTMLElement>()
-let chart: ECharts | null = null
-const allData = ref<StockItem[]>([])
+const allData = stockData as StockItem[]
 const currentIndex = ref(0)
-let timerId: number | null = null
 
 const centerArr: [string, string][] = [
   ['18%', '40%'],
@@ -32,35 +29,10 @@ const colorArr = [
   ['#00f2ff', '#00b4ff'],
 ]
 
-function initChart() {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value, 'dark')
-
-  const initOption: echarts.EChartsCoreOption = {
-    backgroundColor: 'transparent',
-  }
-  chart.setOption(initOption)
-
-  chart.on('mouseover', () => {
-    if (timerId) clearInterval(timerId)
-  })
-  chart.on('mouseout', () => {
-    startInterval()
-  })
-}
-
-function getData() {
-  allData.value = stockData as StockItem[]
-  updateChart()
-  startInterval()
-}
-
-function updateChart() {
-  if (!chart) return
-
+const option = computed(() => {
   const start = currentIndex.value * 5
   const end = (currentIndex.value + 1) * 5
-  const showData = allData.value.slice(start, end)
+  const showData = allData.slice(start, end)
 
   const seriesArr = showData.map((item, index) => ({
     type: 'pie' as const,
@@ -102,58 +74,34 @@ function updateChart() {
         },
       },
     ],
-    radius: ['55%', '70%'],
+    radius: ['32%', '41%'],
   }))
 
-  const dataOption: echarts.EChartsCoreOption = {
+  return {
+    backgroundColor: 'transparent',
     series: seriesArr,
   }
-  chart.setOption(dataOption)
-}
+})
 
-function screenAdapter() {
-  if (!chart || !chartRef.value) return
-  const titleFontSize = (chartRef.value.offsetWidth / 100) * 3.6
-  const innerRadius = titleFontSize * 2.8
-  const outterRadius = innerRadius * 1.125
-
-  const seriesArr = Array.from({ length: 5 }, () => ({
-    radius: [outterRadius, innerRadius],
-    label: { fontSize: titleFontSize / 2 },
-  }))
-
-  const adapterOption: echarts.EChartsCoreOption = {
-    series: seriesArr,
-  }
-  chart.setOption(adapterOption)
-  chart.resize()
-}
-
-function startInterval() {
-  if (timerId) clearInterval(timerId)
-  timerId = window.setInterval(() => {
+const { pause, resume } = useIntervalUpdate(
+  () => {
     currentIndex.value++
     if (currentIndex.value > 1) {
       currentIndex.value = 0
     }
-    updateChart()
-  }, 5000)
-}
-
-onMounted(() => {
-  initChart()
-  getData()
-  window.addEventListener('resize', screenAdapter)
-  screenAdapter()
-})
-
-onUnmounted(() => {
-  if (timerId) clearInterval(timerId)
-  window.removeEventListener('resize', screenAdapter)
-  chart?.dispose()
-})
+  },
+  5000,
+  true,
+  false
+)
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart
+    class="w-full h-full"
+    :option="option"
+    autoresize
+    @mouseover="pause"
+    @mouseout="resume"
+  />
 </template>

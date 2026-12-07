@@ -1,21 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
+import { computed } from 'vue'
 
 const props = defineProps<{
   value: number
   color: string
 }>()
 
-const chartRef = ref<HTMLElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-
-function initChart() {
-  if (!chartRef.value) return
-
-  chartInstance = echarts.init(chartRef.value)
-
-  const option: echarts.EChartsCoreOption = {
+const option = computed(() => ({
     title: {
       text: props.value + '%',
       x: 'center',
@@ -59,27 +50,11 @@ function initChart() {
         ],
       },
     ],
-  }
-
-  chartInstance.setOption(option)
-}
-
-function handleResize() {
-  chartInstance?.resize()
-}
-
-onMounted(() => {
-  initChart()
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
-})
+  }))
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

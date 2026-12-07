@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { h } from 'vue'
-import SeamVirtualScroll from './SeamVirtualScroll.vue'
+import DatavVirtualScroll from '@/components/datav/DatavVirtualScroll.vue'
 import cityData from '../data/cityData'
 
 const keys = Object.keys(cityData)
@@ -42,7 +42,9 @@ const column = [
 </script>
 
 <template>
-  <SeamVirtualScroll
+  <DatavVirtualScroll
+    theme="light"
+    :gap="2"
     :row-height="50"
     :styles="{
       header: { color: 'rgba(0, 0, 0, 0.6)' },

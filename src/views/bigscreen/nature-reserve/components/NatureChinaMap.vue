@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import * as echarts from 'echarts'
+import type { EChartsCoreOption } from 'echarts'
+import { registerChinaMap } from '@/utils/register-china-map'
 
 interface MapDataItem {
   name: string
@@ -13,7 +14,7 @@ const props = defineProps<{
 
 const mapLoaded = ref(false)
 
-const chartOption = computed<echarts.EChartsCoreOption>(() => {
+const chartOption = computed<EChartsCoreOption>(() => {
   if (!mapLoaded.value) return {}
 
   return {
@@ -103,9 +104,8 @@ const chartOption = computed<echarts.EChartsCoreOption>(() => {
   }
 })
 
-onMounted(async () => {
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
+onMounted(() => {
+  registerChinaMap()
   mapLoaded.value = true
 })
 </script>

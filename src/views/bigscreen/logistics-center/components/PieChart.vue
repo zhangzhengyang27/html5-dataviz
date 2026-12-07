@@ -1,19 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-import * as echarts from 'echarts'
-
-interface PieDataItem {
-  name: string
-  value: number
-  percent: string
-}
-
-const props = defineProps<{
-  data: PieDataItem[]
-}>()
-
-const chartRef = ref<HTMLElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
+import { computed } from 'vue'
 
 const startColor = [
   '#0e94eb',
@@ -27,6 +13,7 @@ const startColor = [
   '#17defc',
   '#f86363',
 ]
+
 const borderStartColor = [
   '#0077c5',
   '#a819d7',
@@ -40,46 +27,50 @@ const borderStartColor = [
   '#ec3c3c',
 ]
 
-function initChart() {
-  if (!chartRef.value) return
+interface PieDataItem {
+  name: string
+  value: number
+  percent: string
+}
 
-  chartInstance = echarts.init(chartRef.value)
-
-  const realData = props.data.map((item, index) => ({
-    ...item,
-    itemStyle: {
-      color: {
-        type: 'linear',
-        x: 0,
-        y: 0,
-        x2: 0,
-        y2: 1,
-        colorStops: [
-          { offset: 0, color: startColor[index] },
-          { offset: 1, color: startColor[index] },
-        ],
-      },
+const props = defineProps<{
+  data: PieDataItem[]
+}>()
+const option = computed(() => {
+const realData = props.data.map((item, index) => ({
+  ...item,
+  itemStyle: {
+    color: {
+      type: 'linear',
+      x: 0,
+      y: 0,
+      x2: 0,
+      y2: 1,
+      colorStops: [
+        { offset: 0, color: startColor[index] },
+        { offset: 1, color: startColor[index] },
+      ],
     },
-  }))
+  },
+}))
 
-  const borderData = props.data.map((item, index) => ({
-    ...item,
-    itemStyle: {
-      color: {
-        type: 'linear',
-        x: 0,
-        y: 0,
-        x2: 0,
-        y2: 1,
-        colorStops: [
-          { offset: 0, color: borderStartColor[index] },
-          { offset: 1, color: borderStartColor[index] },
-        ],
-      },
+const borderData = props.data.map((item, index) => ({
+  ...item,
+  itemStyle: {
+    color: {
+      type: 'linear',
+      x: 0,
+      y: 0,
+      x2: 0,
+      y2: 1,
+      colorStops: [
+        { offset: 0, color: borderStartColor[index] },
+        { offset: 1, color: borderStartColor[index] },
+      ],
     },
-  }))
-
-  const option: echarts.EChartsCoreOption = {
+  },
+}))
+  return {
     tooltip: {
       trigger: 'item',
       confine: true,
@@ -107,37 +98,11 @@ function initChart() {
       },
     ],
   }
-
-  chartInstance.setOption(option)
-}
-
-function handleResize() {
-  chartInstance?.resize()
-}
-
-watch(
-  () => props.data,
-  () => {
-    if (chartInstance) {
-      chartInstance.clear()
-      initChart()
-    }
-  },
-  { deep: true }
-)
-
-onMounted(() => {
-  initChart()
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
 })
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

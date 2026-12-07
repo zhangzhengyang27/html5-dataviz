@@ -1,18 +1,14 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-import * as echarts from 'echarts'
+import { computed } from 'vue'
 
 const props = defineProps<{
   name: string
   value: number
 }>()
 
-const chartRef = ref<HTMLElement>()
-let chart: echarts.ECharts | null = null
-
 const themeColor = ['#F35331', '#2499F8', '#3DF098', '#33B734']
 
-function getOption(name: string, value: number): echarts.EChartsCoreOption {
+function getOption(name: string, value: number) {
   return {
     title: { text: '' },
     tooltip: {
@@ -82,24 +78,9 @@ function getOption(name: string, value: number): echarts.EChartsCoreOption {
   }
 }
 
-onMounted(() => {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value)
-  chart.setOption(getOption(props.name, props.value))
-})
-
-watch(
-  () => [props.name, props.value],
-  () => {
-    chart?.setOption(getOption(props.name, props.value), true)
-  }
-)
-
-onUnmounted(() => {
-  chart?.dispose()
-})
+const option = computed(() => getOption(props.name, props.value))
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart class="w-full h-full" :option="option" autoresize />
 </template>

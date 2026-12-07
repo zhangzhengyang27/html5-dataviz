@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
+import { useAutoScroll } from '@/composables/useAutoScroll'
 
 interface ScrollItem {
   level: string
@@ -15,38 +16,12 @@ const props = defineProps<{
   speed?: number
 }>()
 
-const scrollContainer = ref<HTMLElement>()
-let animationId: number | null = null
-let scrollTop = 0
+const scrollContainer = ref<HTMLElement | null>(null)
 
-onMounted(() => {
-  if (!scrollContainer.value) return
-  const container = scrollContainer.value
-  const speed = props.speed ?? 1
-
-  const animate = () => {
-    if (!container) return
-    const direction = props.direction ?? 'down'
-    if (direction === 'down') {
-      scrollTop += speed
-      if (scrollTop >= container.scrollHeight / 2) {
-        scrollTop = 0
-      }
-    } else {
-      scrollTop -= speed
-      if (scrollTop <= 0) {
-        scrollTop = container.scrollHeight / 2
-      }
-    }
-    container.scrollTop = scrollTop
-    animationId = requestAnimationFrame(animate)
-  }
-
-  animationId = requestAnimationFrame(animate)
-})
-
-onUnmounted(() => {
-  if (animationId) cancelAnimationFrame(animationId)
+useAutoScroll({
+  container: scrollContainer,
+  speed: props.speed ?? 1,
+  direction: props.direction ?? 'down',
 })
 </script>
 

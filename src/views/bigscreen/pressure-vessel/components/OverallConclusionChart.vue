@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
-
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
 
 const data = [
   { name: '1 级', value: 5031 },
@@ -25,11 +21,7 @@ const xData = data.map((item) => item.name)
 const yData = data.map((item) => item.value)
 const total = data.reduce((sum, item) => sum + item.value, 0)
 
-onMounted(() => {
-  if (!chartRef.value) return
-  chartInstance = echarts.init(chartRef.value)
-
-  const option: echarts.EChartsCoreOption = {
+const option = {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'line', lineStyle: { opacity: 0 } },
@@ -130,20 +122,10 @@ onMounted(() => {
       },
     ],
   }
-
-  chartInstance.setOption(option)
-
-  const handleResize = () => chartInstance?.resize()
-  window.addEventListener('resize', handleResize)
-
-  onUnmounted(() => {
-    window.removeEventListener('resize', handleResize)
-    chartInstance?.dispose()
-    chartInstance = null
-  })
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

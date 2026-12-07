@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import * as echarts from 'echarts'
+import { useMapGeoJson } from '@/composables/useMapGeoJson'
 
 interface MapDataItem {
   name: string
@@ -11,21 +12,16 @@ const props = defineProps<{
   data: MapDataItem[]
 }>()
 
-const chartRef = ref<HTMLElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
+const mapReady = ref(false)
 
-async function initChart() {
-  if (!chartRef.value) return
+// 面板数据是广东省市级名称，必须配省级（440000）地图；
+// 此前误用全国 china.json，市级名称一个都匹配不上（2026-12 审计修正）
+const { geoJson, load: loadGdMap } = useMapGeoJson('广东', '/map-geojson/440000.json')
 
-  // 动态导入中国地图数据
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('中国', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
-
-  chartInstance = echarts.init(chartRef.value)
-
+const option = computed(() => {
   const yMax = Math.max(...props.data.map((item) => item.value))
 
-  const option: echarts.EChartsCoreOption = {
+  return {
     animation: true,
     tooltip: {
       show: true,
@@ -52,7 +48,7 @@ async function initChart() {
       {
         name: '数据名称',
         type: 'map',
-        map: '中国',
+        map: '广东',
         selectedMode: 'multiple',
         tooltip: {
           trigger: 'item',
@@ -78,37 +74,17 @@ async function initChart() {
       },
     ],
   }
-
-  chartInstance.setOption(option)
-}
-
-function handleResize() {
-  chartInstance?.resize()
-}
-
-watch(
-  () => props.data,
-  () => {
-    if (chartInstance) {
-      chartInstance.clear()
-      initChart()
-    }
-  },
-  { deep: true }
-)
-
-onMounted(() => {
-  initChart()
-  window.addEventListener('resize', handleResize)
 })
 
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
+onMounted(async () => {
+  if (!geoJson.value) await loadGdMap()
+  if (!geoJson.value) return
+
+  echarts.registerMap('广东', geoJson.value as Parameters<typeof echarts.registerMap>[1])
+  mapReady.value = true
 })
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart v-if="mapReady" class="w-full h-full" :option="option" autoresize />
 </template>

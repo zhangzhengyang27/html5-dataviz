@@ -1,17 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
 
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-let handleResize: (() => void) | null = null
-
-onMounted(() => {
-  setTimeout(() => {
-    if (!chartRef.value) return
-    chartInstance = echarts.init(chartRef.value)
-
-    const option: echarts.EChartsCoreOption = {
+const option = {
       legend: {
         orient: 'horizontal',
         x: 'center',
@@ -34,7 +23,8 @@ onMounted(() => {
         top: '46.5%',
         textStyle: {
           fontSize: 16,
-          color: '#3C4353',
+          // 原 demo 浅底深字未适配，深色底上近不可见（2026-12 审计修正）
+          color: '#d3d6dd',
           fontStyle: 'normal',
           fontWeight: '400',
           fontFamily: 'PingFangSC-Regular,PingFang SC;',
@@ -92,23 +82,10 @@ onMounted(() => {
         },
       ],
     }
-
-    chartInstance.setOption(option)
-
-    handleResize = () => chartInstance?.resize()
-    window.addEventListener('resize', handleResize)
-  }, 100)
-})
-
-onUnmounted(() => {
-  if (handleResize) {
-    window.removeEventListener('resize', handleResize)
-  }
-  chartInstance?.dispose()
-  chartInstance = null
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

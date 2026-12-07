@@ -1,13 +1,7 @@
-<template>
-  <div ref="chartRef" class="w-full h-full"></div>
-</template>
-
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
+import { registerChinaMap } from '@/utils/register-china-map'
 
-const chartRef = ref<HTMLElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
+registerChinaMap()
 
 // 城市数据
 const cityData = [
@@ -43,98 +37,78 @@ const cityData = [
   { name: '贵阳', value: 71 },
 ]
 
-const initChart = () => {
-  if (!chartRef.value) return
-
-  chartInstance = echarts.init(chartRef.value)
-
-  const option: echarts.EChartsCoreOption = {
-    tooltip: {
-      trigger: 'item',
+const option = {
+  tooltip: {
+    trigger: 'item',
+  },
+  geo: {
+    map: 'china',
+    label: {
+      emphasis: { show: false },
     },
-    geo: {
-      map: 'china',
+    roam: false,
+    itemStyle: {
+      normal: {
+        areaColor: '#4c60ff',
+        borderColor: '#000f4c',
+      },
+      emphasis: {
+        areaColor: '#293fff',
+      },
+    },
+  },
+  series: [
+    {
+      name: '报警数量',
+      type: 'scatter',
+      coordinateSystem: 'geo',
+      data: cityData.map((item) => ({
+        name: item.name,
+        value: [item.value, item.value],
+      })),
+      symbolSize: (val: number[]) => (val[2] || 10) / 20,
       label: {
-        emphasis: { show: false },
-      },
-      roam: false,
-      itemStyle: {
         normal: {
-          areaColor: '#4c60ff',
-          borderColor: '#000f4c',
+          formatter: '{b}',
+          position: 'right',
+          show: false,
         },
-        emphasis: {
-          areaColor: '#293fff',
-        },
+        emphasis: { show: true },
+      },
+      itemStyle: {
+        normal: { color: '#ecf500' },
       },
     },
-    series: [
-      {
-        name: '报警数量',
-        type: 'scatter',
-        coordinateSystem: 'geo',
-        data: cityData.map((item) => ({
+    {
+      name: 'Top 5',
+      type: 'effectScatter',
+      coordinateSystem: 'geo',
+      data: cityData
+        .sort((a, b) => b.value - a.value)
+        .slice(0, 5)
+        .map((item) => ({
           name: item.name,
           value: [item.value, item.value],
         })),
-        symbolSize: (val: number[]) => (val[2] || 10) / 20,
-        label: {
-          normal: {
-            formatter: '{b}',
-            position: 'right',
-            show: false,
-          },
-          emphasis: { show: true },
-        },
-        itemStyle: {
-          normal: { color: '#ecf500' },
+      symbolSize: (val: number[]) => (val[2] || 10) / 10,
+      showEffectOn: 'render',
+      rippleEffect: { brushType: 'stroke' },
+      hoverAnimation: true,
+      itemStyle: {
+        normal: {
+          color: '#f75749',
+          shadowBlur: 10,
+          shadowColor: '#333',
         },
       },
-      {
-        name: 'Top 5',
-        type: 'effectScatter',
-        coordinateSystem: 'geo',
-        data: cityData
-          .sort((a, b) => b.value - a.value)
-          .slice(0, 5)
-          .map((item) => ({
-            name: item.name,
-            value: [item.value, item.value],
-          })),
-        symbolSize: (val: number[]) => (val[2] || 10) / 10,
-        showEffectOn: 'render',
-        rippleEffect: { brushType: 'stroke' },
-        hoverAnimation: true,
-        itemStyle: {
-          normal: {
-            color: '#f75749',
-            shadowBlur: 10,
-            shadowColor: '#333',
-          },
-        },
-        zlevel: 1,
-      },
-    ],
-  }
-
-  chartInstance.setOption(option)
+      zlevel: 1,
+    },
+  ],
 }
-
-const handleResize = () => {
-  chartInstance?.resize()
-}
-
-onMounted(async () => {
-  // 注册中国地图
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
-
-  initChart()
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-})
 </script>
+
+<template>
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
+</template>

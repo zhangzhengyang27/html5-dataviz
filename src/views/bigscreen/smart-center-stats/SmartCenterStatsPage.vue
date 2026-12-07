@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref } from 'vue'
 import * as echarts from 'echarts'
 import BigScreenContainer from '../components/BigScreenContainer.vue'
 import BigScreenHeader from '../components/BigScreenHeader.vue'
@@ -41,229 +41,173 @@ const alarmList = ref([
   { level: 'info', msg: 'GGSN-02 流量统计已上报', time: '20:30:00' },
 ])
 
+// VLR / A 口两组指标的条形序列此前是逐字复制的两份（2026-12 审计去重）：
+// 值与bars 形态一致，仅面板标题不同，抽成工厂生成
+function makeIndicatorData(): { label: string; value: string; bars: string[] }[] {
+  return [
+    {
+      label: '上月平均值',
+      value: '448875',
+      bars: Array(24)
+        .fill('gray')
+        .map((_, i) => (i === 12 ? 'red' : 'gray')),
+    },
+    {
+      label: '昨日语音网络接通率',
+      value: '448875',
+      bars: Array(24)
+        .fill('yellow')
+        .map((_, i) => (i >= 14 ? 'red' : 'yellow')),
+    },
+    {
+      label: '今日语音网络接通率',
+      value: '448875',
+      bars: Array(24)
+        .fill('gray')
+        .map((_, i) => (i >= 13 && i <= 17 ? 'red' : 'gray')),
+    },
+  ]
+}
+
 // VLR 数据
-const vlrData = ref([
-  {
-    label: '上月平均值',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i === 12 ? 'red' : 'gray')),
-  },
-  {
-    label: '昨日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('yellow')
-      .map((_, i) => (i >= 14 ? 'red' : 'yellow')),
-  },
-  {
-    label: '今日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i >= 13 && i <= 17 ? 'red' : 'gray')),
-  },
-])
+const vlrData = ref(makeIndicatorData())
 
 // A 口数据
-const aPortData = ref([
-  {
-    label: '上月平均值',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i === 12 ? 'red' : 'gray')),
-  },
-  {
-    label: '昨日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('yellow')
-      .map((_, i) => (i >= 14 ? 'red' : 'yellow')),
-  },
-  {
-    label: '今日语音网络接通率',
-    value: '448875',
-    bars: Array(24)
-      .fill('gray')
-      .map((_, i) => (i >= 13 && i <= 17 ? 'red' : 'gray')),
-  },
-])
+const aPortData = ref(makeIndicatorData())
 
-// ECharts 图表
-const vlrChartRef = ref<HTMLElement>()
-const aPortChartRef = ref<HTMLElement>()
-let vlrChart: echarts.ECharts | null = null
-let aPortChart: echarts.ECharts | null = null
+// VLR 图表配置
+const hours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`)
+const vlrOption = {
+  grid: { top: 30, right: 15, bottom: 25, left: 45 },
+  tooltip: {
+    trigger: 'axis',
+    backgroundColor: 'rgba(10,18,40,0.9)',
+    borderColor: '#257dff',
+    textStyle: { color: '#fff', fontSize: 11 },
+  },
+  legend: {
+    data: ['今日', '昨日'],
+    textStyle: { color: '#c3cbde', fontSize: 10 },
+    top: 0,
+    right: 0,
+  },
+  xAxis: {
+    type: 'category',
+    data: hours,
+    axisLabel: { color: '#c3cbde', fontSize: 9, interval: 3 },
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+  },
+  yAxis: {
+    type: 'value',
+    axisLabel: { color: '#c3cbde', fontSize: 9 },
+    axisLine: { show: false },
+    axisTick: { show: false },
+    splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
+  },
+  series: [
+    {
+      name: '今日',
+      type: 'line',
+      smooth: true,
+      symbol: 'none',
+      lineStyle: { color: '#00d4ff', width: 2 },
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: 'rgba(0,212,255,0.25)' },
+          { offset: 1, color: 'rgba(0,212,255,0)' },
+        ]),
+      },
+      data: [
+        320, 280, 250, 220, 200, 210, 280, 380, 450, 480, 460, 440, 420, 430, 450, 470, 460, 440,
+        400, 380, 360, 340, 330, 310,
+      ],
+    },
+    {
+      name: '昨日',
+      type: 'line',
+      smooth: true,
+      symbol: 'none',
+      lineStyle: { color: '#7b2fff', width: 2, type: 'dashed' },
+      data: [
+        310, 290, 260, 230, 210, 220, 300, 400, 460, 490, 470, 450, 430, 440, 460, 480, 470, 450,
+        410, 390, 370, 350, 340, 320,
+      ],
+    },
+  ],
+}
 
-function initVlrChart() {
-  if (!vlrChartRef.value) return
-  vlrChart = echarts.init(vlrChartRef.value)
-  const hours = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`)
-  vlrChart.setOption({
-    grid: { top: 30, right: 15, bottom: 25, left: 45 },
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: 'rgba(10,18,40,0.9)',
-      borderColor: '#257dff',
-      textStyle: { color: '#fff', fontSize: 11 },
-    },
-    legend: {
-      data: ['今日', '昨日'],
-      textStyle: { color: '#c3cbde', fontSize: 10 },
-      top: 0,
-      right: 0,
-    },
-    xAxis: {
-      type: 'category',
-      data: hours,
-      axisLabel: { color: '#c3cbde', fontSize: 9, interval: 3 },
-      axisTick: { show: false },
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
-    },
-    yAxis: {
+// A 口图表配置
+const categories = ['MSC-01', 'MSC-02', 'MSC-03', 'MSC-04', 'MSC-05', 'MSC-06', 'MSC-07', 'MSC-08']
+const aPortOption = {
+  grid: { top: 30, right: 15, bottom: 25, left: 45 },
+  tooltip: {
+    trigger: 'axis',
+    backgroundColor: 'rgba(10,18,40,0.9)',
+    borderColor: '#257dff',
+    textStyle: { color: '#fff', fontSize: 11 },
+  },
+  legend: {
+    data: ['话务量', '接通率'],
+    textStyle: { color: '#c3cbde', fontSize: 10 },
+    top: 0,
+    right: 0,
+  },
+  xAxis: {
+    type: 'category',
+    data: categories,
+    axisLabel: { color: '#c3cbde', fontSize: 9 },
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+  },
+  yAxis: [
+    {
       type: 'value',
+      name: 'Erl',
+      nameTextStyle: { color: '#c3cbde', fontSize: 9 },
       axisLabel: { color: '#c3cbde', fontSize: 9 },
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
     },
-    series: [
-      {
-        name: '今日',
-        type: 'line',
-        smooth: true,
-        symbol: 'none',
-        lineStyle: { color: '#00d4ff', width: 2 },
-        areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(0,212,255,0.25)' },
-            { offset: 1, color: 'rgba(0,212,255,0)' },
-          ]),
-        },
-        data: [
-          320, 280, 250, 220, 200, 210, 280, 380, 450, 480, 460, 440, 420, 430, 450, 470, 460, 440,
-          400, 380, 360, 340, 330, 310,
-        ],
-      },
-      {
-        name: '昨日',
-        type: 'line',
-        smooth: true,
-        symbol: 'none',
-        lineStyle: { color: '#7b2fff', width: 2, type: 'dashed' },
-        data: [
-          310, 290, 260, 230, 210, 220, 300, 400, 460, 490, 470, 450, 430, 440, 460, 480, 470, 450,
-          410, 390, 370, 350, 340, 320,
-        ],
-      },
-    ],
-  })
-}
-
-function initAPortChart() {
-  if (!aPortChartRef.value) return
-  aPortChart = echarts.init(aPortChartRef.value)
-  const categories = [
-    'MSC-01',
-    'MSC-02',
-    'MSC-03',
-    'MSC-04',
-    'MSC-05',
-    'MSC-06',
-    'MSC-07',
-    'MSC-08',
-  ]
-  aPortChart.setOption({
-    grid: { top: 30, right: 15, bottom: 25, left: 45 },
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: 'rgba(10,18,40,0.9)',
-      borderColor: '#257dff',
-      textStyle: { color: '#fff', fontSize: 11 },
-    },
-    legend: {
-      data: ['话务量', '接通率'],
-      textStyle: { color: '#c3cbde', fontSize: 10 },
-      top: 0,
-      right: 0,
-    },
-    xAxis: {
-      type: 'category',
-      data: categories,
-      axisLabel: { color: '#c3cbde', fontSize: 9 },
+    {
+      type: 'value',
+      name: '%',
+      nameTextStyle: { color: '#c3cbde', fontSize: 9 },
+      axisLabel: { color: '#c3cbde', fontSize: 9, formatter: '{value}%' },
+      axisLine: { show: false },
       axisTick: { show: false },
-      axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
+      splitLine: { show: false },
+      max: 100,
     },
-    yAxis: [
-      {
-        type: 'value',
-        name: 'Erl',
-        nameTextStyle: { color: '#c3cbde', fontSize: 9 },
-        axisLabel: { color: '#c3cbde', fontSize: 9 },
-        axisLine: { show: false },
-        axisTick: { show: false },
-        splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } },
+  ],
+  series: [
+    {
+      name: '话务量',
+      type: 'bar',
+      barWidth: '40%',
+      itemStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: '#00d4ff' },
+          { offset: 1, color: '#257dff' },
+        ]),
+        borderRadius: [3, 3, 0, 0],
       },
-      {
-        type: 'value',
-        name: '%',
-        nameTextStyle: { color: '#c3cbde', fontSize: 9 },
-        axisLabel: { color: '#c3cbde', fontSize: 9, formatter: '{value}%' },
-        axisLine: { show: false },
-        axisTick: { show: false },
-        splitLine: { show: false },
-        max: 100,
-      },
-    ],
-    series: [
-      {
-        name: '话务量',
-        type: 'bar',
-        barWidth: '40%',
-        itemStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#00d4ff' },
-            { offset: 1, color: '#257dff' },
-          ]),
-          borderRadius: [3, 3, 0, 0],
-        },
-        data: [320, 280, 450, 380, 290, 410, 350, 300],
-      },
-      {
-        name: '接通率',
-        type: 'line',
-        yAxisIndex: 1,
-        smooth: true,
-        symbol: 'circle',
-        symbolSize: 6,
-        lineStyle: { color: '#50e3c2', width: 2 },
-        itemStyle: { color: '#50e3c2' },
-        data: [92, 88, 76, 85, 91, 82, 89, 94],
-      },
-    ],
-  })
+      data: [320, 280, 450, 380, 290, 410, 350, 300],
+    },
+    {
+      name: '接通率',
+      type: 'line',
+      yAxisIndex: 1,
+      smooth: true,
+      symbol: 'circle',
+      symbolSize: 6,
+      lineStyle: { color: '#50e3c2', width: 2 },
+      itemStyle: { color: '#50e3c2' },
+      data: [92, 88, 76, 85, 91, 82, 89, 94],
+    },
+  ],
 }
-
-function handleResize() {
-  vlrChart?.resize()
-  aPortChart?.resize()
-}
-
-onMounted(() => {
-  nextTick(() => {
-    initVlrChart()
-    initAPortChart()
-  })
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  vlrChart?.dispose()
-  aPortChart?.dispose()
-})
 </script>
 
 <template>
@@ -322,7 +266,7 @@ onUnmounted(() => {
                   </div>
                   <!-- 趋势图 -->
                   <div class="flex-1 min-h-0">
-                    <div ref="vlrChartRef" class="w-full h-full" />
+                    <v-chart class="w-full h-full" :option="vlrOption" autoresize />
                   </div>
                 </div>
               </DatavPanel>
@@ -357,7 +301,7 @@ onUnmounted(() => {
                   </div>
                   <!-- 柱状图 -->
                   <div class="flex-1 min-h-0">
-                    <div ref="aPortChartRef" class="w-full h-full" />
+                    <v-chart class="w-full h-full" :option="aPortOption" autoresize />
                   </div>
                 </div>
               </DatavPanel>
@@ -513,7 +457,13 @@ onUnmounted(() => {
   border: 1px solid rgba(37, 125, 255, 0.2);
   border-radius: 8px;
   box-shadow: inset 0 0 20px rgba(37, 125, 255, 0.05);
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .indicator-card:hover {
@@ -544,7 +494,13 @@ onUnmounted(() => {
   padding: 10px 12px;
   background: linear-gradient(135deg, rgba(37, 125, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
   border-radius: 8px;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .vlr-item:hover {
@@ -553,7 +509,9 @@ onUnmounted(() => {
 
 /* 条形指示器 */
 .bar-indicator {
-  transition: width 0.3s ease, background-color 0.3s ease;
+  transition:
+    width 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .bar-indicator--yellow {
@@ -604,7 +562,13 @@ onUnmounted(() => {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.3);
   border: 2px solid #257dff;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .timeline-point--active .timeline-dot {
@@ -632,7 +596,13 @@ onUnmounted(() => {
   padding: 6px 12px;
   background: linear-gradient(135deg, rgba(37, 125, 255, 0.05) 0%, rgba(0, 212, 255, 0.02) 100%);
   border-radius: 6px;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .stat-row:hover {
@@ -648,7 +618,13 @@ onUnmounted(() => {
   border-radius: 6px;
   background: rgba(15, 23, 50, 0.6);
   border: 1px solid rgba(37, 125, 255, 0.1);
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .alarm-item:hover {
@@ -726,7 +702,13 @@ onUnmounted(() => {
   border: 1px solid rgba(37, 125, 255, 0.15);
   border-radius: 6px;
   cursor: pointer;
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
   text-align: left;
   width: 100%;
 }

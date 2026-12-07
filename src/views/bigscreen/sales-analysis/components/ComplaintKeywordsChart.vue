@@ -1,17 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-let handleResize: (() => void) | null = null
 
-onMounted(() => {
-  setTimeout(() => {
-    if (!chartRef.value) return
-    chartInstance = echarts.init(chartRef.value)
-
-    const option: echarts.EChartsCoreOption = {
+const option = {
       tooltip: {
         trigger: 'axis',
       },
@@ -58,10 +49,11 @@ onMounted(() => {
           '12403',
           '12404',
         ],
-        axisLabel: {
+          axisLabel: {
           interval: 0,
           textStyle: {
-            color: '#1B253A',
+            // 原 demo 浅底深色未适配，深色底上不可见（2026-12 审计修正）
+            color: '#a8aab0',
             fontStyle: 'normal',
             fontFamily: '微软雅黑',
             fontSize: 12,
@@ -112,7 +104,8 @@ onMounted(() => {
           splitLine: {
             show: true,
             lineStyle: {
-              color: '#E5E9ED',
+              // 原 demo 亮灰在深底上刺眼（2026-12 审计修正）
+              color: 'rgba(211, 214, 222, 0.15)',
             },
           },
         },
@@ -162,23 +155,10 @@ onMounted(() => {
         },
       ],
     }
-
-    chartInstance.setOption(option)
-
-    handleResize = () => chartInstance?.resize()
-    window.addEventListener('resize', handleResize)
-  }, 100)
-})
-
-onUnmounted(() => {
-  if (handleResize) {
-    window.removeEventListener('resize', handleResize)
-  }
-  chartInstance?.dispose()
-  chartInstance = null
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

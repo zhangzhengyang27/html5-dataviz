@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { computed, ref } from 'vue'
 import * as echarts from 'echarts'
-import type { ECharts } from 'echarts'
 import trendData from '../data/trend.json'
 
-const chartRef = ref<HTMLElement>()
-let chart: ECharts | null = null
 const showChoice = ref(false)
 const choiceType = ref<'map' | 'seller' | 'commodity'>('map')
-const titleFontSize = ref(14)
+const titleFontSize = 14
 
 const allData = trendData
 
@@ -20,59 +17,7 @@ const showTitle = computed(() => {
   return allData[choiceType.value].title
 })
 
-function handleSelect(key: 'map' | 'seller' | 'commodity') {
-  choiceType.value = key
-  updateChart()
-  showChoice.value = false
-}
-
-function initChart() {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value, 'dark')
-
-  const initOption: echarts.EChartsCoreOption = {
-    backgroundColor: 'transparent',
-    grid: {
-      left: '3%',
-      top: '30%',
-      right: '4%',
-      bottom: '1%',
-      containLabel: true,
-    },
-    tooltip: {
-      trigger: 'axis',
-      backgroundColor: 'rgba(10, 18, 40, 0.9)',
-      borderColor: 'rgba(37, 125, 255, 0.3)',
-      textStyle: { color: '#b7e1ff' },
-    },
-    legend: {
-      left: 20,
-      top: '10%',
-      icon: 'circle',
-      textStyle: {
-        color: '#b7e1ff',
-        fontSize: 10,
-      },
-    },
-    xAxis: {
-      type: 'category',
-      boundaryGap: false,
-      axisLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.3)' } },
-      axisLabel: { color: '#b7e1ff', fontSize: 10 },
-    },
-    yAxis: {
-      type: 'value',
-      axisLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.3)' } },
-      axisLabel: { color: '#b7e1ff', fontSize: 10 },
-      splitLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.1)' } },
-    },
-  }
-  chart.setOption(initOption)
-}
-
-function updateChart() {
-  if (!chart) return
-
+const option = computed(() => {
   const colorArr1 = [
     'rgba(0, 212, 255, 0.5)',
     'rgba(37, 125, 255, 0.5)',
@@ -107,40 +52,52 @@ function updateChart() {
 
   const legendArr = valueArr.map((item) => item.name)
 
-  const dataOption: echarts.EChartsCoreOption = {
-    xAxis: { data: timeArr },
-    legend: { data: legendArr },
+  return {
+    backgroundColor: 'transparent',
+    grid: {
+      left: '3%',
+      top: '30%',
+      right: '4%',
+      bottom: '1%',
+      containLabel: true,
+    },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: 'rgba(10, 18, 40, 0.9)',
+      borderColor: 'rgba(37, 125, 255, 0.3)',
+      textStyle: { color: '#b7e1ff' },
+    },
+    legend: {
+      left: 20,
+      top: '10%',
+      icon: 'circle',
+      textStyle: {
+        color: '#b7e1ff',
+        fontSize: 10,
+      },
+      data: legendArr,
+    },
+    xAxis: {
+      type: 'category',
+      boundaryGap: false,
+      data: timeArr,
+      axisLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.3)' } },
+      axisLabel: { color: '#b7e1ff', fontSize: 10 },
+    },
+    yAxis: {
+      type: 'value',
+      axisLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.3)' } },
+      axisLabel: { color: '#b7e1ff', fontSize: 10 },
+      splitLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.1)' } },
+    },
     series: seriesArr,
   }
-  chart.setOption(dataOption)
-}
-
-function screenAdapter() {
-  if (!chart || !chartRef.value) return
-  titleFontSize.value = (chartRef.value.offsetWidth / 100) * 3.6
-  const adapterOption: echarts.EChartsCoreOption = {
-    legend: {
-      itemWidth: titleFontSize.value,
-      itemHeight: titleFontSize.value,
-      itemGap: titleFontSize.value,
-      textStyle: { fontSize: titleFontSize.value / 2 },
-    },
-  }
-  chart.setOption(adapterOption)
-  chart.resize()
-}
-
-onMounted(() => {
-  initChart()
-  updateChart()
-  window.addEventListener('resize', screenAdapter)
-  screenAdapter()
 })
 
-onUnmounted(() => {
-  window.removeEventListener('resize', screenAdapter)
-  chart?.dispose()
-})
+function handleSelect(key: 'map' | 'seller' | 'commodity') {
+  choiceType.value = key
+  showChoice.value = false
+}
 </script>
 
 <template>
@@ -168,6 +125,6 @@ onUnmounted(() => {
         </div>
       </div>
     </div>
-    <div ref="chartRef" class="w-full h-full" />
+    <v-chart class="w-full h-full" :option="option" autoresize />
   </div>
 </template>

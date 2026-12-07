@@ -1,17 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
+import { registerChinaMap } from '@/utils/register-china-map'
 
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-let handleResize: (() => void) | null = null
-
-// 在顶层注册 onUnmounted，避免 async setup 中的生命周期警告
-onUnmounted(() => {
-  if (handleResize) window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
-})
+registerChinaMap()
 
 const geoCoordMap: Record<string, [number, number]> = {
   合肥市: [117.37, 31.786],
@@ -70,119 +60,105 @@ function convertData(data: Array<{ name: string; value: number }>) {
   return res
 }
 
-onMounted(async () => {
-  if (!chartRef.value) return
-
-  // 注册中国地图
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
-
-  chartInstance = echarts.init(chartRef.value)
-
-  // 使用中国地图简化版（因为没有完整的geoJson，使用散点图模拟）
-  const option: echarts.EChartsCoreOption = {
-    tooltip: {
-      trigger: 'item',
-      formatter: (params: unknown) => {
-        const p = params as { name: string; value: number | [number, number, number] }
-        const sum = data.reduce((acc, item) => acc + item.value, 0)
-        let value: number
-        if (Array.isArray(p.value)) {
-          value = p.value[2]
-        } else {
-          value = p.value
-        }
-        return `${p.name} : ${value}<br>占比：${((value / sum) * 100).toFixed(2)}%，总数:${sum}`
-      },
+const option = {
+  tooltip: {
+    trigger: 'item',
+    formatter: (params: unknown) => {
+      const p = params as { name: string; value: number | [number, number, number] }
+      const sum = data.reduce((acc, item) => acc + item.value, 0)
+      let value: number
+      if (Array.isArray(p.value)) {
+        value = p.value[2]
+      } else {
+        value = p.value
+      }
+      return `${p.name} : ${value}<br>占比：${((value / sum) * 100).toFixed(2)}%，总数:${sum}`
     },
-    geo: {
+  },
+  geo: {
+    map: 'china',
+    roam: true,
+    itemStyle: {
+      areaColor: '#031525',
+      borderColor: '#3fdaff',
+      borderWidth: 1,
+    },
+    emphasis: {
+      itemStyle: { areaColor: '#2B91B7' },
+    },
+  },
+  series: [
+    {
+      name: 'light',
+      type: 'scatter',
+      coordinateSystem: 'geo',
+      data: convertData(data),
+      symbolSize: (val: [number, number, number]) => val[2] / 1000,
+      label: {
+        show: true,
+        formatter: '{b}',
+        position: 'right',
+      },
+      itemStyle: { color: '#F4E925' },
+    },
+    {
+      type: 'map',
       map: 'china',
-      roam: true,
+      geoIndex: 0,
+      label: { show: false },
       itemStyle: {
         areaColor: '#031525',
-        borderColor: '#3fdaff',
-        borderWidth: 1,
+        borderColor: '#FFFFFF',
       },
       emphasis: {
         itemStyle: { areaColor: '#2B91B7' },
       },
+      data,
     },
-    series: [
-      {
-        name: 'light',
-        type: 'scatter',
-        coordinateSystem: 'geo',
-        data: convertData(data),
-        symbolSize: (val: [number, number, number]) => val[2] / 1000,
-        label: {
-          show: true,
-          formatter: '{b}',
-          position: 'right',
-        },
-        itemStyle: { color: '#F4E925' },
+    {
+      name: 'Top 5',
+      type: 'effectScatter',
+      coordinateSystem: 'geo',
+      data: convertData(data.sort((a, b) => b.value - a.value).slice(0, 5)),
+      symbolSize: (val: [number, number, number]) => val[2] / 1000,
+      showEffectOn: 'render',
+      rippleEffect: { brushType: 'stroke' },
+      hoverAnimation: true,
+      label: {
+        show: true,
+        formatter: '{b}',
+        position: 'right',
       },
-      {
-        type: 'map',
-        map: 'china',
-        geoIndex: 0,
-        label: { show: false },
-        itemStyle: {
-          areaColor: '#031525',
-          borderColor: '#FFFFFF',
-        },
-        emphasis: {
-          itemStyle: { areaColor: '#2B91B7' },
-        },
-        data,
+      itemStyle: {
+        color: '#F4E925',
+        shadowBlur: 30,
+        shadowColor: '#05C3F9',
       },
-      {
-        name: 'Top 5',
-        type: 'effectScatter',
-        coordinateSystem: 'geo',
-        data: convertData(data.sort((a, b) => b.value - a.value).slice(0, 5)),
-        symbolSize: (val: [number, number, number]) => val[2] / 1000,
-        showEffectOn: 'render',
-        rippleEffect: { brushType: 'stroke' },
-        hoverAnimation: true,
-        label: {
-          show: true,
-          formatter: '{b}',
-          position: 'right',
-        },
-        itemStyle: {
-          color: '#F4E925',
-          shadowBlur: 30,
-          shadowColor: '#05C3F9',
-        },
-        zlevel: 1,
+      zlevel: 1,
+    },
+    {
+      name: '点',
+      type: 'scatter',
+      coordinateSystem: 'geo',
+      symbol: 'pin',
+      symbolSize: (val: [number, number, number]) => {
+        const a = (maxSize4Pin - minSize4Pin) / (max - min)
+        return a * val[2] + minSize4Pin
       },
-      {
-        name: '点',
-        type: 'scatter',
-        coordinateSystem: 'geo',
-        symbol: 'pin',
-        symbolSize: (val: [number, number, number]) => {
-          const a = (maxSize4Pin - minSize4Pin) / (max - min)
-          return a * val[2] + minSize4Pin
-        },
-        label: {
-          show: true,
-          textStyle: { color: '#fff', fontSize: 9 },
-        },
-        itemStyle: { color: '#F62157' },
-        zlevel: 6,
-        data: convertData(data),
+      label: {
+        show: true,
+        textStyle: { color: '#fff', fontSize: 9 },
       },
-    ],
-  }
-
-  chartInstance.setOption(option)
-
-  handleResize = () => chartInstance?.resize()
-  window.addEventListener('resize', handleResize)
-})
+      itemStyle: { color: '#F62157' },
+      zlevel: 6,
+      data: convertData(data),
+    },
+  ],
+}
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>
