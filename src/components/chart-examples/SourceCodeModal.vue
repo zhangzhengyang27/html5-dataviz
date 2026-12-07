@@ -88,7 +88,9 @@ onBeforeUnmount(() => {
 .scm {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  /* 高于站点固定元素（1100）与 body 级 lil-gui/dat.gui（1001）：
+     遮罩必须盖住示例的所有画面 */
+  z-index: 1200;
   display: flex;
   align-items: center;
   justify-content: center;

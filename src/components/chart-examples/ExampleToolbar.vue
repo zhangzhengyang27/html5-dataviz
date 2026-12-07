@@ -87,12 +87,13 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* 固定在右下角，避开左上角的返回键与右上角的可信徽章 */
+/* 固定在右下角，避开左上角的返回键与右上角的可信徽章。1100 压过舞台内的
+   全部示例元素（舞台是 z 0 层叠上下文）与 body 级 lil-gui/dat.gui（1001） */
 .tb {
   position: fixed;
   right: 16px;
   bottom: 92px;
-  z-index: 30;
+  z-index: 1100;
   display: flex;
   align-items: center;
   gap: 2px;

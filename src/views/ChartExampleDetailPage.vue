@@ -307,13 +307,15 @@ onErrorCaptured((err) => {
 </template>
 
 <style scoped>
-/* 右上角徽章 + 展开的可信面板。1010 压过示例调试面板（lil-gui 1001）；
-   高于源码弹窗（1000），但弹窗打开时整组 display:none（见 --hidden） */
+/* 右上角徽章 + 展开的可信面板。舞台内的示例 z-index 已被层叠上下文封底
+   （见 .chart-panel__stage）；lil-gui autoPlace / dat.gui 会把面板直接挂到
+   body（fixed, z 1001），站点元素统一取 1100 压过它们。源码弹窗 1200
+   更高，且打开时整组 display:none（见 --hidden）。 */
 .immersive-trust {
   position: fixed;
   top: 16px;
   right: 18px;
-  z-index: 1010;
+  z-index: 1100;
 }
 
 .immersive-trust--hidden {
@@ -348,7 +350,7 @@ onErrorCaptured((err) => {
   top: 58px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 30;
+  z-index: 1100;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -424,13 +426,18 @@ onErrorCaptured((err) => {
   flex: 1;
   min-height: 0;
   position: relative;
+  /* 独立层叠上下文：示例内部的所有 z-index（lil-gui 1001、个别示例 10000）
+     全部封在这个 z 0 的上下文里，站点的返回钮 / 工具条 / 徽章（fixed, z 40）
+     不再需要逐个追赶示例的 z 值。isolation 兜底，防后续改动破坏上下文。 */
+  z-index: 0;
+  isolation: isolate;
 }
 
 .immersive-back {
   position: fixed;
   top: 16px;
   left: 16px;
-  z-index: 30;
+  z-index: 1100;
   display: inline-flex;
   align-items: center;
   justify-content: center;
