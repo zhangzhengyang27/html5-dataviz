@@ -1,17 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-let handleResize: (() => void) | null = null
 
-onMounted(() => {
-  setTimeout(() => {
-    if (!chartRef.value) return
-    chartInstance = echarts.init(chartRef.value)
-
-    const option: echarts.EChartsCoreOption = {
+const option = {
       backgroundColor: 'rgba(11, 23, 59)',
       tooltip: {
         trigger: 'axis',
@@ -146,23 +137,10 @@ onMounted(() => {
         },
       ],
     }
-
-    chartInstance.setOption(option)
-
-    handleResize = () => chartInstance?.resize()
-    window.addEventListener('resize', handleResize)
-  }, 100)
-})
-
-onUnmounted(() => {
-  if (handleResize) {
-    window.removeEventListener('resize', handleResize)
-  }
-  chartInstance?.dispose()
-  chartInstance = null
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

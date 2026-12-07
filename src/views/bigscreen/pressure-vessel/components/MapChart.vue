@@ -1,17 +1,9 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import chinaGeoJson from '@/assets/geo/china.json'
 import * as echarts from 'echarts'
 
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-let handleResize: (() => void) | null = null
+echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
 
-// 在顶层注册 onUnmounted，避免 async setup 中的生命周期警告
-onUnmounted(() => {
-  if (handleResize) window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
-})
 
 const geoCoordMap: Record<string, [number, number]> = {
   合肥市: [117.37, 31.786],
@@ -70,17 +62,7 @@ function convertData(data: Array<{ name: string; value: number }>) {
   return res
 }
 
-onMounted(async () => {
-  if (!chartRef.value) return
-
-  // 注册中国地图
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
-
-  chartInstance = echarts.init(chartRef.value)
-
-  // 使用中国地图简化版（因为没有完整的geoJson，使用散点图模拟）
-  const option: echarts.EChartsCoreOption = {
+const option = {
     tooltip: {
       trigger: 'item',
       formatter: (params: unknown) => {
@@ -175,14 +157,10 @@ onMounted(async () => {
       },
     ],
   }
-
-  chartInstance.setOption(option)
-
-  handleResize = () => chartInstance?.resize()
-  window.addEventListener('resize', handleResize)
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

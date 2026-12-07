@@ -1,10 +1,4 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
-
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-
 const xData = [
   '安徽省特检院',
   '淮南市特检中心',
@@ -55,29 +49,22 @@ const colors = [
   'rgba(255,106,106,1)',
 ]
 
-let handleResize: (() => void) | null = null
 
-onMounted(() => {
-  setTimeout(() => {
-    if (!chartRef.value) return
-    chartInstance = echarts.init(chartRef.value)
+const series = legendData.map((name, i) => ({
+  name,
+  type: 'bar' as const,
+  itemStyle: {
+    color: colors[i],
+    label: {
+      show: true,
+      textStyle: { color: '#fff' },
+      position: 'top',
+    },
+  },
+  data: dataMap[name],
+}))
 
-    const series = legendData.map((name, i) => ({
-      name,
-      type: 'bar' as const,
-      itemStyle: {
-        color: colors[i],
-        label: {
-          show: true,
-          textStyle: { color: '#fff' },
-          position: 'top',
-          formatter: (p: { value: number }) => (p.value > 0 ? String(p.value) : ''),
-        },
-      },
-      data: dataMap[name],
-    }))
-
-    const option: echarts.EChartsCoreOption = {
+const option = {
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -147,23 +134,10 @@ onMounted(() => {
       ],
       series,
     }
-
-    chartInstance.setOption(option)
-
-    handleResize = () => chartInstance?.resize()
-    window.addEventListener('resize', handleResize)
-  }, 100)
-})
-
-onUnmounted(() => {
-  if (handleResize) {
-    window.removeEventListener('resize', handleResize)
-  }
-  chartInstance?.dispose()
-  chartInstance = null
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

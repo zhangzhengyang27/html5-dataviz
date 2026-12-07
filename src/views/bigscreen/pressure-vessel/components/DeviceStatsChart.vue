@@ -1,10 +1,4 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
-
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-
 const excelJson = [
   { a: '2018年5月', b: '报废', c: 239 },
   { a: '2018年5月', b: '新增', c: 503 },
@@ -60,11 +54,7 @@ const seriesData = legendData.map((name, i) => {
   }
 })
 
-onMounted(() => {
-  if (!chartRef.value) return
-  chartInstance = echarts.init(chartRef.value)
-
-  const option: echarts.EChartsCoreOption = {
+const option = {
     tooltip: {
       trigger: 'axis',
       axisPointer: { animation: false },
@@ -91,20 +81,10 @@ onMounted(() => {
     ],
     series: seriesData,
   }
-
-  chartInstance.setOption(option)
-
-  const handleResize = () => chartInstance?.resize()
-  window.addEventListener('resize', handleResize)
-
-  onUnmounted(() => {
-    window.removeEventListener('resize', handleResize)
-    chartInstance?.dispose()
-    chartInstance = null
-  })
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

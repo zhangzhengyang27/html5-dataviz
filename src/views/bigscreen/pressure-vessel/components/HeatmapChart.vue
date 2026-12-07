@@ -1,10 +1,4 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
-
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-
 const hours = [
   '其他检验',
   '全面检验',
@@ -47,14 +41,8 @@ for (let z = 0; z < hours.length; z++) {
 
 const mappedData = data.map((item) => [item[0], item[1], item[2] || '-'])
 
-let handleResize: (() => void) | null = null
 
-onMounted(() => {
-  setTimeout(() => {
-    if (!chartRef.value) return
-    chartInstance = echarts.init(chartRef.value)
-
-    const option: echarts.EChartsCoreOption = {
+const option = {
       tooltip: {
         position: 'top',
         formatter: (params: unknown) => {
@@ -118,23 +106,10 @@ onMounted(() => {
         },
       ],
     }
-
-    chartInstance.setOption(option)
-
-    handleResize = () => chartInstance?.resize()
-    window.addEventListener('resize', handleResize)
-  }, 100)
-})
-
-onUnmounted(() => {
-  if (handleResize) {
-    window.removeEventListener('resize', handleResize)
-  }
-  chartInstance?.dispose()
-  chartInstance = null
-})
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

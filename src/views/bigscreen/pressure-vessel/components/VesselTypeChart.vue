@@ -1,10 +1,4 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
-
-const chartRef = ref<HTMLDivElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
-
 const yData = [
   '压力容器',
   '第一类压力容器',
@@ -76,85 +70,65 @@ const colors = [
   '#965ddd',
 ]
 
-let handleResize: (() => void) | null = null
+const series = legendData.map((name, i) => ({
+  type: 'bar' as const,
+  name,
+  stack: '2',
+  barWidth: 10,
+  itemStyle: {
+    color: colors[i],
+  },
+  data: dataMap[name],
+}))
 
-onMounted(() => {
-  setTimeout(() => {
-    if (!chartRef.value) return
-    chartInstance = echarts.init(chartRef.value)
-
-    const series = legendData.map((name, i) => ({
-      type: 'bar' as const,
-      name,
-      stack: '2',
-      barWidth: 10,
-      itemStyle: {
-        color: colors[i],
-      },
-      data: dataMap[name],
-    }))
-
-    const option: echarts.EChartsCoreOption = {
-      tooltip: {
-        show: true,
-        backgroundColor: '#fff',
-        borderColor: '#ddd',
-        borderWidth: 1,
-        textStyle: { color: '#3c3c3c', fontSize: 16 },
-        formatter: (params: unknown) => {
-          const p = (params as Array<{ name: string; seriesName: string; data: number }>)[0]
-          const indexX = yData.indexOf(p.name)
-          const sum = legendData.reduce((acc, key) => acc + dataMap[key][indexX], 0)
-          const item = (params as Array<{ seriesName: string; data: number }>)[0]
-          return `${p.name}<br>结论：${item.seriesName}<br>数量：${item.data}<br>占比：${((item.data / sum) * 100).toFixed(2)}%，总数:${sum}`
-        },
-        extraCssText: 'box-shadow: 0 0 5px rgba(0, 0, 0, 0.1)',
-      },
-      grid: {
-        containLabel: true,
-        left: 0,
-        right: 15,
-        bottom: 30,
-      },
-      xAxis: {
-        axisLabel: { show: false },
-        axisLine: { show: false },
-        axisTick: { show: false },
-        splitLine: { show: false },
-      },
-      yAxis: [
-        {
-          data: yData,
-          axisLabel: { fontSize: 16, color: '#fff' },
-          axisLine: { show: false },
-          axisTick: { show: false },
-          splitLine: { show: false },
-        },
-        {
-          show: false,
-          data: yData,
-          axisLine: { show: false },
-        },
-      ],
-      series,
-    }
-
-    chartInstance.setOption(option)
-
-    handleResize = () => chartInstance?.resize()
-    window.addEventListener('resize', handleResize)
-  }, 100)
-})
-
-onUnmounted(() => {
-  if (handleResize) {
-    window.removeEventListener('resize', handleResize)
-  }
-  chartInstance?.dispose()
-  chartInstance = null
-})
+const option = {
+  tooltip: {
+    show: true,
+    backgroundColor: '#fff',
+    borderColor: '#ddd',
+    borderWidth: 1,
+    textStyle: { color: '#3c3c3c', fontSize: 16 },
+    formatter: (params: unknown) => {
+      const p = (params as Array<{ name: string; seriesName: string; data: number }>)[0]
+      const indexX = yData.indexOf(p.name)
+      const sum = legendData.reduce((acc, key) => acc + dataMap[key][indexX], 0)
+      const item = (params as Array<{ seriesName: string; data: number }>)[0]
+      return `${p.name}<br>结论：${item.seriesName}<br>数量：${item.data}<br>占比：${((item.data / sum) * 100).toFixed(2)}%，总数:${sum}`
+    },
+    extraCssText: 'box-shadow: 0 0 5px rgba(0, 0, 0, 0.1)',
+  },
+  grid: {
+    containLabel: true,
+    left: 0,
+    right: 15,
+    bottom: 30,
+  },
+  xAxis: {
+    axisLabel: { show: false },
+    axisLine: { show: false },
+    axisTick: { show: false },
+    splitLine: { show: false },
+  },
+  yAxis: [
+    {
+      data: yData,
+      axisLabel: { fontSize: 16, color: '#fff' },
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: { show: false },
+    },
+    {
+      show: false,
+      data: yData,
+      axisLine: { show: false },
+    },
+  ],
+  series,
+}
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>

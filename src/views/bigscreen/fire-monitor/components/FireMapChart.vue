@@ -1,13 +1,8 @@
-<template>
-  <div ref="chartRef" class="w-full h-full"></div>
-</template>
-
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import chinaGeoJson from '@/assets/geo/china.json'
 import * as echarts from 'echarts'
 
-const chartRef = ref<HTMLElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
+echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
 
 // 城市数据
 const cityData = [
@@ -43,12 +38,7 @@ const cityData = [
   { name: '贵阳', value: 71 },
 ]
 
-const initChart = () => {
-  if (!chartRef.value) return
-
-  chartInstance = echarts.init(chartRef.value)
-
-  const option: echarts.EChartsCoreOption = {
+const option = {
     tooltip: {
       trigger: 'item',
     },
@@ -116,25 +106,10 @@ const initChart = () => {
       },
     ],
   }
-
-  chartInstance.setOption(option)
-}
-
-const handleResize = () => {
-  chartInstance?.resize()
-}
-
-onMounted(async () => {
-  // 注册中国地图
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
-
-  initChart()
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-})
 </script>
+
+<template>
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
+</template>
