@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import * as echarts from 'echarts'
-import type { ECharts } from 'echarts'
+import { useIntervalUpdate } from '@/composables/useIntervalUpdate'
 import sellerData from '../data/seller.json'
 
 interface SellerItem {
@@ -9,18 +9,18 @@ interface SellerItem {
   value: number
 }
 
-const chartRef = ref<HTMLElement>()
-let chart: ECharts | null = null
-const allData = ref<SellerItem[]>([])
+const allData = [...(sellerData as SellerItem[])].sort((a, b) => a.value - b.value)
+const totalPage = Math.ceil(allData.length / 5)
 const currentPage = ref(1)
-const totalPage = ref(0)
-let timerId: number | null = null
 
-function initChart() {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value, 'dark')
+const option = computed(() => {
+  const start = (currentPage.value - 1) * 5
+  const end = currentPage.value * 5
+  const showData = allData.slice(start, end)
+  const sellerNames = showData.map((item) => item.name)
+  const sellerValues = showData.map((item) => item.value)
 
-  const initOption: echarts.EChartsCoreOption = {
+  return {
     backgroundColor: 'transparent',
     grid: {
       top: '15%',
@@ -37,6 +37,7 @@ function initChart() {
     },
     yAxis: {
       type: 'category',
+      data: sellerNames,
       axisLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.3)' } },
       axisLabel: { color: '#b7e1ff', fontSize: 10 },
     },
@@ -54,6 +55,8 @@ function initChart() {
     series: [
       {
         type: 'bar',
+        barWidth: 14,
+        data: sellerValues,
         label: {
           show: true,
           position: 'right',
@@ -69,81 +72,27 @@ function initChart() {
       },
     ],
   }
-  chart.setOption(initOption)
+})
 
-  chart.on('mouseover', () => {
-    if (timerId) clearInterval(timerId)
-  })
-  chart.on('mouseout', () => {
-    startInterval()
-  })
-}
-
-function getData() {
-  allData.value = [...sellerData].sort((a, b) => a.value - b.value)
-  totalPage.value =
-    allData.value.length % 5 === 0 ? allData.value.length / 5 : Math.ceil(allData.value.length / 5)
-  updateChart()
-  startInterval()
-}
-
-function updateChart() {
-  if (!chart) return
-  const start = (currentPage.value - 1) * 5
-  const end = currentPage.value * 5
-  const showData = allData.value.slice(start, end)
-  const sellerNames = showData.map((item) => item.name)
-  const sellerValues = showData.map((item) => item.value)
-
-  const dataOption: echarts.EChartsCoreOption = {
-    yAxis: { data: sellerNames },
-    series: [{ data: sellerValues }],
-  }
-  chart.setOption(dataOption)
-}
-
-function startInterval() {
-  if (timerId) clearInterval(timerId)
-  timerId = window.setInterval(() => {
+const { pause, resume } = useIntervalUpdate(
+  () => {
     currentPage.value++
-    if (currentPage.value > totalPage.value) {
+    if (currentPage.value > totalPage) {
       currentPage.value = 1
     }
-    updateChart()
-  }, 3000)
-}
-
-function screenAdapter() {
-  if (!chart || !chartRef.value) return
-  const titleFontSize = (chartRef.value.offsetWidth / 100) * 3.6
-  const adapterOption: echarts.EChartsCoreOption = {
-    series: [
-      {
-        barWidth: titleFontSize,
-        itemStyle: {
-          borderRadius: [0, titleFontSize / 2, titleFontSize / 2, 0],
-        },
-      },
-    ],
-  }
-  chart.setOption(adapterOption)
-  chart.resize()
-}
-
-onMounted(() => {
-  initChart()
-  getData()
-  window.addEventListener('resize', screenAdapter)
-  screenAdapter()
-})
-
-onUnmounted(() => {
-  if (timerId) clearInterval(timerId)
-  window.removeEventListener('resize', screenAdapter)
-  chart?.dispose()
-})
+  },
+  3000,
+  true,
+  false
+)
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart
+    class="w-full h-full"
+    :option="option"
+    autoresize
+    @mouseover="pause"
+    @mouseout="resume"
+  />
 </template>

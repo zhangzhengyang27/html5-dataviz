@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { computed, ref } from 'vue'
 import * as echarts from 'echarts'
-import type { ECharts } from 'echarts'
+import { useIntervalUpdate } from '@/composables/useIntervalUpdate'
 import rankData from '../data/rank.json'
 
 interface RankItem {
@@ -9,18 +9,21 @@ interface RankItem {
   value: number
 }
 
-const chartRef = ref<HTMLElement>()
-let chart: ECharts | null = null
-const allData = ref<RankItem[]>([])
+const allData = [...(rankData as RankItem[])].sort((a, b) => b.value - a.value)
 const startValue = ref(0)
 const endValue = ref(9)
-let timerId: number | null = null
 
-function initChart() {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value, 'dark')
+const colorArr = [
+  ['#00d4ff', '#257dff'],
+  ['#00e5a0', '#33b734'],
+  ['#7b2fff', '#ab6ee5'],
+]
 
-  const initOption: echarts.EChartsCoreOption = {
+const option = computed(() => {
+  const provinceArr = allData.map((item) => item.name)
+  const valueArr = allData.map((item) => item.value)
+
+  return {
     backgroundColor: 'transparent',
     grid: {
       top: '10%',
@@ -37,6 +40,7 @@ function initChart() {
     },
     xAxis: {
       type: 'category',
+      data: provinceArr,
       axisLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.3)' } },
       axisLabel: { color: '#b7e1ff', fontSize: 10 },
     },
@@ -46,45 +50,6 @@ function initChart() {
       axisLabel: { color: '#b7e1ff', fontSize: 10 },
       splitLine: { lineStyle: { color: 'rgba(37, 125, 255, 0.1)' } },
     },
-    series: [
-      {
-        type: 'bar',
-        itemStyle: {
-          borderRadius: [4, 4, 0, 0],
-        },
-      },
-    ],
-  }
-  chart.setOption(initOption)
-
-  chart.on('mouseover', () => {
-    if (timerId) clearInterval(timerId)
-  })
-  chart.on('mouseout', () => {
-    startInterval()
-  })
-}
-
-function getData() {
-  allData.value = [...rankData].sort((a, b) => b.value - a.value)
-  updateChart()
-  startInterval()
-}
-
-function updateChart() {
-  if (!chart) return
-
-  const colorArr = [
-    ['#00d4ff', '#257dff'],
-    ['#00e5a0', '#33b734'],
-    ['#7b2fff', '#ab6ee5'],
-  ]
-
-  const provinceArr = allData.value.map((item) => item.name)
-  const valueArr = allData.value.map((item) => item.value)
-
-  const dataOption: echarts.EChartsCoreOption = {
-    xAxis: { data: provinceArr },
     dataZoom: {
       show: false,
       startValue: startValue.value,
@@ -92,8 +57,11 @@ function updateChart() {
     },
     series: [
       {
+        type: 'bar',
+        barWidth: 18,
         data: valueArr,
         itemStyle: {
+          borderRadius: [4, 4, 0, 0],
           color: (arg: { value: number }) => {
             let targetColorArr = colorArr[2]
             if (arg.value > 300) {
@@ -110,53 +78,29 @@ function updateChart() {
       },
     ],
   }
-  chart.setOption(dataOption)
-}
+})
 
-function screenAdapter() {
-  if (!chart || !chartRef.value) return
-  const titleFontSize = (chartRef.value.offsetWidth / 100) * 3.6
-  const adapterOption: echarts.EChartsCoreOption = {
-    series: [
-      {
-        barWidth: titleFontSize,
-        itemStyle: {
-          borderRadius: [titleFontSize / 2, titleFontSize / 2, 0, 0],
-        },
-      },
-    ],
-  }
-  chart.setOption(adapterOption)
-  chart.resize()
-}
-
-function startInterval() {
-  if (timerId) clearInterval(timerId)
-  timerId = window.setInterval(() => {
+const { pause, resume } = useIntervalUpdate(
+  () => {
     startValue.value++
     endValue.value++
-    if (endValue.value > allData.value.length - 1) {
+    if (endValue.value > allData.length - 1) {
       startValue.value = 0
       endValue.value = 9
     }
-    updateChart()
-  }, 2000)
-}
-
-onMounted(() => {
-  initChart()
-  getData()
-  window.addEventListener('resize', screenAdapter)
-  screenAdapter()
-})
-
-onUnmounted(() => {
-  if (timerId) clearInterval(timerId)
-  window.removeEventListener('resize', screenAdapter)
-  chart?.dispose()
-})
+  },
+  2000,
+  true,
+  false
+)
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart
+    class="w-full h-full"
+    :option="option"
+    autoresize
+    @mouseover="pause"
+    @mouseout="resume"
+  />
 </template>
