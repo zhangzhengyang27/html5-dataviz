@@ -1,5 +1,0 @@
-declare module 'echarts-gl'
-declare module 'echarts/extension/bmap/bmap'
-declare module 'd3'
-declare module 'animejs'
-declare module '@/views/svg-lessons/by-doc/16/chapter16Shared.ts'

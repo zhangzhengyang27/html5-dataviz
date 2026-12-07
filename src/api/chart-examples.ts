@@ -73,10 +73,6 @@ export async function getChartExamples(
   }
 }
 
-/**
- * 按 id 查单条。传入 library 时只加载该库数据集（详情页已知库，避免全库扫描）；
- * 省略时按 three → webgl → cesium 的顺序扫描。
- */
 /** 与网络/解析错误区分：详情页据此显示“未找到”而不是“加载失败” */
 export class ChartExampleNotFoundError extends Error {
   constructor(id: string) {
@@ -85,6 +81,10 @@ export class ChartExampleNotFoundError extends Error {
   }
 }
 
+/**
+ * 按 id 查单条。传入 library 时只加载该库数据集（详情页已知库，避免全库扫描）；
+ * 省略时按 three → webgl → cesium 的顺序扫描。
+ */
 export async function getChartExample(id: string, library?: string): Promise<ChartExample> {
   const libraries = library ? [library] : Object.keys(DATASET_LOADERS)
   for (const lib of libraries) {

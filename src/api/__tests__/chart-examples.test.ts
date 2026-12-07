@@ -43,7 +43,9 @@ describe('静态图表访问层', () => {
 
   it('search 不区分大小写匹配 title 与 description', async () => {
     const all = await getChartExamples({ library: 'webgl', page: 1, limit: 500 })
-    const keyword = all.data[0]!.title.toLowerCase()
+    // 取标题去掉首字后的子串：验证的是子串匹配，不是整标题相等
+    const keyword = all.data[0]!.title.slice(1).toLowerCase()
+    expect(keyword.length).toBeGreaterThan(0)
     const hit = await getChartExamples({ library: 'webgl', search: keyword.toUpperCase(), page: 1, limit: 500 })
     expect(hit.pagination.total).toBeGreaterThan(0)
     expect(

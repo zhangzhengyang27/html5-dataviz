@@ -276,12 +276,7 @@ const total = ref(0)
 
 // 已知资源缺口：不发起注定 404 的图片请求，直接显示“示例图待补”。
 // 后续补图时从该集合移除对应 id 即可；运行期其它 404 仍由 @error 进入同一占位态。
-const KNOWN_MISSING_THUMBNAILS = new Set([
-  'gl-bar3d-music-visualization',
-  'gl-graphgl-gpu-layout',
-  'points-lines-index',
-  'webgpu_particles_soft',
-])
+const KNOWN_MISSING_THUMBNAILS = new Set(['webgpu_particles_soft'])
 
 // 跟踪缩略图加载失败的示例 id，用于响应式渲染占位符（替代直接 DOM 操作）
 const failedThumbnails = ref<Set<string>>(new Set(KNOWN_MISSING_THUMBNAILS))

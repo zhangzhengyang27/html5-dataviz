@@ -150,15 +150,7 @@ defineEmits<{
 }
 
 /* 暗色下缩略图多是白底截图，轻微压亮度，避免整片网格刺眼 */
-:global(.dark) .chart-card__trust {
-  position: absolute;
-  top: 9px;
-  right: 9px;
-  /* 卡片整体是 RouterLink：徽章只做信息展示，不抢点击与键盘焦点 */
-  pointer-events: none;
-}
-
-.chart-card__thumb {
+:global(.dark) .chart-card__thumb {
   filter: brightness(0.9);
 }
 

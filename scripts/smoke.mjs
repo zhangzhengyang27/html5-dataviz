@@ -80,9 +80,9 @@ for (const detailPath of [
   }
   const detailCanvas = await page.locator('canvas').count()
   if (detailCanvas === 0) failures.push(`${detailPath} 详情页未渲染出 canvas`)
-  const renderFailCount = await page.getByText('渲染失败').count()
-  if (renderFailCount > 0) failures.push(`${detailPath} 详情页出现"渲染失败"文案`)
-  console.log(`${detailPath} canvas 数: ${detailCanvas}, 渲染失败文案: ${renderFailCount}`)
+  const loadFailCount = await page.getByText('加载失败').count()
+  if (loadFailCount > 0) failures.push(`${detailPath} 详情页出现"加载失败"文案`)
+  console.log(`${detailPath} canvas 数: ${detailCanvas}, 加载失败文案: ${loadFailCount}`)
 
   // 源码入口在右下角工具条里；独立的 .immersive-code 按钮已移除
   const codeButton = page.locator('.tb button.tb__btn[title="查看源码"]')
