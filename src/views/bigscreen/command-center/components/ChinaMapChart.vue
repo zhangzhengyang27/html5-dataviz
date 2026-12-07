@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
 import * as echarts from 'echarts'
 import chinaJson from '@/assets/geo/china.json'
-
-const chartRef = ref<HTMLElement>()
-let chart: echarts.ECharts | null = null
 
 const geoCoordMap: Record<string, number[]> = {
   上海: [121.4648, 31.2891],
@@ -135,149 +131,139 @@ function generateMapData() {
   return mapData
 }
 
-onMounted(() => {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value)
-  echarts.registerMap('china', chinaJson as Parameters<typeof echarts.registerMap>[1])
+echarts.registerMap('china', chinaJson as Parameters<typeof echarts.registerMap>[1])
 
-  const mapData = generateMapData()
+const mapData = generateMapData()
 
-  const option = {
-    title: { show: false },
-    tooltip: {
-      trigger: 'item',
-      formatter: function (params: { name: string; value: number[] }) {
-        if (typeof params.value[2] === 'undefined') {
-          return params.name + ' : ' + params.value
-        } else {
-          return params.name + ' : ' + params.value[2]
-        }
+const option = {
+  title: { show: false },
+  tooltip: {
+    trigger: 'item',
+    formatter: function (params: { name: string; value: number[] }) {
+      if (typeof params.value[2] === 'undefined') {
+        return params.name + ' : ' + params.value
+      } else {
+        return params.name + ' : ' + params.value[2]
+      }
+    },
+    textStyle: {
+      color: '#FFF',
+      fontSize: 12,
+    },
+  },
+  legend: {
+    show: false,
+  },
+  geo: {
+    map: 'china',
+    label: {
+      normal: { show: false },
+      emphasis: { show: false },
+    },
+    roam: false,
+    itemStyle: {
+      normal: {
+        areaColor: 'rgba(0,153,255,0.6)',
+        borderColor: '#09F',
       },
-      textStyle: {
-        color: '#FFF',
-        fontSize: 12,
+      emphasis: {
+        areaColor: 'rgba(0,153,255,0.6)',
+        borderColor: '#09F',
       },
     },
-    legend: {
-      show: false,
-    },
-    geo: {
-      map: 'china',
+  },
+  series: [
+    {
+      name: '战略布局点',
+      type: 'scatter',
+      coordinateSystem: 'geo',
+      zlevel: 1,
+      rippleEffect: {
+        brushType: 'stroke',
+      },
+      symbolSize: function (val: number[]) {
+        return val[2] / 30
+      },
       label: {
         normal: { show: false },
         emphasis: { show: false },
       },
-      roam: false,
       itemStyle: {
+        normal: { color: 'rgba(255,255,0,0.8)' },
+        emphasis: { color: 'rgba(246,33,87,1)' },
+      },
+      data: mapData,
+    },
+    {
+      name: '战略布局TOP5',
+      type: 'effectScatter',
+      coordinateSystem: 'geo',
+      zlevel: 2,
+      hoverAnimation: true,
+      showEffectOn: 'render',
+      rippleEffect: {
+        brushType: 'stroke',
+      },
+      label: {
         normal: {
-          areaColor: 'rgba(0,153,255,0.6)',
-          borderColor: '#09F',
+          show: true,
+          fontSize: 10,
+          color: '#FFF',
+          formatter: '{b}',
+          position: 'right',
         },
         emphasis: {
-          areaColor: 'rgba(0,153,255,0.6)',
-          borderColor: '#09F',
+          show: true,
         },
       },
+      symbolSize: function (val: number[]) {
+        return val[2] / 30
+      },
+      itemStyle: {
+        normal: {
+          color: 'rgba(255,255,255,1)',
+        },
+      },
+      data: mapData
+        .sort(function (a: { value: number[] }, b: { value: number[] }) {
+          return b.value[2] - a.value[2]
+        })
+        .slice(0, 5),
     },
-    series: [
-      {
-        name: '战略布局点',
-        type: 'scatter',
-        coordinateSystem: 'geo',
-        zlevel: 1,
-        rippleEffect: {
-          brushType: 'stroke',
-        },
-        symbolSize: function (val: number[]) {
-          return val[2] / 30
-        },
-        label: {
-          normal: { show: false },
-          emphasis: { show: false },
-        },
-        itemStyle: {
-          normal: { color: 'rgba(255,255,0,0.8)' },
-          emphasis: { color: 'rgba(246,33,87,1)' },
-        },
-        data: mapData,
+    {
+      name: '点',
+      type: 'scatter',
+      coordinateSystem: 'geo',
+      symbol: 'pin',
+      symbolSize: function (val: number[]) {
+        return val[2] / 10
       },
-      {
-        name: '战略布局TOP5',
-        type: 'effectScatter',
-        coordinateSystem: 'geo',
-        zlevel: 2,
-        hoverAnimation: true,
-        showEffectOn: 'render',
-        rippleEffect: {
-          brushType: 'stroke',
-        },
-        label: {
-          normal: {
-            show: true,
-            fontSize: 10,
+      label: {
+        normal: {
+          show: true,
+          formatter: '{@[2]}',
+          textStyle: {
             color: '#FFF',
-            formatter: '{b}',
-            position: 'right',
-          },
-          emphasis: {
-            show: true,
+            fontSize: 8,
           },
         },
-        symbolSize: function (val: number[]) {
-          return val[2] / 30
-        },
-        itemStyle: {
-          normal: {
-            color: 'rgba(255,255,255,1)',
-          },
-        },
-        data: mapData
-          .sort(function (a: { value: number[] }, b: { value: number[] }) {
-            return b.value[2] - a.value[2]
-          })
-          .slice(0, 5),
       },
-      {
-        name: '点',
-        type: 'scatter',
-        coordinateSystem: 'geo',
-        symbol: 'pin',
-        symbolSize: function (val: number[]) {
-          return val[2] / 10
+      itemStyle: {
+        normal: {
+          color: 'rgba(246,33,87,1)',
         },
-        label: {
-          normal: {
-            show: true,
-            formatter: '{@[2]}',
-            textStyle: {
-              color: '#FFF',
-              fontSize: 8,
-            },
-          },
-        },
-        itemStyle: {
-          normal: {
-            color: 'rgba(246,33,87,1)',
-          },
-        },
-        zlevel: 3,
-        data: mapData
-          .sort(function (a: { value: number[] }, b: { value: number[] }) {
-            return b.value[2] - a.value[2]
-          })
-          .slice(0, 5),
       },
-    ],
-  }
-
-  chart.setOption(option)
-})
-
-onUnmounted(() => {
-  chart?.dispose()
-})
+      zlevel: 3,
+      data: mapData
+        .sort(function (a: { value: number[] }, b: { value: number[] }) {
+          return b.value[2] - a.value[2]
+        })
+        .slice(0, 5),
+    },
+  ],
+}
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart class="w-full h-full" :option="option" autoresize />
 </template>

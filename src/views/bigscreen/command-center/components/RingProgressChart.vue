@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
-import * as echarts from 'echarts'
+import { computed } from 'vue'
 
 const props = defineProps<{
   title: string
@@ -9,10 +8,7 @@ const props = defineProps<{
   unit: string
 }>()
 
-const chartRef = ref<HTMLElement>()
-let chart: echarts.ECharts | null = null
-
-function getOption(title: string, value: number, max: number, unit: string): echarts.EChartsCoreOption {
+function getOption(title: string, value: number, max: number, unit: string) {
   const displayValue = unit === '%' ? value : value
   const displayText = unit === '%' ? `${displayValue}%` : `${displayValue}${unit}`
   const remaining = unit === '%' ? 100 - value : max - value
@@ -92,24 +88,9 @@ function getOption(title: string, value: number, max: number, unit: string): ech
   }
 }
 
-onMounted(() => {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value)
-  chart.setOption(getOption(props.title, props.value, props.max, props.unit))
-})
-
-watch(
-  () => [props.title, props.value, props.max, props.unit],
-  () => {
-    chart?.setOption(getOption(props.title, props.value, props.max, props.unit), true)
-  }
-)
-
-onUnmounted(() => {
-  chart?.dispose()
-})
+const option = computed(() => getOption(props.title, props.value, props.max, props.unit))
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart class="w-full h-full" :option="option" autoresize />
 </template>

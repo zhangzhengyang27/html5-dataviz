@@ -1,10 +1,4 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import * as echarts from 'echarts'
-
-const chartRef = ref<HTMLElement>()
-let chart: echarts.ECharts | null = null
-
 const themeColor = ['#F35331', '#2499F8', '#3DF098', '#33B734']
 
 function generateData() {
@@ -152,17 +146,9 @@ function getOption() {
   }
 }
 
-onMounted(() => {
-  if (!chartRef.value) return
-  chart = echarts.init(chartRef.value)
-  chart.setOption(getOption())
-})
-
-onUnmounted(() => {
-  chart?.dispose()
-})
+const option = getOption()
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <v-chart class="w-full h-full" :option="option" autoresize />
 </template>
