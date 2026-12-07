@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed } from 'vue'
 import * as echarts from 'echarts'
+import chinaGeoJson from '@/assets/geo/china.json'
+
+interface GeoCoordMap {
+  [key: string]: [number, number]
+}
 
 interface GeoCoordItem {
   name: string
   value: number
-}
-
-interface GeoCoordMap {
-  [key: string]: [number, number]
 }
 
 const props = defineProps<{
@@ -17,69 +18,61 @@ const props = defineProps<{
   geoCoordMap: GeoCoordMap
 }>()
 
-const chartRef = ref<HTMLElement | null>(null)
-let chartInstance: echarts.ECharts | null = null
+echarts.registerMap('china', chinaGeoJson as Parameters<typeof echarts.registerMap>[1])
 
-async function initChart() {
-  if (!chartRef.value) return
+const planePath = 'pin'
 
-  // 动态导入中国地图数据
-  const chinaGeoJson = await import('@/assets/geo/china.json')
-  echarts.registerMap('china', chinaGeoJson.default as Parameters<typeof echarts.registerMap>[1])
-
-  chartInstance = echarts.init(chartRef.value)
-
-  const sData: echarts.SeriesOption[] = []
-  const planePath = 'pin'
-
-  function formtGCData(geoData: GeoCoordMap, data: GeoCoordItem[], srcNam: string, dest: boolean) {
-    const tGeoDt: { coords: [number, number][] }[] = []
-    if (dest) {
-      for (let i = 0, len = data.length; i < len; i++) {
-        if (srcNam !== data[i].name) {
-          tGeoDt.push({
-            coords: [geoData[srcNam], geoData[data[i].name]],
-          })
-        }
-      }
-    } else {
-      for (let i = 0, len = data.length; i < len; i++) {
-        if (srcNam !== data[i].name) {
-          tGeoDt.push({
-            coords: [geoData[data[i].name], geoData[srcNam]],
-          })
-        }
-      }
-    }
-    return tGeoDt
-  }
-
-  function formtVData(geoData: GeoCoordMap, data: GeoCoordItem[], srcNam: string) {
-    const tGeoDt: {
-      name: string
-      symbolSize: number
-      itemStyle: { color: string }
-      value: [number, number]
-    }[] = []
+function formtGCData(geoData: GeoCoordMap, data: GeoCoordItem[], srcNam: string, dest: boolean) {
+  const tGeoDt: { coords: [number, number][] }[] = []
+  if (dest) {
     for (let i = 0, len = data.length; i < len; i++) {
-      const tNam = data[i].name
-      if (srcNam !== tNam) {
+      if (srcNam !== data[i].name) {
         tGeoDt.push({
-          name: tNam,
-          symbolSize: 2,
-          itemStyle: { color: '#ffeb40' },
-          value: geoData[tNam],
+          coords: [geoData[srcNam], geoData[data[i].name]],
         })
       }
     }
-    tGeoDt.push({
-      name: srcNam,
-      value: geoData[srcNam],
-      symbolSize: 5,
-      itemStyle: { color: '#2ef358' },
-    })
-    return tGeoDt
+  } else {
+    for (let i = 0, len = data.length; i < len; i++) {
+      if (srcNam !== data[i].name) {
+        tGeoDt.push({
+          coords: [geoData[data[i].name], geoData[srcNam]],
+        })
+      }
+    }
   }
+  return tGeoDt
+}
+
+function formtVData(geoData: GeoCoordMap, data: GeoCoordItem[], srcNam: string) {
+  const tGeoDt: {
+    name: string
+    symbolSize: number
+    itemStyle: { color: string }
+    value: [number, number]
+  }[] = []
+  for (let i = 0, len = data.length; i < len; i++) {
+    const tNam = data[i].name
+    if (srcNam !== tNam) {
+      tGeoDt.push({
+        name: tNam,
+        symbolSize: 2,
+        itemStyle: { color: '#ffeb40' },
+        value: geoData[tNam],
+      })
+    }
+  }
+  tGeoDt.push({
+    name: srcNam,
+    value: geoData[srcNam],
+    symbolSize: 5,
+    itemStyle: { color: '#2ef358' },
+  })
+  return tGeoDt
+}
+
+const option = computed(() => {
+  const sData: echarts.SeriesOption[] = []
 
   if (props.type === 2) {
     sData.push({
@@ -142,7 +135,7 @@ async function initChart() {
     )
   }
 
-  const option: echarts.EChartsCoreOption = {
+  return {
     tooltip: {
       trigger: 'item',
     },
@@ -168,37 +161,11 @@ async function initChart() {
     },
     series: sData,
   }
-
-  chartInstance.setOption(option)
-}
-
-function handleResize() {
-  chartInstance?.resize()
-}
-
-watch(
-  () => [props.data, props.type],
-  () => {
-    if (chartInstance) {
-      chartInstance.clear()
-      initChart()
-    }
-  },
-  { deep: true }
-)
-
-onMounted(() => {
-  initChart()
-  window.addEventListener('resize', handleResize)
-})
-
-onUnmounted(() => {
-  window.removeEventListener('resize', handleResize)
-  chartInstance?.dispose()
-  chartInstance = null
 })
 </script>
 
 <template>
-  <div ref="chartRef" class="w-full h-full" />
+  <div class="h-full w-full">
+    <v-chart class="h-full w-full" :option="option" autoresize />
+  </div>
 </template>
