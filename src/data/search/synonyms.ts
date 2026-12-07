@@ -216,7 +216,10 @@ export const SYNONYM_GROUPS: SynonymGroup[] = [
     id: 'earth',
     label: '地球',
     terms: ['地球', '地球仪', '三维地球', '数字地球'],
-    libraries: ['cesium'],
+    // 宽松偏向三个 3D 库（soft boost，非 strict）：three 粒子地球、webgl TopoJSON 地球、
+    // cesium 全球类条目在「地球」类查询里都吃 +2 意图分；此前只锁 cesium，导致
+    // three/webgl 的地球示例永远排不进来
+    libraries: ['three', 'webgl', 'cesium'],
     requiresGl: true,
   },
   {

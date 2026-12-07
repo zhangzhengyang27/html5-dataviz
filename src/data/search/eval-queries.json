@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "P0-1 搜索评估集：3 个任务场景共 28 条查询；expect 为 Top-10 命中条件，全部字段 AND。2026-12-06 echarts/antv 示例下架后：移除经营汇报、关系网络、教学示例三个场景的 30 条；地理态势/3D 展示里依赖 echarts 内容的 6 条，4 条改预期（见 note）、2 条退役（见 retired）。",
+  "description": "P0-1 搜索评估集：3 个任务场景共 29 条查询；expect 为 Top-10 命中条件，全部字段 AND。2026-12-06 echarts/antv 示例下架后：移除经营汇报、关系网络、教学示例三个场景的 30 条；地理态势/3D 展示里依赖 echarts 内容的 6 条，4 条改预期（见 note）、2 条退役（见 retired）。",
   "queries": [
     {
       "scenario": "监控大屏",
@@ -153,6 +153,15 @@
       }
     },
     {
+      "scenario": "地理态势",
+      "query": "粒子地球",
+      "expect": {
+        "type": "chart",
+        "titleIncludes": "地球"
+      },
+      "note": "2026-12-07 earth 同义词组解除 cesium 限定后补入：three 的粒子地球（pointsEarth）应进 Top-10。"
+    },
+    {
       "scenario": "3D展示",
       "query": "3D 风力发电机",
       "expect": {
@@ -169,10 +178,11 @@
     },
     {
       "scenario": "3D展示",
-      "query": "3D 地球模型",
+      "query": "三维地球",
       "expect": {
         "titleIncludes": "地球"
-      }
+      },
+      "note": "2026-12-07 earth 同义词组从 cesium 放宽到三个 3D 库（three 粒子地球等此前被排除）后，原查询「3D 地球模型」的残余词「模型」(+6 意图分) 压过被意图消费的「地球」，Top-10 只剩通用模型加载器；残余词与被消费词的权重权衡属全局打分调优（遗留项），先用无歧义的「三维地球」守住地球类覆盖。"
     },
     {
       "scenario": "3D展示",

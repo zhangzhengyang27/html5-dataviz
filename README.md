@@ -15,7 +15,7 @@ pnpm typecheck    # vue-tsc 类型检查（CI 阻塞项）
 pnpm test         # Vitest 单元测试
 pnpm test:smoke   # Playwright 冒烟（需先起 dev/preview，BASE_URL 指定地址）
 pnpm counts:sync  # 重新统计各图表库示例数，写入 src/config
-pnpm eval:search  # 检索评估集（28 条），输出 top10Rate / zeroRate / p95
+pnpm eval:search  # 检索评估集（29 条），输出 top10Rate / zeroRate / p95
 pnpm validate:trust  # 校验 Top 60 可信徽章数据
 SITE_URL=https://your-domain pnpm build  # 生成绝对地址 sitemap.xml（不设则跳过）
 pnpm sitemap     # 单独生成 sitemap；需 SITE_URL
