@@ -54,5 +54,5 @@ jobs:
             exit 1
           fi
           BASE_URL=http://127.0.0.1:4173 pnpm test:smoke
-          # 150 个 WebGL 示例逐页运行时清扫：拦住 shader 报错、资源 404、外链
+          # 全部 WebGL 示例逐页运行时清扫：拦住 shader 报错、资源 404、外链
           BASE_URL=http://127.0.0.1:4173 SWEEP_CONCURRENCY=4 pnpm audit:webgl

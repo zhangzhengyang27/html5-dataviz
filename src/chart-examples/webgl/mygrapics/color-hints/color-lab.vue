@@ -13,7 +13,9 @@ const { runInit, loadScript } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   await loadScript("/mygrapics/assets/external/d3-color.v1.min.js");
-  await import('@webgl-examples/jsm-compat/mygrapics/color-hints/app-lab.js');
+  const canvas = mgContainer.value!.querySelector('canvas') as HTMLCanvasElement
+  const { mountLab } = await import('@webgl-examples/jsm-compat/mygrapics/color-hints/app-lab.js')
+  mountLab(canvas)
 }
 
 onMounted(() => {

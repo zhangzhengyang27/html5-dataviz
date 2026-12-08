@@ -1,3 +1,4 @@
+export function mountTriangulation2d(canvas) {
 const vertices = [
   [-0.7, 0.5],
   [-0.4, 0.3],
@@ -11,9 +12,8 @@ const vertices = [
   [-0.45, 0.0],
 ];
 
-const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
-const {width, height} = canvas;
+const width = canvas.width, height = canvas.height;
 ctx.translate(0.5 * width, 0.5 * height);
 ctx.scale(1, -1);
 
@@ -53,7 +53,7 @@ draw(ctx, [[100, 100], [100, 200], [150, 200]], 'transparent', 'blue');
 
 const {left, top} = canvas.getBoundingClientRect();
 
-canvas.addEventListener('mousemove', (evt) => {
+const onMove = (evt) => {
   const {x, y} = evt;
   // 坐标转换
   const offsetX = x - left;
@@ -68,4 +68,7 @@ canvas.addEventListener('mousemove', (evt) => {
     draw(ctx, poitions, 'transparent', 'red');
     draw(ctx, [[100, 100], [100, 200], [150, 200]], 'transparent', 'blue');
   }
-});
+};
+canvas.addEventListener('mousemove', onMove);
+return () => canvas.removeEventListener('mousemove', onMove);
+}

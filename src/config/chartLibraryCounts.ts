@@ -5,6 +5,6 @@ export const CHART_LIBRARY_COUNTS: Record<string, number> = {
   threeWebgpu: 100,
   threeCourse: 105,
   threeXr: 20,
-  webgl: 141,
+  webgl: 124,
   cesium: 60,
 }

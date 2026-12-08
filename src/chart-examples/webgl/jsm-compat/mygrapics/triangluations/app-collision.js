@@ -1,6 +1,8 @@
 import {earcut} from '@webgl-examples/jsm-compat/mygrapics/common/lib/earcut.js';
 import {Vector2D} from '@webgl-examples/jsm-compat/mygrapics/common/lib/vector2d.js';
 
+export function mountTriangulationCollision(canvas) {
+
 function inTriangle(p1, p2, p3, point) {
   const a = p2.copy().sub(p1);
   const b = p3.copy().sub(p2);
@@ -39,7 +41,6 @@ function isPointInPath({vertices, cells}, point) {
   return ret;
 }
 
-const canvas = document.querySelector('canvas');
 const gl = canvas.getContext('webgl');
 
 const vertex = `
@@ -119,7 +120,7 @@ gl.clear(gl.COLOR_BUFFER_BIT);
 gl.drawElements(gl.TRIANGLES, cells.length, gl.UNSIGNED_SHORT, 0);
 
 const {left, top} = canvas.getBoundingClientRect();
-canvas.addEventListener('mousemove', (evt) => {
+const onMove = (evt) => {
   const {x, y} = evt;
   // 坐标转换
   const offsetX = 2 * (x - left) / canvas.width - 1.0;
@@ -135,4 +136,10 @@ canvas.addEventListener('mousemove', (evt) => {
   }
 
   gl.drawElements(gl.TRIANGLES, cells.length, gl.UNSIGNED_SHORT, 0);
-});
+};
+canvas.addEventListener('mousemove', onMove);
+return () => {
+  canvas.removeEventListener('mousemove', onMove);
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+};
+}

@@ -433,16 +433,17 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "10-深度冲突",
+    "id": "depth-ordering",
     "library": "webgl",
-    "title": "深度冲突",
+    "title": "深度与绘制顺序",
     "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
+    "description": "同一组彩色椎体，对比 MVP 变换、画家算法排序与深度测试冲突。",
     "category": "矩阵变换与三维世界",
     "loaderKind": "local",
     "tags": [
       "WebGL",
-      "矢量几何"
+      "深度测试",
+      "画家算法"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -452,7 +453,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/10-深度冲突.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "19-逐片元光照",
@@ -518,48 +519,6 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "7-三位一体-mvp",
-    "library": "webgl",
-    "title": "三位一体（MVP）",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
-    "category": "矩阵变换与三维世界",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 29,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/7-三位一体-mvp.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "8-画家算法应用",
-    "library": "webgl",
-    "title": "画家算法应用",
-    "titleEn": null,
-    "description": "「三维世界与光照」章节课时，涉及三角形面、矩阵变换、投影变换、attribute 顶点传值、顶点缓冲。",
-    "category": "矩阵变换与三维世界",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 30,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/3-三维世界与光照/8-画家算法应用.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
     "id": "多节点绘制",
     "library": "webgl",
     "title": "多节点绘制",
@@ -581,18 +540,17 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "axis-angle",
+    "id": "rotation-representations",
     "library": "webgl",
-    "title": "轴角度",
+    "title": "旋转表示：轴角与欧拉角",
     "titleEn": null,
-    "description": "城市三维模型示例，涉及纹理采样、动画循环、attribute 顶点传值。",
+    "description": "飞机模型旋转合集，对比轴角与欧拉角两种旋转表示。",
     "category": "矩阵变换与三维世界",
     "loaderKind": "local",
     "tags": [
       "Graphics",
-      "粒子/点云",
-      "GUI调试面板",
-      "矢量几何"
+      "旋转",
+      "GUI调试面板"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -602,29 +560,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/3d-model/axis-angle.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "euler-angle",
-    "library": "webgl",
-    "title": "欧拉角度",
-    "titleEn": null,
-    "description": "城市三维模型示例，涉及纹理采样、attribute 顶点传值。",
-    "category": "矩阵变换与三维世界",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 35,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/3d-model/euler-angle.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "12-魔方",
@@ -1057,15 +993,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "color-cubehelix",
+    "id": "color-spaces",
     "library": "webgl",
-    "title": "立方螺旋色环",
+    "title": "颜色空间映射",
     "titleEn": null,
-    "description": "颜色空间与色彩映射示例。",
+    "description": "颜色空间合集，对比 Cubehelix 与 CIE LAB 的渐变插值。",
     "category": "生成艺术",
     "loaderKind": "local",
     "tags": [
-      "MyGrapics"
+      "MyGrapics",
+      "颜色空间"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1075,7 +1012,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-cubehelix.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "color-hsl-problem",
@@ -1095,27 +1032,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/color-hints/color-hsl-problem.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "color-lab",
-    "library": "webgl",
-    "title": "LAB 颜色空间",
-    "titleEn": null,
-    "description": "颜色空间与色彩映射示例。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 70,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/color-hints/color-lab.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
@@ -1252,16 +1168,17 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "bud",
+    "id": "polar-shapes",
     "library": "webgl",
-    "title": "花苞极坐标造型",
+    "title": "极坐标造型与色轮",
     "titleEn": null,
-    "description": "极坐标 shader 造型示例，涉及动画循环、attribute 顶点传值。",
+    "description": "极坐标着色器造型合集，可在花苞、三叶草、锥形渐变、HSV 色轮、玫瑰线、极坐标圆与圆形造型之间切换。",
     "category": "生成艺术",
     "loaderKind": "local",
     "tags": [
       "MyGrapics",
-      "粒子/点云"
+      "极坐标",
+      "着色器"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1271,139 +1188,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/polar-shader/bud.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "circle-polar-shader",
-    "library": "webgl",
-    "title": "极坐标圆",
-    "titleEn": null,
-    "description": "极坐标 shader 造型示例，涉及attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 81,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/polar-shader/circle-polar-shader.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "clover",
-    "library": "webgl",
-    "title": "三叶草造型",
-    "titleEn": null,
-    "description": "极坐标 shader 造型示例，涉及动画循环、attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 82,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/polar-shader/clover.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "conic",
-    "library": "webgl",
-    "title": "锥形渐变",
-    "titleEn": null,
-    "description": "极坐标 shader 造型示例，涉及attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 83,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/polar-shader/conic.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "hsvwheel",
-    "library": "webgl",
-    "title": "HSV 色轮",
-    "titleEn": null,
-    "description": "极坐标 shader 造型示例，涉及鼠标键盘交互、attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 84,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/polar-shader/hsvwheel.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "rose",
-    "library": "webgl",
-    "title": "玫瑰线",
-    "titleEn": null,
-    "description": "极坐标 shader 造型示例，涉及attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 85,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/polar-shader/rose.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "circle-shaping-functions",
-    "library": "webgl",
-    "title": "圆形造型",
-    "titleEn": null,
-    "description": "造型函数（shaping functions）示例，涉及attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 88,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/shaping-functions/circle-shaping-functions.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "circle-particle",
@@ -2318,16 +2103,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "bloom",
+    "id": "post-processing",
     "library": "webgl",
-    "title": "辉光后处理",
+    "title": "后处理：辉光与模糊",
     "titleEn": null,
-    "description": "后处理效果示例，涉及纹理采样、attribute 顶点传值。",
+    "description": "全屏后处理合集，对比辉光与模糊两种 shader pass。",
     "category": "光照与后处理",
     "loaderKind": "local",
     "tags": [
       "MyGrapics",
-      "粒子/点云"
+      "后处理"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2337,29 +2122,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pass/bloom.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "blur",
-    "library": "webgl",
-    "title": "模糊后处理",
-    "titleEn": null,
-    "description": "后处理效果示例，涉及纹理采样、attribute 顶点传值。",
-    "category": "光照与后处理",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 145,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pass/blur.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "mg-smoke",
@@ -2599,15 +2362,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "polygon2d-collision",
+    "id": "polygon-triangulation",
     "library": "webgl",
-    "title": "三角剖分碰撞检测",
+    "title": "多边形三角剖分",
     "titleEn": null,
-    "description": "三角剖分算法示例。",
+    "description": "多边形三角剖分合集，对比剖分结果与碰撞检测可视化。",
     "category": "2D 图形算法",
     "loaderKind": "local",
     "tags": [
-      "MyGrapics"
+      "MyGrapics",
+      "三角剖分"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2617,28 +2381,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/triangluations/polygon2d-collision.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "polygon2d",
-    "library": "webgl",
-    "title": "多边形三角剖分",
-    "titleEn": null,
-    "description": "三角剖分算法示例。",
-    "category": "2D 图形算法",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 162,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/triangluations/polygon2d.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "index-vector-draw",
@@ -2726,16 +2469,17 @@
     "updatedAt": "2026-12-08T02:58:04.974Z"
   },
   {
-    "id": "point-primitives-circle",
+    "id": "point-sprites-performance",
     "library": "webgl",
-    "title": "圆形光斑性能",
+    "title": "点精灵与光斑性能",
     "titleEn": null,
-    "description": "渲染性能对比示例，涉及attribute 顶点传值。",
+    "description": "点精灵与光斑性能合集，对比圆形/方形图元、批处理与常规绘制的负载表现。",
     "category": "渲染性能优化",
     "loaderKind": "local",
     "tags": [
       "Graphics",
-      "粒子/点云"
+      "点精灵",
+      "性能对比"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2745,71 +2489,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-more/point-primitives-circle.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "point-primitives-rect",
-    "library": "webgl",
-    "title": "方形光斑性能",
-    "titleEn": null,
-    "description": "渲染性能对比示例，涉及attribute 顶点传值。",
-    "category": "渲染性能优化",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 171,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-more/point-primitives-rect.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "spots-batch",
-    "library": "webgl",
-    "title": "批处理",
-    "titleEn": null,
-    "description": "渲染性能对比示例，涉及动画循环、attribute 顶点传值。",
-    "category": "渲染性能优化",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 172,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-more/spots-batch.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "spots-normal",
-    "library": "webgl",
-    "title": "常规模式光斑",
-    "titleEn": null,
-    "description": "渲染性能对比示例，涉及动画循环、attribute 顶点传值。",
-    "category": "渲染性能优化",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 173,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-more/spots-normal.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "random-shapes-perf",
@@ -2878,15 +2558,17 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "mars",
+    "id": "textured-spheres",
     "library": "webgl",
-    "title": "火星贴图球体",
+    "title": "贴图球体合集",
     "titleEn": null,
-    "description": "SpriteJS 3D 地球示例，涉及纹理采样、动画循环。",
+    "description": "球体贴图合集，对比火星颜色贴图、地球法线贴图与普通地球贴图。",
     "category": "3D 场景与地球",
     "loaderKind": "local",
     "tags": [
-      "Graphics"
+      "Graphics",
+      "贴图",
+      "球体"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2896,49 +2578,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/mars.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "normalmap",
-    "library": "webgl",
-    "title": "地球法线贴图",
-    "titleEn": null,
-    "description": "SpriteJS 3D 地球示例，涉及纹理采样、动画循环。",
-    "category": "3D 场景与地球",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 181,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/normalmap.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "with-texture",
-    "library": "webgl",
-    "title": "贴图地球",
-    "titleEn": null,
-    "description": "SpriteJS 3D 地球示例，涉及纹理采样、动画循环。",
-    "category": "3D 场景与地球",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 183,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/vis-geo-earth/examples/with-texture.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T03:17:58.943Z"
   },
   {
     "id": "mg-cube",

@@ -1,4 +1,4 @@
-const canvas = document.querySelector('canvas');
+export function mountLab(canvas) {
 const ctx = canvas.getContext('2d');
 
 ctx.translate(256, 256);
@@ -19,4 +19,5 @@ for(let i = 0; i < 20; i++) {
   ctx.beginPath();
   ctx.arc((i - 10) * 20, -60, 10, 0, Math.PI * 2);
   ctx.fill();
+}
 }

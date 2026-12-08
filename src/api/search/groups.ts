@@ -9,7 +9,7 @@ export const SEARCH_GROUP_LABELS: Record<string, string> = {
 
 const CHART_GROUP_ORDER = ['three', 'webgl', 'cesium']
 
-/** 大屏查询把大屏放最前；普通查询先给图表示例，再给大屏，避免 22 条模板压住 826 条示例。 */
+/** 大屏查询把大屏放最前；普通查询先给图表示例，再给大屏，避免 22 条模板压住 809 条示例。 */
 export function getGroupOrder(output?: SearchItemType): string[] {
   return output === 'bigscreen'
     ? ['bigscreen', ...CHART_GROUP_ORDER]
