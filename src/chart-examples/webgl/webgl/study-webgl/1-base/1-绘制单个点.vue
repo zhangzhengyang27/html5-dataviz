@@ -5,7 +5,7 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { loadGlMatrixModern } from '@webgl-examples/utils/loadGlMatrix'
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   await loadGlMatrixModern('/webgl/study-webgl/libs/gl-matrix.js');
   // 定义 webgl 容器
           var webgl: any = null;

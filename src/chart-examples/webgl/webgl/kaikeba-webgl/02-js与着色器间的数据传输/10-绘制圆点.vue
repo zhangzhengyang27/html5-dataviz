@@ -25,12 +25,10 @@ const fragmentShader = `precision mediump float;
         }
       }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
   
       const vsSource = vertexShader;
       const fsSource = fragmentShader;

@@ -96,6 +96,7 @@ async function checkEntry(entry, workerId) {
   page.on('request', onRequest)
 
   let canvasCount = 0
+  let canvasSize = null
   const shotIssues = [] // 截图类失败单独归桶：本机负载假阳性（GPU/renderer 冻结），页面 JS 可能零错误
   try {
     await page.goto(`${BASE}/charts/${LIB}/${entry.id}`, { waitUntil: 'domcontentloaded', timeout: 30000 })
@@ -104,6 +105,13 @@ async function checkEntry(entry, workerId) {
     } catch { /* canvas=0 也如实记录（如 CSS2D 类），由硬信号判定 */ }
     await page.waitForTimeout(SETTLE_MS)
     canvasCount = await page.evaluate(() => document.querySelectorAll('canvas').length)
+    // 画布实际显示尺寸：B 档“统一画布”用它核对是否仍有贴左上/过小的示例
+    canvasSize = await page.evaluate(() => {
+      const c = document.querySelector('canvas')
+      if (!c) return null
+      const r = c.getBoundingClientRect()
+      return { w: Math.round(r.width), h: Math.round(r.height), bw: c.width, bh: c.height }
+    })
     // 收集页面内拦截到的坏 fetch（SPA fallback 吃掉的漏拷资产）
     try {
       const bad = await page.evaluate(() => [...new Set(window.__badFetch ?? [])])
@@ -126,9 +134,9 @@ async function checkEntry(entry, workerId) {
   // heal-sweep 按"出现过即已完成"判定，混写会让上一轮失败条目被旧行吞掉）；兼容 SWEEP_DETAIL_FILE 覆盖
   await appendFile(
     join(PNG_DIR, DETAIL_FILE),
-    JSON.stringify({ id: entry.id, canvas: canvasCount, pageErrors, consoleMsgs, failedRequests, externalRequests, badFetches, shotIssues }) + '\n'
+    JSON.stringify({ id: entry.id, canvas: canvasCount, canvasSize, pageErrors, consoleMsgs, failedRequests, externalRequests, badFetches, shotIssues }) + '\n'
   )
-  return { id: entry.id, title: entry.title, canvas: canvasCount, issues, hardIssues, workerId }
+  return { id: entry.id, title: entry.title, canvas: canvasCount, canvasSize, issues, hardIssues, workerId }
 }
 
 // 并发池

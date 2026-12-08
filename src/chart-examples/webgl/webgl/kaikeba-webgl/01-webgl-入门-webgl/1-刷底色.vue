@@ -4,10 +4,8 @@
 
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
       // 使用canvas 获取webgl 绘图上下文
       const gl = canvas.getContext("webgl")!;
       // 指定将要用来清空绘图区的颜色

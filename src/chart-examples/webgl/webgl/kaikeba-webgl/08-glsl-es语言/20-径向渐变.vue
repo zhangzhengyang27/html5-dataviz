@@ -111,11 +111,9 @@ const fragmentShader = `precision mediump float;
       gl_FragColor=getColor(colors,ratios);
     }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
   
       // 获取着色器文本
       const vsSource = vertexShader;

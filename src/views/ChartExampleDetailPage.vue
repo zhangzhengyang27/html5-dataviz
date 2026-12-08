@@ -437,11 +437,23 @@ onErrorCaptured((err) => {
   flex: 1;
   min-height: 0;
   position: relative;
+  /* 示例画布统一在舞台居中：固定 512×512 的教程示例不再贴在左上角，
+     铺满容器的 WebGLExampleScene 仍是 100%×100%，不受影响。 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   /* 独立层叠上下文：示例内部的所有 z-index（lil-gui 1001、个别示例 10000）
      全部封在这个 z 0 的上下文里，站点的返回钮 / 工具条 / 徽章（fixed, z 40）
      不再需要逐个追赶示例的 z 值。isolation 兜底，防后续改动破坏上下文。 */
   z-index: 0;
   isolation: isolate;
+}
+
+/* 极端尺寸的 canvas（如按 4000px 绘制的粒子示例）不撑破舞台 */
+.chart-panel__stage :deep(canvas) {
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .immersive-back {

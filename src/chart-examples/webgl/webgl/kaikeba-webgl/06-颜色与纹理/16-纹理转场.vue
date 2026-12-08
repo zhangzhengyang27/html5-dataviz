@@ -26,14 +26,12 @@ const fragmentShader = `precision mediump float;
       gl_FragColor=mix(o,p,u_Ratio);
     }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
       
       
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
       const gl = canvas.getContext("webgl")!;
   
       const vsSource = vertexShader;
