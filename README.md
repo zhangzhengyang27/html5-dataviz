@@ -1,6 +1,6 @@
 # DevCanvas Dataviz
 
-数据可视化站点（纯前端静态版）：3 个 3D 示例库、794 个图表示例 + 22 个大屏模板。
+数据可视化站点（纯前端静态版）：3 个 3D 示例库、780 个图表示例 + 22 个大屏模板。
 技术栈：Vite 5 · Vue 3.5 · TypeScript strict · Tailwind 4 · Element Plus（按需）· Pinia · vue-router。
 
 ## 快速开始
@@ -30,7 +30,7 @@ pnpm sitemap     # 单独生成 sitemap；需 SITE_URL
 └── src/
     ├── api/                 # 图表示例静态访问层（内存筛选/分页/搜索，语义对齐原后端）
     ├── assets/              # 全局样式（main.css 设计令牌）、地图 GeoJSON
-    ├── chart-examples/      # 794 个本地示例条目（Three/WebGL/Cesium，manifest 索引）
+    ├── chart-examples/      # 780 个本地示例条目（Three/WebGL/Cesium，manifest 索引）
     ├── components/
     │   ├── chart-examples/  # 示例详情件（工具条 / 可信面板 / 源码弹窗）
     │   ├── common/          # 通用 UI（按钮/图标/输入框/分类 chips/代码块）
@@ -51,7 +51,7 @@ pnpm sitemap     # 单独生成 sitemap；需 SITE_URL
 ## 关键约定
 
 - **本地 SFC 单链路**：详情页经 `useLocalExample` 按 manifest 找到 `chart-examples/` 下的 SFC 直接挂载，源码弹窗读同一文件的 `?raw` 文本；没有 JSON 回退，也没有运行时编译。
-- **三个库**：Three.js（625，含 WebGPU 100 / 课程 105 / XR 20 三个附加分区）、WebGL（150）、Cesium（60）。echarts / antv 示例已于 2026-12-06 下架（497 条，git 历史可找回）；依赖库保留，大屏仍在使用。apexcharts/chartjs/d3 已于 2026-10 删除（渲染器从未实现、数据残缺，git 历史可找回）。
+- **三个库**：Three.js（611，含 WebGPU 100 / 课程 105 / XR 20 三个附加分区）、WebGL（109）、Cesium（60）。echarts / antv 示例已于 2026-12-06 下架（497 条，git 历史可找回）；依赖库保留，大屏仍在使用。apexcharts/chartjs/d3 已于 2026-10 删除（渲染器从未实现、数据残缺，git 历史可找回）。
 - **运行时零外链**：字体/图标/monaco/GeoJSON/图片全部本地化（内网部署硬前提）；smoke 会断言任意跨 origin 请求为 0。字体为 Inter/Space Grotesk/JetBrains Mono 的 Latin 子集（SIL OFL），位于 `public/fonts/`，许可见 `public/fonts/NOTICE.md` 与 `OFL.txt`。
 - **Element Plus 按需**：统一用 `AppButton`/`AppInput` 等封装，单组件从 `element-plus/es/components/*` 深导入；`vite.config.ts` 不把 element-plus 整包塞进入口 vendor。
 - **大屏缩放**：统一使用 `components/datav/DatavContainer`（1920×1080 基准 transform scale）。

@@ -234,6 +234,12 @@ defineExpose(stage)
   pointer-events: auto;
 }
 
+/* Stats 等 fixed 面板默认贴 (0,0)，会压住详情页左上返回按钮；整体下移一档。 */
+.example-scene-overlay :deep(div[style*='position: fixed']) {
+  top: 64px !important;
+  left: 12px !important;
+}
+
 :global(.example-scene-css-renderer) {
   position: absolute !important;
   top: 0 !important;

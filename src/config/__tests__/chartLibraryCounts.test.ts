@@ -3,8 +3,8 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { CHART_LIBRARY_COUNTS } from '../chartLibraryCounts'
 
-/** 对外口径：首页、SEO、README 都只认这一个总数（three 四段 625 + webgl 109 + cesium 60） */
-const PUBLIC_TOTAL = 794
+/** 对外口径：首页、SEO、README 都只认这一个总数（three 四段 611 + webgl 109 + cesium 60） */
+const PUBLIC_TOTAL = 780
 
 describe('图表计数口径', () => {
   it('各库计数之和等于对外口径', () => {
@@ -14,8 +14,8 @@ describe('图表计数口径', () => {
 
   it('three 家族拆分后仍等于 Three.js 实际条目数', () => {
     const { three, threeWebgpu, threeCourse, threeXr } = CHART_LIBRARY_COUNTS
-    // 400 基础 + 100 WebGPU + 105 课程 + 20 XR = 625，与 three.json 一致
-    expect(three + threeWebgpu + threeCourse + threeXr).toBe(625)
+    // 386 基础 + 100 WebGPU + 105 课程 + 20 XR = 611，与 three.json 一致
+    expect(three + threeWebgpu + threeCourse + threeXr).toBe(611)
   })
 
   it('index.html 的 SEO 文案与计数一致（防止再次写死旧数字）', () => {

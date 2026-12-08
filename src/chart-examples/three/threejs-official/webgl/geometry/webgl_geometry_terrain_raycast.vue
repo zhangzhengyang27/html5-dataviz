@@ -58,7 +58,6 @@ function onReady(__stage: any) {
   
   
   				container = __stage.container;
-  				container.innerHTML = '';
   
   				
   

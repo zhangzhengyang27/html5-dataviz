@@ -112,6 +112,7 @@ function onReady(__stage: any) {
   				scene.add( sphere05 );
   
   				const loader = new KTX2Loader()
+  					.setTranscoderPath( '/vendor-basis/' )
   					.detectSupport( renderer );
   
   				function loadTexture( url: any ) {

@@ -76,6 +76,7 @@ function onReady(__stage: any) {
   
   
   				const ktx2Loader = new KTX2Loader()
+  					.setTranscoderPath( '/vendor-basis/' )
   					.detectSupport( renderer );
   
   				new GLTFLoader()

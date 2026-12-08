@@ -90,6 +90,7 @@ async function onReady(__stage: any) {
   				// Configure the KTX2 loader.
   
   				const ktx2Loader = new KTX2Loader();
+  				ktx2Loader.setTranscoderPath( '/vendor-basis/' );
   				ktx2Loader.detectSupport( renderer );
   
   				// Load several KTX2 textures which will later be used to modify

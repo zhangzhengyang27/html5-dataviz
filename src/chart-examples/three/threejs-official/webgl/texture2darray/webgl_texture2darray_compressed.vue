@@ -89,6 +89,7 @@ function onReady(__stage: any) {
   				//
   
   				const ktx2Loader = new KTX2Loader();
+  				ktx2Loader.setTranscoderPath( '/vendor-basis/' );
   				ktx2Loader.detectSupport( renderer );
   
   				ktx2Loader.load( ASSET_HOST + 'textures/spiritedaway.ktx2', function ( texturearray ) {
@@ -114,7 +115,7 @@ function onReady(__stage: any) {
   
   
   				stats = new Stats();
-  				__stage.overlay?.appendChild(stats.dom)
+  				if ( __stage.overlay ) __stage.overlay.appendChild( stats.dom );
   
   				
   

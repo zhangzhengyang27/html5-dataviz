@@ -32,8 +32,6 @@ const props = defineProps({
 const infoHtml = "<a href=\"https://threejs.org\" target=\"_blank\" rel=\"noopener\">three.js</a> - KTX2 texture loader - webgl"
 async function onReady(__stage: any) {
   const ASSET_HOST = props.example?.globals?.ASSET_HOST || '/threejs-official/'
-  const scene = __stage.scene
-  const camera = __stage.camera
   let renderer = __stage.renderer
   const controls = __stage.controls
 
@@ -100,12 +98,17 @@ async function onReady(__stage: any) {
   
   
   				const loader = new KTX2Loader()
+  					.setTranscoderPath( '/vendor-basis/' )
   					.setPath( ASSET_HOST + 'textures/ktx2/' )
   					.detectSupport( renderer );
   
   				const geometry = flipY( new THREE.PlaneGeometry( 1, 1 ) );
   
-  				const content = __stage.container;
+  				// 原示例的 #content 覆盖在画布上；迁移后不能直接把 section 塞进画布容器，
+  				// 否则全屏 canvas 会盖住缩略图，KTX2 示例只剩白底。
+  				const content = document.createElement( 'div' );
+  				content.className = 'ktx2-content';
+  				__stage.container.appendChild( content );
   
   				for ( const section of sections ) {
   
@@ -135,7 +138,9 @@ async function onReady(__stage: any) {
   						labelElement.innerText = 'file: ' + path;
   						element.appendChild( labelElement );
   
-  						// the element that represents the area we want to render the scene
+  						// 每个缩略图必须独立 Scene/Camera；共用舞台场景会让所有贴图叠在同一个平面里。
+  						const scene = new THREE.Scene();
+  						const camera = __stage.camera.clone();
   						scene.userData.element = sceneElement;
   						sectionElement.appendChild( element );
   
@@ -228,10 +233,50 @@ async function onReady(__stage: any) {
     					const bottom = renderer.domElement.clientHeight - rect.bottom;
     					renderer.setViewport( left, bottom, width, height );
     					renderer.setScissor( left, bottom, width, height );
-    					let camera = scene.userData.camera;
+    					const camera = scene.userData.camera;
+  					renderer.render( scene, camera );
     				} );
   })
   
   		
 }
 </script>
+
+<style scoped>
+.example-scene :deep(.ktx2-content) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  padding: 3em 1em 2em;
+  color: #444;
+}
+
+.example-scene :deep(.ktx2-content section) {
+  padding: 1em;
+}
+
+.example-scene :deep(.ktx2-content .description) {
+  max-width: 50em;
+  text-wrap: pretty;
+}
+
+.example-scene :deep(.ktx2-content .list-item) {
+  display: inline-block;
+  margin: 1em;
+  padding: 1em;
+  box-shadow: 1px 2px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.example-scene :deep(.ktx2-content .list-item > div:nth-child(1)) {
+  width: 200px;
+  height: 200px;
+}
+
+.example-scene :deep(.ktx2-content .list-item > div:nth-child(2)) {
+  width: 200px;
+  margin-top: 0.5em;
+  color: #888;
+  font-family: sans-serif;
+}
+</style>

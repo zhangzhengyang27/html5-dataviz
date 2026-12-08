@@ -63,9 +63,9 @@ describe('首页模块卡导航', () => {
     expect(pushedPaths).toEqual(['/bigscreen', '/charts/three', '/charts/webgl', '/charts/cesium'])
   })
 
-  it('Hero 统计：示例 794（three 四段 + webgl + cesium）、图表库 3', async () => {
+  it('Hero 统计：示例 780（three 四段 + webgl + cesium）、图表库 3', async () => {
     const { wrapper } = await mountHome()
     const values = wrapper.findAll('.home-hero__stats dd').map((dd) => dd.text())
-    expect(values).toEqual(['794', '3', '22'])
+    expect(values).toEqual(['780', '3', '22'])
   })
 })

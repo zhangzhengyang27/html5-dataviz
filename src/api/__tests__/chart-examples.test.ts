@@ -97,7 +97,7 @@ describe('静态图表访问层', () => {
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 
-  it('three 按 section 过滤：主库 400 / WebGPU 100 / 课程 105 / XR 20', async () => {
+  it('three 按 section 过滤：主库 386 / WebGPU 100 / 课程 105 / XR 20', async () => {
     const main = await getChartExamples({ library: 'three', section: 'example', page: 1, limit: 1 })
     const webgpu = await getChartExamples({
       library: 'three',
@@ -112,7 +112,7 @@ describe('静态图表访问层', () => {
       limit: 1,
     })
     const xr = await getChartExamples({ library: 'three', section: 'xr', page: 1, limit: 1 })
-    expect(main.pagination.total).toBe(400)
+    expect(main.pagination.total).toBe(386)
     expect(webgpu.pagination.total).toBe(100)
     expect(course.pagination.total).toBe(105)
     expect(xr.pagination.total).toBe(20)
@@ -122,7 +122,7 @@ describe('静态图表访问层', () => {
     const { data: webgpuCats } = await getChartCategories('three', 'webgpu')
     expect(webgpuCats.reduce((sum, c) => sum + c.count, 0)).toBe(100)
     const all = await getChartExamples({ library: 'three', page: 1, limit: 1 })
-    expect(all.pagination.total).toBe(625)
+    expect(all.pagination.total).toBe(611)
   })
 
   it('page/limit 钳制与原后端一致（page≥1，limit≤200）', async () => {

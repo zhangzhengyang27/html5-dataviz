@@ -134,7 +134,7 @@ describe('ChartLibraryPage 分页交互', () => {
     expect(tabs).toHaveLength(4)
     expect(tabs.map((t) => t.find('span').text())).toEqual(['示例', 'WebGPU', '课程', 'XR'])
     expect(tabs.map((t) => t.find('.chart-library-sections__count').text())).toEqual([
-      '400',
+      '386',
       '100',
       '105',
       '20',

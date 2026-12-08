@@ -32,18 +32,18 @@ describe('three 库数据一致性', () => {
     }
   })
 
-  it('分区计数：主库 400 / WebGPU 100 / 课程 105 / XR 20（总数 625）', () => {
+  it('分区计数：主库 386 / WebGPU 100 / 课程 105 / XR 20（总数 611）', () => {
     const count = (section: string) =>
       three.filter((e) => (e.section ?? 'example') === section).length
-    expect(count('example')).toBe(400)
+    expect(count('example')).toBe(386)
     expect(count('webgpu')).toBe(100)
     expect(count('course')).toBe(105)
     expect(count('xr')).toBe(20)
-    expect(three).toHaveLength(625)
+    expect(three).toHaveLength(611)
   })
 
   it('首页计数配置与数据分区一致', () => {
-    expect(CHART_LIBRARY_COUNTS.three).toBe(400)
+    expect(CHART_LIBRARY_COUNTS.three).toBe(386)
     expect(CHART_LIBRARY_COUNTS.threeWebgpu).toBe(100)
     expect(CHART_LIBRARY_COUNTS.threeCourse).toBe(105)
     expect(CHART_LIBRARY_COUNTS.threeXr).toBe(20)

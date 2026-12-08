@@ -74,6 +74,7 @@ function onReady(__stage: any) {
   				scene.add( grid );
   
   				const ktx2Loader = new KTX2Loader()
+  					.setTranscoderPath( '/vendor-basis/' )
   					.detectSupport( renderer );
   
   				const loader = new GLTFLoader().setPath( ASSET_HOST + 'models/gltf/' );

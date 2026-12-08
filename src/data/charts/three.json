@@ -769,18 +769,19 @@
     }
   },
   {
-    "id": "webgl_buffergeometry_instancing",
+    "id": "buffer-instancing-gallery",
     "library": "three",
-    "title": "缓冲几何体：实例化（单三角形）",
-    "titleEn": "three.js webgl - instancing test (single triangle)",
-    "description": "这是一个基于 three.js 的缓冲几何体示例，演示实例化。运用了 自定义GLSL着色器、GUI调试面板 技术。",
+    "title": "缓冲几何体实例化：三角形 / 公告板",
+    "titleEn": null,
+    "description": "InstancedBufferGeometry 的两种实例化方式：单三角形实例与公告板实例；切换观察实例矩阵、公告板朝向和绘制调用差异。",
     "category": "几何与网格",
     "loaderKind": "local",
     "tags": [
       "Three.js",
       "缓冲几何体",
-      "自定义GLSL着色器",
-      "GUI调试面板"
+      "实例化",
+      "公告板",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -789,35 +790,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_buffergeometry_instancing.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_buffergeometry_instancing_billboards",
-    "library": "three",
-    "title": "缓冲几何体：实例化公告板",
-    "titleEn": "three.js webgl - instanced particles - billboards - colors",
-    "description": "这是一个基于 three.js 的缓冲几何体示例，演示实例化。运用了 自定义GLSL着色器、纹理加载 技术。",
-    "category": "几何与网格",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "缓冲几何体",
-      "自定义GLSL着色器",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 95,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_buffergeometry_instancing_billboards.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
@@ -1207,19 +1181,19 @@
     }
   },
   {
-    "id": "webgl_geometry_terrain",
+    "id": "terrain-gallery",
     "library": "three",
-    "title": "几何体：程序化地形（含雾）",
-    "titleEn": "three.js webgl - geometry - terrain + fog",
-    "description": "这是一个基于 three.js 的几何体示例，演示几何体地形。运用了 第一人称控制、雾化、地形(Terrain) 技术。",
+    "title": "程序化地形：雾化与射线拾取",
+    "titleEn": null,
+    "description": "同一张程序化高度图地形的两种演示：带雾的第一人称漫游，以及鼠标射线拾取地形点；顶部切换条切换，保留各自的 Stats 面板与交互。",
     "category": "几何与网格",
     "loaderKind": "local",
     "tags": [
       "Three.js",
       "几何体",
-      "第一人称控制",
-      "雾化",
-      "地形(Terrain)"
+      "地形",
+      "射线拾取",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1228,54 +1202,26 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_geometry_terrain.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
   },
   {
-    "id": "webgl_geometry_terrain_raycast",
+    "id": "geometry-text-gallery",
     "library": "three",
-    "title": "几何体：程序化地形（射线拾取）",
-    "titleEn": "three.js webgl - geometry - terrain",
-    "description": "这是一个基于 three.js 的几何体示例，演示几何体地形。运用了 轨道控制、射线拾取交互、地形(Terrain) 技术。",
-    "category": "几何与网格",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "几何体",
-      "轨道控制",
-      "射线拾取交互",
-      "地形(Terrain)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 119,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_geometry_terrain_raycast.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_geometry_text",
-    "library": "three",
-    "title": "几何体：3D 文字",
-    "titleEn": "three.js webgl - geometry - text",
-    "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 3D文字、GUI调试面板、雾化 技术。",
+    "title": "几何文字：3D / 形状 / 描边",
+    "titleEn": null,
+    "description": "同一套字体与文字几何的三形态对比：TextGeometry 挤出立体文字、ShapeGeometry 文字轮廓面、以及带描边的文字轮廓；顶部切换条切换，原示例的相机与字体加载保持不变。",
     "category": "几何与网格",
     "loaderKind": "local",
     "tags": [
       "Three.js",
       "几何体",
       "3D文字",
-      "GUI调试面板",
-      "雾化"
+      "TextGeometry",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1284,82 +1230,26 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_geometry_text.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
   },
   {
-    "id": "webgl_geometry_text_shapes",
+    "id": "line-styles-gallery",
     "library": "three",
-    "title": "几何体：文字形状",
-    "titleEn": "three.js webgl - simple text from json",
-    "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、粒子/点云、3D文字、线条/线框 技术。",
-    "category": "几何与网格",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "几何体",
-      "轨道控制",
-      "粒子/点云",
-      "3D文字",
-      "线条/线框"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 121,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_geometry_text_shapes.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_geometry_text_stroke",
-    "library": "three",
-    "title": "几何体：文字描边",
-    "titleEn": "three.js webgl - simple text from json",
-    "description": "这是一个基于 three.js 的几何体示例，演示几何体。运用了 轨道控制、粒子/点云、3D文字 技术。",
-    "category": "几何与网格",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "几何体",
-      "轨道控制",
-      "粒子/点云",
-      "3D文字"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 122,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_geometry_text_stroke.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_lines_colors",
-    "library": "three",
-    "title": "线条：逐段着色",
-    "titleEn": "three.js webgl - lines - colors",
-    "description": "这是一个基于 three.js 的线条示例，演示线条。运用了 粒子/点云、线条/线框 技术。",
+    "title": "线条样式：逐段着色 / 虚线",
+    "titleEn": null,
+    "description": "同一条形线条几何的两种 LineBasicMaterial 用法：逐段顶点着色与虚线；切换观察颜色插值与 dash 参数对线条的影响。",
     "category": "几何与网格",
     "loaderKind": "local",
     "tags": [
       "Three.js",
       "线条",
-      "粒子/点云",
-      "线条/线框"
+      "顶点着色",
+      "虚线",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1368,36 +1258,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_lines_colors.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_lines_dashed",
-    "library": "three",
-    "title": "线条：虚线",
-    "titleEn": "three.js webgl - dashed lines",
-    "description": "这是一个基于 three.js 的线条示例，演示线条。运用了 粒子/点云、线条/线框、雾化 技术。",
-    "category": "几何与网格",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "线条",
-      "粒子/点云",
-      "线条/线框",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 124,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_lines_dashed.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
@@ -2309,20 +2171,19 @@
     }
   },
   {
-    "id": "webgl_materials_envmaps_exr",
+    "id": "hdr-environment-gallery",
     "library": "three",
-    "title": "材质：EXR 全景 IBL 环境光",
-    "titleEn": "threejs webgl - materials - equirectangular exr image based lighting",
-    "description": "材质专题",
+    "title": "HDR 环境贴图：EXR / FastHDR / HDR",
+    "titleEn": null,
+    "description": "三种 HDR 全景格式作为 IBL 环境光的对比：EXR、FastHDR 与 HDR；同一套材质/反射场景，切换格式观察动态范围与加载方式的差异。",
     "category": "材质与纹理",
     "loaderKind": "local",
     "tags": [
       "Three.js",
       "材质",
-      "轨道控制",
       "HDR环境贴图",
-      "纹理加载",
-      "GUI调试面板"
+      "IBL",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2331,37 +2192,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_materials_envmaps_exr.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_materials_envmaps_fasthdr",
-    "library": "three",
-    "title": "材质：FastHDR 全景 IBL 环境光",
-    "titleEn": "threejs webgl - materials - equirectangular exr image based lighting",
-    "description": "材质专题",
-    "category": "材质与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "材质",
-      "轨道控制",
-      "纹理加载",
-      "天空盒",
-      "物理引擎模拟"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 173,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_materials_envmaps_fasthdr.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
@@ -2389,35 +2221,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_materials_envmaps_groundprojected.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_materials_envmaps_hdr",
-    "library": "three",
-    "title": "材质：HDR",
-    "titleEn": "threejs webgl - materials - hdr environment mapping",
-    "description": "材质专题",
-    "category": "材质与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "材质",
-      "轨道控制",
-      "纹理加载",
-      "GUI调试面板",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 175,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_materials_envmaps_hdr.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -2539,20 +2342,19 @@
     }
   },
   {
-    "id": "webgl_materials_physical_transmission",
+    "id": "transmission-gallery",
     "library": "three",
-    "title": "材质：透射玻璃",
-    "titleEn": "threejs webgl - materials - transmission",
-    "description": "材质专题",
+    "title": "透射玻璃：普通与透明背景",
+    "titleEn": null,
+    "description": "同一透射材质场景的两种背景处理：普通不透明背景与透明背景，便于观察玻璃厚度、折射与 alpha 合成差异；顶部切换条切换。",
     "category": "材质与纹理",
     "loaderKind": "local",
     "tags": [
       "Three.js",
       "材质",
-      "轨道控制",
-      "GUI调试面板",
-      "立方体/全景环境",
-      "实时阴影"
+      "透射",
+      "玻璃",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2561,37 +2363,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_materials_physical_transmission.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_materials_physical_transmission_alpha",
-    "library": "three",
-    "title": "材质：透射玻璃（透明背景）",
-    "titleEn": "threejs webgl - materials - transmission - alpha",
-    "description": "材质专题",
-    "category": "材质与纹理",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "材质",
-      "轨道控制",
-      "GLTF模型加载",
-      "GUI调试面板",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 182,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_materials_physical_transmission_alpha.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
@@ -6409,18 +6182,20 @@
     }
   },
   {
-    "id": "webgl_loader_texture_dds",
+    "id": "compressed-textures-gallery",
     "library": "three",
-    "title": "加载器：DDS 压缩纹理",
-    "titleEn": "three.js webgl - materials - compressed textures",
-    "description": "模型加载专题",
+    "title": "压缩纹理：DDS / KTX / KTX2",
+    "titleEn": null,
+    "description": "三种压缩纹理容器加载同一组贴图的对比：DDS、KTX 与 KTX2；覆盖传统压缩格式与 KTX2 的容器差异，顶部切换条切换。",
     "category": "加载与资源",
     "loaderKind": "local",
     "tags": [
       "Three.js",
       "加载器",
-      "环境反射(PBR)",
-      "混合模式"
+      "压缩纹理",
+      "DDS",
+      "KTX",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -6429,8 +6204,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_loader_texture_dds.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
@@ -6482,57 +6257,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_loader_texture_hdr.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_loader_texture_ktx",
-    "library": "three",
-    "title": "加载器：KTX 压缩纹理",
-    "titleEn": "three.js webgl - materials - compressed textures",
-    "description": "模型加载专题",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "加载器"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 383,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_loader_texture_ktx.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_loader_texture_ktx2",
-    "library": "three",
-    "title": "加载器：KTX2 压缩纹理",
-    "titleEn": "three.js webgl - KTX2 texture loader",
-    "description": "模型加载专题",
-    "category": "加载与资源",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "加载器",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 384,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_loader_texture_ktx2.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -9856,20 +9580,20 @@
     }
   },
   {
-    "id": "webgl_custom_attributes_points",
+    "id": "point-attributes-gallery",
     "library": "three",
-    "title": "自定义属性：粒子点",
-    "titleEn": "three.js webgl - custom attributes [particles]",
-    "description": "这是一个基于 three.js 的示例，演示自定义属性点。运用了 自定义GLSL着色器、粒子/点云、纹理加载、混合模式 技术。",
+    "title": "自定义点属性：点 / 公告板 / AlphaTest",
+    "titleEn": null,
+    "description": "同一点云几何的三种自定义属性绘制：基础 Points、公告板粒子与 AlphaTest 粒子；切换观察尺寸衰减、朝向和透明裁剪的差异。",
     "category": "原生 WebGL",
     "loaderKind": "local",
     "tags": [
       "Three.js",
-      "Three.js",
-      "自定义GLSL着色器",
-      "粒子/点云",
-      "纹理加载",
-      "混合模式"
+      "点云",
+      "自定义属性",
+      "公告板",
+      "AlphaTest",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -9878,64 +9602,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_custom_attributes_points.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_custom_attributes_points2",
-    "library": "three",
-    "title": "自定义属性：公告板粒子",
-    "titleEn": "three.js webgl - custom attributes [particles][billboards]",
-    "description": "这是一个基于 three.js 的示例，演示自定义属性。运用了 自定义GLSL着色器、粒子/点云、纹理加载 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "自定义GLSL着色器",
-      "粒子/点云",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 575,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_custom_attributes_points2.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_custom_attributes_points3",
-    "library": "three",
-    "title": "自定义属性：AlphaTest 粒子",
-    "titleEn": "three.js webgl - custom attributes [particles][billboards][alphatest]",
-    "description": "这是一个基于 three.js 的示例，演示自定义属性。运用了 自定义GLSL着色器、粒子/点云、纹理加载 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "自定义GLSL着色器",
-      "粒子/点云",
-      "纹理加载"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 576,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_custom_attributes_points3.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
@@ -10714,17 +10382,19 @@
     }
   },
   {
-    "id": "webgl_panorama_cube",
+    "id": "panorama-gallery",
     "library": "three",
-    "title": "全景：立方体全景",
-    "titleEn": "three.js webgl - panorama",
-    "description": "这是一个基于 three.js 的示例，演示全景立方体。运用了 轨道控制 技术。",
+    "title": "全景投影：立方体 / 等距柱状",
+    "titleEn": null,
+    "description": "同一全景场景的两种投影输入：立方体六面图与等距柱状图，切换观察球体/立方体上的 UV 接缝与采样差异。",
     "category": "原生 WebGL",
     "loaderKind": "local",
     "tags": [
       "Three.js",
-      "Three.js",
-      "轨道控制"
+      "全景",
+      "立方体贴图",
+      "等距柱状",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -10733,54 +10403,26 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_panorama_cube.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
   },
   {
-    "id": "webgl_panorama_equirectangular",
+    "id": "pmrem-gallery",
     "library": "three",
-    "title": "全景：等距柱状全景",
-    "titleEn": "three.js webgl - equirectangular panorama",
-    "description": "这是一个基于 three.js 的示例，演示全景。运用了 纹理加载、立方体/全景环境 技术。",
+    "title": "PMREM 环境预过滤：立方体 / 全景",
+    "titleEn": null,
+    "description": "PMREM 预过滤的两种输入源对比：立方体贴图与等距柱状全景图，均生成同一种粗糙度球阵，便于观察环境贴图采样差异。",
     "category": "原生 WebGL",
     "loaderKind": "local",
     "tags": [
       "Three.js",
-      "Three.js",
-      "纹理加载",
-      "立方体/全景环境"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 607,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_panorama_equirectangular.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_pmrem_cubemap",
-    "library": "three",
-    "title": "PMREM：立方体贴图预过滤",
-    "titleEn": "three.js webgl - pmrem cubemap",
-    "description": "这是一个基于 three.js 的示例，演示PMREM立方体贴图。运用了 轨道控制、纹理加载、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "纹理加载",
-      "立方体/全景环境",
-      "环境反射(PBR)"
+      "PMREM",
+      "环境贴图",
+      "预过滤",
+      "合集"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -10789,36 +10431,8 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_pmrem_cubemap.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_pmrem_equirectangular",
-    "library": "three",
-    "title": "PMREM：全景图预过滤",
-    "titleEn": "three.js webgl - pmrem equirectangular",
-    "description": "这是一个基于 three.js 的示例，演示PMREM全景。运用了 轨道控制、立方体/全景环境、环境反射(PBR) 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "轨道控制",
-      "立方体/全景环境",
-      "环境反射(PBR)"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 610,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_pmrem_equirectangular.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "createdAt": "2026-12-08T06:19:27.168Z",
+    "updatedAt": "2026-12-08T06:19:27.168Z",
     "globals": {
       "ASSET_HOST": "/threejs-official/"
     }
@@ -10956,33 +10570,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_renderer_pathtracer.jpg",
-    "createdAt": "2026-10-06T00:57:05.771Z",
-    "updatedAt": "2026-10-06T00:57:05.771Z",
-    "globals": {
-      "ASSET_HOST": "/threejs-official/"
-    }
-  },
-  {
-    "id": "webgl_rendertarget_texture2darray",
-    "library": "three",
-    "title": "纹理：帧缓冲挂载纹理数组",
-    "titleEn": "three.js webgl - 2D texture array framebuffer attachment",
-    "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器、GUI调试面板 技术。",
-    "category": "原生 WebGL",
-    "loaderKind": "local",
-    "tags": [
-      "Three.js",
-      "Three.js",
-      "自定义GLSL着色器",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 617,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/threejs-official/screenshots/webgl_rendertarget_texture2darray.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {
@@ -11172,6 +10759,33 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/threejs-official/screenshots/webgl_simple_gi.jpg",
+    "createdAt": "2026-10-06T00:57:05.771Z",
+    "updatedAt": "2026-10-06T00:57:05.771Z",
+    "globals": {
+      "ASSET_HOST": "/threejs-official/"
+    }
+  },
+  {
+    "id": "webgl_rendertarget_texture2darray",
+    "library": "three",
+    "title": "纹理：帧缓冲挂载纹理数组",
+    "titleEn": "three.js webgl - 2D texture array framebuffer attachment",
+    "description": "这是一个基于 three.js 的示例。运用了 自定义GLSL着色器、GUI调试面板 技术。",
+    "category": "原生 WebGL",
+    "loaderKind": "local",
+    "tags": [
+      "Three.js",
+      "Three.js",
+      "自定义GLSL着色器",
+      "GUI调试面板"
+    ],
+    "difficulty": null,
+    "sourceUrl": null,
+    "sortOrder": 617,
+    "status": "published",
+    "requiresGl": false,
+    "requiresMap": false,
+    "thumbnail": "/threejs-official/screenshots/webgl_rendertarget_texture2darray.jpg",
     "createdAt": "2026-10-06T00:57:05.771Z",
     "updatedAt": "2026-10-06T00:57:05.771Z",
     "globals": {

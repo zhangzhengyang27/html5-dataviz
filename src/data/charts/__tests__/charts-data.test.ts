@@ -5,7 +5,7 @@ import cesium from '../cesium.json'
 import { threeLocalManifest, webglLocalManifest, cesiumLocalManifest } from '@/chart-examples/manifest'
 
 const FILES = [
-  { library: 'three', data: three, expected: 625 },
+  { library: 'three', data: three, expected: 611 },
   { library: 'webgl', data: webgl, expected: 109 },
   { library: 'cesium', data: cesium, expected: 60 },
 ]
@@ -35,8 +35,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 794（three 625 + webgl 109 + cesium 60）', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(794)
+  it('总数为 780（three 611 + webgl 109 + cesium 60）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(780)
   })
 
   it('每条记录包含全部元数据 key', () => {

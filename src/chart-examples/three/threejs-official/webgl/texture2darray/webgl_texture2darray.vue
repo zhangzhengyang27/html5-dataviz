@@ -117,7 +117,7 @@ function onReady(__stage: any) {
   
   
   				stats = new Stats();
-  				__stage.overlay?.appendChild(stats.dom)
+  				if ( __stage.overlay ) __stage.overlay.appendChild( stats.dom );
   
   				
   
