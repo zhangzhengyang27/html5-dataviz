@@ -10,11 +10,11 @@ let gui: any = null
 import { ref, onMounted, onUnmounted } from 'vue'
 import {Renderer, Camera, Transform, Program, Geometry, Mesh, Orbit, Texture, Polyline, Color, Vec3, Quat} from '@webgl-examples/jsm-compat/graphics/common/lib/ogl/index.mjs'
 import { GUI } from 'lil-gui'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, raf, trackGL } = useGraphicsRuntime(gfxLoadedScripts)
 
 
 
@@ -29,6 +29,7 @@ async function initGraphicsExample() {
         });
     
         const gl = renderer.gl;
+        trackGL(gl);
         gl.clearColor(1, 1, 1, 1);
         const camera = new Camera(gl, {fov: 35});
         camera.position.set(0, 0, 10);
@@ -150,9 +151,9 @@ async function initGraphicsExample() {
           gui.add(palette, 'z', -10, 10).onChange(updateAxis);
           gui.add(palette, 'alpha', -180, 180).onChange(updateQuaternion);
     
-          requestAnimationFrame(update);
+          raf(update);
           function update() {
-            requestAnimationFrame(update);
+            raf(update);
             // controls.update();
             renderer.render({scene, camera});
           }
@@ -166,7 +167,7 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 
 onUnmounted(() => {

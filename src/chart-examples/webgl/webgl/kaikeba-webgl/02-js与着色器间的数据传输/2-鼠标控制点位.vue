@@ -5,6 +5,8 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import {initShaders} from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Utils.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
       void main(){
           //点位
@@ -17,17 +19,15 @@ const fragmentShader = `void main(){
           gl_FragColor=vec4(1,1,0,1);
       }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
   
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
   
-      const gl = canvas.getContext("webgl")!!;
+      const gl = getGL(canvas)!;
       initShaders(gl, vsSource, fsSource);
   
       // 设置attribute 变量

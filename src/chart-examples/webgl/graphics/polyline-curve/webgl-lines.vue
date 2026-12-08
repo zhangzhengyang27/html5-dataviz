@@ -7,11 +7,11 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import {Renderer, Program, Geometry, Transform, Mesh} from '@webgl-examples/jsm-compat/graphics/common/lib/ogl/index.mjs'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, trackGL } = useGraphicsRuntime(gfxLoadedScripts)
 
 
 
@@ -49,6 +49,7 @@ async function initGraphicsExample() {
         });
     
         const gl = renderer.gl;
+        trackGL(gl);
         gl.clearColor(1, 1, 1, 1);
     
         const program = new Program(gl, {
@@ -83,6 +84,6 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 </script>

@@ -5,7 +5,9 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { loadGlMatrixModern } from '@webgl-examples/utils/loadGlMatrix'
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   await loadGlMatrixModern('/webgl/study-webgl/libs/gl-matrix.js');
   let vertexstring = `
           attribute vec4 a_position;
@@ -36,7 +38,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
           }
   
           function tick() {
-              requestAnimationFrame(tick);
+              raf(tick);
               initBuffer();
               draw();
           }
@@ -67,7 +69,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
   
           function initWebgl() {
               let webglDiv = canvas;
-              webgl = webglDiv.getContext("webgl")!;
+              webgl = getGL(webglDiv)!;
               webgl.viewport(0, 0, webglDiv.clientWidth, webglDiv.clientHeight);
   
           }
@@ -96,6 +98,9 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
               webgl.attachShader(program, vsshader);
               webgl.attachShader(program, fsshader)
               webgl.linkProgram(program);
+              if (!webgl.getProgramParameter(program, webgl.LINK_STATUS)) {
+                  throw new Error('着色器程序链接失败: ' + webgl.getProgramInfoLog(program))
+              }
               webgl.useProgram(program);
               (webgl as any).program = program
   

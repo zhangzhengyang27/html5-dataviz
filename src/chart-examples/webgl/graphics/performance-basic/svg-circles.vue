@@ -6,11 +6,11 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, raf } = useGraphicsRuntime(gfxLoadedScripts)
 
 
 
@@ -49,7 +49,7 @@ async function initGraphicsExample() {
           for(let i = 0; i < COUNT; i++) {
             drawCircle(circles[i]);
           }
-          requestAnimationFrame(draw);
+          raf(draw);
         }
     
         draw();
@@ -62,7 +62,7 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 </script>
 

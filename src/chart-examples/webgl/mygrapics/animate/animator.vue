@@ -11,11 +11,11 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 import {Animator} from '@webgl-examples/jsm-compat/mygrapics/common/lib/animator/index.js'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
+const { runInit, isActive } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   {
@@ -23,7 +23,7 @@ async function initMyGrapicsExample() {
         const animator = new Animator({duration: 1000, iterations: 1.5});
         (async function () {
           let i = 0;
-          while(true) { // eslint-disable-next-line no-await-in-loop
+          while (isActive()) {  
             await animator.animate(blocks[i++ % 4], ({ target, timing }: { target: any; timing: any }) => {
               target.style.transform = `rotate(${timing.p * 360}deg)`;
             });

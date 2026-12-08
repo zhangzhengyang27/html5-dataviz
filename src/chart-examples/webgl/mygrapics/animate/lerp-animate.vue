@@ -8,17 +8,17 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 import {Animator} from '@webgl-examples/jsm-compat/mygrapics/common/lib/animator/index.js'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
+const { runInit, listenDocument } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   {
     const block = mgContainer.value!.querySelector('.block') as HTMLElement;
         const animator = new Animator({duration: 3000, easing: (p: any) => p ** 2});
-        document.addEventListener('click', () => {
+        listenDocument('click', () => {
           animator.animate({el: block, start: 100, end: 400}, ({target: {el, start, end}, timing: {p}}: any) => {
             const left = start * (1 - p) + end * p;
             el.style.left = `${left}px`;

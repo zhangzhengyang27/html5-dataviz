@@ -6,10 +6,10 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
+const { runInit } = useGraphicsRuntime()
 
 onMounted(() => {
   runInit(async () => {

@@ -7,6 +7,8 @@ import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import {initShaders} from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Utils.js'
 import Compose from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Compose.js'
 import Track from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Track.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
       attribute float a_PointSize;
       void main(){
@@ -27,21 +29,19 @@ const fragmentShader = `precision mediump float;
         }
       }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
       
       
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
   
       // 获取着色器文本
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!!;
+      const gl = getGL(canvas)!;
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   
@@ -108,7 +108,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       ;(function ani() {
           compose.update(new Date());
           render();
-          requestAnimationFrame(ani);
+          raf(ani);
       })();
   
       // 渲染方法
@@ -129,12 +129,6 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
 .webgl-example-scene {
             margin: 0;
             overflow: hidden;
-        }
-
-        .webgl-example-canvas {
-            background: url("/webgl/kaikeba-webgl/02-js与着色器间的数据传输/images/sky.jpg");
-            background-size: cover;
-            background-position: right bottom;
         }
 
         #audio {

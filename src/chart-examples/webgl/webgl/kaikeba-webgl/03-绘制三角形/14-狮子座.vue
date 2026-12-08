@@ -9,6 +9,8 @@ import Poly from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角
 import Sky from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Sky.js'
 import Compose from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Compose.js'
 import Track from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Track.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Attr;
       varying float v_Alpha;
       void main(){
@@ -33,7 +35,7 @@ const fragmentShader = `precision mediump float;
       }
     }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
       
       
@@ -41,15 +43,13 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
   
       // 获取着色器文本
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!!;
+      const gl = getGL(canvas)!;
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   
@@ -106,7 +106,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
         compose.update(new Date())
         sky.updateVertices(['x', 'y', 'pointSize', 'alpha'])
         render()
-        requestAnimationFrame(ani)
+        raf(ani)
       })()
   
       function crtPoly(x: number, y: number) {
@@ -202,11 +202,6 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
 .webgl-example-scene {
       margin: 0;
       overflow: hidden;
-    }
-
-    .webgl-example-canvas {
-      background-size: cover;
-      background: url("/webgl/kaikeba-webgl/03-绘制三角形/images/sky.jpg") right bottom;
     }
 
     #audio {

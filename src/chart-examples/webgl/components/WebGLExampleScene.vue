@@ -12,6 +12,8 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, cancelRaf } = useGraphicsRuntime()
 
 const props = defineProps({
   /** 是否自动将 canvas 尺寸设为容器大小 */
@@ -58,19 +60,19 @@ function emitResize(rect: DOMRect, dpr: number) {
 }
 
 function addUpdateCallback(callback: (time: number) => void) {
-  if (rafId) cancelAnimationFrame(rafId)
+  if (rafId) cancelRaf(rafId)
 
   function loop(time: number) {
     callback(time)
-    rafId = requestAnimationFrame(loop)
+    rafId = raf(loop)
   }
 
-  rafId = requestAnimationFrame(loop)
+  rafId = raf(loop)
 }
 
 function removeUpdateCallback() {
   if (rafId) {
-    cancelAnimationFrame(rafId)
+    cancelRaf(rafId)
     rafId = null
   }
 }
@@ -78,12 +80,10 @@ function removeUpdateCallback() {
 onMounted(() => {
   resizeCanvas()
 
-  resizeObserver = new ResizeObserver((entries) => {
-    const entry = entries[0]
-    if (!entry) return
-    const rect = entry.contentRect
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    emitResize(rect, dpr)
+  resizeObserver = new ResizeObserver(() => {
+    // 容器尺寸变化时同步重算 canvas 缓冲区（含 DPR）：只 emit 不重设缓冲区
+    // 会让画布被 CSS 拉伸成模糊图，这是此前 resize 回调“解构了却没人用”的根因。
+    resizeCanvas()
   })
   resizeObserver.observe(containerRef.value!)
 

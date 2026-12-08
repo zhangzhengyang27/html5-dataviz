@@ -7,6 +7,8 @@ import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import Track from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/06-颜色与纹理/jsm/Track.js'
 import { imgPromise, initShaders, } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/06-颜色与纹理/jsm/Utils.js'
 import Poly from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/06-颜色与纹理/jsm/Poly.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
     attribute vec2 a_Pin;
     varying vec2 v_Pin;
@@ -34,15 +36,13 @@ const fragmentShader = `precision mediump float;
       gl_FragColor=p3*o;
     }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
       
       
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const gl = canvas.getContext("webgl")!!!;
+      const gl = getGL(canvas)!;
   
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
@@ -147,7 +147,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
         rect.uniforms.u_Ratio.value = obj.ratio;
         rect.updateUniform()
         render()
-        requestAnimationFrame(ani)
+        raf(ani)
       }
   
       //渲染

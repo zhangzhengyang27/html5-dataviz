@@ -27,6 +27,8 @@
 import { ref } from 'vue'
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/06-颜色与纹理/jsm/Utils.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 
 interface Variant {
   label: string
@@ -69,7 +71,7 @@ function quadData(uvMax: number): Float32Array {
 }
 
 async function onReady({ canvas }: { canvas: HTMLCanvasElement }) {
-  const glCtx = canvas.getContext('webgl')
+  const glCtx = getGL(canvas)
   if (!glCtx) return
   gl = glCtx
 

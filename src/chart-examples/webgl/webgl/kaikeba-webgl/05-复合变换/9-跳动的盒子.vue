@@ -6,6 +6,8 @@
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/05-复合变换/jsm/Utils.js'
 import { Matrix4, Vector3, Quaternion } from 'three'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
     uniform mat4 u_ViewMatrix;
     uniform mat4 u_ModelMatrix;
@@ -17,14 +19,12 @@ const fragmentShader = `void main(){
       gl_FragColor=vec4(1.0,1.0,1.0,1.0);
     }`
 
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
       
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const gl = canvas.getContext("webgl")!!!;
+      const gl = getGL(canvas)!;
   
   
       const vsSource = vertexShader;
@@ -133,7 +133,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
         gl.uniformMatrix4fv(u_ModelMatrix, false, modelMatrix.elements)
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.LINES, 0, indices.length);
-        requestAnimationFrame(ani)
+        raf(ani)
       })()
 }
 </script>

@@ -10,6 +10,11 @@ function initShaders(gl, vsSource, fsSource) {
     gl.attachShader(program, fragmentShader);
     //连接webgl上下文对象和程序对象
     gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        const log = gl.getProgramInfoLog(program);
+        throw new Error('着色器程序链接失败: ' + log);
+    }
+
     //启动程序对象
     gl.useProgram(program);
     //将程序对象挂到上下文对象上
@@ -24,6 +29,12 @@ function loadShader(gl, type, source) {
     gl.shaderSource(shader, source);
     //编译着色器对象
     gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        const log = gl.getShaderInfoLog(shader);
+        gl.deleteShader(shader);
+        throw new Error('着色器编译失败: ' + log);
+    }
+
     //返回着色器对象
     return shader;
 }

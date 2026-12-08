@@ -8,27 +8,18 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 import {Animator} from '@webgl-examples/jsm-compat/mygrapics/common/lib/animator/index.js'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
-async function loadScript(src: any) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.onload = resolve
-    s.onerror = reject
-    document.head.appendChild(s)
-  })
-}
+const { runInit, listenDocument, loadScript } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   await loadScript("/mygrapics/assets/external/cd8674562cacba19.js");
   {
     const block = mgContainer.value!.querySelector('.block') as HTMLElement;
         const animator = new Animator({duration: 3000, easing: (globalThis as any).BezierEasing(0.5, -1.5, 0.5, 2.5)});
-        document.addEventListener('click', () => {
+        listenDocument('click', () => {
           animator.animate({el: block, start: 100, end: 400}, ({target: {el, start, end}, timing: {p}}: any) => {
             const left = start * (1 - p) + end * p;
             el.style.left = `${left}px`;

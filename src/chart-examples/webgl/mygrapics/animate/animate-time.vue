@@ -6,10 +6,10 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
+const { runInit, raf } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   {
@@ -22,7 +22,7 @@ async function initMyGrapicsExample() {
         const p = (Date.now() - startTime) / T;
         const angle = startAngle + p * 360;
         block.style.transform = `rotate(${angle}deg)`;
-        requestAnimationFrame(update);
+        raf(update);
       }
       update();
   }

@@ -19,22 +19,12 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, later, loadScript } = useGraphicsRuntime(gfxLoadedScripts)
 
-async function loadScript(src: string) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.onload = resolve
-    s.onerror = reject
-    document.head.appendChild(s)
-    gfxLoadedScripts.push(s)
-  })
-}
 
 async function initGraphicsExample() {
   await loadScript("/graphics/assets/external/spritejs.min.js");
@@ -99,7 +89,7 @@ async function initGraphicsExample() {
           });
           canvas2videoInstance.startRecord();
     
-          setTimeout(() => {
+          later(() => {
             canvas2videoInstance.stopRecord();
           }, 3000);
           canvas2videoInstance
@@ -119,7 +109,7 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 </script>
 

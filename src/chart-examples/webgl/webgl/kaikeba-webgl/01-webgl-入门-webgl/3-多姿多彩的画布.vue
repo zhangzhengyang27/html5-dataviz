@@ -5,13 +5,13 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import {Color} from 'three'
-async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: (w: number, h: number) => void }) {
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
+async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   
   
       
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const gl = canvas.getContext("webgl")!!;
+      const gl = getGL(canvas)!;
       // 声明颜色 rgba
       gl.clearColor(1, 1, 0, 1);
       // 刷底色
@@ -30,7 +30,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
           gl.clearColor(color.r, color.g, color.b, 1);
           //刷底色
           gl.clear(gl.COLOR_BUFFER_BIT);
-          requestAnimationFrame(ani);
+          raf(ani);
       })();
 }
 </script>
