@@ -5,6 +5,8 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/08-GlSl ES语言/jsm/Utils.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 const vertexShader = `void main(){
       //点位
       gl_Position=vec4(0,0,0,1);
@@ -35,7 +37,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
   
       //初始化着色器
       //功能：解析着色器文本，整合到程序对象里，关联webgl上下文对象，实现两种语言的相互通信

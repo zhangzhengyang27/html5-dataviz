@@ -12,6 +12,8 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, cancelRaf } = useGraphicsRuntime()
 
 const props = defineProps({
   /** 是否自动将 canvas 尺寸设为容器大小 */
@@ -58,19 +60,19 @@ function emitResize(rect: DOMRect, dpr: number) {
 }
 
 function addUpdateCallback(callback: (time: number) => void) {
-  if (rafId) cancelAnimationFrame(rafId)
+  if (rafId) cancelRaf(rafId)
 
   function loop(time: number) {
     callback(time)
-    rafId = requestAnimationFrame(loop)
+    rafId = raf(loop)
   }
 
-  rafId = requestAnimationFrame(loop)
+  rafId = raf(loop)
 }
 
 function removeUpdateCallback() {
   if (rafId) {
-    cancelAnimationFrame(rafId)
+    cancelRaf(rafId)
     rafId = null
   }
 }

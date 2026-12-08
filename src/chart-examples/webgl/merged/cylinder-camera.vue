@@ -30,6 +30,8 @@ import { Renderer as GlRenderer } from '@webgl-examples/jsm-compat/mygrapics/com
 import { Mat4 } from '@webgl-examples/jsm-compat/mygrapics/common/lib/math/Mat4.js'
 import { ortho, perspective } from '@webgl-examples/jsm-compat/mygrapics/common/lib/math/functions/Mat4Func.js'
 import { cross, subtract, normalize } from '@webgl-examples/jsm-compat/mygrapics/common/lib/math/functions/Vec3Func.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { listenWindow } = useGraphicsRuntime()
 
 const activeProjection = ref('透视')
 const rootRef = ref<HTMLElement | null>(null)
@@ -182,8 +184,8 @@ function bindDrag() {
     dragging = false
   }
   canvasEl.addEventListener('mousedown', onDown)
-  window.addEventListener('mousemove', onMove)
-  window.addEventListener('mouseup', onUp)
+  listenWindow('mousemove', onMove)
+  listenWindow('mouseup', onUp)
 }
 
 onMounted(() => {

@@ -7,6 +7,8 @@ import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import {initShaders} from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Utils.js'
 import Compose from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Compose.js'
 import Track from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Track.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
       attribute float a_PointSize;
       void main(){
@@ -39,7 +41,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   
@@ -106,7 +108,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       ;(function ani() {
           compose.update(new Date());
           render();
-          requestAnimationFrame(ani);
+          raf(ani);
       })();
   
       // 渲染方法

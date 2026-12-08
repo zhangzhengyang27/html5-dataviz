@@ -27,6 +27,8 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, cancelRaf } = useGraphicsRuntime()
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const activeLabel = ref('基线')
@@ -90,7 +92,7 @@ function strategyBaseline(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasEleme
       const [type, x, y] = randomPlacement()
       pathShape(ctx, regularShape(x, y, 10, type === -1 ? 100 : type))
     }
-    rafId = requestAnimationFrame(draw)
+    rafId = raf(draw)
   }
   draw()
 }
@@ -104,7 +106,7 @@ function strategyOptimized(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElem
       if (type > 0) pathShape(ctx, regularShape(x, y, 10, type))
       else circleShape(ctx, x, y)
     }
-    rafId = requestAnimationFrame(draw)
+    rafId = raf(draw)
   }
   draw()
 }
@@ -128,7 +130,7 @@ function strategyCache(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement)
       const sprite = sprites[Math.floor(Math.random() * sprites.length)]
       ctx.drawImage(sprite, Math.random() * canvas.width, Math.random() * canvas.height)
     }
-    rafId = requestAnimationFrame(draw)
+    rafId = raf(draw)
   }
   draw()
 }
@@ -161,7 +163,7 @@ function strategyPath2d(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement
       ctx.stroke(shape)
       ctx.restore()
     }
-    rafId = requestAnimationFrame(draw)
+    rafId = raf(draw)
   }
   draw()
 }
@@ -176,7 +178,7 @@ function strategyFilter(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement
       const sprite = sprites[Math.floor(Math.random() * sprites.length)]
       ctx.drawImage(sprite, Math.random() * canvas.width, Math.random() * canvas.height)
     }
-    rafId = requestAnimationFrame(draw)
+    rafId = raf(draw)
   }
   draw()
 }
@@ -195,7 +197,7 @@ function strategyFilterPass(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasEle
       octx.drawImage(sprite, Math.random() * ofc.width, Math.random() * ofc.height)
     }
     ctx.drawImage(ofc, 0, 0)
-    rafId = requestAnimationFrame(draw)
+    rafId = raf(draw)
   }
   draw()
 }
@@ -228,9 +230,9 @@ async function strategyLayers(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasE
     const x = canvas.width * p
     const y = 0.1 * canvas.height * Math.sin(3 * Math.PI * p)
     ctx.drawImage(img, x, y)
-    rafId = requestAnimationFrame(draw)
+    rafId = raf(draw)
   }
-  rafId = requestAnimationFrame(draw)
+  rafId = raf(draw)
 }
 
 // Worker：transferControlToOffscreen，绘制全部移交 worker 线程（复用原 public worker 脚本）
@@ -263,7 +265,7 @@ let fpsRaf = 0
 
 function stopCurrent() {
   if (rafId != null) {
-    cancelAnimationFrame(rafId)
+    cancelRaf(rafId)
     rafId = null
   }
   if (worker) {
@@ -311,7 +313,7 @@ function measureFps(now: number) {
     frames = 0
     fpsTimer = now
   }
-  fpsRaf = requestAnimationFrame(measureFps)
+  fpsRaf = raf(measureFps)
 }
 
 onMounted(() => {
@@ -319,12 +321,12 @@ onMounted(() => {
   if (!canvas) return
   ctx = canvas.getContext('2d')
   startStrategy(activeLabel.value)
-  fpsRaf = requestAnimationFrame(measureFps)
+  fpsRaf = raf(measureFps)
 })
 
 onUnmounted(() => {
   stopCurrent()
-  cancelAnimationFrame(fpsRaf)
+  cancelRaf(fpsRaf)
 })
 </script>
 

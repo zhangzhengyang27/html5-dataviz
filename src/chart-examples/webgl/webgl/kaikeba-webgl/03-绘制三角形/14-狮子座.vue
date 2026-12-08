@@ -9,6 +9,8 @@ import Poly from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角
 import Sky from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Sky.js'
 import Compose from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Compose.js'
 import Track from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Track.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Attr;
       varying float v_Alpha;
       void main(){
@@ -47,7 +49,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   
@@ -104,7 +106,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
         compose.update(new Date())
         sky.updateVertices(['x', 'y', 'pointSize', 'alpha'])
         render()
-        requestAnimationFrame(ani)
+        raf(ani)
       })()
   
       function crtPoly(x: number, y: number) {

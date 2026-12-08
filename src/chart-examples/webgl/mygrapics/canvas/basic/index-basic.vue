@@ -6,10 +6,10 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
+const { runInit, raf } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   {
@@ -29,7 +29,7 @@ async function initMyGrapicsExample() {
           context.rect(0, 0, ...rectSize);
           context.fill();
           context.restore();
-          requestAnimationFrame(draw);
+          raf(draw);
         }
     
         draw();

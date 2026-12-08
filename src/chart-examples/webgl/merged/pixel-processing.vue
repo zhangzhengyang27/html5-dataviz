@@ -28,6 +28,8 @@
 import { ref, onMounted } from 'vue'
 import { loadImage, getImageData, traverse, gaussianBlur, getPixel, getPixelXY } from '@webgl-examples/jsm-compat/mygrapics/pixels/lib/util.js'
 import { transformColor, grayscale, saturate, contrast, brightness } from '@webgl-examples/jsm-compat/mygrapics/pixels/lib/color-matrix.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, cancelRaf } = useGraphicsRuntime()
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 const activeLabel = ref('灰度化')
@@ -82,7 +84,7 @@ function effectGrayscaleAnim(target: CanvasRenderingContext2D, data: ImageData) 
     traverse(frame, ({ r, g, b, a }: any) => transformColor([r, g, b, a], grayscale(percent)))
     target.putImageData(frame, 0, 0)
     percent += 0.05
-    if (percent <= 1) animRaf = requestAnimationFrame(update)
+    if (percent <= 1) animRaf = raf(update)
   }
   update()
 }
@@ -126,7 +128,7 @@ function effectRadialFade(target: CanvasRenderingContext2D, data: ImageData) {
 async function applyEffect(label: string) {
   if (!original || !context.value) return
   if (animRaf != null) {
-    cancelAnimationFrame(animRaf)
+    cancelRaf(animRaf)
     animRaf = null
   }
   activeLabel.value = label

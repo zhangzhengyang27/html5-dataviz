@@ -8,11 +8,11 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import {Renderer, Camera, Transform, Program, Geometry, Mesh, Orbit, Color, Texture, Vec3, Vec2} from '@webgl-examples/jsm-compat/graphics/common/lib/ogl/index.mjs'
 import {Phong, Material, vertex as v, fragment as f} from '@webgl-examples/jsm-compat/graphics/common/lib/phong.js'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, raf, trackGL } = useGraphicsRuntime(gfxLoadedScripts)
 
 
 
@@ -196,6 +196,7 @@ async function initGraphicsExample() {
         });
     
         const gl = renderer.gl;
+        trackGL(gl);
         gl.clearColor(1, 1, 1, 1);
         const camera = new Camera(gl, {fov: 35});
         camera.position.set(2, 2, 2);
@@ -320,9 +321,9 @@ async function initGraphicsExample() {
           // renderer.render({scene, camera});
     
           const controls = new Orbit(camera);
-          requestAnimationFrame(update);
+          raf(update);
           function update(t: any) {
-            requestAnimationFrame(update);
+            raf(update);
             controls.update();
             program.uniforms.uTime.value = t * 0.001;
             renderer.render({scene, camera});
@@ -337,6 +338,6 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 </script>

@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
-const { runInit } = useGraphicsCleanup()
+const { runInit, raf, getGL } = useGraphicsRuntime()
 
 function onReady({ canvas }: { canvas: HTMLCanvasElement }) {
   runInit(() => init(canvas))
 }
 
 function init(canvas: HTMLCanvasElement) {
-  const gl = canvas.getContext('webgl')!
+  const gl = getGL(canvas)!
   if (!gl) return
 
   const vertexShaderSource = `
@@ -66,6 +66,9 @@ function init(canvas: HTMLCanvasElement) {
   gl.attachShader(program, vertexShader)
   gl.attachShader(program, fragmentShader)
   gl.linkProgram(program)
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error('着色器程序链接失败: ' + gl.getProgramInfoLog(program))
+  }
   gl.useProgram(program)
 
   const aPosition = gl.getAttribLocation(program, 'aPosition')
@@ -99,7 +102,7 @@ function init(canvas: HTMLCanvasElement) {
     gl.uniform1f(uHeight, value)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
 
-    requestAnimationFrame(draw)
+    raf(draw)
   }
 
   draw()

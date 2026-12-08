@@ -10,11 +10,11 @@ let gui: any = null
 import { ref, onMounted, onUnmounted } from 'vue'
 import {Renderer, Camera, Transform, Program, Sphere, Box, Cylinder, Torus, Mesh, Orbit, Color} from '@webgl-examples/jsm-compat/graphics/common/lib/ogl/index.mjs'
 import { GUI } from 'lil-gui'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, raf, trackGL } = useGraphicsRuntime(gfxLoadedScripts)
 
 
 
@@ -137,6 +137,7 @@ async function initGraphicsExample() {
         });
     
         const gl = renderer.gl;
+        trackGL(gl);
         gl.clearColor(1, 1, 1, 1);
         const camera = new Camera(gl, {fov: 35});
         camera.position.set(0, 1, 7);
@@ -323,9 +324,9 @@ async function initGraphicsExample() {
         cylinder.position.set(-1.3, 0, 0);
         cylinder.setParent(scene);
 
-        requestAnimationFrame(update);
+        raf(update);
         function update() {
-          requestAnimationFrame(update);
+          raf(update);
           controls.update();
     
           // torus.rotation.y -= 0.02;
@@ -372,7 +373,7 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 
 onUnmounted(() => {

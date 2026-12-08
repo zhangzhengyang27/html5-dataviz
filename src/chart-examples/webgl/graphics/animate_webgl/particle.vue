@@ -7,22 +7,12 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Renderer as GlRenderer } from '@webgl-examples/jsm-compat/graphics/common/lib/ogl/core/Renderer.js'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, raf, loadScript } = useGraphicsRuntime(gfxLoadedScripts)
 
-async function loadScript(src: string) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.onload = resolve
-    s.onerror = reject
-    document.head.appendChild(s)
-    gfxLoadedScripts.push(s)
-  })
-}
 
 
 
@@ -96,9 +86,9 @@ async function initGraphicsExample() {
         renderer.useProgram(program);
     
         renderer.uniforms.uTime = 0;
-        requestAnimationFrame(function update(t) {
+        raf(function update(t) {
           renderer.uniforms.uTime = 0.001 * t;
-          requestAnimationFrame(update);
+          raf(update);
         });
         
         renderer.setMeshData([{
@@ -128,6 +118,6 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 </script>

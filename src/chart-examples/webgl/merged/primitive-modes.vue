@@ -27,6 +27,8 @@
 import { ref } from 'vue'
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Utils.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 
 interface Variant {
   label: string
@@ -66,7 +68,7 @@ const activeLabel = ref(VARIANTS[0].label)
 let gl: WebGLRenderingContext | null = null
 
 async function onReady({ canvas }: { canvas: HTMLCanvasElement }) {
-  const glCtx = canvas.getContext('webgl')
+  const glCtx = getGL(canvas)
   if (!glCtx) return
   gl = glCtx
 

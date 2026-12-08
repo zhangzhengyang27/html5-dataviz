@@ -7,6 +7,8 @@ import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders, getMousePosInWebgl, ScaleLinear } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/05-复合变换/jsm/Utils.js'
 import { Matrix4, Vector3, Quaternion, Plane, Ray } from 'three'
 import Poly from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/05-复合变换/jsm/Poly.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
     uniform mat4 u_ViewMatrix;
     void main(){
@@ -24,7 +26,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       
   
       
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
   
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
@@ -73,7 +75,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
         wave.updateBuffer()
         gl.clear(gl.COLOR_BUFFER_BIT)
         wave.draw()
-        requestAnimationFrame(ani)
+        raf(ani)
       })()
   
       /* 建立顶点集合 */

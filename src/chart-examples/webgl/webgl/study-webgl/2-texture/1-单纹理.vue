@@ -5,6 +5,8 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { loadGlMatrixModern } from '@webgl-examples/utils/loadGlMatrix'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 async function onReady({ canvas, container, addUpdateCallback, resize }: { canvas: HTMLCanvasElement; container: HTMLElement; addUpdateCallback: (fn: () => void) => void; resize: () => void }) {
   await loadGlMatrixModern('/webgl/study-webgl/libs/gl-matrix.js');
   // 定义 webgl 容器
@@ -47,7 +49,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
           function initWebgl() {
               let webglDiv = canvas;
               // 通过容器获取上下文
-              webgl = webglDiv.getContext("webgl")!;
+              webgl = getGL(webglDiv)!;
               // 设置视口
               webgl.viewport(0, 0, webglDiv.clientWidth, webglDiv.clientHeight);
               // 设置投影矩阵
@@ -89,6 +91,9 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
   
               // 链接程序对象
               webgl.linkProgram(program);
+              if (!webgl.getProgramParameter(program, webgl.LINK_STATUS)) {
+                  throw new Error('着色器程序链接失败: ' + webgl.getProgramInfoLog(program))
+              }
               // 使用program
               webgl.useProgram(program);
   

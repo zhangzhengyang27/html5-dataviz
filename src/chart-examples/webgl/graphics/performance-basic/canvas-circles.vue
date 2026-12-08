@@ -6,11 +6,11 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, raf } = useGraphicsRuntime(gfxLoadedScripts)
 
 
 
@@ -43,10 +43,10 @@ async function initGraphicsExample() {
           }
         }
     
-        requestAnimationFrame(function update() {
+        raf(function update() {
           ctx.clearRect(0, 0, WIDTH, HEIGHT);
           draw(ctx, 1000, 10);
-          requestAnimationFrame(update);
+          raf(update);
         });
   }
 }
@@ -57,7 +57,7 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 </script>
 

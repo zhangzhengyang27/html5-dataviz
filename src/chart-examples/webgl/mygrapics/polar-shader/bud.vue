@@ -7,19 +7,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { Renderer as GlRenderer } from '@webgl-examples/jsm-compat/mygrapics/common/lib/ogl/core/Renderer.js'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
-async function loadScript(src: any) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.onload = resolve
-    s.onerror = reject
-    document.head.appendChild(s)
-  })
-}
+const { runInit, every, loadScript } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   await loadScript("/mygrapics/common/lib/gl-renderer.js");
@@ -68,7 +59,7 @@ async function initMyGrapicsExample() {
         renderer.uniforms.u_scale = 0.2; // default 1.0
         renderer.uniforms.u_offset = 0.2; // default 0.0
     
-        // setInterval(() => {
+        // every(() => {
         //   renderer.uniforms.u_k += 2;
         // }, 200);
     

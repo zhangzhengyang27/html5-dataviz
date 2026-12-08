@@ -6,6 +6,8 @@
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/06-颜色与纹理/jsm/Utils.js'
 import { Matrix4, Vector3, Quaternion } from 'three'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { raf, getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
     attribute vec2 a_Pin;
     uniform mat4 u_ModelMatrix;
@@ -27,7 +29,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       
   
       
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
   
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
@@ -176,7 +178,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
         modelMatrix.multiply(my).multiply(mx)
         gl.uniformMatrix4fv(u_ModelMatrix, false, modelMatrix.elements)
         render()
-        requestAnimationFrame(ani)
+        raf(ani)
       })()
 }
 </script>

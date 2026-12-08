@@ -5,6 +5,8 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import {initShaders} from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Utils.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
       void main(){
           //点位
@@ -27,7 +29,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
   
       //初始化着色器
       initShaders(gl, vsSource, fsSource);

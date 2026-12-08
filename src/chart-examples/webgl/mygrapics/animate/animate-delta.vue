@@ -6,18 +6,18 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
+const { runInit, raf } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   {
     const block = mgContainer.value!.querySelector('.block') as HTMLElement;
       let rotation = 0;
-      requestAnimationFrame(function update() {
+      raf(function update() {
         block.style.transform = `rotate(${rotation++}deg)`;
-        requestAnimationFrame(update);
+        raf(update);
       });
   }
 }

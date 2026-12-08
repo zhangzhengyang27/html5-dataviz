@@ -6,6 +6,8 @@
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders, parseColorStops } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/08-GlSl ES语言/jsm/Utils.js'
 import Poly from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/08-GlSl ES语言/jsm/Poly.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
     void main(){
       gl_Position=a_Position;
@@ -120,7 +122,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
   
       //初始化着色器
       initShaders(gl, vsSource, fsSource);

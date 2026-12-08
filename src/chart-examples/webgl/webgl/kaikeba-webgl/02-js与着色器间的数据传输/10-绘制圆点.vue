@@ -5,6 +5,8 @@
 <script setup lang="ts">
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/02-js与着色器间的数据传输/jsm/Utils.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
       attribute float a_PointSize;
       void main(){
@@ -33,7 +35,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
   
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
   
       initShaders(gl, vsSource, fsSource);
   

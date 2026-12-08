@@ -7,22 +7,12 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Renderer as GlRenderer } from '@webgl-examples/jsm-compat/graphics/common/lib/ogl/core/Renderer.js'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const gContainer = ref<HTMLElement | null>(null)
 const gfxLoadedScripts: any[] = []
-const { runInit } = useGraphicsCleanup(gfxLoadedScripts)
+const { runInit, every, clearEvery, loadScript } = useGraphicsRuntime(gfxLoadedScripts)
 
-async function loadScript(src: string) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.onload = resolve
-    s.onerror = reject
-    document.head.appendChild(s)
-    gfxLoadedScripts.push(s)
-  })
-}
 
 
 
@@ -70,10 +60,10 @@ async function initGraphicsExample() {
     
         const rows = [1, 4, 16, 32, 64];
         let idx = 0;
-        const timerId = setInterval(() => {
+        const timerId = every(() => {
           renderer.uniforms.rows = rows[idx++];
           if(idx > 4) {
-            clearInterval(timerId);
+            clearEvery(timerId);
           }
         }, 1000);
     
@@ -105,6 +95,6 @@ onMounted(() => {
   })
 })
 
-// cleanup is handled by useGraphicsCleanup
+// cleanup is handled by useGraphicsRuntime
 // onUnmounted not needed
 </script>

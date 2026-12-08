@@ -7,20 +7,11 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { Renderer as GlRenderer } from '@webgl-examples/jsm-compat/mygrapics/common/lib/ogl/core/Renderer.js'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 import {multiply} from '@webgl-examples/jsm-compat/mygrapics/common/lib/math/functions/Mat4Func.js'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
-async function loadScript(src: any) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.onload = resolve
-    s.onerror = reject
-    document.head.appendChild(s)
-  })
-}
+const { runInit, raf, loadScript } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   await loadScript("/mygrapics/common/lib/gl-renderer.js");
@@ -167,7 +158,7 @@ async function initMyGrapicsExample() {
           rotationY += 0.005;
           rotationZ += 0.007;
           renderer.uniforms.modelMatrix = fromRotation(rotationX, rotationY, rotationZ);
-          requestAnimationFrame(update);
+          raf(update);
         }
         update();
     

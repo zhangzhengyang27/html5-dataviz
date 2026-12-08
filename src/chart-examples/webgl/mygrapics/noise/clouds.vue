@@ -7,19 +7,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { Renderer as GlRenderer } from '@webgl-examples/jsm-compat/mygrapics/common/lib/ogl/core/Renderer.js'
-import { useGraphicsCleanup } from '@webgl-examples/composables/useGraphicsCleanup'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
 
 const mgContainer = ref<HTMLElement | null>(null)
-const { runInit } = useGraphicsCleanup()
-async function loadScript(src: any) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script')
-    s.src = src
-    s.onload = resolve
-    s.onerror = reject
-    document.head.appendChild(s)
-  })
-}
+const { runInit, raf, loadScript } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
   await loadScript("/mygrapics/common/lib/gl-renderer.js");
@@ -102,9 +93,9 @@ async function initMyGrapicsExample() {
         renderer.useProgram(program);
         renderer.uniforms.uTime = 0.0;
     
-        requestAnimationFrame(function update(t: number) {
+        raf(function update(t: number) {
           renderer.uniforms.uTime = 0.001 * t;
-          requestAnimationFrame(update);
+          raf(update);
         });
     
         renderer.setMeshData([{

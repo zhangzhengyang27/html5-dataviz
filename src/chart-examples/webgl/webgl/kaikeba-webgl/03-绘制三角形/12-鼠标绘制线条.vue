@@ -6,6 +6,8 @@
 import WebGLExampleScene from '@webgl-examples/components/WebGLExampleScene.vue'
 import { initShaders, getMousePosInWebgl } from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Utils.js'
 import Poly from '@webgl-examples/jsm-compat/webgl/kaikeba-webgl/03-绘制三角形/jsm/Poly.js'
+import { useGraphicsRuntime } from '@webgl-examples/composables/useGraphicsRuntime'
+const { getGL } = useGraphicsRuntime()
 const vertexShader = `attribute vec4 a_Position;
     void main(){
         gl_Position=a_Position;
@@ -36,7 +38,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
   
-      const gl = canvas.getContext("webgl")!;
+      const gl = getGL(canvas)!;
   
       initShaders(gl, vsSource, fsSource);
   
