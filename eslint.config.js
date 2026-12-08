@@ -11,8 +11,11 @@ export default tseslint.config(
       'node_modules',
       '*.d.ts',
       'public/**',
-      // 本地化图表示例（由 server/scripts/gen-echarts-local.ts / gen-charts-local.ts 生成）
-      'src/chart-examples/**',
+      // 本地化图表示例：three / cesium 暂未纳入（体量大、依赖重）；
+      // webgl 已手改维护，其 SFC 参与 lint，仅排除内联的第三方库副本（jsm-compat）。
+      'src/chart-examples/three/**',
+      'src/chart-examples/cesium/**',
+      'src/chart-examples/webgl/jsm-compat/**',
     ],
   },
 
@@ -75,6 +78,27 @@ export default tseslint.config(
     files: ['src/views/bigscreen/ioftv-screen/**'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'warn',
+    },
+  },
+
+  // WebGL 示例（迁移自教程的独立 SFC）：只做语法/明显错误检查。
+  // 这批代码是逐条教学示例，any 与未使用变量是既有形态，逐条改成本高；
+  // 类型安全由 tsconfig.webgl.json（strict:false）兜底，lint 不重复报。
+  {
+    files: ['src/chart-examples/webgl/**/*.{ts,vue}'],
+    languageOptions: {
+      globals: {
+        glMatrix: 'readonly',
+        spritejs: 'readonly',
+        qcharts: 'readonly',
+        topojson: 'readonly',
+        Canvas2Video: 'readonly',
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/no-unused-vars': 'off',
+      'no-undef': 'off',
     },
   },
 

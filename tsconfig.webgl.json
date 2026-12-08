@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // 教程示例逐条迁移自第三方源码，运行时依赖动态注入的全局库；
+    // 本工程的目的是拦住「名字写错/文件不存在」这类真错误，不追求严格模式。
+    "strict": false,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    // jsm-compat 是第三方库的源码副本（OGL / mygrapics / kaikeba），
+    // 不参与类型推导：当作 any 处理，避免第三方 JSDoc 的旧类型干扰示例本身。
+    "allowJs": false,
+    "types": ["vite/client", "element-plus/global"]
+  },
+  "include": ["src/chart-examples/webgl/**/*.ts", "src/chart-examples/webgl/**/*.vue"],
+  "exclude": ["src/chart-examples/webgl/jsm-compat/**"]
+}

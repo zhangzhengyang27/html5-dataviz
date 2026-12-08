@@ -23,7 +23,7 @@ async function initMyGrapicsExample() {
         const animator = new Animator({duration: 1000, iterations: 1.5});
         (async function () {
           let i = 0;
-          while(true) { // eslint-disable-next-line no-await-in-loop
+          while(true) {  
             await animator.animate(blocks[i++ % 4], ({ target, timing }: { target: any; timing: any }) => {
               target.style.transform = `rotate(${timing.p * 360}deg)`;
             });

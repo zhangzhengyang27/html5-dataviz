@@ -49,7 +49,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!!;
+      const gl = canvas.getContext("webgl")!;
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   
@@ -202,11 +202,6 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
 .webgl-example-scene {
       margin: 0;
       overflow: hidden;
-    }
-
-    .webgl-example-canvas {
-      background-size: cover;
-      background: url("/webgl/kaikeba-webgl/03-绘制三角形/images/sky.jpg") right bottom;
     }
 
     #audio {

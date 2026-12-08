@@ -29,7 +29,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const vsSource = vertexShader;
       const fsSource = fragmentShader;
   
-      const gl = canvas.getContext("webgl")!!;
+      const gl = canvas.getContext("webgl")!;
   
       initShaders(gl, vsSource, fsSource);
   

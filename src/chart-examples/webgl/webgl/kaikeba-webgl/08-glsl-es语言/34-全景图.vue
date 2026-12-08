@@ -54,7 +54,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       const fsSource = fragmentShader;
   
       //三维画笔
-      const gl = canvas.getContext("webgl")!!;
+      const gl = canvas.getContext("webgl")!;
   
       //初始化着色器
       initShaders(gl, vsSource, fsSource);
@@ -115,7 +115,4 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       overflow: hidden;
     }
 
-    .webgl-example-canvas {
-      background-color: antiquewhite;
-    }
 </style>

@@ -29,6 +29,9 @@ jobs:
       - name: 类型检查
         run: pnpm typecheck
 
+      - name: 类型检查（WebGL 示例）
+        run: pnpm typecheck:webgl
+
       - name: 单元测试
         run: pnpm test
 
@@ -51,3 +54,5 @@ jobs:
             exit 1
           fi
           BASE_URL=http://127.0.0.1:4173 pnpm test:smoke
+          # 150 个 WebGL 示例逐页运行时清扫：拦住 shader 报错、资源 404、外链
+          BASE_URL=http://127.0.0.1:4173 SWEEP_CONCURRENCY=4 pnpm audit:webgl

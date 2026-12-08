@@ -24,7 +24,7 @@ async function onReady({ canvas, addUpdateCallback }: { canvas: HTMLCanvasElemen
     }
   `
 
-  const webgl = canvas.getContext('webgl')!!
+  const webgl = canvas.getContext('webgl')!
   webgl.viewport(0, 0, canvas.clientWidth, canvas.clientHeight)
 
   const vsshader = webgl.createShader(webgl.VERTEX_SHADER)!

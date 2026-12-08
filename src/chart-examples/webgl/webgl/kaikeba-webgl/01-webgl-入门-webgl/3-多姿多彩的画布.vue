@@ -11,7 +11,7 @@ async function onReady({ canvas, container, addUpdateCallback, resize }: { canva
       
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const gl = canvas.getContext("webgl")!!;
+      const gl = canvas.getContext("webgl")!;
       // 声明颜色 rgba
       gl.clearColor(1, 1, 0, 1);
       // 刷底色
