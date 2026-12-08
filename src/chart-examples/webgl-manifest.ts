@@ -244,10 +244,10 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['WebGL', '粒子/点云'],
   },
   {
-    id: '15-渐变的画布',
-    title: '渐变的画布',
+    id: 'glsl-gradient-patterns',
+    title: 'GLSL 渐变与图案',
     category: 'GLSL 着色器语言',
-    tags: ['WebGL'],
+    tags: ['WebGL', 'GLSL'],
   },
   {
     id: '20-径向渐变',
@@ -258,24 +258,6 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
   {
     id: '22-三点渐变',
     title: '三点渐变',
-    category: 'GLSL 着色器语言',
-    tags: ['WebGL'],
-  },
-  {
-    id: '23-杂色',
-    title: '杂色',
-    category: 'GLSL 着色器语言',
-    tags: ['WebGL'],
-  },
-  {
-    id: '25-肌理',
-    title: '肌理',
-    category: 'GLSL 着色器语言',
-    tags: ['WebGL'],
-  },
-  {
-    id: '26-放射',
-    title: '放射',
     category: 'GLSL 着色器语言',
     tags: ['WebGL'],
   },
@@ -358,28 +340,10 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['MyGrapics', '粒子/点云'],
   },
   {
-    id: 'noise-lines',
-    title: '噪声线条',
+    id: 'noise-patterns',
+    title: '噪声纹理合集',
     category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
-    id: 'noise-sdf',
-    title: '噪声 SDF 造型',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
-    id: 'noise-sky',
-    title: '噪声星空',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
-  },
-  {
-    id: 'noise2d',
-    title: '二维噪声',
-    category: '生成艺术',
-    tags: ['MyGrapics', '粒子/点云'],
+    tags: ['MyGrapics', '噪声'],
   },
   {
     id: 'simplex-noise',
@@ -670,16 +634,10 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics'],
   },
   {
-    id: 'phong',
-    title: 'Phong 光照圆环',
+    id: 'lighting-models',
+    title: 'Phong 与高光光照',
     category: '光照与后处理',
-    tags: ['Graphics', 'GUI调试面板'],
-  },
-  {
-    id: 'specular',
-    title: '高光反射',
-    category: '光照与后处理',
-    tags: ['Graphics', 'GUI调试面板'],
+    tags: ['Graphics', '光照', 'GUI调试面板'],
   },
   {
     id: 'rock',
@@ -796,22 +754,10 @@ export const webglLocalManifest: ChartExampleLocalMeta[] = [
     tags: ['Graphics'],
   },
   {
-    id: 'canvas-circles',
-    title: 'Canvas2D 圆点性能',
+    id: 'circle-performance',
+    title: '圆点渲染性能对比',
     category: '渲染性能优化',
-    tags: ['Graphics'],
-  },
-  {
-    id: 'ogl-circles',
-    title: 'Ogl Circles',
-    category: '渲染性能优化',
-    tags: ['Graphics'],
-  },
-  {
-    id: 'svg-circles',
-    title: 'SVG 圆点性能',
-    category: '渲染性能优化',
-    tags: ['Graphics'],
+    tags: ['Graphics', '性能对比'],
   },
   {
     id: 'point-primitives-circle',

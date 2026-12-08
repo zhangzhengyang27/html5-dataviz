@@ -864,15 +864,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "15-渐变的画布",
+    "id": "glsl-gradient-patterns",
     "library": "webgl",
-    "title": "渐变的画布",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、attribute 顶点传值。",
+    "title": "GLSL 渐变与图案",
+    "titleEn": "GLSL Gradients & Patterns",
+    "description": "合并 4 个纯片元着色器图案课时：渐变画布、杂色、肌理、放射，切换标签对比不同 GLSL 图案。",
     "category": "GLSL 着色器语言",
     "loaderKind": "local",
     "tags": [
-      "WebGL"
+      "WebGL",
+      "GLSL"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -882,7 +883,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/15-渐变的画布.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T02:58:04.973Z"
   },
   {
     "id": "20-径向渐变",
@@ -923,69 +924,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/22-三点渐变.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "23-杂色",
-    "library": "webgl",
-    "title": "杂色",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、attribute 顶点传值。",
-    "category": "GLSL 着色器语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 56,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/23-杂色.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "25-肌理",
-    "library": "webgl",
-    "title": "肌理",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、attribute 顶点传值。",
-    "category": "GLSL 着色器语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 57,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/25-肌理.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "26-放射",
-    "library": "webgl",
-    "title": "放射",
-    "titleEn": null,
-    "description": "「GLSL ES 语言」章节课时，涉及三角带、attribute 顶点传值。",
-    "category": "GLSL 着色器语言",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 58,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/kaikeba-webgl/08-glsl-es语言/26-放射.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
@@ -1270,16 +1208,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "noise-lines",
+    "id": "noise-patterns",
     "library": "webgl",
-    "title": "噪声线条",
-    "titleEn": null,
-    "description": "GLSL 噪声算法示例，涉及动画循环、attribute 顶点传值。",
+    "title": "噪声纹理合集",
+    "titleEn": "Noise Textures",
+    "description": "合并 4 条噪声生成示例：噪声线条、SDF 造型、噪声星空、二维噪声，对比同一套噪声函数的不同映射。",
     "category": "生成艺术",
     "loaderKind": "local",
     "tags": [
       "MyGrapics",
-      "粒子/点云"
+      "噪声"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1289,73 +1227,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/noise/noise-lines.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "noise-sdf",
-    "library": "webgl",
-    "title": "噪声 SDF 造型",
-    "titleEn": null,
-    "description": "GLSL 噪声算法示例，涉及动画循环、attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 76,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/noise/noise-sdf.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "noise-sky",
-    "library": "webgl",
-    "title": "噪声星空",
-    "titleEn": null,
-    "description": "GLSL 噪声算法示例，涉及动画循环、attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 77,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/noise/noise-sky.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "noise2d",
-    "library": "webgl",
-    "title": "二维噪声",
-    "titleEn": null,
-    "description": "GLSL 噪声算法示例，涉及attribute 顶点传值。",
-    "category": "生成艺术",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 78,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/noise/noise2d.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T02:58:04.974Z"
   },
   {
     "id": "simplex-noise",
@@ -2402,15 +2274,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "phong",
+    "id": "lighting-models",
     "library": "webgl",
-    "title": "Phong 光照圆环",
-    "titleEn": null,
-    "description": "ogl 光照模型示例，涉及动画循环、attribute 顶点传值。",
+    "title": "Phong 与高光光照",
+    "titleEn": "Phong & Specular Lighting",
+    "description": "OGL 圆环场景的两种光照模型：Phong 与高光反射，切换对比高光与反射差异。",
     "category": "光照与后处理",
     "loaderKind": "local",
     "tags": [
       "Graphics",
+      "光照",
       "GUI调试面板"
     ],
     "difficulty": null,
@@ -2421,29 +2294,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/lights/phong.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "specular",
-    "library": "webgl",
-    "title": "高光反射",
-    "titleEn": null,
-    "description": "ogl 光照模型示例，涉及动画循环、attribute 顶点传值。",
-    "category": "光照与后处理",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "GUI调试面板"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 141,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/lights/specular.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T02:58:04.974Z"
   },
   {
     "id": "rock",
@@ -2853,15 +2704,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "canvas-circles",
+    "id": "circle-performance",
     "library": "webgl",
-    "title": "Canvas2D 圆点性能",
-    "titleEn": null,
-    "description": "渲染性能基线示例，涉及动画循环。",
+    "title": "圆点渲染性能对比",
+    "titleEn": "Circle Rendering Performance",
+    "description": "同一组大量圆点分别由 Canvas2D、OGL/WebGL、SVG 绘制，切换标签对比渲染路径与性能。",
     "category": "渲染性能优化",
     "loaderKind": "local",
     "tags": [
-      "Graphics"
+      "Graphics",
+      "性能对比"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2871,49 +2723,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/performance-basic/canvas-circles.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "ogl-circles",
-    "library": "webgl",
-    "title": "Ogl Circles",
-    "titleEn": null,
-    "description": "渲染性能基线示例，涉及动画循环、attribute 顶点传值。",
-    "category": "渲染性能优化",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 168,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-basic/ogl-circles.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "svg-circles",
-    "library": "webgl",
-    "title": "SVG 圆点性能",
-    "titleEn": null,
-    "description": "渲染性能基线示例，涉及动画循环。",
-    "category": "渲染性能优化",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 169,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/performance-basic/svg-circles.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T02:58:04.974Z"
   },
   {
     "id": "point-primitives-circle",

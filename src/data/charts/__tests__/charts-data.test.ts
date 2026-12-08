@@ -6,7 +6,7 @@ import { threeLocalManifest, webglLocalManifest, cesiumLocalManifest } from '@/c
 
 const FILES = [
   { library: 'three', data: three, expected: 625 },
-  { library: 'webgl', data: webgl, expected: 150 },
+  { library: 'webgl', data: webgl, expected: 141 },
   { library: 'cesium', data: cesium, expected: 60 },
 ]
 
@@ -35,8 +35,8 @@ describe('静态图表数据', () => {
     for (const { data, expected } of FILES) expect(data).toHaveLength(expected)
   })
 
-  it('总数为 835（three 625 + webgl 150 + cesium 60）', () => {
-    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(835)
+  it('总数为 826（three 625 + webgl 141 + cesium 60）', () => {
+    expect(FILES.reduce((sum, f) => sum + f.data.length, 0)).toBe(826)
   })
 
   it('每条记录包含全部元数据 key', () => {

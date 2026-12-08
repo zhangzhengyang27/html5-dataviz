@@ -4,7 +4,7 @@ import { getChartCategories, getChartExample, getChartExamples } from '../chart-
 describe('静态图表访问层', () => {
   it('getChartExamples 按 library 过滤并分页', async () => {
     const result = await getChartExamples({ library: 'webgl', page: 1, limit: 20 })
-    expect(result.pagination.total).toBe(150)
+    expect(result.pagination.total).toBe(141)
     expect(result.data).toHaveLength(20)
     expect(result.data.every((item) => item.library === 'webgl')).toBe(true)
     expect(result.pagination.totalPages).toBe(8)
@@ -13,7 +13,7 @@ describe('静态图表访问层', () => {
   it('getChartExamples 支持翻页（末页余量正确）', async () => {
     const page1 = await getChartExamples({ library: 'webgl', page: 1, limit: 20 })
     const page8 = await getChartExamples({ library: 'webgl', page: 8, limit: 20 })
-    expect(page8.data).toHaveLength(150 - 20 * 7)
+    expect(page8.data).toHaveLength(141 - 20 * 7)
     expect(page1.data[0]!.id).not.toBe(page8.data[0]!.id)
   })
 
@@ -37,7 +37,7 @@ describe('静态图表访问层', () => {
       page: 1,
       limit: 200,
     })
-    expect(hit.pagination.total).toBe(27)
+    expect(hit.pagination.total).toBe(24)
     expect(hit.data.every((item) => item.category === '生成艺术')).toBe(true)
   })
 
@@ -93,7 +93,7 @@ describe('静态图表访问层', () => {
   it('getChartCategories 返回分类计数且与明细一致', async () => {
     const { data: cats } = await getChartCategories('webgl')
     const total = cats.reduce((sum, c) => sum + c.count, 0)
-    expect(total).toBe(150)
+    expect(total).toBe(141)
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 

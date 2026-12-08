@@ -53,7 +53,7 @@ export function toBigScreenSearchItem(item: BigScreenConfig): SearchItem {
 let cache: Promise<SearchItem[]> | null = null
 
 /**
- * 搜索面板专用索引：22 条大屏 + 835 条图表示例。
+ * 搜索面板专用索引：22 条大屏 + 826 条图表示例。
  * 只在首次打开 ⌘K 时加载；失败时清空缓存，允许下次重试。
  */
 export function loadSearchItems(): Promise<SearchItem[]> {
