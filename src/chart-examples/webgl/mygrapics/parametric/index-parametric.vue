@@ -13,7 +13,9 @@ const { runInit } = useGraphicsRuntime()
 
 onMounted(() => {
   runInit(async () => {
-    await import('@webgl-examples/jsm-compat/mygrapics/parametric/app.js')
+    const canvas = mgContainer.value!.querySelector('canvas') as HTMLCanvasElement
+    const { mountParametric } = await import('@webgl-examples/jsm-compat/mygrapics/parametric/app.js')
+    mountParametric(canvas)
   }).catch(err => {
     console.error('MyGrapics example init failed:', err)
   })

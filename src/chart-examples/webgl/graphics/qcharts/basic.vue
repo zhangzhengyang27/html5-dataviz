@@ -23,7 +23,7 @@ async function initGraphicsExample() {
   {
     const { Chart, Line, Legend, Tooltip, Axis } = qcharts;
         const chart = new Chart({
-          container: '#app'
+          container: app
         });
     
         const data = [

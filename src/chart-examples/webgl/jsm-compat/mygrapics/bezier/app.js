@@ -1,9 +1,9 @@
 import {parametric} from '@webgl-examples/jsm-compat/mygrapics/common/lib/parametric.js';
 import {Vector2D} from '@webgl-examples/jsm-compat/mygrapics/common/lib/vector2d.js';
+export function mountQuadraticBezier(canvas) {
 
-const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
-const {width, height} = canvas;
+const width = canvas.width, height = canvas.height;
 const w = 0.5 * width,
   h = 0.5 * height;
 ctx.translate(w, h);
@@ -43,4 +43,5 @@ for(let i = 0; i < count; i++) {
     p1,
     p2,
   ]).draw(ctx);
+}
 }

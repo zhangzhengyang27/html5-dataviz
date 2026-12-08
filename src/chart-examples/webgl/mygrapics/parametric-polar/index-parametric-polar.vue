@@ -13,7 +13,9 @@ const { runInit } = useGraphicsRuntime()
 
 onMounted(() => {
   runInit(async () => {
-    await import('@webgl-examples/jsm-compat/mygrapics/parametric-polar/app.js')
+    const canvas = mgContainer.value!.querySelector('canvas') as HTMLCanvasElement
+    const { mountParametricPolar } = await import('@webgl-examples/jsm-compat/mygrapics/parametric-polar/app.js')
+    mountParametricPolar(canvas)
   }).catch(err => {
     console.error('MyGrapics example init failed:', err)
   })

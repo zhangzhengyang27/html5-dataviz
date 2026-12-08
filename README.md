@@ -1,6 +1,6 @@
 # DevCanvas Dataviz
 
-数据可视化站点（纯前端静态版）：3 个 3D 示例库、809 个图表示例 + 22 个大屏模板。
+数据可视化站点（纯前端静态版）：3 个 3D 示例库、794 个图表示例 + 22 个大屏模板。
 技术栈：Vite 5 · Vue 3.5 · TypeScript strict · Tailwind 4 · Element Plus（按需）· Pinia · vue-router。
 
 ## 快速开始
@@ -30,7 +30,7 @@ pnpm sitemap     # 单独生成 sitemap；需 SITE_URL
 └── src/
     ├── api/                 # 图表示例静态访问层（内存筛选/分页/搜索，语义对齐原后端）
     ├── assets/              # 全局样式（main.css 设计令牌）、地图 GeoJSON
-    ├── chart-examples/      # 809 个本地示例条目（Three/WebGL/Cesium，manifest 索引）
+    ├── chart-examples/      # 794 个本地示例条目（Three/WebGL/Cesium，manifest 索引）
     ├── components/
     │   ├── chart-examples/  # 示例详情件（工具条 / 可信面板 / 源码弹窗）
     │   ├── common/          # 通用 UI（按钮/图标/输入框/分类 chips/代码块）

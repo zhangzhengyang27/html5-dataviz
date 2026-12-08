@@ -1,6 +1,6 @@
-const canvas = document.querySelector('canvas');
+export function mountParametric(canvas) {
 const ctx = canvas.getContext('2d');
-const {width, height} = canvas;
+const width = canvas.width, height = canvas.height;
 ctx.translate(0.5 * width, 0.5 * height);
 ctx.scale(1, -1);
 
@@ -34,3 +34,4 @@ function arc(x0, y0, radius, startAng = 0, endAng = Math.PI * 2) {
 }
 
 draw(arc(0, 0, 100));
+}

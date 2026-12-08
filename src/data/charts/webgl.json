@@ -626,16 +626,17 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "1-单纹理",
+    "id": "texture-sampling",
     "library": "webgl",
-    "title": "单纹理",
+    "title": "单/多重纹理采样",
     "titleEn": null,
-    "description": "「纹理进阶」章节课时，涉及纹理采样、纹理平铺、矩阵变换、投影变换、attribute 顶点传值。",
+    "description": "纹理采样合集，对比单张纹理与两层纹理叠加的 UV 映射。",
     "category": "纹理与像素处理",
     "loaderKind": "local",
     "tags": [
       "WebGL",
-      "粒子/点云"
+      "纹理",
+      "采样"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -645,41 +646,20 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/1-单纹理.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T05:47:57.008Z"
   },
   {
-    "id": "2-多重纹理",
+    "id": "pixel-shader-scenes",
     "library": "webgl",
-    "title": "多重纹理",
+    "title": "像素着色场景集",
     "titleEn": null,
-    "description": "「纹理进阶」章节课时，涉及三角形面、纹理采样、纹理平铺、矩阵变换、投影变换。",
-    "category": "纹理与像素处理",
-    "loaderKind": "local",
-    "tags": [
-      "WebGL",
-      "雾化"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 42,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/webgl/study-webgl/2-texture/2-多重纹理.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "combine",
-    "library": "webgl",
-    "title": "纹理叠加",
-    "titleEn": null,
-    "description": "纹理像素混合示例，涉及纹理采样、attribute 顶点传值。",
+    "description": "同一张照片底图的像素着色合集，对比纹理叠加、像素化粒子与灰度采样。",
     "category": "纹理与像素处理",
     "loaderKind": "local",
     "tags": [
       "MyGrapics",
-      "粒子/点云"
+      "像素着色",
+      "后处理"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -689,51 +669,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/pixels-shader/combine.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "particle-pixels-shader",
-    "library": "webgl",
-    "title": "像素化粒子",
-    "titleEn": null,
-    "description": "纹理像素混合示例，涉及纹理采样、动画循环、attribute 顶点传值。",
-    "category": "纹理与像素处理",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 45,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels-shader/particle-pixels-shader.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "texture",
-    "library": "webgl",
-    "title": "纹理像素采样",
-    "titleEn": null,
-    "description": "纹理像素混合示例，涉及纹理采样、attribute 顶点传值。",
-    "category": "纹理与像素处理",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 46,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/pixels-shader/texture.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T05:47:57.008Z"
   },
   {
     "id": "texture-wrap",
@@ -1348,16 +1284,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "bezier-easing",
+    "id": "easing-compare",
     "library": "webgl",
-    "title": "贝塞尔缓动动画",
+    "title": "缓动曲线对比",
     "titleEn": null,
-    "description": "ogl 渲染栈 shader 动画示例，涉及attribute 顶点传值。",
+    "description": "顶点颜色缓动合集，对比贝塞尔缓动与线性缓动的节奏。",
     "category": "动画与交互",
     "loaderKind": "local",
     "tags": [
       "Graphics",
-      "粒子/点云"
+      "缓动"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1367,7 +1303,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/bezier-easing.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T05:47:57.008Z"
   },
   {
     "id": "cellular-animation",
@@ -1410,28 +1346,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/animate_webgl/frame-animate.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "lerp-easing",
-    "library": "webgl",
-    "title": "缓动插值动画",
-    "titleEn": null,
-    "description": "ogl 渲染栈 shader 动画示例，涉及attribute 顶点传值。",
-    "category": "动画与交互",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics",
-      "粒子/点云"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 103,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/animate_webgl/lerp-easing.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
@@ -1502,15 +1416,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "animate-delta",
+    "id": "time-driven-animation",
     "library": "webgl",
-    "title": "帧间隔驱动动画",
+    "title": "时间驱动动画",
     "titleEn": null,
-    "description": "2D 动画技术示例，涉及动画循环。",
+    "description": "方块动画合集，对比帧间隔累加与时间戳取模两种驱动方式。",
     "category": "动画与交互",
     "loaderKind": "local",
     "tags": [
-      "MyGrapics"
+      "MyGrapics",
+      "动画循环"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1520,28 +1435,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/animate-delta.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "animate-time",
-    "library": "webgl",
-    "title": "时间戳驱动动画",
-    "titleEn": null,
-    "description": "2D 动画技术示例，涉及动画循环。",
-    "category": "动画与交互",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 110,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/animate/animate-time.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T05:47:57.008Z"
   },
   {
     "id": "animator",
@@ -1565,15 +1459,16 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "lerp-bezier",
+    "id": "lerp-animation",
     "library": "webgl",
-    "title": "贝塞尔插值动画",
+    "title": "插值动画",
     "titleEn": null,
-    "description": "2D 动画技术示例，涉及鼠标键盘交互。",
+    "description": "方块位移动画合集，对比线性插值与贝塞尔插值。",
     "category": "动画与交互",
     "loaderKind": "local",
     "tags": [
-      "MyGrapics"
+      "MyGrapics",
+      "插值"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1583,28 +1478,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/animate/lerp-bezier.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "lerp-animate",
-    "library": "webgl",
-    "title": "插值动画",
-    "titleEn": null,
-    "description": "2D 动画技术示例，涉及鼠标键盘交互。",
-    "category": "动画与交互",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 114,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/animate/lerp-animate.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T05:47:57.008Z"
   },
   {
     "id": "index-webgl-particles",
@@ -1912,15 +1786,17 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "area",
+    "id": "qcharts-gallery",
     "library": "webgl",
-    "title": "面积图元",
+    "title": "QCharts 图表图元集",
     "titleEn": null,
-    "description": "qcharts 图表图元示例。",
+    "description": "QCharts 图表图元合集，可在面积、柱状、基础图元、折线、折柱混合、饼图与雷达图之间切换。",
     "category": "数据可视化应用",
     "loaderKind": "local",
     "tags": [
-      "Graphics"
+      "Graphics",
+      "QCharts",
+      "图表"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -1930,133 +1806,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/graphics/qcharts/area.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "bar",
-    "library": "webgl",
-    "title": "柱状图元",
-    "titleEn": null,
-    "description": "qcharts 图表图元示例。",
-    "category": "数据可视化应用",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 134,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/qcharts/bar.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "basic",
-    "library": "webgl",
-    "title": "基础图元组合",
-    "titleEn": null,
-    "description": "qcharts 图表图元示例。",
-    "category": "数据可视化应用",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 135,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/qcharts/basic.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "line-bar",
-    "library": "webgl",
-    "title": "折柱混合图元",
-    "titleEn": null,
-    "description": "qcharts 图表图元示例。",
-    "category": "数据可视化应用",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 136,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/qcharts/line-bar.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "g-line",
-    "library": "webgl",
-    "title": "折线图元",
-    "titleEn": null,
-    "description": "qcharts 图表图元示例。",
-    "category": "数据可视化应用",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 137,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/qcharts/line.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "pie",
-    "library": "webgl",
-    "title": "饼图图元",
-    "titleEn": null,
-    "description": "qcharts 图表图元示例。",
-    "category": "数据可视化应用",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 138,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/qcharts/pie.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "g-radar",
-    "library": "webgl",
-    "title": "雷达图元",
-    "titleEn": null,
-    "description": "qcharts 图表图元示例。",
-    "category": "数据可视化应用",
-    "loaderKind": "local",
-    "tags": [
-      "Graphics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 139,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/graphics/qcharts/radar.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T05:47:57.008Z"
   },
   {
     "id": "lighting-models",
@@ -2236,15 +1986,17 @@
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },
   {
-    "id": "cubic",
+    "id": "parametric-curves",
     "library": "webgl",
-    "title": "三次贝塞尔曲线",
+    "title": "参数曲线与贝塞尔",
     "titleEn": null,
-    "description": "贝塞尔曲线算法示例。",
+    "description": "Canvas2D 曲线绘制合集，对比参数方程、极坐标方程与二/三次贝塞尔曲线。",
     "category": "2D 图形算法",
     "loaderKind": "local",
     "tags": [
-      "MyGrapics"
+      "MyGrapics",
+      "曲线",
+      "贝塞尔"
     ],
     "difficulty": null,
     "sourceUrl": null,
@@ -2254,28 +2006,7 @@
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/bezier/cubic.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "quadratic",
-    "library": "webgl",
-    "title": "二次贝塞尔曲线",
-    "titleEn": null,
-    "description": "贝塞尔曲线算法示例。",
-    "category": "2D 图形算法",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 155,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/bezier/quadratic.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
+    "updatedAt": "2026-12-08T05:47:57.008Z"
   },
   {
     "id": "index-hierarchy",
@@ -2316,48 +2047,6 @@
     "requiresGl": false,
     "requiresMap": false,
     "thumbnail": "/example-thumbs/mygrapics/coordinates/index-coordinates.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "index-parametric",
-    "library": "webgl",
-    "title": "参数方程曲线",
-    "titleEn": null,
-    "description": "参数方程图形示例。",
-    "category": "2D 图形算法",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 158,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/parametric/index-parametric.webp",
-    "createdAt": "2026-10-07T05:42:47.448Z",
-    "updatedAt": "2026-10-07T05:42:47.448Z"
-  },
-  {
-    "id": "index-parametric-polar",
-    "library": "webgl",
-    "title": "极坐标方程",
-    "titleEn": null,
-    "description": "极坐标参数方程示例。",
-    "category": "2D 图形算法",
-    "loaderKind": "local",
-    "tags": [
-      "MyGrapics"
-    ],
-    "difficulty": null,
-    "sourceUrl": null,
-    "sortOrder": 159,
-    "status": "published",
-    "requiresGl": false,
-    "requiresMap": false,
-    "thumbnail": "/example-thumbs/mygrapics/parametric-polar/index-parametric-polar.webp",
     "createdAt": "2026-10-07T05:42:47.448Z",
     "updatedAt": "2026-10-07T05:42:47.448Z"
   },

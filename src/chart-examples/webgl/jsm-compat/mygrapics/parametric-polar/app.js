@@ -1,8 +1,8 @@
 import {parametric} from '@webgl-examples/jsm-compat/mygrapics/common/lib/parametric.js';
+export function mountParametricPolar(canvas) {
 
-const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
-const {width, height} = canvas;
+const width = canvas.width, height = canvas.height;
 const w = 0.5 * width,
   h = 0.5 * height;
 ctx.translate(w, h);
@@ -66,3 +66,4 @@ const foliumLeft = parametric(
 
 foliumRight(-Math.PI / 4, Math.PI / 4, 100, 100).draw(ctx, {strokeStyle: 'green'});
 foliumLeft(-Math.PI / 4, Math.PI / 4, 100, 100).draw(ctx, {strokeStyle: 'green'});
+}

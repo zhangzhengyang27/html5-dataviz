@@ -13,7 +13,9 @@ const { runInit } = useGraphicsRuntime()
 
 onMounted(() => {
   runInit(async () => {
-    await import('@webgl-examples/jsm-compat/mygrapics/bezier/app.js')
+    const canvas = mgContainer.value!.querySelector('canvas') as HTMLCanvasElement
+    const { mountQuadraticBezier } = await import('@webgl-examples/jsm-compat/mygrapics/bezier/app.js')
+    mountQuadraticBezier(canvas)
   }).catch(err => {
     console.error('MyGrapics example init failed:', err)
   })

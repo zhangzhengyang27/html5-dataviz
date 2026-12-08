@@ -12,7 +12,9 @@ const mgContainer = ref<HTMLElement | null>(null)
 const { runInit } = useGraphicsRuntime()
 
 async function initMyGrapicsExample() {
-  await import('@webgl-examples/jsm-compat/mygrapics/bezier/app2.js');
+    const canvas = mgContainer.value!.querySelector('canvas') as HTMLCanvasElement
+  const { mountCubicBezier } = await import('@webgl-examples/jsm-compat/mygrapics/bezier/app2.js')
+  mountCubicBezier(canvas)
 }
 
 onMounted(() => {

@@ -4,17 +4,17 @@ import { getChartCategories, getChartExample, getChartExamples } from '../chart-
 describe('静态图表访问层', () => {
   it('getChartExamples 按 library 过滤并分页', async () => {
     const result = await getChartExamples({ library: 'webgl', page: 1, limit: 20 })
-    expect(result.pagination.total).toBe(124)
+    expect(result.pagination.total).toBe(109)
     expect(result.data).toHaveLength(20)
     expect(result.data.every((item) => item.library === 'webgl')).toBe(true)
-    expect(result.pagination.totalPages).toBe(7)
+    expect(result.pagination.totalPages).toBe(6)
   })
 
   it('getChartExamples 支持翻页（末页余量正确）', async () => {
     const page1 = await getChartExamples({ library: 'webgl', page: 1, limit: 20 })
-    const page7 = await getChartExamples({ library: 'webgl', page: 7, limit: 20 })
-    expect(page7.data).toHaveLength(124 - 20 * 6)
-    expect(page1.data[0]!.id).not.toBe(page7.data[0]!.id)
+    const page6 = await getChartExamples({ library: 'webgl', page: 6, limit: 20 })
+    expect(page6.data).toHaveLength(109 - 20 * 5)
+    expect(page1.data[0]!.id).not.toBe(page6.data[0]!.id)
   })
 
   it('category 为精确匹配', async () => {
@@ -93,7 +93,7 @@ describe('静态图表访问层', () => {
   it('getChartCategories 返回分类计数且与明细一致', async () => {
     const { data: cats } = await getChartCategories('webgl')
     const total = cats.reduce((sum, c) => sum + c.count, 0)
-    expect(total).toBe(124)
+    expect(total).toBe(109)
     expect(cats.every((c) => typeof c.category === 'string' && c.count > 0)).toBe(true)
   })
 
