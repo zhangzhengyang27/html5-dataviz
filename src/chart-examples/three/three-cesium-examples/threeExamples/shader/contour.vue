@@ -1,124 +1,137 @@
 <template>
   <ExampleScene
     camera="perspective"
-    :camera-position="[0, 10, 10]"
+    :camera-position="[0, 14, 23]"
+    :camera-look-at="[0, 2.4, 0]"
+    :camera-options="{ fov: 44, near: 0.1, far: 90 }"
+    :clear-color="0x03060b"
+    antialias
     @ready="onReady"
-  />
+  >
+    <template #default>
+      <SceneHud
+        kicker="CONTOUR"
+        title="等高线 · 数字山脉"
+        note="顶点着色器把正弦地形抬升成山脊，片元着色器按高度切出等高线，峰顶越亮、谷底越沉。"
+        :stats="[
+          { label: '顶点', value: '10 万' },
+          { label: '等高线', value: 14 },
+        ]"
+      />
+    </template>
+  </ExampleScene>
 </template>
 
 <script setup lang="ts">
-import * as THREE from "three";
-import { Clock, DoubleSide, Mesh, PlaneGeometry, ShaderMaterial } from 'three'
+import { onUnmounted } from 'vue'
+import * as THREE from 'three'
 import ExampleScene from '@three-examples/ExampleScene.vue'
+import SceneHud from '@three-examples/shared/SceneHud.vue'
+import { addDustField } from '@three-examples/shared/lab'
+import { GUI } from 'three/examples/jsm/libs/lil-gui.module.min.js'
 
-const props = defineProps({
-  example: {
-    type: Object,
-    default: () => ({})
-  }
-})
+let gui: GUI | null = null
 
 function onReady(ctx: any) {
-  const scene = ctx.scene
-  const camera = ctx.camera
-  const renderer = ctx.renderer
+  const scene = ctx.scene as THREE.Scene
   const controls = ctx.controls
 
-  // 魔幻山体-等高线示意
-  scene.background = new THREE.Color(0.5, 1, 0.875);
-  scene.fog = new THREE.Fog(scene.background, 20, 45);
-  
-  ctx.addUpdateCallback(() => {
-    // uniforms.iTime.value += 0.01
-  })
-  
-  //  添加一个plane
-  const add_plane = () => {
-      const clock = new Clock();
-      const planeGeometry = new PlaneGeometry(50, 50, 500, 500);
-      planeGeometry.rotateX(-Math.PI / 2)
-      let uniforms = {
-          u_time: {
-              value: clock.getDelta()
-          }
+  scene.background = new THREE.Color(0x03060b)
+  scene.fog = new THREE.Fog(0x03060b, 24, 52)
+  controls.target.set(0, 2.4, 0)
+  controls.enableDamping = true
+  controls.update()
+
+  addDustField(scene, { count: 500, radius: 26, color: 0x38bdf8, size: 0.028, opacity: 0.26 })
+
+  const geometry = new THREE.PlaneGeometry(42, 42, 320, 320)
+  geometry.rotateX(-Math.PI / 2)
+
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uHeight: { value: 1 },
+      uBands: { value: 14 },
+      uWire: { value: 0.6 },
+    },
+    vertexShader: `
+      uniform float uTime;
+      uniform float uHeight;
+      varying float vHeight;
+      varying vec2 vUv;
+      void main() {
+        vec3 p = position;
+        float h = sin(p.x * 0.32 + uTime * 0.35) * cos(p.z * 0.27) * 1.8
+                + sin(length(p.xz) * 0.45 - uTime * 0.6) * 1.1
+                + sin(p.x * 0.82 + p.z * 0.58) * 0.55;
+        p.y = h * uHeight;
+        vHeight = h;
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
       }
-      // shader material
-      const vertexShader = `
-  
-          vec3 hash(vec3 p) {
-              p = vec3( dot(p, vec3(127.1, 311.7, 74.7)),
-              dot(p, vec3(269.5, 183.3, 246.1)),
-              dot(p, vec3(113.5, 271.9, 124.6)));
-              return fract(sin(p) * 43758.5453123);
-          }
-              // returns 3D value noise
-          float noise( in vec3 x )
-          {
-              // grid
-              vec3 p = floor(x);
-              vec3 w = fract(x);
-              // quintic interpolant
-              vec3 u = w*w*w*(w*(w*6.0-15.0)+10.0);
-              // gradients
-              vec3 ga = hash( p+vec3(0.0,0.0,0.0) );
-              vec3 gb = hash( p+vec3(1.0,0.0,0.0) );
-              vec3 gc = hash( p+vec3(0.0,1.0,0.0) );
-              vec3 gd = hash( p+vec3(1.0,1.0,0.0) );
-              vec3 ge = hash( p+vec3(0.0,0.0,1.0) );
-              vec3 gf = hash( p+vec3(1.0,0.0,1.0) );
-              vec3 gg = hash( p+vec3(0.0,1.0,1.0) );
-              vec3 gh = hash( p+vec3(1.0,1.0,1.0) );
-              // projections
-              float va = dot( ga, w-vec3(0.0,0.0,0.0) );
-              float vb = dot( gb, w-vec3(1.0,0.0,0.0) );
-              float vc = dot( gc, w-vec3(0.0,1.0,0.0) );
-              float vd = dot( gd, w-vec3(1.0,1.0,0.0) );
-              float ve = dot( ge, w-vec3(0.0,0.0,1.0) );
-              float vf = dot( gf, w-vec3(1.0,0.0,1.0) );
-              float vg = dot( gg, w-vec3(0.0,1.0,1.0) );
-              float vh = dot( gh, w-vec3(1.0,1.0,1.0) );
-              // interpolation
-              return va +
-              u.x*(vb-va) +
-              u.y*(vc-va) +
-              u.z*(ve-va) +
-              u.x*u.y*(va-vb-vc+vd) +
-              u.y*u.z*(va-vc-ve+vg) +
-              u.z*u.x*(va-vb-ve+vf) +
-              u.x*u.y*u.z*(-va+vb+vc-vd+ve-vf-vg+vh);
-          }
-          varying vec2 v_uv;
-          varying float v_y;
-          void main(){
-              v_uv = uv;
-              float noise_value = noise(position);
-              float y = noise_value;
-              y = pow(y,3.);
-              vec3 in_position = position;
-              in_position.y = v_y = min(y*35.,15.)*2.;
-              gl_Position = projectionMatrix * modelViewMatrix * vec4( in_position, 1.0 );
-          }
-      `
-      const fragmentShader = `
-          uniform float u_time;
-          varying float v_y;
-          varying vec2 v_uv;
-          void main(){
-              gl_FragColor = vec4(v_uv.x,sin(v_y*100.*u_time),0.5,1.);
-          }
-      `
-      const shaderMaterial = new ShaderMaterial({
-          vertexShader, fragmentShader, side: DoubleSide, uniforms
-      })
-      ctx.addUpdateCallback(() => {
-    uniforms.u_time.value = clock.getElapsedTime()*0.01;
+    `,
+    fragmentShader: `
+      uniform float uBands;
+      uniform float uWire;
+      varying float vHeight;
+      varying vec2 vUv;
+      void main() {
+        float value = vHeight * uBands;
+        float line = 1.0 - smoothstep(0.0, 0.045, abs(fract(value + 0.5) - 0.5));
+        float minor = (1.0 - smoothstep(0.0, 0.025, abs(fract(value * 4.0 + 0.5) - 0.5))) * 0.3;
+        float level = smoothstep(-2.2, 3.2, vHeight);
+        vec3 low = vec3(0.02, 0.08, 0.2);
+        vec3 mid = vec3(0.02, 0.45, 0.62);
+        vec3 high = vec3(0.18, 0.92, 0.86);
+        vec3 color = mix(low, mid, smoothstep(0.0, 0.55, level));
+        color = mix(color, high, smoothstep(0.55, 1.0, level));
+        color += (line * uWire + minor) * vec3(0.22, 0.92, 0.84);
+        float edge = smoothstep(0.0, 0.08, vUv.x) * smoothstep(1.0, 0.92, vUv.x)
+                   * smoothstep(0.0, 0.08, vUv.y) * smoothstep(1.0, 0.92, vUv.y);
+        gl_FragColor = vec4(color, edge);
+      }
+    `,
+    transparent: true,
   })
-  
-      const mesh = new Mesh(planeGeometry, shaderMaterial)
-      scene.add(mesh)
-      return mesh;
-  }
-  
-  add_plane()
+
+  const terrain = new THREE.Mesh(geometry, material)
+  scene.add(terrain)
+
+  const coastline = new THREE.Mesh(
+    new THREE.RingGeometry(18, 18.08, 160),
+    new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
+  )
+  coastline.rotation.x = -Math.PI / 2
+  coastline.position.y = -1.3
+  scene.add(coastline)
+
+  const params = { height: 1, bands: 14, wire: 0.6, speed: 0.4, spin: 0.06, running: true }
+  gui = new GUI({ title: '地形参数' })
+  gui.add(params, 'height', 0.2, 2.2, 0.01).name('山体高度').onChange((value: number) => {
+    material.uniforms.uHeight.value = value
+  })
+  gui.add(params, 'bands', 4, 30, 1).name('等高线').onChange((value: number) => {
+    material.uniforms.uBands.value = value
+  })
+  gui.add(params, 'wire', 0, 1.4, 0.01).name('线光强度').onChange((value: number) => {
+    material.uniforms.uWire.value = value
+  })
+  gui.add(params, 'speed', 0, 1.5, 0.05).name('起伏速度')
+  gui.add(params, 'spin', 0, 0.4, 0.01).name('自转')
+  gui.add(params, 'running').name('播放')
+
+  let time = 0
+  ctx.addUpdateCallback((delta: number) => {
+    if (!params.running) return
+    time += delta * params.speed
+    material.uniforms.uTime.value = time
+    terrain.rotation.y += delta * params.spin
+    coastline.rotation.z -= delta * params.spin * 2
+  })
 }
+
+onUnmounted(() => {
+  gui?.destroy()
+  gui = null
+})
 </script>
