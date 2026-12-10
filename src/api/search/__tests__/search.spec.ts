@@ -108,10 +108,10 @@ describe('跨库排序', () => {
     }
   })
 
-  it('真实索引只含 22 个大屏 + 780 条 3D 示例；搜已下架的库名不抛错，命中都来自现存库且文本里真的含查询词', async () => {
+  it('真实索引只含 22 个大屏 + 769 条 3D 示例；搜已下架的库名不抛错，命中都来自现存库且文本里真的含查询词', async () => {
     const real = await loadSearchItems()
     expect(real.filter((item) => item.type === 'bigscreen')).toHaveLength(22)
-    expect(real.filter((item) => item.type === 'chart')).toHaveLength(780)
+    expect(real.filter((item) => item.type === 'chart')).toHaveLength(769)
 
     const residualGrams = ['堆叠', '叠柱', '柱状', '状图', '堆叠柱', '叠柱状', '柱状图']
     const cases: Array<[string, string[]]> = [

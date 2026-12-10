@@ -26,8 +26,8 @@ const CONCURRENCY = Number(process.env.SWEEP_CONCURRENCY ?? 6)
 const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com|arcgisonline|tianditu\.gov|autonavi|amap\.com|bdimg\.com|github\.io|mars3d|mesonet\.agron|iastate\.edu|39\.107\.182\.155|guangfus|cesium\.com\/ion|ion\.cesium/
 // 在线增强豁免集（与 sweep-cesium.mjs / cesium-data.test.ts 三处一致）：仅放宽外链信号
 const ONLINE_OK = new Set([
-  'tiandituLayer', 'wmts', 'boundBorder', 'switchView',
-  'wms', 'terrainLayer', 'cesium_three',
+  'tiandituLayer', 'ogcServices', 'boundBorder', 'switchView',
+  'terrainLayer', 'cesium_three',
 ])
 // headless Chromium（swiftshader）渲染伪象，dev 单页复测正常（与 sweep-cesium 同口径）
 const HEADLESS_RENDER_NOISE = /Vertex texture fetch support|reading '_target'/

@@ -35,10 +35,9 @@ const EXTERNAL_HOST = /jsdelivr\.net|aliyun\.com|youbao\.xyz|alipayobjects\.com|
 // 这 7 条放宽外链信号；其余 53 条命中外链即硬失败。
 const ONLINE_OK = new Set([
   'tiandituLayer',
-  'wmts',
+  'ogcServices',
   'boundBorder',
   'switchView',
-  'wms',
   'terrainLayer',
   'cesium_three',
 ])

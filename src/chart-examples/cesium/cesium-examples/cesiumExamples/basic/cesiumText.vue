@@ -55,9 +55,14 @@ function onReady(ctx: any) {
   // 深度监测
   viewer.scene.globe.depthTestAgainstTerrain = true;
   
+  // 干净画布：这一页的取景只有几十到几百公里，单张离线底图放大会糊成一片泥，
+  // 反而看不清绘制内容；统一去掉影像，用中性底色当画布，让几何体本身成为主体。
+  viewer.imageryLayers.removeAll()
+  viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString('#101c26')
+
   var text = viewer.entities.add({
       name: '贴地',
-      position: Cesium.Cartesian3.fromDegrees(-75.166493, 39.9060534),
+      position: Cesium.Cartesian3.fromDegrees(-95.6, 39.9060534),
       point: {
           pixelSize: 5,
           color: Cesium.Color.RED,
@@ -82,7 +87,7 @@ function onReady(ctx: any) {
   
   var world = viewer.entities.add({
       name: '不贴地',
-      position: Cesium.Cartesian3.fromDegrees(-95.166493, 39.9060534, 2000),
+      position: Cesium.Cartesian3.fromDegrees(-95.0, 39.9060534, 2000),
       point: {
           pixelSize: 5,
           color: Cesium.Color.RED,
@@ -98,23 +103,26 @@ function onReady(ctx: any) {
   
   // 自动计算贴地，需要等地形加载完方可
   function add() {
+      // 三个标签分别演示“贴地 / 不贴地 / 自动算高度”，原本相隔 20° 经度且相机
+      // 只飞到最西端，另外两个永远在画面外。这里把三点收到 0.6° 间距，从正上方
+      // 400km 一次拍全，三种高度差异才看得出来（再近就只剩拉伸的离线贴图了）。
       viewer.camera.flyTo({
-          destination: Cesium.Cartesian3.fromDegrees(-115.166493, 39.9060534, 15000.0),
-          duration: 3,
+          destination: Cesium.Cartesian3.fromDegrees(-95.0, 39.9060534, 400000.0),
+          duration: 2,
           orientation: {
-              heading: Cesium.Math.toRadians(90.0), // 水平旋转，围绕Y轴，0为正北方向
-              pitch: Cesium.Math.toRadians(-90),     // 上下旋转，围绕X轴，-90为俯视地面
-              roll: 0.0                             // 视口的翻滚角度，围绕Z轴，0为不翻转
+              heading: 0,
+              pitch: Cesium.Math.toRadians(-90), // 弧度制，别写 -90
+              roll: 0.0
           },
           complete: () => {
               setTimeout(() => {
-                  var cartographic = Cesium.Cartographic.fromDegrees(-115.166493, 39.9060534, 10);
+                  var cartographic = Cesium.Cartographic.fromDegrees(-94.4, 39.9060534, 10);
                   var posi = new Cesium.Cartographic(cartographic.longitude, cartographic.latitude)
                   var height = viewer.scene.globe.getHeight(posi)
   
                   var haha = viewer.entities.add({
                       name: '自动计算贴地',
-                      position: Cesium.Cartesian3.fromDegrees(-115.166493, 39.9060534, height + 0.1),
+                      position: Cesium.Cartesian3.fromDegrees(-94.4, 39.9060534, height + 0.1),
                       point: {
                           pixelSize: 5,
                           color: Cesium.Color.RED,
@@ -143,6 +151,9 @@ function onReady(ctx: any) {
   text.label.text = '贴地文字'
   text.label.fillColor = Cesium.Color.RED
    // text.position =  Cesium.Cartesian3.fromDegrees(-100, 39.9060534)
+
+  // 原稿定义了 add() 却从未调用，相机一直停在全球视角；这里显式执行
+  add()
 }
 
 function onBeforeDispose() {

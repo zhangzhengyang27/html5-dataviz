@@ -113,7 +113,7 @@ export async function getChartCategories(
 /**
  * 全局搜索专用：一次加载 3 个库的完整元数据，用于跨库排序。
  *
- * 只在打开 ⌘K 搜索面板时调用；列表页仍按库懒加载，避免把 780 条明细
+ * 只在打开 ⌘K 搜索面板时调用；列表页仍按库懒加载，避免把 769 条明细
  * 塞进首页。JSON 合计 gzip 体积小于原先 5 个库时的 74KB，属于可接受的面板级开销。
  */
 export async function getAllChartExamples(): Promise<ChartExample[]> {

@@ -171,6 +171,26 @@ canvas 均正常。
   垂直俯视才能把 23°N~41.5°N 一次装进一屏。顺带补离线底图并在卸载时移除
   `MOUSE_MOVE` / `LEFT_CLICK` / `LEFT_DOUBLE_CLICK` 三个监听。
 
+**2026-12-10 第七批：同构示例合并（60 → 49）**：
+- 沿用 webgl / three 的合并模式：新建 6 个合集页放在 `cesium/merged/`，把原页面组件当
+  变体（底部胶囊条切换、`:key` 强制重挂载），原 SFC 一个不删。合集页只负责“选哪一页”，
+  不复制示例逻辑。合并按“同一教学点、只是参数/数据不同”判定：
+  `ogcServices`(xyz/tms/wms/wmts)、`massPoints`(multPoint/multPointCluster)、
+  `batchPrimitives`(multFaceLine/multCurve/multText/multBox)、`weather`(snow/rain)、
+  `dynamicWalls`(dynamicWall/gradientWall)、`sceneDrawing`(cesiumText/drawLine/drawDivElement)。
+- 合并后 cesium 49 条（净减 11），全站示例总数 780 → 769；`chartLibraryCounts`、SEO 文案、
+  README、搜索接口与四组断言同步。
+- 被吸收的 `wms` / `wmts` 从在线增强豁免清单里撤下（在线依赖现在记在 `ogcServices` 名下），
+  `sweep-cesium`、`audit-webgl-presentation`、`gen-trust` 白名单一并跟进。
+- 合集首屏不该出现“看着像坏了”的变体，逐个补取景与底图：`multPoint` 原 104km 高空且
+  朝上（6.4 万点反而是满屏噪点），退到 12,000km 并把点归一到 2° 步长、3px 大小；
+  `cesiumText` 三点原相差 20° 且从不 `add()`，收到 0.6° 间距 + 400km 正俯视；
+  `drawLine` 补示例折线并把机位从 10km 退到 900km 框住整条线；`drawDivElement` 抬到 30km
+  并给第二张告警卡，让“HTML 跟着三维坐标跑”看得见；`dynamicWall` 因菱形墙中心是空地，
+  `zoomTo` / `flyTo(entity)` 都取不到立面，改为南顶点外侧 14km、5km 高、-10° 俯角。
+- 这几页都在几百公里以内取景，单张离线底图放大会糊成一片泥，统一改成去影像 + 中性底色
+  画布（`globe.baseColor`），让几何体本身成为主体。
+
 ## 防线
 
 - `cesium-data.test.ts`：cesium.json ↔ manifest ↔ 封面文件三方一致 + 分类结构锁 +

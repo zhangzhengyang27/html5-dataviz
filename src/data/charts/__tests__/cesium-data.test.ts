@@ -51,13 +51,12 @@ describe('cesium 库数据一致性', () => {
 
   // 在线增强条目（教学点=在线服务本身，无法离线化）：描述必须写明依赖与降级行为，
   // 且与 sweep-cesium.mjs 的 ONLINE_OK 豁免集一致——改清单必须两处同步。
-  it('在线增强清单（7 条）的描述都写明了在线依赖与降级说明', () => {
+  it('在线增强清单（6 条）的描述都写明了在线依赖与降级说明', () => {
     const ONLINE_OK = [
       'tiandituLayer',
-      'wmts',
+      'ogcServices',
       'boundBorder',
       'switchView',
-      'wms',
       'terrainLayer',
       'cesium_three',
     ]

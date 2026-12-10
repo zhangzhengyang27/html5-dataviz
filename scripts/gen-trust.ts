@@ -38,7 +38,7 @@ const manualOk = new Set([
   'cesium/fire',
   'cesium/img',
   'cesium/computerAngle',
-  'cesium/dynamicWall',
+  'cesium/dynamicWalls',
   'cesium/globeMap',
   'bigscreen/smart-center-stats',
 ])

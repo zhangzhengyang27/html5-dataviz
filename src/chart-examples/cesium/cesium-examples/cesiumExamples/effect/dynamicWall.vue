@@ -207,7 +207,17 @@ function onReady(ctx: any) {
           }),
       },
   })
-  viewer.zoomTo(wall)
+  // zoomTo / flyTo(entity) 都以包围球中心为目标，而这是一圈菱形墙，中心是空地：
+  // 取景要么俯视成一圈白菱形，要么只看到远处一条白边。这里把相机放到菱形南顶点
+  // 外侧 14km、5km 高、朝北 -10° 俯角，正对南墙立面，四面墙的层次也在后面。
+  viewer.camera.setView({
+      destination: Cesium.Cartesian3.fromDegrees(113.9237, 22.30, 5000),
+      orientation: {
+          heading: 0,
+          pitch: Cesium.Math.toRadians(-10),
+          roll: 0,
+      },
+  })
 }
 
 function onBeforeDispose() {
