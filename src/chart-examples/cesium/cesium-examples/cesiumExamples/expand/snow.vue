@@ -131,8 +131,10 @@ async function onReady(ctx: any) {
         }),
       }
     );
-    viewer.flyTo(tileset);
+    // 先加入场景再 flyTo：flyTo 需要读取已入场景的 tileset 包围球，
+    // 原顺序先飞后加，页面在模型加载慢时会先飞到空视角。
     viewer.scene.primitives.add(tileset);
+    viewer.flyTo(tileset);
   
     snowEffect = new Cesium.PostProcessStage({
       fragmentShader: `

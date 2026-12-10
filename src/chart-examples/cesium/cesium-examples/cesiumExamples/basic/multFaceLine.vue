@@ -62,7 +62,9 @@ function onReady(ctx: any) {
   
           faceCollection.add({ positions, color: i % 2 == 0 ? 'red' : 'green', id: 'face' + i, opacity: 1 })
   
-          lineCollection.add({ positions, color: '#fff', id: 'line' + i, width: 1.0, opacity: 0.5 })
+          // 10,000 条白色 3px 线在远景会糊成白斑；改成与面同色、细线，
+          // 保留“面+边线”的教学结构，同时让底色和面的颜色透出来。
+          lineCollection.add({ positions, color: i % 2 == 0 ? 'red' : 'green', id: 'line' + i, width: 0.25, opacity: 0.25 })
   
       }
   

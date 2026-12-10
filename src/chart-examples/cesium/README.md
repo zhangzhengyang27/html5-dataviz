@@ -111,6 +111,19 @@ viewshedSphere（TILESET_URL 全局丢失→本地 3dtiles 路径）。
   `scaleByDistance` / `translucencyByDistance`，远近按距离缩成点，避免远景糊成
   彩色色块。
 
+**2026-12-10 第三批显示与加载顺序修复**：
+- `geojsonFace`：`setGeoPolygon` 是 async，原稿未 await 就把 Promise 传给
+  `viewer.flyTo`，相机不会聚焦广东；改为 `await setGeoPolygon` 后再
+  `await viewer.flyTo(dataSource)`，现在能看到广东地图和蓝色行政区面。
+- `snow` / `rain`：先 `viewer.scene.primitives.add(tileset)` 再 `viewer.flyTo`。
+  原顺序先飞后加，模型加载慢时会先飞到空视角。
+- `multFaceLine`：10,000 条白色 3px 边线在远景糊成白斑，改为与面同色的细线
+  （宽度 0.25、透明度 0.25），保留面+线结构，地球底色不再被盖住。
+
+全量 60 条 sweep（`SWEEP_CONCURRENCY=3`, `SETTLE_MS=5000`）：60/60 干净，
+硬失败 0；`lensFlare`/`transformControls`/`instanceRender` 仅 headless 截图失败，
+canvas 均正常。
+
 ## 防线
 
 - `cesium-data.test.ts`：cesium.json ↔ manifest ↔ 封面文件三方一致 + 分类结构锁 +

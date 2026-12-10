@@ -59,11 +59,12 @@ async function onReady(ctx: any) {
   viewer.imageryLayers.add(layer)
   
   
-  // 加载geojson数据
-  const dataSource = setGeoPolygon(viewer, '/external-examples/3d-file-server/files/json/guangdong.json')
+  // 加载 geojson 数据：setGeoPolygon 是 async，必须等 dataSource 真正加载完再 flyTo，
+  // 否则 flyTo 收到的是 Promise，相机不会取景，页面会停在默认蓝色地球上。
+  const dataSource = await setGeoPolygon(viewer, '/external-examples/3d-file-server/files/json/guangdong.json')
   
-  // 看向geojson数据
-  viewer.flyTo(dataSource)
+  // 看向 geojson 数据
+  await viewer.flyTo(dataSource, { duration: 0.8 })
   
   // 点击变色
   viewer.screenSpaceEventHandler.setInputAction((event: any) => {
