@@ -8,7 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
-import { createOfflineBasemap } from '@cesium-examples/cesiumStageUtils'
+import { createOfflineBasemap, focusChina } from '@cesium-examples/cesiumStageUtils'
 import { TDT_TOKEN, mountOnlineServiceHint, TDT_HINT_TEXT } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 
@@ -51,6 +51,9 @@ function onReady(ctx: any) {
   if (!TDT_TOKEN) {
     mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
     viewer.imageryLayers.add(createOfflineBasemap(Cesium))
+    // 降级时落到中国上空 6,000km：默认全球视角只剩一个蓝色小球，而更低高度
+    // 会把单张离线底图放大成糊泥（天地图在线瓦片不走这条分支）
+    focusChina(viewer, Cesium, { height: 6_000_000 })
     return
   }
 
@@ -84,6 +87,8 @@ function onReady(ctx: any) {
       maximumLevel: maxLevel
   });
   viewer.imageryLayers.addImageryProvider(wmts)
+  // 天地图矢量瓦片从 3,000km 看中国才读得出路网层级
+  focusChina(viewer, Cesium, { height: 3_000_000 })
 }
 
 function onBeforeDispose() {

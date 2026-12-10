@@ -8,7 +8,8 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
-import { createOfflineBasemap } from '@cesium-examples/cesiumStageUtils'
+import { createOfflineBasemap, focusChina } from '@cesium-examples/cesiumStageUtils'
+import { mountOnlineServiceHint } from '@cesium-examples/cesium-examples/cesiumConstants'
 
 
 const props = defineProps({
@@ -57,17 +58,51 @@ function onReady(ctx: any) {
   // WMS 是半透明雷达图层，下面必须有底图；否则只有蓝色地球。
   viewer.imageryLayers.add(createOfflineBasemap(Cesium))
 
-  // 加载wms
-  let wms = new Cesium.WebMapServiceImageryProvider({
-      url: "https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0r.cgi?",
-      layers: "nexrad-n0r",
-      credit: "demo",
+  // 首屏先落中国上空 6,000km：这份雷达数据只覆盖美国，国内多数环境拿不到，
+  // 不先取景就会停在默认全球视角（整屏一个蓝色小球，看不出是个图层示例）。
+  // 高度取 6,000km 而不是 3,000km：降级时用的是单张全球离线底图，再近就糊成一片泥。
+  focusChina(viewer, Cesium, { height: 6_000_000 })
+
+  const WMS_URL = 'https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0r.cgi?'
+  const WMS_HINT_TEXT =
+    '此示例演示在线 WMS 雷达图层：当前网络访问不到 mesonet.agron.iastate.edu，已降级为离线底图。联网后刷新可见雷达回波。'
+
+  const addRadarLayer = () => {
+    if (!viewer || viewer.isDestroyed()) return
+    const wms = new Cesium.WebMapServiceImageryProvider({
+      url: WMS_URL,
+      layers: 'nexrad-n0r',
+      credit: 'demo',
       parameters: {
-          transparent: "true",
-          format: "image/png",
+        transparent: 'true',
+        format: 'image/png',
       },
+    })
+    const layer = viewer.imageryLayers.addImageryProvider(wms)
+    // 服务可达但瓦片失败（CORS、改版、限流）时把图层撤掉，避免半透明的空图层
+    // 一直盖在底图上；errorEvent 可能重复触发，用 contains 防止重复移除。
+    wms.errorEvent.addEventListener(() => {
+      if (viewer.isDestroyed() || !viewer.imageryLayers.contains(layer)) return
+      viewer.imageryLayers.remove(layer)
+      mountOnlineServiceHint(viewer.container, WMS_HINT_TEXT)
+    })
+    // 雷达只覆盖美国本土，取景到本土上空 5,000km 才看得见回波斑块
+    viewer.camera.flyTo({
+      duration: 2,
+      destination: Cesium.Cartesian3.fromDegrees(-96, 38, 5_000_000),
+    })
+  }
+
+  // 先用一次带超时的探测决定“加图层并飞美国”还是“留在离线中国视角”。
+  // no-cors 拿不到状态码，只能区分“网络层通/不通”，对降级判断已经够用。
+  const probe = fetch('https://mesonet.agron.iastate.edu/', {
+    mode: 'no-cors',
+    signal: AbortSignal.timeout(5000),
   })
-  viewer.imageryLayers.addImageryProvider(wms)
+  probe.then(addRadarLayer).catch(() => {
+    if (!viewer || viewer.isDestroyed()) return
+    mountOnlineServiceHint(viewer.container, WMS_HINT_TEXT)
+  })
 }
 
 function onBeforeDispose() {
