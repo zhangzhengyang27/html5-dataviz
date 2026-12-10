@@ -44,92 +44,63 @@ function onReady(ctx: any) {
   }
 
   async function addLigh() {
+    // 重写为“屏幕空间太阳光晕 + 六边形鬼影”：
+    // 原稿用 czm_unpackDepth 读 czm_globeDepthTexture，深度纹理是单通道值，解包后
+    // 基本恒为 0，条件分支永远走“输出原场景”，整页看不到任何光晕。
+    // 这里不再依赖深度：太阳在相机背后就跳过，否则按屏幕坐标叠加光晕。
     const fragmentShader = `
         uniform sampler2D colorTexture;
-        uniform sampler2D depthTexture;
         in vec2 v_textureCoordinates;
-    
-        float rnd(vec2 p) {
-            float f = fract(sin(dot(p, vec2(12.1234, 72.8392))) * 45123.2);
-            return f;
+
+        // 六边形光斑（模拟镜头光圈叶片）
+        float hexShape(vec2 p) {
+            float a = atan(p.y, p.x);
+            float b = 6.2831853 / 6.0;
+            float r = length(p);
+            return smoothstep(0.5, 0.48, cos(floor(0.5 + a / b) * b - a) * r);
         }
-    
-        float rnd(float w) {
-            float f = fract(sin(w) * 1000.);
-            return f;
-        }
-    
-        float regShape(vec2 p, int N) {
-            float f;
-            float a = atan(p.x, p.y) + 0.2;
-            float b = 6.28319 / float(N);
-            f = smoothstep(0.5, 0.51, cos(floor(0.5 + a / b) * b - a) * length(p.xy));
-            return f;
-        }
-    
-        vec3 circle(vec2 p, float size, float decay, vec3 color, vec3 color2, float dist, vec2 mouse) {
-        // 控制光晕 效果
-            float l = length(p + mouse * (dist * 4.)) + size / 2.;
-            float l2 = length(p + mouse * (dist * 4.)) + size / 3.;
-            float c = max(0.01 - pow(length(p + mouse * dist), size * 1.4), 0.0) * 50.;
-            float c1 = max(0.001 - pow(l - 0.3, 1. / 40.) + sin(l * 30.), 0.0) * 3.;
-            float c2 = max(0.04 / pow(length(p - mouse * dist / 2. + 0.09) * 1., 1.), 0.0) / 20.;
-            float s = max(0.01 - pow(regShape(p * 5. + mouse * dist * 5. + 0.9, 6), 1.), 0.0) * 5.;
-    
-            color = 0.5 + 0.5 * sin(color);
-            color = cos(vec3(0.44, 0.24, 0.2) * 8. + dist * 4.) * 0.5 + 0.5;
-            vec3 f = c * color;
-            f += c1 * color;
-            f += c2 * color;
-            f += s * color;
-            return f - 0.01;
-        }
-    
-        float sun(vec2 p, vec2 mouse) {
-            float f;
-            vec2 sunp = p + mouse;
-            float sun = 1.0 - length(sunp) * 8.;
-            return f;
-        }
-    
+
         void main() {
-            float iTime = czm_frameNumber / 10000.;
             vec4 sceneColor = texture(colorTexture, v_textureCoordinates);
+
+            // 太阳放到眼坐标：z > 0 表示在相机背后，直接透传
+            vec4 sunEC = czm_view * vec4(czm_sunPositionWC, 1.0);
+            if (sunEC.z > 0.0) {
+                out_FragColor = sceneColor;
+                return;
+            }
+
+            vec4 sunWindow = czm_eyeToWindowCoordinates(sunEC);
+            float aspect = czm_viewport.z / czm_viewport.w;
+
             vec2 uv = gl_FragCoord.xy / czm_viewport.zw - 0.5;
-            uv.x *= czm_viewport.z / czm_viewport.w;
-            float depth = czm_unpackDepth(texture(czm_globeDepthTexture, v_textureCoordinates));
-            vec4 sunPos = czm_morphTime == 1.0 ? vec4(czm_sunPositionWC, 1.0) : vec4(czm_sunPositionColumbusView.zxy, 1.0);
-            vec4 sunPositionEC = czm_view * sunPos;
-            vec4 sunPositionWC = czm_eyeToWindowCoordinates(sunPositionEC);
-            sunPos = czm_viewportOrthographic * vec4(sunPositionWC.xy, -sunPositionWC.z, 1.0);
-            vec2 mm = sunPos.xy ;
-            mm.x *= czm_viewport.z / czm_viewport.w;
-    
-            vec3 circColor = vec3(0.9, 0.2, 0.1);
-            vec3 circColor2 = vec3(0.3, 0.1, 0.9);
-    
-            vec3 color = mix(vec3(0.3, 0.2, 0.02) / 0.9, vec3(0.2, 0.5, 0.8), uv.y) * 3. - 0.52 * sin(iTime); // iTime 太阳光环控制大小 时间速率
-    
-            for (float i = 0.; i < 10.; i++) {
-                color += circle(uv, pow(rnd(i * 2000.) * 1.8, 2.) + 1.41, 0.0, circColor + i, circColor2 + i, rnd(i * 20.) * 3. + 0.2 - 0.5, mm);
+            uv.x *= aspect;
+            vec2 sun = sunWindow.xy / czm_viewport.zw - 0.5;
+            sun.x *= aspect;
+
+            vec2 d = uv - sun;
+            float dist = max(length(d), 1e-4);
+
+            vec3 tint = vec3(1.0, 0.58, 0.28);
+            // 亮核 + 柔光衰减
+            float core = 0.010 / dist;
+            float halo = 0.0008 / pow(dist, 1.5);
+            vec3 color = tint * (core * 0.5 + halo);
+
+            // 沿“太阳—画面中心”的轴线排布六边形鬼影
+            for (int i = 1; i <= 4; i++) {
+                vec2 ghost = sun * (1.0 - 0.42 * float(i));
+                float radius = 0.018 + 0.010 * float(i);
+                float hex = hexShape((uv - ghost) / radius * 2.4);
+                color += vec3(0.28, 0.46, 0.85) * hex * (0.14 / float(i));
             }
-    
-            float a = atan(uv.y - mm.y, uv.x - mm.x);
-            float l = max(1.0 - length(uv - mm) - 0.84, 0.0);
-    
-            float bright = 0.1;
-            color += max(0.1 / pow(length(uv - mm) * 5., 5.), 0.0) * abs(sin(a * 5. + cos(a * 9.))) / 20.;
-            color += max(0.1 / pow(length(uv - mm) * 10., 1. / 20.), 0.0) + abs(sin(a * 3. + cos(a * 9.))) / 8. * (abs(sin(a * 9.))) / 1.;
-            color += (max(bright / pow(length(uv - mm) * 4., 1. / 2.), 0.0) * 4.) * vec3(0.2, 0.21, 0.3) * 4.;
-    
-            color *= exp(1.0 - length(uv - mm)) / 5.;
-            vec4 sunDepthColor = texture(czm_globeDepthTexture, v_textureCoordinates);
-            float sunDepth = sunDepthColor.r;
-            if (depth > sunDepth) {
-              out_FragColor = sceneColor;
-            } else {
-              out_FragColor = vec4(color, 1.0) * vec4(vec4(color, 1.0).aaa, 1.0) + sceneColor * (2.001 - vec4(color, 1.0).a);
-            }
+
+            // 横向拉丝光条
+            color += vec3(0.55, 0.72, 1.0) * 0.18 * exp(-abs(d.y) * 70.0) * exp(-abs(d.x) * 1.2);
+
+            // 画面边缘淡出，避免整屏泛白
+            float vignette = smoothstep(0.9, 0.15, length(uv));
+            out_FragColor = vec4(sceneColor.rgb + color * vignette, 1.0);
         }
       `;
     const postProcessStage = new Cesium.PostProcessStage({
@@ -146,19 +117,73 @@ function onReady(ctx: any) {
   viewer.shadows = false;
   viewer.scene.skyAtmosphere.show = true;
   viewer._cesiumWidget._creditContainer.style.display = "none"
-  viewer.camera.flyTo({
+  /**
+   * 把相机对准一个“低角度太阳”的时刻。
+   *
+   * 光晕是后处理，只在太阳进入视口时才有像素；原稿把相机朝向钉死却用真实时间，
+   * 太阳跑到镜头背后或地平线以下时整页只剩天空。这里在一天内按 10 分钟步长
+   * 搜索太阳高度角接近 8° 的时刻（清晨/黄昏），再把相机朝向算到太阳方位上，
+   * 既保留贴地看地平线的构图，又保证光晕一定出现在画面里。
+   */
+  function faceLowSun() {
+    if (!Cesium.Simon1994PlanetaryPositions || !Cesium.Transforms.computeIcrfToFixedMatrix) return
+    const cameraPosition = viewer.camera.positionWC
+    const enu = Cesium.Transforms.eastNorthUpToFixedFrame(cameraPosition)
+    const inverseEnu = Cesium.Matrix4.inverseTransformation(enu, new Cesium.Matrix4())
+    const baseTime = viewer.clock.currentTime
+
+    const evaluate = (offsetHours: number) => {
+      const time = Cesium.JulianDate.addHours(baseTime, offsetHours, new Cesium.JulianDate())
+      const icrfToFixed = Cesium.Transforms.computeIcrfToFixedMatrix(time, new Cesium.Matrix3())
+      if (!icrfToFixed) return null
+      const sunInertial = Cesium.Simon1994PlanetaryPositions.computeSunPositionInEarthInertialFrame(
+        time,
+        new Cesium.Cartesian3(),
+      )
+      const sunFixed = Cesium.Matrix3.multiplyByVector(icrfToFixed, sunInertial, new Cesium.Cartesian3())
+      const local = Cesium.Matrix4.multiplyByPointAsVector(inverseEnu, sunFixed, new Cesium.Cartesian3())
+      const heading = Math.atan2(local.x, local.y)
+      const pitch = Math.atan2(local.z, Math.hypot(local.x, local.y))
+      // 只要地平线以上 2°~20° 的太阳；低于地平线直接淘汰
+      const valid = pitch > Cesium.Math.toRadians(2) && pitch < Cesium.Math.toRadians(20)
+      return { time, heading, pitch, valid, score: Math.abs(pitch - Cesium.Math.toRadians(8)) }
+    }
+
+    let best: any = null
+    for (let offsetHours = 0; offsetHours < 24; offsetHours += 1 / 6) {
+      const candidate = evaluate(offsetHours)
+      if (candidate?.valid && (!best || candidate.score < best.score)) best = candidate
+    }
+    if (!best) return
+
+    viewer.clock.currentTime = best.time
+    // 相机朝向太阳，太阳略高于画面中心，下方仍保留地面与地平线
+    viewer.camera.setView({
+      destination: cameraPosition,
+      orientation: {
+        heading: best.heading,
+        pitch: best.pitch - Cesium.Math.toRadians(4),
+        roll: 0,
+      },
+    })
+  }
+
+  // 固定机位（原稿坐标）：先落位，faceLowSun 才有真实的观测点算太阳方位
+  viewer.camera.setView({
     destination: new Cesium.Cartesian3(-2358297.6507743318, 4228376.427784441, 4174357.5367739797),
     orientation: {
       heading: 4.136152079327102,
       pitch: -0.1507722677698775,
       roll: 6.282377463720871
-    },
-    duration: 2
-  });
+    }
+  })
 
+  // computeIcrfToFixedMatrix 在 onReady 阶段可能还没初始化完（返回 undefined），
+  // 放到首帧渲染之后再算，保证能拿到 ICRF→固定系矩阵。
   setTimeout(() => {
-    addLigh();
-  }, 3000);
+    faceLowSun()
+    addLigh()
+  }, 800);
 }
 
 function onBeforeDispose() {

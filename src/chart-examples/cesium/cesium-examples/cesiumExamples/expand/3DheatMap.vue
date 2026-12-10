@@ -65,9 +65,15 @@ function onReady(ctx: any) {
     }
   })
 
+  // 热力网格覆盖约 0.2°（≈22km），100km 高空俯视会压成几个像素点；
+  // 降到 30km 并给 -50° 俯角，才能看清 0~1000m 的立体柱。
   viewer.camera.flyTo({
-    destination: Cesium.Cartesian3.fromDegrees(116.46, 39.92, 100000),
-    orientation: {},
+    destination: Cesium.Cartesian3.fromDegrees(116.46, 39.75, 15_000),
+    orientation: {
+      heading: 0,
+      pitch: Cesium.Math.toRadians(-40),
+      roll: 0
+    },
     duration: 3
   })
 }

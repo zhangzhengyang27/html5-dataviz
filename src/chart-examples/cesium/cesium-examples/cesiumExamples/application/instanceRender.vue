@@ -57,8 +57,12 @@ function onReady(ctx: any) {
       float dx = float(sub / irow);
       float dy = float(sub % irow);
       float d = 2560.;
-      vec3 tp = position + vec3(d * dx, d * dy, dz * d);
-      v_color = vec3(dx / 128., dy / 128., dz / 128.);
+      // 网格按 (dx, dy) 正向铺，若不平移半格，相机对准原点时只能看到东北角；
+      // 这里把 x/y 各回退 irow/2 格，让整块网格以相机正下方为中心。
+      float halfSpan = float(irow) * 0.5;
+      vec3 tp = position + vec3(d * (dx - halfSpan), d * (dy - halfSpan), dz * d);
+      // 颜色按网格边长归一，改小行数后颜色不会整体发黑
+      v_color = vec3(dx, dy, dz) / max(float(irow), 1.);
       gl_Position = czm_projection  * czm_modelView * vec4( tp , 1. );
     }
   `
@@ -151,16 +155,20 @@ function onReady(ctx: any) {
 
   const origin = Cesium.Cartesian3.fromDegrees(113, 33, 250 / 2)
   const modelMatrix = Cesium.Transforms.eastNorthUpToFixedFrame(origin)
-  const row = 100
+  // 行数决定实例数（row³）：100 行是 100 万个盒子，headless 渲染直接卡死，
+  // 真机也会掉到个位数帧率。32³ = 32,768 个实例足够演示实例化渲染。
+  const row = 32
 
   primitive = new GridPrimitive(modelMatrix, null, null, row)
   viewer.scene.primitives.add(primitive)
 
+  // 网格是 82km 见方的立方晶格：正上方俯视时高层方块离相机更近、投影更大，
+  // 会糊成一圈放射状条纹；换成东南侧 100km 高、-28° 俯角的斜视，才能看清立体排布。
   viewer.camera.flyTo({
-    destination: Cesium.Cartesian3.fromDegrees(113, 33, 1600000),
+    destination: Cesium.Cartesian3.fromDegrees(114.5, 31.4, 120_000),
     orientation: {
-      heading: Cesium.Math.toRadians(0),
-      pitch: Cesium.Math.toRadians(-90),
+      heading: Cesium.Math.toRadians(313),
+      pitch: Cesium.Math.toRadians(-26),
       roll: 0.0
     }
   })

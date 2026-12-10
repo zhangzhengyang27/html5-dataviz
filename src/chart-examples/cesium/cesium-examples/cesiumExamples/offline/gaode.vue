@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap, focusChina } from '@cesium-examples/cesiumStageUtils'
 
 
 const props = defineProps({
@@ -54,6 +55,10 @@ function onReady(ctx: any) {
   
   // 这里我只下载了 3 - 5 级的瓦片    
   
+  // 底图兜底：本地瓦片只有 3~5 级，相机在 0~2 级时会拿到拉伸的低清瓦片，
+  // 整颗地球发白；先铺一张离线全球底图，再落到有瓦片的中国视角。
+  viewer.imageryLayers.add(createOfflineBasemap(Cesium))
+
   viewer.imageryLayers.addImageryProvider(
   
       new Cesium.UrlTemplateImageryProvider({
@@ -67,6 +72,8 @@ function onReady(ctx: any) {
       })
   
   )
+
+  focusChina(viewer, Cesium, { height: 3_000_000 })
 }
 
 function onBeforeDispose() {
