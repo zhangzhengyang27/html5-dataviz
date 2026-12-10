@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap, focusChina } from '@cesium-examples/cesiumStageUtils'
 
 
 const props = defineProps({
@@ -20,13 +21,16 @@ const props = defineProps({
 let Cesium: any = null
 let viewer: any = null
 
-const viewerOptions = {
+function viewerOptions(Cesium: any) {
+  return {
 
     animation: false,//是否创建动画小器件，左下角仪表    
 
     baseLayerPicker: false,//是否显示图层选择器，右上角图层选择按钮
 
-    baseLayer: false, // 不显示默认图层
+    // 百度瓦片只覆盖中国 3~5 级，不能当全球底图；用离线全球图兜底，
+    // 否则默认全球视角会显示成白色球体。
+    baseLayer: createOfflineBasemap(Cesium),
 
     fullscreenButton: false,//是否显示全屏按钮，右下角全屏选择按钮
 
@@ -34,6 +38,7 @@ const viewerOptions = {
 
     infoBox: false,//是否显示信息框   
 
+  }
 }
 
 function onReady(ctx: any) {
@@ -114,6 +119,8 @@ function onReady(ctx: any) {
       })
   
   )
+
+  focusChina(viewer, Cesium, { height: 4_000_000 })
 }
 
 function onBeforeDispose() {

@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap, focusChina } from '@cesium-examples/cesiumStageUtils'
 
 
 const props = defineProps({
@@ -22,7 +23,7 @@ let viewer: any = null
 
 function viewerOptions(Cesium: any) {
   return {
-    imageryProvider: false,
+    baseLayer: createOfflineBasemap(Cesium),
     animation: false,//是否创建动画小器件，左下角仪表    
     baseLayerPicker: false,//是否显示图层选择器，右上角图层选择按钮
     fullscreenButton: false,//是否显示全屏按钮，右下角全屏选择按钮
@@ -59,6 +60,10 @@ function onReady(ctx: any) {
       "url": '/external-examples/3d-file-server/map/Gaode/tiles/{z}/{x}/{y}.png'
   })
   viewer.imageryLayers.addImageryProvider(xyz)
+
+  // 本地高德瓦片只到 4~5 级；默认全球视角落在 0 级会显示成蓝色球，
+  // 先落到有瓦片的层级，示例的“瓦片拼接”效果才可见。
+  focusChina(viewer, Cesium, { height: 3_000_000 })
 }
 
 function onBeforeDispose() {

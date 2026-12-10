@@ -29,7 +29,7 @@ pageerror），sweep 检不出，只有像素级目检能发现（2026-10-14 IAB
 |---|---|---|
 | ArcGIS 在线底图 | 76 条的背景板 | 壳内把 `ArcGisMapServerImageryProvider.fromUrl` 重定向到本地单张全球影像 `images/offlineLayer/world_img.jpg`（117 处调用一次覆盖，组件零改动） |
 | 天地图 WMTS | 4 条（tiandituLayer/wmts/boundBorder/switchView） | 教学点=在线服务本身。无 `VITE_TDT_TOKEN` 时壳内把 WMTS 构造器替换为透明 1px（data URL 零请求）+ 挂降级提示条 |
-| github.io gz-city tileset | 3 条（cityLight/tilesShader/smartCity） | 改用本地 `3dtiles/test/tileset.json`（CityLight 原版另引用已死链 guangfus:663） |
+| github.io gz-city tileset | 4 条（cityLight/tilesShader/loadModel/viewshedSphere） | 改用本地 `3dtiles/house/tileset.json`（CityLight 原版另引用已死链 guangfus:663；test 资产是狭长地形，不适合做建筑展示） |
 | 高德/百度/mars3d/外网IP WMTS | 6 条 | UrlTemplateImageryProvider 换本地离线瓦片（`map/Gaode`、`map/Baidu`） |
 | fire.png 相对路径 | fire | curio 存量 404 缺陷，改绝对路径 |
 | WMS / Cesium Ion 地形 | wms、terrainLayer、cesium_three | **在线增强条目**（共 7 条含天地图组），离线/无 token 降级，sweep 豁免 |
@@ -76,7 +76,7 @@ node scripts/sweep-cesium.mjs                     # 逐条渲染清扫（前置�
 node scripts/audit-webgl-presentation.mjs cesium  # 呈现质量审计（空媒体/破图/死画布）
 ```
 
-## 已知缺陷（curio 原版存量，迁移时修复 11 条、遗留 2 条）
+## 已知缺陷（curio 原版存量，迁移时修复 11 条、2026-12-10 收尾 2 条）
 
 迁移 sweep 全量清扫揪出的组件级缺陷（curio 原版即坏——原 HTML 胶水/CDN 全局脚本在
 Vue 转换稿中丢失，curio 的 E2E 从未覆盖 cesium 示例渲染所以从未暴露）。已修复 11 条：
@@ -89,11 +89,17 @@ createPropertyDescriptor accessor→`declare`）、gaodeTrans（AmapMercatorTili
 →npm 包注入）、3DheatMap（heatmap 容器 getElementById null→viewer 容器回退）、
 viewshedSphere（TILESET_URL 全局丢失→本地 3dtiles 路径）。
 
-**遗留 2 条（依赖原 HTML 大块胶水，未修，页面显示错误提示）**：
-- `echartsFlyLine`：依赖原 HTML 注入的 `globalThis.echarts`（含 echarts-gl 的 GLMap
-  自定义坐标系 glue——非官方包导出，需整块移植）
-- `viewshedSphere`：依赖原 HTML 引入的 3147 行 viewshedSphere.js（视域分析器，顶层
-  GUI 副作用 + npm `import 'cesium'`，直接搬会把 27MB 引擎打进 bundle，需工厂化改造）
+**2026-12-10 已修复的两条历史遗留（不再显示错误提示）**：
+- `echartsFlyLine`：改为在组件内显式 `import echarts`（模块命名空间只读，浅拷贝后可写挂
+  `glMap`），并按 ECharts 6 的 `lineStyle`/`label`/`itemStyle` 结构重写；`dataToPoint`
+  不可见时返回画布外哨兵坐标而不是 `false`，避免散点布局 `.slice` 崩溃。
+- `viewshedSphere`：用 `SimplePolylineGeometry` 射线扇面 + 本地 `3dtiles/house` 替代
+  缺失的 3147 行 `ViewShedAnalyser`；GUI 仍保留近/远截面、水平/垂直夹角和旋转控制。
+  这是视域体示意，不是逐像素遮挡分析，避免把整套 3K 行运行时搬进 bundle。
+
+**同轮顺带修复**：`tilesShader`/`cityLight` 使用本地 house tileset 并按包围球半径取景
+（原 `range=0`/`radius*0.5` 会把相机放进模型内部）；`loadModel` 修正贴地后车的位置与
+缩放；`xyz`/`baiDu` 补离线底图和初始中国视角，避免本地瓦片只有 4~5 级时显示成蓝/白球。
 
 ## 防线
 

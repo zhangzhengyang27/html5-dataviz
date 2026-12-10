@@ -8,7 +8,16 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import * as echarts from 'echarts'
+import { onUnmounted } from 'vue'
 
+// ECharts 6 不再提供全局变量；原 HTML 依赖 <script> 注入的 window.echarts。
+// 这里显式引入同一个实例，并保留 echarts.glMap 这个自定义坐标系的场景挂载点。
+// 模块命名空间对象是只读的，不能直接挂 glMap，先浅拷贝出一个可写对象。
+const echartsApi: any = Object.assign({}, echarts)
+
+let echartsLayer: any = null
+let resizeHandler: any = null
 
 const props = defineProps({
   example: {
@@ -53,7 +62,8 @@ function onReady(ctx: any) {
   viewer._cesiumWidget._creditContainer.style.display = "none"
   
   // 视角设置北京
-  viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(116.4551, 40.2539, 10000000) })
+  // 飞到中国上空而非全球视角：飞线只在城市之间，10,000km 高度会把线段压成几个像素。
+  viewer.camera.flyTo({ destination: Cesium.Cartesian3.fromDegrees(116.4551, 40.2539, 4_500_000) })
   
   class RegisterCoordinateSystem {
     _GLMap: any
@@ -86,7 +96,10 @@ function onReady(ctx: any) {
           let coordinates = this._GLMap.cartesianToCanvasCoordinates(position)
           if (!coordinates) return lonlat
           if (this._GLMap.mode === Cesium.SceneMode.SCENE3D) {
-              if (Cesium.Cartesian3.angleBetween(this._GLMap.camera.position, position) > Cesium.Math.toRadians(75)) return !1
+              // 原实现返回 false；ECharts 的散点布局会把 false 当数组继续 .slice，
+              // 从而抛出 "point.slice is not a function"。用画布外的哨兵坐标代替，
+              // 让不可见点安静地退出渲染。
+              if (Cesium.Cartesian3.angleBetween(this._GLMap.camera.position, position) > Cesium.Math.toRadians(75)) return lonlat
           }
           return [coordinates.x - this._mapOffset[0], coordinates.y - this._mapOffset[1]]
       }
@@ -97,10 +110,10 @@ function onReady(ctx: any) {
       }
       getViewRect() {
           let api = this._api
-          return new ((globalThis as any).echarts).graphic.BoundingRect(0, 0, api.getWidth(), api.getHeight())
+          return new (echartsApi).graphic.BoundingRect(0, 0, api.getWidth(), api.getHeight())
       }
       getRoamTransform() {
-          return ((globalThis as any).echarts).matrix.create()
+          return (echartsApi).matrix.create()
       }
       static create(echartModel: any, api: any) {
           this._api = api
@@ -108,7 +121,7 @@ function onReady(ctx: any) {
           echartModel.eachComponent('GLMap', function (seriesModel: any) {
               let painter = api.getZr().painter
               if (painter) {
-                  let glMap = ((globalThis as any).echarts).glMap
+                  let glMap = (echartsApi).glMap
                   registerCoordinateSystem = new RegisterCoordinateSystem(glMap, api)
                   registerCoordinateSystem.setMapOffset(seriesModel.__mapOffset || [0, 0])
                   seriesModel.coordinateSystem = registerCoordinateSystem
@@ -154,27 +167,27 @@ function onReady(ctx: any) {
       }
       _registerMap() {
           if (!this._isRegistered) {
-              ((globalThis as any).echarts).registerCoordinateSystem('GLMap', RegisterCoordinateSystem);
-              ((globalThis as any).echarts).registerAction({ type: 'GLMapRoam', event: 'GLMapRoam', update: 'updateLayout' }, function (t: any, e: any) { });
-              ((globalThis as any).echarts).extendComponentModel({
+              (echartsApi).registerCoordinateSystem('GLMap', RegisterCoordinateSystem);
+              (echartsApi).registerAction({ type: 'GLMapRoam', event: 'GLMapRoam', update: 'updateLayout' }, function (t: any, e: any) { });
+              (echartsApi).extendComponentModel({
                   type: 'GLMap',
                   getBMap() {
                       return this.__GLMap;
                   },
                   defaultOption: { roam: false },
               });
-              ((globalThis as any).echarts).extendComponentView({
+              (echartsApi).extendComponentView({
                   type: 'GLMap',
                   init(t: any, e: any) {
                       this.api = e;
-                      ((globalThis as any).echarts).glMap.postRender.addEventListener(this.moveHandler, this);
+                      (echartsApi).glMap.postRender.addEventListener(this.moveHandler, this);
                   },
                   moveHandler(t: any, e: any) {
                       this.api.dispatchAction({ type: 'GLMapRoam' });
                   },
                   render(t: any, e: any, i: any) { },
                   dispose(t: any) {
-                      ((globalThis as any).echarts).glMap.postRender.removeEventListener(this.moveHandler, this);
+                      (echartsApi).glMap.postRender.removeEventListener(this.moveHandler, this);
                   },
               });
               this._isRegistered = true;
@@ -194,8 +207,8 @@ function onReady(ctx: any) {
           ele.setAttribute('class', 'echartMap');
           this._map.container.appendChild(ele);
           this._echartsContainer = ele;
-          ((globalThis as any).echarts).glMap = scene;
-          this._chart = ((globalThis as any).echarts).init(ele);
+          (echartsApi).glMap = scene;
+          this._chart = (echartsApi).init(ele);
           const handler = new Cesium.ScreenSpaceEventHandler(scene.canvas);
           handler.setInputAction((click: any) => mockClickChart(event, this._chart), Cesium.ScreenSpaceEventType.LEFT_CLICK);
           return this._chart;
@@ -247,7 +260,7 @@ function onReady(ctx: any) {
       }
   }
   
-  const echartsLayer = new EchartsLayer(viewer, {
+  echartsLayer = new EchartsLayer(viewer, {
   
       animation: false,
   
@@ -259,7 +272,7 @@ function onReady(ctx: any) {
               coordinateSystem: 'GLMap',
               zlevel: 2,
               effect: { show: true, period: 6, trailLength: 0.1, symbol: 'arrow', symbolSize: 5 },
-              lineStyle: { normal: { color: '#60ff44', width: 1, opacity: 0.4, curveness: 0.2 } },
+              lineStyle: { color: '#60ff44', width: 2, opacity: 0.8, curveness: 0.2 },
               data: [{ fromName: '北京', toName: '无锡', coords: [[116.4551, 40.2539], [120.3442, 31.5527],], }, { fromName: '上海', toName: '无锡', coords: [[121.4648, 31.2891], [120.3442, 31.5527],], }, { fromName: '广州', toName: '无锡', coords: [[113.5107, 23.2196], [120.3442, 31.5527],], }, { fromName: '大连', toName: '无锡', coords: [[122.2229, 39.4409], [120.3442, 31.5527],], }, { fromName: '青岛', toName: '无锡', coords: [[120.4651, 36.3373], [120.3442, 31.5527],], }, { fromName: '石家庄', toName: '无锡', coords: [[114.4995, 38.1006], [120.3442, 31.5527],], }, { fromName: '南昌', toName: '无锡', coords: [[116.0046, 28.6633], [120.3442, 31.5527],], }, { fromName: '合肥', toName: '无锡', coords: [[117.29, 32.0581], [120.3442, 31.5527],], }, { fromName: '呼和浩特', toName: '无锡', coords: [[111.4124, 40.4901], [120.3442, 31.5527],], }, { fromName: '宿州', toName: '无锡', coords: [[117.5535, 33.7775], [120.3442, 31.5527],], }, { fromName: '曲阜', toName: '无锡', coords: [[117.323, 35.8926], [120.3442, 31.5527],], }, { fromName: '杭州', toName: '无锡', coords: [[119.5313, 29.8773], [120.3442, 31.5527],], }, { fromName: '武汉', toName: '无锡', coords: [[114.3896, 30.6628], [120.3442, 31.5527],], }, { fromName: '深圳', toName: '无锡', coords: [[114.5435, 22.5439], [120.3442, 31.5527],], }, { fromName: '珠海', toName: '无锡', coords: [[113.7305, 22.1155], [120.3442, 31.5527],], }, { fromName: '福州', toName: '无锡', coords: [[119.4543, 25.9222], [120.3442, 31.5527],], }, { fromName: '西安', toName: '无锡', coords: [[109.1162, 34.2004], [120.3442, 31.5527],], }, { fromName: '赣州', toName: '无锡', coords: [[116.0046, 25.6633], [120.3442, 31.5527],], },],
           },
           {
@@ -267,8 +280,8 @@ function onReady(ctx: any) {
               coordinateSystem: 'GLMap',
               zlevel: 2,
               rippleEffect: { brushType: 'stroke' },
-              label: { normal: { show: true, position: 'right', formatter: '{b}' } },
-              itemStyle: { normal: { color: '#60ff44' } },
+              label: { show: true, position: 'right', formatter: '{b}' },
+              itemStyle: { color: '#60ff44' },
               data: [{ name: '北京', value: [116.4551, 40.2539, 100] }, { name: '上海', value: [121.4648, 31.2891, 30] }, { name: '广州', value: [113.5107, 23.2196, 20] }, { name: '大连', value: [122.2229, 39.4409, 10] }, { name: '青岛', value: [120.4651, 36.3373, 20] }, { name: '石家庄', value: [114.4995, 38.1006, 20] }, { name: '南昌', value: [116.0046, 28.6633, 10] }, { name: '合肥', value: [117.29, 32.0581, 30] }, { name: '呼和浩特', value: [111.4124, 40.4901, 10] }, { name: '宿州', value: [117.5535, 33.7775, 10] }, { name: '曲阜', value: [117.323, 35.8926, 10] }, { name: '杭州', value: [119.5313, 29.8773, 10] }, { name: '武汉', value: [114.3896, 30.6628, 10] }, { name: '深圳', value: [114.5435, 22.5439, 10] }, { name: '珠海', value: [113.7305, 22.1155, 10] }, { name: '福州', value: [119.4543, 25.9222, 20] }, { name: '西安', value: [109.1162, 34.2004, 60] }, { name: '赣州', value: [116.0046, 25.6633, 10] },],
           },
       ],
@@ -277,10 +290,26 @@ function onReady(ctx: any) {
   
   echartsLayer._chart.on('click', (params: any) => console.log(params))
   
-  window.addEventListener('resize', () => echartsLayer.resize())
+  resizeHandler = () => echartsLayer?.resize()
+  window.addEventListener('resize', resizeHandler)
 }
 
+/** ECharts 覆盖层是挂在 Cesium 容器上的 DOM，必须显式销毁，否则路由切换会留下空 div 和 resize 监听。 */
+function disposeEchartsLayer() {
+  if (resizeHandler) {
+    window.removeEventListener('resize', resizeHandler)
+    resizeHandler = null
+  }
+  if (echartsLayer) {
+    echartsLayer.dispose()
+    echartsLayer = null
+  }
+}
+
+onUnmounted(disposeEchartsLayer)
+
 function onBeforeDispose() {
+  disposeEchartsLayer()
   if (viewer && !viewer.isDestroyed()) {
     try {
       viewer.entities.removeAll()

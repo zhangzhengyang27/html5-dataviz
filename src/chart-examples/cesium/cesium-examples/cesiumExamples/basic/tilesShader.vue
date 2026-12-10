@@ -8,6 +8,8 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { frameTileset } from '@cesium-examples/cesiumStageUtils'
+import { onUnmounted } from 'vue'
 
 
 const props = defineProps({
@@ -19,6 +21,8 @@ const props = defineProps({
 
 let Cesium: any = null
 let viewer: any = null
+let sweepShader: any = null
+let preRenderListener: any = null
 
 function viewerOptions(Cesium: any) {
   return {
@@ -50,24 +54,26 @@ async function onReady(ctx: any) {
     ElMessage: (msg: any) => console.log('[ElMessage]', msg)
   }
 
-  const tileset = await Cesium.Cesium3DTileset.fromUrl(`/external-examples/3d-file-server/3dtiles/test/tileset.json`)
+  // house 是本站自带、带地理定位的建筑 tileset；test 资产是一块狭长地形，
+  // 不适合作为“建筑扫描”示例的展示对象。
+  const tileset = await Cesium.Cesium3DTileset.fromUrl('/external-examples/3d-file-server/3dtiles/house/tileset.json')
   
   viewer.scene.primitives.add(tileset)
-  
-  viewer.camera.viewBoundingSphere(tileset.boundingSphere, new Cesium.HeadingPitchRange(0, -0.1, tileset.boundingSphere.radius * 0.5))
+
+  frameTileset(viewer, Cesium, tileset, { rangeFactor: 2.4, pitch: -0.35 })
   
   class SweepShader extends Cesium.CustomShader {
   
       constructor(opt: any = {}) {
-          const { sweepColor = Cesium.Color.fromCssColorString('green'),
-              mixColor1 = Cesium.Color.fromCssColorString('red'),
-              mixColor2 = Cesium.Color.fromCssColorString('white')
+          const { sweepColor = Cesium.Color.fromCssColorString('#2ba7ff'),
+              mixColor1 = Cesium.Color.fromCssColorString('#071b2b'),
+              mixColor2 = Cesium.Color.fromCssColorString('#0080ff')
           } = opt;
   
           super({
               vertexShaderText: `void vertexMain(VertexInput vsInput, inout czm_modelVertexOutput vsOutput) {
                   // 注意这里的uv，详情看本系列第一篇文章
-                  v_uv = vec2(vsInput.attributes.positionMC.z / 80., vsInput.attributes.positionMC.z / 250.);
+                  v_uv = vec2(vsInput.attributes.positionMC.z / 30., vsInput.attributes.positionMC.z / 100.);
                 }`,
               fragmentShaderText: `float random(vec2 st) {
   
@@ -122,24 +128,35 @@ async function onReady(ctx: any) {
           this.sweepColor = sweepColor
           this.mixColor1 = mixColor1
           this.mixColor2 = mixColor2
-  
-          const task = (t: number) => {
-              this.setUniform("u_time", t * .0001)
-              requestAnimationFrame(task)
-          }
-          requestAnimationFrame(task)
       }
   }
   
-  tileset.customShader = new SweepShader()
+  sweepShader = new SweepShader()
+  tileset.customShader = sweepShader
+
+  // 用场景 preRender 驱动 u_time，而不是在构造函数里起一条永不停的 rAF：
+  // 后者在 Viewer 销毁后仍会每秒调用 60 次，切换示例时会累积多个循环。
+  preRenderListener = () => sweepShader?.setUniform('u_time', performance.now() * 0.0001)
+  viewer.scene.preRender.addEventListener(preRenderListener)
 }
+
+onUnmounted(() => {
+  if (viewer && !viewer.isDestroyed() && preRenderListener) {
+    viewer.scene.preRender.removeEventListener(preRenderListener)
+  }
+  preRenderListener = null
+  sweepShader = null
+})
 
 function onBeforeDispose() {
   if (viewer && !viewer.isDestroyed()) {
     try {
+      viewer.scene.preRender.removeEventListener(preRenderListener)
       viewer.entities.removeAll()
     } catch (e) {}
   }
+  preRenderListener = null
+  sweepShader = null
   Cesium = null
   viewer = null
 }

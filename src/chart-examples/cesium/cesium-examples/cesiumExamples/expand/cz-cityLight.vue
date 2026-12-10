@@ -11,6 +11,7 @@ import { onUnmounted } from 'vue'
 
 let gui: any = null
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { frameTileset } from '@cesium-examples/cesiumStageUtils'
 import { GUI } from 'lil-gui'
 
 const props = defineProps({
@@ -22,6 +23,7 @@ const props = defineProps({
 
 let Cesium: any = null
 let viewer: any = null
+let preRenderListener: any = null
 
 function viewerOptions(Cesium: any) {
   return {
@@ -53,14 +55,15 @@ async function onReady(ctx: any) {
     ElMessage: (msg: any) => console.log('[ElMessage]', msg)
   }
 
-  // 原版指向已死链 guangfus:663/3dtiles/whiteModel，迁移时改用本地 3dtiles/test
-  const tileset = await Cesium.Cesium3DTileset.fromUrl('/external-examples/3d-file-server/3dtiles/test/tileset.json')
+  // 原版指向已死链 guangfus:663/3dtiles/whiteModel；本地 test 资产是狭长地形，
+  // house 才有可辨认的建筑轮廓，适合演示高度渐变和扫描光。
+  const tileset = await Cesium.Cesium3DTileset.fromUrl('/external-examples/3d-file-server/3dtiles/house/tileset.json')
   
   viewer.scene.primitives.add(tileset)
   
   tileset.maximumScreenSpaceError = 1
-  
-  viewer.flyTo(tileset)
+
+  frameTileset(viewer, Cesium, tileset, { rangeFactor: 2.4, pitch: -0.35 })
   
   const uniforms = {
       u_sweep_color: { value: Cesium.Color.fromBytes(43, 167, 255, 255), type: Cesium.UniformType.VEC3 },
@@ -68,7 +71,7 @@ async function onReady(ctx: any) {
       u_mix_color2: { value: Cesium.Color.fromBytes(0, 128, 255, 255), type: Cesium.UniformType.VEC3 },
       u_sweep_width: { value: 0.03, type: Cesium.UniformType.FLOAT },
       u_time: { value: 0, type: Cesium.UniformType.FLOAT },
-      u_model_height: { value: 100, type: Cesium.UniformType.FLOAT },
+      u_model_height: { value: 30, type: Cesium.UniformType.FLOAT },
       u_height_offset: { value: 0.0, type: Cesium.UniformType.FLOAT }
   }
   
@@ -99,7 +102,7 @@ async function onReady(ctx: any) {
   gui.add({ sweepWidth: 0.2 }, 'sweepWidth', 0.05, 1.0).onChange((v: any) => {
       uniforms.u_sweep_width.value = v
   })
-  gui.add({ modelHeight: 100 }, 'modelHeight', 10, 1000).name('模型高度').onChange((v: any) =>  uniforms.u_model_height.value = v)
+  gui.add({ modelHeight: 30 }, 'modelHeight', 10, 200).name('模型高度').onChange((v: any) =>  uniforms.u_model_height.value = v)
   gui.add({ heightOffset: 0.0 }, 'heightOffset', -50, 50).name('高度偏移').onChange((v: any) => uniforms.u_height_offset.value = v)
   
   const shader = new Cesium.CustomShader({
@@ -134,9 +137,8 @@ async function onReady(ctx: any) {
       varyings: { v_uv: Cesium.VaryingType.VEC2 }
   })
   
-  viewer.scene.preRender.addEventListener(function(scene: any, time: any) {
-      shader.setUniform("u_time", performance.now() * 0.0001);
-  });
+  preRenderListener = () => shader.setUniform('u_time', performance.now() * 0.0001)
+  viewer.scene.preRender.addEventListener(preRenderListener)
   
   tileset.customShader = shader
 }
@@ -144,14 +146,17 @@ async function onReady(ctx: any) {
 function onBeforeDispose() {
   if (viewer && !viewer.isDestroyed()) {
     try {
+      viewer.scene.preRender.removeEventListener(preRenderListener)
       viewer.entities.removeAll()
     } catch (e) {}
   }
+  preRenderListener = null
   Cesium = null
   viewer = null
 }
 
 onUnmounted(() => {
   gui?.destroy()
+  gui = null
 })
 </script>
