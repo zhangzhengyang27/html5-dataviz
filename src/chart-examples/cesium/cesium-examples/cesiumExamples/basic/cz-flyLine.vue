@@ -55,10 +55,10 @@ function onReady(ctx: any) {
   
   viewer.clock.shouldAnimate = true
   
-  //定位北京
+  // 定位北京：10,000km 全球视角会把城市间飞线压成像素点，降到 3,600km 让线段可读
   viewer.camera.flyTo({
   
-      destination: Cesium.Cartesian3.fromDegrees(116.41, 36.91, 10000000),
+      destination: Cesium.Cartesian3.fromDegrees(116.41, 36.91, 3_600_000),
   
       orientation: {
   

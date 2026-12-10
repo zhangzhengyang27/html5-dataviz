@@ -101,6 +101,16 @@ viewshedSphere（TILESET_URL 全局丢失→本地 3dtiles 路径）。
 （原 `range=0`/`radius*0.5` 会把相机放进模型内部）；`loadModel` 修正贴地后车的位置与
 缩放；`xyz`/`baiDu` 补离线底图和初始中国视角，避免本地瓦片只有 4~5 级时显示成蓝/白球。
 
+**2026-12-10 第二批显示优化**：
+- `switchView`：无天地图 token 时不再 `return`，只挂在线服务提示，继续加载 house
+  tileset、贴地模型与 GUI；瓦片取景从 `viewBoundingSphere(range=0)` 改为
+  `frameTileset`，相机不会再钻进模型内部。
+- `cz-flyLine`：初始相机 10,000km 会把北京到各城市的飞线压成像素点，降到
+  3,600km 后线段和飞机模型都能看清。
+- `multPoint`：64,800 个 billboard 保留作为批量点示例，但增加
+  `scaleByDistance` / `translucencyByDistance`，远近按距离缩成点，避免远景糊成
+  彩色色块。
+
 ## 防线
 
 - `cesium-data.test.ts`：cesium.json ↔ manifest ↔ 封面文件三方一致 + 分类结构锁 +

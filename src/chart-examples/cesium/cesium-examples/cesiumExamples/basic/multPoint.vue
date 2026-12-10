@@ -65,7 +65,11 @@ function onReady(ctx: any) {
       billboards.add({
         position: Cesium.Cartesian3.fromDegrees(longitude, latitude),
         image: HOST + '/files/author/z2586300277.png',
-        scale: 0.1,
+        scale: 0.06,
+        // 6.4 万个 billboard 如果不按距离缩放，远景会变成一大片彩色色块；
+        // 近处保留头像细节，远处逐渐缩成点，既保留“大量点”的教学点也不糊屏。
+        scaleByDistance: new Cesium.NearFarScalar(1.0e4, 0.4, 8.0e6, 0.02),
+        translucencyByDistance: new Cesium.NearFarScalar(1.0e4, 0.9, 8.0e6, 0.25),
         color: color(),
         id: 'billboard' + '-' + longitude + '-' + latitude,
       })

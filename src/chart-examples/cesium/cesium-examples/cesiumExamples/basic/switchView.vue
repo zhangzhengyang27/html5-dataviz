@@ -14,6 +14,7 @@ import { onUnmounted } from 'vue'
 
 let gui: any = null
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { frameTileset } from '@cesium-examples/cesiumStageUtils'
 import { GUI } from 'lil-gui'
 
 const props = defineProps({
@@ -48,11 +49,9 @@ async function onReady(ctx: any) {
   Cesium = ctx.cesium
   viewer = ctx.viewer
 
-  // 天地图为在线服务教学点：无 token 时挂降级提示并跳过（零在线请求）
-  if (!TDT_TOKEN) {
-    mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
-    return
-  }
+  // 天地图只是本页的一个图层，不能因为没 token 就跳过后面的 3D Tiles 和相机演示。
+  // 无 token 时只挂提示、不添加在线注记层，模型与 GUI 继续初始化。
+  if (!TDT_TOKEN) mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
 
   const FILE_HOST = props.example?.globals?.FILE_HOST || "/external-examples/3d-file-server/"
   const HOST = props.example?.globals?.HOST || "/external-examples/three-cesium-examples/"
@@ -63,7 +62,7 @@ async function onReady(ctx: any) {
   }
 
   // 天地图注记图层
-  viewer.imageryLayers.addImageryProvider(
+  if (TDT_TOKEN) viewer.imageryLayers.addImageryProvider(
   
       new Cesium.WebMapTileServiceImageryProvider({
   
@@ -84,6 +83,7 @@ async function onReady(ctx: any) {
   const tileset = await Cesium.Cesium3DTileset.fromUrl(FILE_HOST + '3dtiles/house/tileset.json')
   
   viewer.scene.primitives.add(tileset)
+  frameTileset(viewer, Cesium, tileset, { rangeFactor: 2.4, pitch: -0.4 })
   
   const entity = viewer.entities.add({
   
@@ -119,9 +119,9 @@ async function onReady(ctx: any) {
   
       '实体:lookAt': () => viewer.camera.lookAt(entity.position.getValue(Cesium.JulianDate.now()), new Cesium.Cartesian3(0, 0, 1000)),
   
-      '瓦片:viewBoundingSphere': () => viewer.camera.viewBoundingSphere(tileset.boundingSphere, new Cesium.HeadingPitchRange(0, -0.5, 0)),
+      '瓦片:viewBoundingSphere': () => frameTileset(viewer, Cesium, tileset, { rangeFactor: 2.4, pitch: -0.4 }),
   
-      '瓦片:flyToBoundingSphere': () => viewer.camera.flyToBoundingSphere(tileset.boundingSphere, new Cesium.HeadingPitchRange(0, -0.5, 0)),
+      '瓦片:flyToBoundingSphere': () => viewer.camera.flyToBoundingSphere(tileset.boundingSphere, new Cesium.HeadingPitchRange(0, -0.4, Math.max(tileset.boundingSphere.radius, 1) * 2.4)),
   
       '瓦片:zoomTo': () => viewer.zoomTo(tileset),
   
