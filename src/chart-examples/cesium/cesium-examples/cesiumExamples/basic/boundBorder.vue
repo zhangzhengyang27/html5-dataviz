@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap } from '@cesium-examples/cesiumStageUtils'
 import { TDT_TOKEN, mountOnlineServiceHint, TDT_HINT_TEXT } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 
@@ -46,11 +47,8 @@ async function onReady(ctx: any) {
   Cesium = ctx.cesium
   viewer = ctx.viewer
 
-  // 天地图为在线服务教学点：无 token 时挂降级提示并跳过（零在线请求）
-  if (!TDT_TOKEN) {
-    mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
-    return
-  }
+  // 天地图只是底图；中国边界线是本地 GeoJSON，不能因为没 token 就把整页跳过。
+  if (!TDT_TOKEN) mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
 
   const FILE_HOST = props.example?.globals?.FILE_HOST || "/external-examples/3d-file-server/"
   const HOST = props.example?.globals?.HOST || "/external-examples/three-cesium-examples/"
@@ -84,8 +82,12 @@ async function onReady(ctx: any) {
       }))
   }
   
-  addTdt('img', 18)
-  addTdt('cva', 18)
+  if (TDT_TOKEN) {
+    addTdt('img', 18)
+    addTdt('cva', 18)
+  } else {
+    viewer.imageryLayers.add(createOfflineBasemap(Cesium))
+  }
   
   async function init() {
       const geojson = await (await fetch('/external-examples/3d-file-server/cesium-examples/data/china_geo_bound.json')).json()

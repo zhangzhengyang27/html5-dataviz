@@ -48,12 +48,20 @@ function onReady(ctx: any) {
     ElMessage: (msg: any) => console.log('[ElMessage]', msg)
   }
 
+  // 夜间贴图原图 13500x6750；tileWidth/tileHeight 设 256 会被压成一张极暗的
+  // 低清纹理，看起来像蓝色空球。用 2048/1024 让城市灯光可见，同时避开
+  // 大多数 WebGL 实现的 4096 纹理上限。
   let imagelayer = new Cesium.SingleTileImageryProvider({
-      url: FILE_HOST + "images/offlineLayer/world_n.jpg",
-      tileWidth: 256,
-      tileHeight: 256,
+      url: FILE_HOST + "images/offlineLayer/world_n_2048.jpg",
+      tileWidth: 2048,
+      tileHeight: 1024,
   });
-  viewer.imageryLayers.addImageryProvider(imagelayer);
+  // 夜间贴图本身极暗（大部分像素接近黑色），默认亮度下城市灯光几乎不可见；
+  // 略微提亮并提高对比度，让夜地球的灯光纹理显出来。
+  const nightLayer = viewer.imageryLayers.addImageryProvider(imagelayer)
+  nightLayer.brightness = 2.2
+  nightLayer.contrast = 1.4
+  nightLayer.gamma = 0.8
 }
 
 function onBeforeDispose() {

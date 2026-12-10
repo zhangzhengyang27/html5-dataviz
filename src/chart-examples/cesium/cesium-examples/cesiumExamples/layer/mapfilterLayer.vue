@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap, focusChina } from '@cesium-examples/cesiumStageUtils'
 
 
 const props = defineProps({
@@ -82,7 +83,10 @@ function onReady(ctx: any) {
   
   )
   
+  // 本地高德瓦片在 0 级未必有图，补一张离线底图兜底，再落到有瓦片的中国视角。
+  viewer.imageryLayers.add(createOfflineBasemap(Cesium))
   setViewerTheme(viewer) // 设置主题
+  focusChina(viewer, Cesium, { height: 3_000_000 })
   
   function setViewerTheme(viewer: any, options: any = {}) {
   

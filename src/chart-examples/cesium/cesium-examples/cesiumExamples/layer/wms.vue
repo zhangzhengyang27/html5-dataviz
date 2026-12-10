@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap } from '@cesium-examples/cesiumStageUtils'
 
 
 const props = defineProps({
@@ -52,6 +53,9 @@ function onReady(ctx: any) {
     getFileUrl: (url: string) => FILE_HOST + url,
     ElMessage: (msg: any) => console.log('[ElMessage]', msg)
   }
+
+  // WMS 是半透明雷达图层，下面必须有底图；否则只有蓝色地球。
+  viewer.imageryLayers.add(createOfflineBasemap(Cesium))
 
   // 加载wms
   let wms = new Cesium.WebMapServiceImageryProvider({

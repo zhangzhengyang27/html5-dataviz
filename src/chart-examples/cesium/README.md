@@ -124,6 +124,20 @@ viewshedSphere（TILESET_URL 全局丢失→本地 3dtiles 路径）。
 硬失败 0；`lensFlare`/`transformControls`/`instanceRender` 仅 headless 截图失败，
 canvas 均正常。
 
+**2026-12-10 第四批：无 token/无底图页面统一兜底**：
+- `boundBorder`：不再因为缺天地图 token 就整页 `return`；中国边界 GeoJSON 是本地
+  资产，照常渲染。无 token 时补离线底图，仍有边界线可看。
+- `defaultLayer`：壳层默认 `baseLayer=false`，原稿没有补任何图层，只剩蓝球；
+  现在补 `createOfflineBasemap`，演示可用的默认底图。
+- `mapfilterLayer`：本地高德瓦片在 0 级没有图，补离线底图兜底并 `focusChina`
+  到 3,000km，避免全球视角落在空瓦片。
+- `wms`：雷达 WMS 是半透明覆盖层，下面补离线底图；否则只有蓝球和少量雷达回波。
+- `wmts` / `tiandituLayer`：无 TDT token 时补离线底图和中国视角，保留降级提示。
+- `terrainLayer`：无 Ion token 时补离线底图和中国视角，保留降级提示。
+- `night`：原图 13,500×6,750 的夜间贴图在 `SingleTileImageryProvider` 的 256
+  tile 设置下被压成暗蓝空球；新增 2,048×1,024 的 `world_n_2048.jpg` 派生资产，
+  并把 `tileWidth/tileHeight` 调到 2048/1024、亮度 2.2/对比度 1.4，城市灯光可见。
+
 ## 防线
 
 - `cesium-data.test.ts`：cesium.json ↔ manifest ↔ 封面文件三方一致 + 分类结构锁 +

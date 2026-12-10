@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap, focusChina } from '@cesium-examples/cesiumStageUtils'
 import { ION_TOKEN, ION_HINT_TEXT, mountOnlineServiceHint } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 
@@ -91,6 +92,8 @@ async function onReady(ctx: any) {
     })
   } else {
     mountOnlineServiceHint(ctx.viewer?.container, ION_HINT_TEXT)
+    viewer.imageryLayers.add(createOfflineBasemap(Cesium))
+    focusChina(viewer, Cesium, { height: 3_000_000 })
   }
 }
 

@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import CesiumExampleScene from '@cesium-examples/CesiumExampleScene.vue'
+import { createOfflineBasemap } from '@cesium-examples/cesiumStageUtils'
 import { TDT_TOKEN, mountOnlineServiceHint, TDT_HINT_TEXT } from '@cesium-examples/cesium-examples/cesiumConstants.js'
 
 
@@ -49,6 +50,7 @@ function onReady(ctx: any) {
   // 天地图为在线服务教学点：无 token 时挂降级提示并跳过（零在线请求）
   if (!TDT_TOKEN) {
     mountOnlineServiceHint(ctx.viewer?.container, TDT_HINT_TEXT)
+    viewer.imageryLayers.add(createOfflineBasemap(Cesium))
     return
   }
 
